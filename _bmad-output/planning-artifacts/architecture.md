@@ -1,6 +1,8 @@
 ---
 title: 班级与社团活动报名管理架构说明
-status: draft
+status: final
+approvalDecision: D-052
+approvedOn: 2026-12-04
 created: 2026-11-26
 updated: 2026-12-04
 reviewStatus: independent-checks-passed
@@ -8,7 +10,7 @@ reviewStatus: independent-checks-passed
 
 # 班级与社团活动报名管理架构说明
 
-第一版采用 **Vue＋Spring Boot＋MySQL、前后端分离、后端单体**。这是用户选择的高层方案；已批准的 21 条故事现已确认其中相应事务、状态、身份与通知机制。2026-12-04 更新仍沿用快速初稿，供两位成员开发和课程老师检查；本轮精确契约与指令入口待集中审阅。它说明如何让报名、退出、补录与通知遵守同一套规则，不代表软件已实现或测试通过。
+第一版采用 **Vue＋Spring Boot＋MySQL、前后端分离、后端单体**。这是用户选择的高层方案；已批准的 21 条故事现已确认其中相应事务、状态、身份与通知机制。2026-12-04 更新仍沿用快速初稿，供两位成员开发和课程老师检查；本轮精确契约、Vue 组件采用 JavaScript 及指令入口已由 D-052 确认。它说明如何让报名、退出、补录与通知遵守同一套规则，不代表软件已实现或测试通过。
 
 当前依据为 [PRD](prds/prd-campus-event-signup-2026-11-25/prd.md) 的 23 条功能需求和 4 条非功能需求。后续实现共同遵守的规则、数据关系图和版本种子在 [ARCHITECTURE-SPINE](architecture/architecture-campus-event-signup-2026-11-26/ARCHITECTURE-SPINE.md)；每项备选、取舍与验证计划见 [8 条 ADR](architecture/architecture-campus-event-signup-2026-11-26/adrs.md)。两份文件按 AD-1/ADR-001 至 AD-8/ADR-008 对应。
 
@@ -75,6 +77,6 @@ sequenceDiagram
 | AD-3、AD-8：历史、迁移与持久化 | NFR-03：正常重启及干净检出复现 |
 | AD-6、AD-7：通知与重复命令 | NFR-04：失败回滚、接收者快照、去重及已读隔离 |
 
-Story 1.1–3.7 已明确展示并确认活动级行锁与同步补录、Session＋CSRF、当前槽位与历史尝试、幂等回执和相应验收约定。发起者自报名、字段、名单及 A-10 改期细则均已由对应故事确认，不再当成未定需求。本轮共同审阅集中于前端 JavaScript 基础方案、统一版本字段/DTO 和代理指令入口；A-6 测试预算及实际环境供应仍须实施前落实。
+Story 1.1–3.7 已明确展示并确认活动级行锁与同步补录、Session＋CSRF、当前槽位与历史尝试、幂等回执和相应验收约定。发起者自报名、字段、名单及 A-10 改期细则均已由对应故事确认，不再当成未定需求。本轮 D-052 已确认 Vue 组件采用 JavaScript、统一版本字段/DTO 和代理指令入口；A-6 测试预算及实际环境供应仍须实施前落实。
 
-现有 3 个史诗、21 条故事、164 组 AC 已定稿并合并 main。共同规则已整理为 [project-context.md](../../project-context.md)，共享字段和端点见 [API 契约](../../docs/api-contract.md)，供自动加载的短规则见 [入口提案](../../docs/agent-instructions-proposal.md)。本轮确认后，进入冲刺规划中的实施就绪检查，再安排两个真实冲刺。实验 A 的配对故事须在实现前选定，不能先写完再补对照记录。组员技能和实际分工仍待补充。
+现有 3 个史诗、21 条故事、164 组 AC 已定稿并合并 main。共同规则已整理为 [project-context.md](../../project-context.md)，共享字段和端点见 [API 契约](../../docs/api-contract.md)，供自动加载的短规则见 [入口提案](../../docs/agent-instructions-proposal.md)。本轮已确认，接着进入冲刺规划中的实施就绪检查，再安排两个真实冲刺。实验 A 的配对故事须在实现前选定，不能先写完再补对照记录。当前按 D-053 顺序接力，由用户与 Codex 先推进，组员接手时按真实贡献更新分工。

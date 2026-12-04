@@ -5,11 +5,13 @@ purpose: build-substrate
 altitude: feature
 paradigm: layered modular monolith
 scope: 活动发布、报名、审核、退出、候补、变更及站内通知
-status: draft
+status: final
+approvalDecision: D-052
+approvedOn: 2026-12-04
 created: 2026-11-26
 updated: 2026-12-04
 reviewStatus: independent-checks-passed
-workflowStatus: awaiting-user-confirmation
+workflowStatus: completed
 binds: [FR-01至FR-23, NFR-01至NFR-04]
 sources:
   - ../../prds/prd-campus-event-signup-2026-11-25/prd.md
@@ -26,7 +28,7 @@ companions:
 
 # Architecture Spine — campus-event-signup
 
-用户已选择 Vue、Spring Boot、MySQL、前后端分离且后端保持一个应用，并选择快速初稿。AD-1 的高层组合及 AD-2 至 AD-8 中由 Story 1.1–3.7 明确展示的机制已逐条获批；各 AD 的采用依据补列于下方。2026-12-04 将 Epic 3 结论与共同契约统一，仍为 draft，等待本轮技术落地提案集中审阅；不把较早的故事批准扩大为对新接口字段或 AGENTS 指令的批准。本文不是项目生成或运行测试证明。取舍见 [ADR](adrs.md)，阅读说明见 [架构说明](../../architecture.md)。
+用户已选择 Vue、Spring Boot、MySQL、前后端分离且后端保持一个应用，并选择快速初稿。AD-1 的高层组合及 AD-2 至 AD-8 中由 Story 1.1–3.7 明确展示的机制已逐条获批；各 AD 的采用依据补列于下方。2026-12-04 将 Epic 3 结论与共同契约统一；用户在澄清 Vue 与 JavaScript 的关系后通过本轮材料（D-052），现为 final。新增精确接口及 AGENTS 指令的采用依据为本次真实确认，不倒填成较早故事已批准。本文不是项目生成或运行测试证明。取舍见 [ADR](adrs.md)，阅读说明见 [架构说明](../../architecture.md)。
 
 ## Design Paradigm
 
@@ -130,15 +132,15 @@ REJECTED、WITHDRAWN、EXITED、CLOSED_ACTIVITY_CANCELLED 不再向其他报名�
 
 ### AD-7 — 接口契约、旧状态与重复命令
 
-采用依据：Story 1.3–2.9、3.1–3.7 已确认基础格式、控制字段与重放优先；新增精确字段由共同契约承接，待本轮集中审阅。
+采用依据：Story 1.3–2.9、3.1–3.7 已确认基础格式、控制字段与重放优先；新增精确字段由共同契约承接，已由 D-052 集中确认。
 
 - **Binds:** 全部前后端接口；FR-14、FR-17、FR-21；NFR-01、NFR-04。
 - **Prevents:** Java long 被前端截断、前后端使用不同状态名、网络重试重复群发，或旧页面批准新一轮申请。
-- **Rule:** JSON 用 camelCase；所有数据库 BIGINT 标识、版本与受理序号在 JSON 中为十进制字符串（版本表示为本轮统一提案）；时间为带 Z 的 UTC ISO-8601，页面按 Asia/Shanghai 展示，不能由前端重新排序队列。成功为 `{data, requestId}`，失败为 `{error: {code, message, details}, requestId}`，同时使用真实 HTTP 状态。
+- **Rule:** JSON 用 camelCase；所有数据库 BIGINT 标识、版本与受理序号在 JSON 中为十进制字符串（版本表示已由 D-052 确认）；时间为带 Z 的 UTC ISO-8601，页面按 Asia/Shanghai 展示，不能由前端重新排序队列。成功为 `{data, requestId}`，失败为 `{error: {code, message, details}, requestId}`，同时使用真实 HTTP 状态。
   已发布活动编辑/取消带 `expectedConfigVersion`，已有申请和退出请求的变化带对应 `expectedVersion`；获得锁后比较，不匹配返回 409 STATE_CONFLICT 并要求刷新，不能套用到重报生成的新 attempt。配置版本只在活动设置/公告变更时递增，不把每次报名都当作配置变更。
   活动业务写命令使用 `Idempotency-Key`；`command_receipts` 对 `(actor_id, key)` 唯一，记录目标、规范化载荷摘要、结果与版本，并与成功业务同事务提交。在会话和目标权限校验后，已有成功回执先于新命令的状态/时限校验处理：同键同命令重放原操作结果，不再次执行；同键不同目标或载荷返回 409。重放结果注明对应版本，客户端随后读取当前状态。跨活动并发复用键发生唯一冲突时回滚整个命令，再校验原回执；不能泄露他人的回执。业务失败、锁超时或死锁均不得留下部分变更。
-  活动 configVersion 与公告 announcementVersion 分别递增；本轮契约提案要求公告写入同时核对 expectedConfigVersion 和 expectedAnnouncementVersion，首次公告后者为 null。此表示法、版本初值、无变化回执及精确 DTO 均在下述单一契约中集中审阅，不伪装为原故事已有字段。
-  本轮统一提案规定无变化的成功命令仍保存原成功回执，但不写活动变更/通知或提升配置版本；各类 activity_changes 的 before/after 形状由单一契约按 type 固定，公告必须使用嵌套 announcement 对象，避免两端各选一层。
+  活动 configVersion 与公告 announcementVersion 分别递增；本轮已确认契约要求公告写入同时核对 expectedConfigVersion 和 expectedAnnouncementVersion，首次公告后者为 null。此表示法、版本初值、无变化回执及精确 DTO 均在下述单一契约中记录并经 D-052 确认，不伪装为原故事已有字段。
+  本轮已确认约定规定无变化的成功命令仍保存原成功回执，但不写活动变更/通知或提升配置版本；各类 activity_changes 的 before/after 形状由单一契约按 type 固定，公告必须使用嵌套 announcement 对象，避免两端各选一层。
   完整端点和字段清单由 [共同契约](../../../../docs/api-contract.md) 承接，另一成员核对后才并行实现对应故事；不得两边各自发明接口。注册的重复用户名通过唯一约束拒绝，不要求为其增加活动命令回执。
 
 ### AD-8 — 持久化、交付与验证环境
@@ -183,7 +185,7 @@ REJECTED、WITHDRAWN、EXITED、CLOSED_ACTIVITY_CANCELLED 不再向其他报名�
 | Vite / @vitejs/plugin-vue | 8.3.8 / 6.0.8 |
 | Vitest | 4.1.11，采用脚手架模板版本，不跟随 latest 跨主版本升级 |
 
-前端先用 JavaScript `[ASSUMPTION T-2]`，不增加 JSX、Pinia 或独立 UI 框架作为架构前提；具体依赖在脚手架故事生成并提交 package-lock.json，使用 npm ci。后端测试 starter 与传递依赖继承固定 Boot BOM；不得分别手填冲突版本。
+前端采用 Vue 3＋JavaScript `[ADOPTED D-052]`，不增加 JSX、Pinia 或独立 UI 框架作为架构前提；具体依赖在脚手架故事生成并提交 package-lock.json，使用 npm ci。后端测试 starter 与传递依赖继承固定 Boot BOM；不得分别手填冲突版本。
 
 ## Structural Seed
 
@@ -242,9 +244,9 @@ erDiagram
 |---|---|---|
 | 活动字段、可选结束时间、名单字段、发起者自报名 | D-019/D-020、D-023/D-025 已在对应故事确认 | 本行产品细则已确认，实际实现/验证未完成；不扩大公开名单范围 |
 | A-10 改期实际范围与时点 | D-037/D-038 已确认，Story 3.3 规范完成 | 依本稿 AD-4 实施；实际运行验证仍待执行 |
-| 精确端点/DTO 与指令入口 | 本轮共同审阅，确认后才并行实施 | docs/api-contract.md、project-context.md 和 AGENTS 提案已建立；不改变已批准 AC |
+| 精确端点/DTO 与指令入口 | D-052 已共同确认；后续按故事实施 | docs/api-contract.md、project-context.md 已定稿，AGENTS.md 已创建；不改变已批准 AC |
 | DDL 索引名称和页面布局 | 后端按故事首次需要统一迁移，前端按已确认契约实施 | 不另建名额真值；不重命名共享实体/字段而不同步契约 |
-| 前端 JavaScript 基础方案 | 本轮集中确认；Story 1.1 生成前 | T-2 仍为建议；不重新询问用户已经选择的 Vue/Spring Boot/MySQL |
+| 前端 Vue 3＋JavaScript | D-052 已确认组件脚本语言，T-2 关闭 | Vue 框架不变；后端仍为 Java/Spring Boot、数据库 MySQL |
 | JDK 补丁、MySQL 安装包/镜像、CI 运行器 | 两位成员；环境故事与首次集成测试前 | 固定目标大版本及上表种子；下载不可用时更新记录，不静默换数据库 |
 | 并发数、轮数、实际性能与锁等待预算 | 两位成员；测试计划与 NFR-01 验收前 | PRD 50 请求/20 轮仍为验证预算建议，不是用户规模或实测 |
 | 公网托管、TLS 提供者、备份恢复自动化 | 两位成员；确需公网试用或交付部署前 | 当前设计只要求单实例、业务持久化、HTTPS 时 Secure Cookie；不承诺高可用 |

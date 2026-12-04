@@ -1,6 +1,8 @@
 ---
 title: 共同实现规则
-status: draft-for-review
+status: final
+approvalDecision: D-052
+approvedOn: 2026-12-04
 created: 2026-12-04
 sourceCommit: 07ea505ecde6c0ee48d739978136b21f7a9540f2
 scope: 两位成员与各自 Codex 的课程项目实施
@@ -8,11 +10,11 @@ scope: 两位成员与各自 Codex 的课程项目实施
 
 # 共同实现规则
 
-本文件承接课程要求的项目上下文与具体实现规则，面向两位开发者及其 Codex。规则来自已批准的 [故事规划](_bmad-output/planning-artifacts/epics.md) 和 [架构约束](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/ARCHITECTURE-SPINE.md)。前者的业务验收不因本文件改变。当前为集中审阅稿；供 Codex 自动加载的短入口另见 [入口提案](docs/agent-instructions-proposal.md)，尚未创建根 AGENTS.md。
+本文件承接课程要求的项目上下文与具体实现规则，面向两位开发者及其 Codex。规则来自已批准的 [故事规划](_bmad-output/planning-artifacts/epics.md) 和 [架构约束](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/ARCHITECTURE-SPINE.md)。前者的业务验收不因本文件改变。本轮已由 D-052 确认定稿；供 Codex 读取的短入口为 [AGENTS.md](AGENTS.md)，原[完整提案](docs/agent-instructions-proposal.md)保留审阅依据。
 
 ## 技术种子与项目现状
 
-后端 Java 21、Spring Boot 4.2.0；前端 Vue 3.5.46、Router 5.5.1、Vite 8.3.8；数据库 MySQL 8.4.13.1。其余固定依赖以架构 Stack 及 [12 月 4 日复核](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/reviews/review-versions-2026-12-04.md)为准。前端语言沿用 JavaScript 建议，待本轮集中确认，不暗中增加 TypeScript、Pinia 或 UI 框架。
+后端 Java 21、Spring Boot 4.2.0；前端 Vue 3.5.46、Router 5.5.1、Vite 8.3.8；数据库 MySQL 8.4.13.1。其余固定依赖以架构 Stack 及 [12 月 4 日复核](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/reviews/review-versions-2026-12-04.md)为准。前端使用 Vue 3，组件脚本采用 JavaScript（D-052）；框架选择未改变，不增加 TypeScript、Pinia 或 UI 框架作为前置。
 
 仓库目前只有课程与规划材料，尚无业务 pom.xml、package.json、迁移、应用测试或 CI。下文中命名的模块/实体是待实施约束，不表示目录或接口已经存在。实际 JDK 补丁、数据库供应方式和构建命令由 Story 1.1 实际验证后记录；不得把本机工具版本写成两人都已安装。
 
@@ -38,7 +40,7 @@ scope: 两位成员与各自 Codex 的课程项目实施
 | PC-16 | 技术依赖固定并提交前端 lockfile、后端使用 Wrapper 和固定 BOM；不随生成器默认升级。环境变更须留下来源和实际验证；不得把元数据核查写成构建成功。 | Stack；版本核查与干净检出验证 |
 | PC-17 | 每条故事按 AC 保存实际运行、失败/回滚及评审证据；done 需要实现与验证，不能因规范已批准就标 done。实验 A 对照在编码前选定并保持干净会话。 | 课程核对表；后续 sprint-status 与实验记录 |
 
-PC-12 中“版本传字符串”、具体 API 资源路径以及公告双版本字段，是本轮将原约定落成统一契约的技术提案，待共同审阅；不修改业务状态机。其余规则中的已批准机制有对应故事依据。
+PC-12 中“版本传字符串”、具体 API 资源路径以及公告双版本字段，是本轮将原约定落成统一契约、已由 D-052 确认的技术细节；不修改业务状态机。其余规则中的已批准机制有对应故事依据。
 
 ## 协作、命令与敏感信息
 
@@ -50,4 +52,8 @@ PC-12 中“版本传字符串”、具体 API 资源路径以及公告双版本
 
 ## 实施前仍待落实
 
-共同确认本轮提案；固定实际 JDK 与 MySQL 安装/测试供应；确认 A-6 并发预算；补双方实际分工与冲刺容量；实现前确定实验 A 配对；联系真实使用者。上述事项不由本文件代答。
+本轮共同规则已确认；固定实际 JDK 与 MySQL 安装/测试供应；确认 A-6 并发预算；按顺序接力方式落实当前操作者与冲刺容量；实现前确定实验 A 配对；联系真实使用者。上述事项不由本文件代答。
+
+## 顺序接力约定（D-053）
+
+用户明确先由本人和 Codex 推进，额度不足时再交组员。当前不按前后端替组员认领任务；每个阶段同步 GitHub，保留真实状态、环境/测试记录及下一项操作。尚未参与的成员不计已完成工作。实验 A 的两条对照任务仍须由同一操作者在同一天完成，不能跨接力时点后声称满足控制条件。
