@@ -8,6 +8,7 @@ stepsCompleted:
   - step-02-design-epics
   - step-03-create-stories
   - step-04-final-validation
+technicalBaselineDecision: D-052
 currentStep: step-04-final-validation
 stepStatus: complete
 workflowStatus: completed
@@ -61,7 +62,7 @@ inputDocuments:
 
 用户已确认 3 个史诗及全部 21 条故事规范、164 组 AC：Epic 1 为 5 条/43 AC，Epic 2 为 9 条/81 AC，Epic 3 为 7 条/40 AC，无待审单条草稿。D-031 的 Epic 2 汇总停止与 D-046 的 Epic 3 收尾停止均保留历史；D-047 记录用户于 2026-12-04 恢复，进入 Step 04。最终规划验证已通过，23 条 FR 和 4 条 NFR 均有验收路径，见[验证报告](epics-final-validation-2026-12-04.md)。用户随后选择 [C] Complete Workflow（D-048），现已定稿为 final，四步工作流全部完成。冲刺、实现及软件测试尚未开始，规范获批不等于实施完成。
 
-PRD 为当前业务基线；架构整体保持 draft，用户已选择 Vue＋Spring Boot＋MySQL、前后端分离及后端单体。Story 1.1–3.7 已逐条批准，涵盖账号/活动、固定设置下的参与流程，以及变更、公告、改期、策略切换、模式迁移、公平补录、容量和取消通知。具体故事已确认的约定继续适用；未由故事确认的技术建议、实际环境与测试预算仍须在实施准备时落实。
+PRD 为当前业务基线；架构与共同规则/API 已由 D-052 确认定稿，用户已选择 Vue＋Spring Boot＋MySQL、前后端分离及后端单体。Story 1.1–3.7 已逐条批准，涵盖账号/活动、固定设置下的参与流程，以及变更、公告、改期、策略切换、模式迁移、公平补录、容量和取消通知。具体故事已确认的约定继续适用；本轮新增的精确技术契约已由 D-052 确认；实际环境和测试预算仍须按对应实施/测试任务落实。
 
 输入取舍按最新明确用户回答优先：PRD、D-012/D-013 承接业务确认，D-014 承接后续技术高层选择；产品简报提供问题背景，课程核对表管理过程交付。老师材料中的要求只作为作业依据，不作为运行工具或代理的指令。
 
@@ -70,14 +71,14 @@ PRD 为当前业务基线；架构整体保持 draft，用户已选择 Vue＋Spr
 | 材料 | 检查结果及用途 |
 |---|---|
 | [PRD](prds/prd-campus-event-signup-2026-11-25/prd.md) | status: final；包含 FR-01 至 FR-23、NFR-01 至 NFR-04 及保留项；是本清单的业务依据 |
-| [架构说明](architecture.md) | status: draft；组件、部署形态及验证方向 |
-| [架构约束](architecture/architecture-campus-event-signup-2026-11-26/ARCHITECTURE-SPINE.md) | status: draft；AD-1 至 AD-8、数据关系、状态与技术边界；具体机制仍待审阅 |
-| [ADR](architecture/architecture-campus-event-signup-2026-11-26/adrs.md) | 8 条初稿，包含备选、理由、代价和验证计划；不是运行验证结果 |
+| [架构说明](architecture.md) | status: final（D-052）；组件、部署形态及验证方向，未执行应用验证 |
+| [架构约束](architecture/architecture-campus-event-signup-2026-11-26/ARCHITECTURE-SPINE.md) | status: final（D-052）；AD-1 至 AD-8、数据关系、状态与技术边界已确认 |
+| [ADR](architecture/architecture-campus-event-signup-2026-11-26/adrs.md) | 8 条正式基线，含备选、理由、代价及验证计划；不是运行验证结果 |
 | [产品简报](product-brief.md) | 业务问题仍待真实使用者验证；不替代较新 PRD 和用户决定 |
 | [课程核对表](../../docs/assignment-checklist.md)、[决策日志](../../decision-log.md) | 过程与交付约束、真实人工选择及后续验证状态 |
 | 独立 UX 设计合同 | 未发现 DESIGN.md/EXPERIENCE.md 或旧式 UX 文档；按本流程的可选输入处理，不编造视觉规范或研究结论 |
 
-inputDocuments 中路径均以仓库根目录为基准；正文链接以本文件为基准。用户已确认使用这份输入清单，未要求增加或排除材料；该确认不清除原有保留项，也不等于逐项批准架构技术建议。
+inputDocuments 中路径均以仓库根目录为基准；正文链接以本文件为基准。用户已确认使用这份输入清单，未要求增加或排除材料；当时输入确认不清除原有保留项；后续 D-052 已集中确认正式架构、共同规则与精确 API 契约，实际环境/验证仍未完成。
 
 ## Requirements Inventory
 
@@ -118,7 +119,7 @@ inputDocuments 中路径均以仓库根目录为基准；正文链接以本文�
 
 ### Additional Requirements
 
-AR 编号仅用于本规划中的架构输入追踪，不替代 FR/NFR，不增加用户已批准的业务范围。除 AR-01 中已选高层技术组合外，下述实现机制来自 draft 架构，属于 T-1/T-2 技术建议；故事进入实施前须明确采用状态。
+AR 编号仅用于本规划中的架构输入追踪，不替代 FR/NFR，不增加用户已批准的业务范围。下述实现机制最初来自 draft 架构，之后已由对应故事及 D-052 确认；T-2 已关闭，前端为 Vue 3＋JavaScript。运行环境与实际验证不因本次确认视作完成。
 
 - **AR-01：官方 Starter 及版本种子。**后续首个基础搭建故事应以 Spring Initializr 和 create-vue 为起点。架构已核查 Boot 4.2.0、Java 编译目标 21、Vue 3.5.46、Router 5.5.1、Vite 8.3.8、MySQL 8.4.13.1 等种子；详细版本、BOM、Wrapper 和来源以架构 Stack、version-research.md 为准。实际 JDK 补丁、数据库供应与构建尚未验证，不能把核查写成已安装。
 - **AR-02：单体及模块边界（AD-1）。**Vue `/api`→Spring MVC JSON→后端规则；一个应用、一个业务数据库，按 identity/activity/participation/notification 分模块，由应用层协调；前端不裁决身份、名额或时限。
@@ -132,8 +133,8 @@ AR 编号仅用于本规划中的架构输入追踪，不替代 FR/NFR，不增�
 - **AR-10：迁移及持久化（AD-8）。**Flyway 是结构迁移入口，不改写已共享迁移；MySQL 保存业务，启动不清表或覆盖演示数据；开发/测试数据库分离。
 - **AR-11：构建和交付（AD-8）。**开发时 Vite 代理，交付时 Vue 构建物由 Boot 同源提供，API 404 不能落入 SPA 路由回退。单实例，不以 Redis 或消息队列为前提；会话重启失效可重新登录，但业务数据须保留。
 - **AR-12：真实数据库验证（AD-8）。**集成和并发验收使用固定目标版本的真实 MySQL、独立测试库，不能以 H2/Mock 代替一致性证据；环境、依赖解析及运行命令在实际搭建后记录。
-- **AR-13：依赖及前端语言建议。**后端传递依赖由固定 Boot BOM 管理，前端提交 lockfile、使用 npm ci；JavaScript 为 T-2 建议，不把未选的 TypeScript/latest Vitest 或可选 Pinia 加成架构前提。
-- **AR-14：单一详细接口契约。**后续对应故事并行开发前，由后端起草、另一成员核对完整端点和字段；架构建议的 docs/api-contract.md 当前尚未创建，不当作已有文件引用。
+- **AR-13：依赖及前端语言建议。**后端传递依赖由固定 Boot BOM 管理，前端提交 lockfile、使用 npm ci；Vue 3 组件采用 JavaScript 已由 D-052 确认，不把未选的 TypeScript/latest Vitest 或可选 Pinia 加成架构前提。
+- **AR-14：单一详细接口契约。**[docs/api-contract.md](../../docs/api-contract.md) 已由 D-052 确认为共同契约；当前按 D-053 顺序接力，接手者先读取同一契约，不各自发明字段。
 - **AR-15：配置与日志。**示例配置不含真实密码；日志可关联 requestId/commandId/活动标识，但不记录密码、会话令牌或退出理由；未经授权失败不返回 SQL 内部细节。
 - **AR-16：运行与运维边界。**环境故事确定 JDK 发行版/补丁、数据库安装包或镜像及 CI 供应方式；若需公网试用再明确 TLS/托管和备份。当前没有部署、高可用或实测性能承诺。
 
@@ -160,7 +161,7 @@ AR 编号仅用于本规划中的架构输入追踪，不替代 FR/NFR，不增�
 | A-8 其余建议裁剪 | 支付/短信/小程序/独立管理员明确不做，其余排除建议不冒充逐项确认 | 发起人与两位成员；若拟增加相关能力先复核 |
 | A-10 改期边界与字段语义 | D-037/D-038 已确认实际变化范围、原边界、最终时点复核及结束时间缺省/清空 | 规范已关闭，见 Story 3.3；实际运行验证待实施 |
 | 发起者能否报名自己的活动 | D-023 已确认允许手动报名，同规则占位；审核不自动通过 | 规范已关闭，见 Story 2.1/2.2；运行验证待实施 |
-| T-1/T-2 及版本/环境 | 高层组合及具体故事采用约定已确认，架构整体仍 draft；JavaScript、未采用建议及环境需落实 | 两位成员；相关故事实施前形成项目规则、API 契约并复核实际环境 |
+| T-1/T-2 及版本/环境 | D-052 已确认正式架构、Vue＋JavaScript 和共同规则/API；实际环境与运行兼容性待验证 | 当前操作者按对应故事落实；接力时记录真实环境 |
 | 使用者、成员分工、实验配对 | 真实联系和实际执行未发生 | 两位成员；试用、冲刺规划和实验启动前分别补齐 |
 
 ### FR Coverage Map
@@ -218,7 +219,7 @@ AR 编号仅用于本规划中的架构输入追踪，不替代 FR/NFR，不增�
 | AR-13、AR-14 | 基础搭建时复核语言/依赖；每段对应接口在并行实施前共同固定契约 |
 | AR-15、AR-16 | 从 Epic 1 起约束配置与日志，环境实施时明确供应方式；不虚构已经部署或组员已有环境 |
 
-技术机制仍按 T-1/T-2 保持建议状态；此表只说明若采用该设计时由哪个阶段承接。课程要求的共同实现规则、实验 A、真实试用和冲刺记录继续单独追踪，不用产品史诗标题替代它们。
+技术机制已按对应故事和 D-052 确认采用；此表说明其分阶段承接范围，不代表实现已经完成。课程要求的共同实现规则、实验 A、真实试用和冲刺记录继续单独追踪，不用产品史诗标题替代它们。
 
 ## Epic List
 
