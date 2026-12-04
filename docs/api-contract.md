@@ -1,0 +1,204 @@
+---
+title: 前后端共同接口契约
+status: draft-for-review
+created: 2026-12-04
+sourceCommit: 07ea505ecde6c0ee48d739978136b21f7a9540f2
+implementationStatus: not-started
+---
+
+# 前后端共同接口契约
+
+这是供两位成员共同核对的技术初稿，尚无接口实现或联调结果。业务依据为[正式故事](../_bmad-output/planning-artifacts/epics.md)；涉及原故事已有的端点保持兼容。新路径、精确 DTO、版本表示和错误子码是本次统一提案，确认后两端使用同一份文档，不各自发明字段。按故事先后引入端点和必要结构，不要求 Story 1.1 提前实现完整契约。
+
+## 1. 通用约定
+
+- 前缀 `/api`，UTF-8。JSON 为 camelCase；业务写默认 `application/json`，仅登录为 `application/x-www-form-urlencoded`。
+- 所有数据库 BIGINT ID、version/configVersion/announcementVersion、applicationSeq 都传十进制字符串；无值为 null。禁止由前端转成 Number 再比较 ID。capacity 和各人数是 JSON 整数；capacity 必须为接口/存储共同可表达的正整数，不额外设置小型活动人数上限；DDL/DTO 选型时同时固定表示范围。
+- 响应时间为 UTC ISO-8601、以 Z 结尾，支持微秒精度；请求须有 Z 或明确时区偏移，解析为同一 Instant 后规范化 UTC，不接受无时区本地字符串。数据库 DATETIME(6)、连接时区 UTC；界面 Asia/Shanghai。队列和时限以服务端为准。
+- Session Cookie 携带凭据；开发经 Vite 同源代理。登录/退出后重新获取 CSRF。所有写接口包括注册、登录、退出须 `X-CSRF-TOKEN`；不能为联调关闭 CSRF。
+- 私人读取与认证响应 `Cache-Control: no-store`。公开活动 DTO 不含完整名单、申请人身份、退出理由或私人草稿。错误不泄露密码、SQL 或他人资源细节。
+- 查询无集合元素为 200 和空数组。本人无当前记录为 200 和明确的 null 状态，不将查询失败包装成空集合。
+- 同一聚合响应中的当前指针、相关对象、集合与汇总须来自同一 SQL 或显式只读一致性快照；包括本人状态/历史和通知列表/未读数，不仅限管理页。READ_COMMITTED 下多次独立查询不能被当成同一快照。不同 HTTP 响应不保证同一时点，前端不能靠拼接推断名额或资格。
+- 第一版无搜索/筛选/分页。公共列表先非取消、后取消；每组 `publishedAt DESC, activityId 数值 DESC`。将来分页须在完整集合排序后进行。
+
+成功示例：
+
+```json
+{"data":{"activityId":"42","configVersion":"3"},"requestId":"example-request"}
+```
+
+错误示例：
+
+```json
+{"error":{"code":"STATE_CONFLICT","message":"状态已变化，请刷新","details":{"resourceType":"registrationAttempt","resourceId":"73"}},"requestId":"example-request"}
+```
+
+`requestId` 对每次 HTTP 请求生成，不是幂等键。错误 details 只含调用者有权读取的信息，不能借冲突结果扩大权限。
+
+## 2. 会话与账号
+
+| 方法与路径 | 载荷/结果 | 结果及故事 |
+|---|---|---|
+| GET `/auth/csrf` | data: `{token,headerName:"X-CSRF-TOKEN"}`；匿名也可取得 | 200；1.1/1.2 |
+| POST `/auth/register` | `{username,nickname,password}` → User | 201，不自动登录；1.1 |
+| POST `/auth/login` | 表单 username/password → User；轮换 Session | 200；1.2 |
+| GET `/auth/me` | 会话本人 User；不接受 userId 参数 | 200；匿名/失效 401；1.2 |
+| POST `/auth/logout` | 无业务载荷 → `{authenticated:false}`；注销当前 Session | 200；1.2 |
+
+User：`{userId,username,nickname}`，不返回密码或散列。注册用户名去首尾空白后须匹配 `[A-Za-z0-9_]{3,32}`，按小写标准化且唯一；昵称去首尾空白后 1–32 Unicode 码点。密码不得全为空白，不裁剪、不截断；注册至少 8 码点且 UTF-8 至多 72 字节，沿用 Story 1.1。登录字段非法为 400，合法格式但凭据错误统一 401；重复用户名为 409，不要求账号操作加入活动命令回执。
+
+## 3. 活动与草稿
+
+ActivityFields：`title,description,location,capacity,enrollmentMode,exitPolicy,registrationOpensAt,registrationClosesAt,startsAt,endsAt`。报名模式和退出策略分别填写，不互相推导。标题至多 100、说明至多 5000、地点至多 200 Unicode 码点；纯文本。标题/地点去首尾空白，说明保留换行；全白视为未填，按已批准 Story 1.3/1.4 判断是否可保存或发布。草稿可全部未填，发布除可选结束外必须完整。
+
+| 方法与路径 | 请求 | data / 故事 |
+|---|---|---|
+| POST `/activities/drafts` | 任意已填写 ActivityFields，可 `{}`；Idempotency-Key | Draft，201；1.3 |
+| GET `/me/activity-drafts` | 无 | `{items:[DraftSummary]}`，仅本人 DRAFT；1.3 |
+| GET `/activities/{activityId}/draft` | 无 | Draft，仅本人；他人/不可见 404；1.3 |
+| PUT `/activities/{activityId}/draft` | 全量 ActivityFields＋expectedConfigVersion；未设置字段显式 null | Draft，200；1.3 |
+| POST `/activities/{activityId}/publish` | `{expectedConfigVersion}` | PublicActivity，200；1.4 |
+| GET `/activities` | 无 | `{items:[PublicActivity]}`，匿名可读；1.5/3.7 |
+| GET `/activities/{activityId}` | 无 | PublicActivity；DRAFT/不存在 404，CANCELLED 仍可读；1.4/1.5/3.7 |
+
+DraftSummary：`activityId,title,updatedAt,configVersion`；无标题时 title 为 null，页面显示“未命名草稿”占位，不把占位存为标题。Draft 含全量 ActivityFields、`activityId,status:"DRAFT",configVersion,createdAt,updatedAt`。全量 PUT 不沿用部分字段缺省语义，前端必须发送完整当前编辑模型；不伪造未设置的默认 mode/policy。
+
+PublicActivity：ActivityFields＋`activityId,status,organizer,configVersion,publishedAt,announcement,registrationPhase,hasStarted,hasEnded,confirmedCount,availableSeats,cancellationReason,cancelledAt`。organizer 为 `{displayName}`，只公开发起者昵称作为展示名，不夹带私人账号资料。`status` 取 DRAFT/PUBLISHED/CANCELLED，但公开只返回后两种。`registrationPhase` 为 NOT_OPEN/OPEN/CLOSED/CANCELLED，CLOSED 同时尊重当前截止和持久化截止事实；DRAFT 不推导不可逆关闭。hasStarted/hasEnded 均由本次服务端时点计算；无 endsAt 时 hasEnded 为 null，而非假定已结束。
+
+活动是否开始/结束由服务端结合 startsAt/endsAt 展示，不增加数据库 STARTED/ENDED 活动状态。可选结束未填时，不凭空推导已经结束。CANCELLED 时 `availableSeats:null`，保留 confirmedCount 表达历史人数，页面不得展示可报名或可分配名额。
+
+发布前锁下检查报名截止仍在未来，允许报名开始已到；不能因 DRAFT 暂填过去时间产生运营截止事实。已发布活动的时间变更仅走第 7 节专用端点。
+
+## 4. 参加、名单与本人历史
+
+| 方法与路径 | 请求 | data / 故事 |
+|---|---|---|
+| POST `/activities/{activityId}/registrations` | `{expectedEnrollmentMode,expectedPreviousAttemptId}`；后者首次无历史可缺省/null | ParticipationMutation，201；2.1/2.2/2.9 |
+| GET `/activities/{activityId}/my-participation` | 无，不接受他人 userId | MyParticipation；2.1 起逐步扩展 |
+| GET `/activities/{activityId}/participation-management` | 无；仅本活动 owner | ParticipationManagement，同一次响应的活动/汇总/申请/成功名单；2.3/3.5 |
+| POST `/activities/{activityId}/registrations/{attemptId}/approve` | `{expectedVersion}` | ParticipationMutation，200；2.4 |
+| POST `/activities/{activityId}/registrations/{attemptId}/reject` | `{expectedVersion,reason?}` | ParticipationMutation，200；2.4 |
+| POST `/activities/{activityId}/registrations/{attemptId}/withdraw` | `{expectedVersion}` | ParticipationMutation，200；2.5/3.5 |
+| POST `/activities/{activityId}/registrations/{attemptId}/exit` | `{expectedVersion}` | ParticipationMutation，200；2.6/3.4/3.5 |
+| GET `/my/participations` | 无 | `{items:[MyActivityParticipation]}`，活动分组；2.9 |
+| GET `/activities/{activityId}/my-participation/history` | 无 | `{items:[AttemptHistory],currentAttemptId}`；2.9 |
+
+报名模式：`FIRST_COME_FIRST_SERVED | APPROVAL_REQUIRED`；退出策略：`FREE | APPROVAL_REQUIRED`。请求的 expectedEnrollmentMode 是页面操作意图，不授权客户端指定实际状态；与锁下当前模式不同返回 409。expectedPreviousAttemptId 必须匹配本人最近一次允许的终态；有历史却按首次请求提交时拒绝新执行。成功原回执仍优先重放。
+
+Attempt：`attemptId,activityId,state,submittedAt,applicationSeq,version,pendingExitRequestId`。状态仅为 PENDING/WAITLISTED/CONFIRMED/REJECTED/WITHDRAWN/EXITED/CLOSED_ACTIVITY_CANCELLED。`isCurrent` 与 `hasParticipation` 由服务端额外投影：待审/候补可为当前但尚未成功；退出待审仍 CONFIRMED；活动取消后的 CONFIRMED 历史不能据此恢复参加资格。
+
+MyParticipation：`{activityId,currentAttempt,latestAttempt,currentExitRequest,latestExitRequest,hasParticipation,processingClosed}`。currentAttempt 为当前指针记录或 null；latestAttempt 是最近一轮，即便终态也可显示结果。currentExitRequest 为当前 attempt 上仍有效待审请求；latestExitRequest 与所属 attempt 明确关联，不能拿旧一轮请求遮盖新状态。无任何本人历史时这些对象均为 null。`processingClosed` 指活动已开始或已取消，页面提示未处理的申请不再处理；不自动改成批准/退出。
+
+ParticipationMutation：`{activityId,attempt,exitRequest,hasParticipation}`；exitRequest 无当次相关请求则 null。这是该命令生效时的结果快照，重放后页面须重新读 MyParticipation，不能把旧响应当成最新状态。
+
+ManagedAttempt：Attempt＋`username,nickname,isCurrent,participationReviewReason,exitRequest`；私人审核理由只在确有权限的管理/本人投影出现。RosterEntry 至少含 `attemptId,username,nickname,state,version,exitRequest`，仅当前 CONFIRMED 入名单，含退出待审；取消后的名单按历史标记展示。
+
+ParticipationSummary：`{capacity,confirmedCount,pendingCount,waitlistedCount,availableSeats}`；集合与各人数来自同一 SQL 快照；退出请求 PENDING 不累加到参加 pendingCount。管理列表按 submittedAt/applicationSeq 升序；本人各次参加历史严格按 submittedAt DESC、applicationSeq 数值 DESC，最近在前；退出请求按其提交时间、请求 ID 数值倒序。“我的报名”活动分组沿用最近本人记录的服务端顺序，不在客户端重排候补。
+
+ParticipationManagement：`{activity,summary,applications,roster}`，activity 含管理页所需的基本公开字段和配置版本，applications 为 ManagedAttempt 集合，roster 为 RosterEntry 集合。严格保留 D-025 已确认的聚合路径；两种页面视图使用同一响应，不能改成独立请求申请/名单再拼接。实现用同一 SQL 或显式只读一致性快照形成整份响应，不能在 READ_COMMITTED 下用不同时刻的多条查询拼出“同一快照”；集合与汇总必须对应。不存在/草稿等不可用对象的响应沿用 Story 2.3 边界，不开放匿名管理入口。
+
+MyActivityParticipation：`{activity,myParticipation,latestSubmittedAt}`。activity 为活动标题、时间、模式/退出策略、取消标记及详情入口所需的 PublicActivity 摘要；myParticipation 使用本节已定义的本人状态投影。latestSubmittedAt 取本人最近一次参加尝试的原 submittedAt，不取退出/编辑的更新时间；分组按此时间倒序，同刻按 activityId 数值倒序，严格沿用 D-031。
+
+AttemptHistory：`{attempt,isCurrent,participationReviewedAt,participationReviewReason,endedAt,exitRequests}`。attempt 为本轮 Attempt；参加被拒理由和审核处理时间仅本人/owner 可读，无理由或未人工审核时为 null。endedAt 为本轮撤回、实际退出或因取消关闭时点，未终结为 null，不将成功历史上的整场取消改写成主动退出。exitRequests 为明确属于本轮 attemptId 的完整退出请求历史，包含理由、状态、提交及 resolvedAt；不能把不同轮次合并成一条“最近退出”。各对象的时间、结果及当前标记由服务端投影，当前资格不得由历史第一行猜测。
+
+参加拒绝 reason 选填、去首尾空白后至多 500 码点，空白按未提供；不能用拒绝参加移除 CONFIRMED。本人撤回待审/候补无需理由和审批，可在截止后开始前执行；自由退出实际按锁下策略判断。普通先到先得满额失败不会自动建立 WAITLISTED。
+
+## 5. 退出请求
+
+| 方法与路径 | 请求 | data / 故事 |
+|---|---|---|
+| POST `/activities/{activityId}/registrations/{attemptId}/exit-requests` | `{expectedVersion,reason}`；version 是参加尝试版本 | ParticipationMutation，201；2.7 |
+| GET `/activities/{activityId}/exit-requests` | 仅 owner | `{items:[ManagedExitRequest]}`；2.7/2.8 |
+| POST `/activities/{activityId}/exit-requests/{exitRequestId}/withdraw` | `{expectedVersion}`；version 是退出请求版本 | ParticipationMutation，200；2.7 |
+| POST `/activities/{activityId}/exit-requests/{exitRequestId}/approve` | `{expectedVersion}`；同上 | ParticipationMutation，200；2.8 |
+| POST `/activities/{activityId}/exit-requests/{exitRequestId}/reject` | `{expectedVersion}`；不新增审核理由字段 | ParticipationMutation，200；2.8 |
+
+ExitRequest：`exitRequestId,attemptId,state,reason,version,submittedAt,resolvedAt`。reason 去首尾空白后 1–500 Unicode 码点纯文本，仅本人和发起者可读。状态：PENDING/APPROVED/REJECTED/WITHDRAWN/CLOSED_ACTIVITY_CANCELLED/CLOSED_PARTICIPATION_ENDED。ManagedExitRequest 增加 username/nickname 及所属 attempt 的当前资格标记，不能把退出 PENDING 当成参加 PENDING。
+
+提交/撤回/处理退出请求时，父 attempt 的 pendingExitRequestId、父版本及请求状态/版本同步变更；不改 CONFIRMED 人数，除非实际退出获批。拒绝后重新提交使用新 exitRequestId。既有有效待审退出请求在策略切换后保留；直接退出时同事务关闭旧请求，不能再批准它释放第二次名额。开始前有效旧请求仍可由发起者审核，不额外要求当前退出策略仍为 APPROVAL_REQUIRED。
+
+## 6. 通知与变更历史
+
+| 方法与路径 | 请求 | data / 故事 |
+|---|---|---|
+| GET `/my/notifications` | 会话本人，无 recipientId | `{items:[Notification],unreadCount}`；3.1 |
+| POST `/my/notifications/{notificationId}/read` | 无业务载荷，保留 CSRF | Notification，200；仅本人，重复已读不新增事实；3.1 |
+| GET `/activities/{activityId}/changes` | 仅 owner | `{items:[ActivityChange]}`；3.1 起扩展 |
+
+Notification：`notificationId,activityId,changeId,type,reason,createdAt,readAt,activityPath`；列表时间/数值 ID 倒序。readAt null 表未读；打开列表不自动标记，点击明确动作才标记。活动取消后仍能读取与标记；这不是活动业务写，不反向锁活动或要求活动未取消。通知已读天然幂等，不要求活动命令回执。
+
+ActivityChange：`changeId,activityId,type,configVersion,reason,occurredAt,before,after`；不可变、owner 可读，公告版本历史通过 before/after 与 announcementVersion 留存。type 为 INFO_UPDATED/ANNOUNCEMENT_PUBLISHED/ANNOUNCEMENT_UPDATED/TIME_UPDATED/EXIT_POLICY_UPDATED/ENROLLMENT_MODE_UPDATED/CAPACITY_UPDATED/ACTIVITY_CANCELLED。这些是契约技术命名，不新增通知场景；不额外发送报名/审核结果通知。
+
+before/after 必须按 type 使用下列同形对象，不能由两个开发者自行选择嵌套层级；每份快照为该类型列出的完整字段，不只保存零散变更键。
+
+| type | before/after 的确切形状 |
+|---|---|
+| INFO_UPDATED | `{title,description,location}` |
+| ANNOUNCEMENT_PUBLISHED / ANNOUNCEMENT_UPDATED | `{announcement: Announcement或null}`，Announcement 使用第7节定义 |
+| TIME_UPDATED | `{registrationOpensAt,registrationClosesAt,startsAt,endsAt,admissionClosedAt}` |
+| EXIT_POLICY_UPDATED | `{exitPolicy}` |
+| ENROLLMENT_MODE_UPDATED | `{enrollmentMode}`；逐次申请迁移事实仍由参加模型保存 |
+| CAPACITY_UPDATED | `{capacity}` |
+| ACTIVITY_CANCELLED | `{status,cancellationReason,cancelledAt}` |
+
+以下为公告变更的契约示例片段，其他 ActivityChange 公共字段仍须返回；不是实际运行记录。首次发布的 before.announcement 为 null，不能返回空字符串或空对象。
+
+```json
+{"type":"ANNOUNCEMENT_PUBLISHED","before":{"announcement":null},"after":{"announcement":{"body":"请在图书馆门口集合","announcementVersion":"1","publishedAt":"2026-12-05T02:00:00Z"}}}
+```
+
+```json
+{"type":"ANNOUNCEMENT_UPDATED","before":{"announcement":{"body":"请在图书馆门口集合","announcementVersion":"1","publishedAt":"2026-12-05T02:00:00Z"}},"after":{"announcement":{"body":"集合地点改为教学楼门口","announcementVersion":"2","publishedAt":"2026-12-05T03:00:00Z"}}}
+```
+
+## 7. 发布后的活动命令
+
+以下均 owner 权限、CSRF 与 Idempotency-Key；成功 200，返回 ActivityMutation：`{activity:PublicActivity,changed,changeId}`。有效变化 changed=true，变更说明去首尾空白后 1–500 码点，configVersion 加一；多字段普通信息编辑也只产生一条变更。无实际变化 changed=false、changeId=null，版本、业务历史和通知不变；不是一次成功业务变更。
+
+| 方法与路径 | 载荷（均含 expectedConfigVersion） | 约束与故事 |
+|---|---|---|
+| PATCH `/activities/{activityId}/info` | 实际编辑的 title/description/location＋reason | 开始后仍可，取消后禁止；3.1 |
+| PUT `/activities/{activityId}/announcement` | `{body,reason,expectedAnnouncementVersion}` | 首次 expectedAnnouncementVersion=null；更新为当前字符串版本；3.2 |
+| PATCH `/activities/{activityId}/schedule` | 实际编辑的 registrationOpensAt/registrationClosesAt/startsAt/endsAt＋reason | 开始前，按 D-037/D-038 原边界与实际变化范围校验；3.3 |
+| POST `/activities/{activityId}/exit-policy` | `{exitPolicy,reason}` | 开始前，已有请求按已确认规则保留；3.4 |
+| POST `/activities/{activityId}/enrollment-mode` | `{enrollmentMode,reason}` | 开始前，同事务迁移/补录；3.5 |
+| POST `/activities/{activityId}/capacity` | `{capacity,reason}` | 开始前，不小于 CONFIRMED，必要补录同事务；3.6 |
+| POST `/activities/{activityId}/cancel` | `{reason}` | 开始前；不同键重复取消 409；3.7 |
+
+PATCH 省略字段为保留当前值；只有 endsAt 可显式 null 清空；其他已发布必填字段不能设 null。时间实际变化按解析后的 Instant 比较，等价时区表示归为同一时刻。到达原 open/close 后不能再改变对应边界；未变化的旧字段不妨碍其他合法修改。所有实际新设时间须在锁后与最终复核时严格为未来，合并后满足 open＜close≤start，end 未填或＞start；跨原 start 则不允许改期。
+
+公告当前对象 Announcement：`{body,announcementVersion,publishedAt}`，无公告为 null。初次为 "1"、每次有效更新加一；publishedAt 为当前版本发布时间。公告命令同时核对 expectedConfigVersion 和 expectedAnnouncementVersion，首次在锁内验证不存在；有旧公告或配置已变而版本不匹配则 409，不覆盖。公告历史保留各版正文、时间和说明；开始后允许首次发布/更新，取消后禁止。正文去首尾空白后 1–5000 Unicode 码点纯文本，沿用 PRD FR-20/D-035 和 Story 3.2，不扩大富文本能力。
+
+若本次提交的所有修改字段均与当前值相同（包括 enrollmentMode、exitPolicy、capacity 等字段），则不迁移、不补录、不发通知。不同设置生效时，原名单快照在迁移/补录/关闭前获取；本次新补录者不追加入该次原名单。configVersion 不因报名、参加审核、退出或已读单独变化；这些变化由对象版本表达。
+
+## 8. 版本、幂等与失败原子性
+
+版本初始为 "1"；有效的目标对象变更加一。参加状态迁移（包括模式切换导致的迁移）须提升对应 attempt 版本；退出请求创建/关闭同步提升父 attempt 版本；退出请求自身的状态变化提升请求版本。版本不复用、不回退；新 attempt/退出请求各从初始版本开始。活动配置与公告版本是不同维度，不能互相替代。
+
+活动命令首次请求生成客户端随机键，发送 `Idempotency-Key`；同一次操作未知结果/网络重试沿用原键和原载荷。明确刷新后提交新的意图使用新键及当前版本。键在 actor 下唯一；会话和目标权限通过后查成功回执，同键同命令返回原 HTTP 成功状态和业务 data，`Idempotency-Replayed: true` 标识重放；requestId 属于本次请求，data 仍指原操作与当时版本。
+
+回执摘要覆盖方法、资源目标、命令类型以及规范化请求载荷（包括 expected* 控制字段），不含 Cookie、CSRF、requestId。固定字段名顺序、对象键排序、数组保持顺序、时间规范化为 UTC/微秒；只使用已约定的字段 trim 规则，密码不规范化。缺省/null 仅在语义等价的字段合并，例如首次 expectedPreviousAttemptId；改期 endsAt 缺省与 null 必须不同。前端不自行计算摘要。
+
+禁止同键重放时自动替换为最新 expectedVersion，否则它已经是不同命令。跨活动并发同键唯一冲突时，整个新事务回滚，再在独立读取阶段按原身份与目标核对回执；不能只捕获异常后继续提交半份业务。失败不保留成功回执；回滚重试重新取锁、取时和验证时限。
+
+无变化请求只返回 changed=false，不新增活动变更/通知或提升版本；必须保存同事务成功回执，以便相同操作稳定重放。否则后续配置变化后，同一个原无变化请求在不同实现中会分别得到原结果或新冲突。该回执不是活动变更历史，不能用它触发第二次业务处理。
+
+## 9. 统一错误与权限次序
+
+| HTTP | error.code | 使用边界 |
+|---|---|---|
+| 400 | VALIDATION_ERROR | 字段、枚举、时间格式、缺失控制参数或非法键 |
+| 401 | UNAUTHENTICATED / INVALID_CREDENTIALS | 未登录/会话失效；合法格式但登录凭据错误 |
+| 403 | FORBIDDEN / CSRF_INVALID | 已登录但不是 owner/participant/recipient；缺失或伪造 CSRF |
+| 404 | NOT_FOUND | 不存在；私人草稿对他人不可见；嵌套资源不属于目标活动 |
+| 409 | STATE_CONFLICT | 对象/配置/公告版本、模式意图、指针、前次尝试或终态不匹配 |
+| 409 | CAPACITY_FULL / REGISTRATION_CLOSED / PROCESSING_CLOSED / IDEMPOTENCY_CONFLICT / USERNAME_TAKEN | 满额、报名截止、开始/取消后的禁用命令、同键异载荷、重名等；页面据子码刷新/提示 |
+| 503 | RETRYABLE_FAILURE | 数据库锁超时/死锁等基础设施错误，整体回滚；原键可重试 |
+
+检查身份、资源归属与可见性，再处理成功回执；新执行才校验当前版本、状态和适用时限。无权请求不返回目标内容/回执。CSRF 由安全过滤链校验，缺令牌可能先返回 403，不承诺一切匿名写请求都先 401。公开查询 DRAFT 返回 404；仅 owner 可用的已发布活动管理接口，对其他已登录用户返回 403。不同端点不能随意交换错误，造成资源泄露。
+
+## 10. 共同确认与实施证据
+
+本稿待确认项为精确资源命名、DTO 与版本字符串、公告双版本、无变化回执和前端 JavaScript 基础方案。上述为技术落地提案，不新增业务功能。双方可据本文件审阅，然后在对应故事实现时补充真实请求/响应、边界与回滚证据；不能提前勾选联调或验收完成。
+
+已批准故事/AC 不因契约提案被改写；若审阅发现真实业务冲突，先记录冲突并由用户确认所需变更。接口变动需同时更新本文、调用方和验收记录。

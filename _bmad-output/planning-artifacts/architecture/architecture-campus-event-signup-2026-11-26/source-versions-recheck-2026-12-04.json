@@ -1,0 +1,527 @@
+{
+  "checked_date": "2026-12-04 Asia/Shanghai",
+  "scope": "Exact existing version seed recheck only; no application generated, installed, built, or tested. ZIP/tar read in memory; original 2026-11-26 evidence preserved.",
+  "sources": {
+    "vue": {
+      "url": "https://registry.npmjs.org/vue/3.5.46",
+      "final_url": "https://registry.npmjs.org/vue/3.5.46",
+      "http_status": 200,
+      "bytes": 3209,
+      "sha256": "63e306e9ab6f1c75ed60d24303cfd0cd310a8ed17944e072f5615043c1cab563",
+      "name": "vue",
+      "version": "3.5.46",
+      "engines": null,
+      "peerDependencies": {
+        "typescript": "*"
+      },
+      "peerDependenciesMeta": {
+        "typescript": {
+          "optional": true
+        }
+      },
+      "dist": {
+        "shasum": "98965097ad440bb48f5f0dcae61e4e60329f40d5",
+        "tarball": "https://registry.npmjs.org/vue/-/vue-3.5.46.tgz",
+        "fileCount": 37,
+        "integrity": "sha512-0kW5CgfjMPBqmH158049SaE1muufp+K/ZyrwvSEwrwYky6QB7zL2y8kXfruneKb9O12eh0xAJL6CVSpzb9o0Kg==",
+        "signatures": [
+          {
+            "sig": "MEQCIAhcxR/68pxKESIwHfqi29uuGPdbgY1RNhsPENkn5u1FAiBuUGumdUx4H9hFnCv7edoT1Fy0KW47RSoBMPW4WDA+4Q==",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          },
+          {
+            "sig": "MEYCIQD/OnzsDCkyndz2n7TkBPy9QwyNQ+nokfKFmOoeIHxw9QIhAL6Jv1XrB94YLVsvSyjS78u6T52Ehth3E0NQf9dxnlMh",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "attestations": {
+          "url": "https://registry.npmjs.org/-/npm/v1/attestations/vue@3.5.46",
+          "provenance": {
+            "predicateType": "https://slsa.dev/provenance/v1"
+          }
+        },
+        "unpackedSize": 2637870
+      }
+    },
+    "create-vue": {
+      "url": "https://registry.npmjs.org/create-vue/3.24.0",
+      "final_url": "https://registry.npmjs.org/create-vue/3.24.0",
+      "http_status": 200,
+      "bytes": 2294,
+      "sha256": "e70224c64c12d6a2baa3052aae0a8638ad3ad418bdd0785b3996c00ff8c7a195",
+      "name": "create-vue",
+      "version": "3.24.0",
+      "engines": {
+        "node": "^22.18.0 || >=24.12.0"
+      },
+      "peerDependencies": null,
+      "peerDependenciesMeta": null,
+      "dist": {
+        "shasum": "20137a1e506666c57aa2eee98b3493f58adc6ea0",
+        "tarball": "https://registry.npmjs.org/create-vue/-/create-vue-3.24.0.tgz",
+        "fileCount": 144,
+        "integrity": "sha512-QuVvwZ213B8ZC5u3rshPRg8Q2y6jK0zlxhujTx2AL1Cv3437Yn8GhpVipZTRQam27210uP8Xic5gxh5Sl08skw==",
+        "signatures": [
+          {
+            "sig": "MEUCIQDPboS/dwKihKjT1G64Kf1safZEPaZAbibx/dFGIbPjoAIgBzqa65/9LWgrP22EZrI5V1Xyt0toG2UAJ4T4yQCRzbs=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "attestations": {
+          "url": "https://registry.npmjs.org/-/npm/v1/attestations/create-vue@3.24.0",
+          "provenance": {
+            "predicateType": "https://slsa.dev/provenance/v1"
+          }
+        },
+        "unpackedSize": 233488
+      }
+    },
+    "vue-router": {
+      "url": "https://registry.npmjs.org/vue-router/5.5.1",
+      "final_url": "https://registry.npmjs.org/vue-router/5.5.1",
+      "http_status": 200,
+      "bytes": 5679,
+      "sha256": "09045c305828beda523f753fdd7983bccaff87a77f606c36ed8a692808a50ff9",
+      "name": "vue-router",
+      "version": "5.5.1",
+      "engines": null,
+      "peerDependencies": {
+        "vue": "^3.5.34 || ^4.0.0",
+        "vite": "^7.3.0 || ^8.0.0",
+        "pinia": "^3.0.4 || ^4.0.2",
+        "@pinia/colada": ">=0.21.2",
+        "@vue/compiler-sfc": "^3.5.34 || ^4.0.0"
+      },
+      "peerDependenciesMeta": {
+        "vite": {
+          "optional": true
+        },
+        "pinia": {
+          "optional": true
+        },
+        "@pinia/colada": {
+          "optional": true
+        },
+        "@vue/compiler-sfc": {
+          "optional": true
+        }
+      },
+      "dist": {
+        "shasum": "ced37e869519414f1d897656edd89657c309d697",
+        "tarball": "https://registry.npmjs.org/vue-router/-/vue-router-5.5.1.tgz",
+        "fileCount": 70,
+        "integrity": "sha512-lUENd/QIhKd2HWACnXID3us0GWBnuOi3BwkTUzce2+4nfM/b3seV5saNURM9+wt48/qUxviotpcm7yFxC0U4qA==",
+        "signatures": [
+          {
+            "sig": "MEYCIQDT4Y4n6z1cvPXdEhQ3Y+srC9P+xU/dhm7eVkS3p9vYRAIhAP51AqibQdy9eFBzd4ZeQmXcxwElT6qzgq3QEqjI4npL",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          },
+          {
+            "sig": "MEUCIANgUjIjxm2T8d69c90BzOZ5M3LqjfJqJpgvmLUbI0OmAiEA0UACVh13biJ+tnot/3XH5OJ1QjrmsM8q4UyuR1K9Rpo=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "attestations": {
+          "url": "https://registry.npmjs.org/-/npm/v1/attestations/vue-router@5.5.1",
+          "provenance": {
+            "predicateType": "https://slsa.dev/provenance/v1"
+          }
+        },
+        "unpackedSize": 1356226
+      }
+    },
+    "vite": {
+      "url": "https://registry.npmjs.org/vite/8.3.8",
+      "final_url": "https://registry.npmjs.org/vite/8.3.8",
+      "http_status": 200,
+      "bytes": 5170,
+      "sha256": "bb08dd028e86d7299ed19aae42b95584dd29f451570943eb91aef623eb0c8084",
+      "name": "vite",
+      "version": "8.3.8",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "peerDependencies": {
+        "tsx": "^4.8.1",
+        "jiti": ">=1.21.0",
+        "less": "^4.0.0",
+        "sass": "^1.70.0",
+        "yaml": "^2.4.2",
+        "stylus": ">=0.54.8",
+        "terser": "^5.16.0",
+        "esbuild": "^0.27.0 || ^0.28.0",
+        "sugarss": "^5.0.0",
+        "@types/node": "^20.19.0 || >=22.12.0",
+        "sass-embedded": "^1.70.0",
+        "@vitejs/devtools": "^0.7.1 || ^0.8.0"
+      },
+      "peerDependenciesMeta": {
+        "tsx": {
+          "optional": true
+        },
+        "jiti": {
+          "optional": true
+        },
+        "less": {
+          "optional": true
+        },
+        "sass": {
+          "optional": true
+        },
+        "yaml": {
+          "optional": true
+        },
+        "stylus": {
+          "optional": true
+        },
+        "terser": {
+          "optional": true
+        },
+        "esbuild": {
+          "optional": true
+        },
+        "sugarss": {
+          "optional": true
+        },
+        "@types/node": {
+          "optional": true
+        },
+        "sass-embedded": {
+          "optional": true
+        },
+        "@vitejs/devtools": {
+          "optional": true
+        }
+      },
+      "dist": {
+        "shasum": "ad713bf2e46c241f344b5e50401297b77a08621d",
+        "tarball": "https://registry.npmjs.org/vite/-/vite-8.3.8.tgz",
+        "fileCount": 37,
+        "integrity": "sha512-LzOn3h9rG/0vhLdXrV4yJ4QFA9eEoqCl+Yx+kGJd7aB9w6nfNgVHKSYwLPZUHrz4ZGa+t+kXjV9itvcHDLQouA==",
+        "signatures": [
+          {
+            "sig": "MEUCIAb30s2ngsUhJH8f88SekTPwXwpHFaKciSR2/BqZ8I+kAiEA4CmowZn0Dn4zGxVQZtBLlQrprvINx5XZvp+KCaALqnU=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          },
+          {
+            "sig": "MEYCIQCY4ih3Q/Akd3iyT0BlfojGL694FtI44uFZr3IECNUtSgIhAKGpRaO34C4yFh9+gunvi2UmhKQvK+vHUzvqhnIltka0",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "attestations": {
+          "url": "https://registry.npmjs.org/-/npm/v1/attestations/vite@8.3.8",
+          "provenance": {
+            "predicateType": "https://slsa.dev/provenance/v1"
+          }
+        },
+        "unpackedSize": 2405422
+      }
+    },
+    "@vitejs/plugin-vue": {
+      "url": "https://registry.npmjs.org/@vitejs/plugin-vue/6.0.8",
+      "final_url": "https://registry.npmjs.org/@vitejs/plugin-vue/6.0.8",
+      "http_status": 200,
+      "bytes": 2668,
+      "sha256": "1fb7686c58c327bc336e91a3c3a337b035c677e64a7ae4e4abc009497e6e5786",
+      "name": "@vitejs/plugin-vue",
+      "version": "6.0.8",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "peerDependencies": {
+        "vue": "^3.2.25",
+        "vite": "^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0"
+      },
+      "peerDependenciesMeta": null,
+      "dist": {
+        "shasum": "1809d090b7c93b8f4ae83d3e7536655cbbb1c793",
+        "tarball": "https://registry.npmjs.org/@vitejs/plugin-vue/-/plugin-vue-6.0.8.tgz",
+        "fileCount": 5,
+        "integrity": "sha512-0ZjgOg7oO6farnNGup7yvoM/YXZV84OZxHAwtflItNa/6zzQyVb5LNxyea3FEKEX2XlagIKzrlH7wwxkKgtiew==",
+        "signatures": [
+          {
+            "sig": "MEUCIQDPov7D+YSzStqxdLA0iW6gIwLlBdCO8aIB6d1iEQFLbgIgMbf4KKb5IhRYu9gm2OUNil/gaZcEosYrNmQMtSaL93g=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "attestations": {
+          "url": "https://registry.npmjs.org/-/npm/v1/attestations/@vitejs%2fplugin-vue@6.0.8",
+          "provenance": {
+            "predicateType": "https://slsa.dev/provenance/v1"
+          }
+        },
+        "unpackedSize": 77339
+      }
+    },
+    "vitest": {
+      "url": "https://registry.npmjs.org/vitest/4.1.11",
+      "final_url": "https://registry.npmjs.org/vitest/4.1.11",
+      "http_status": 200,
+      "bytes": 5805,
+      "sha256": "48432f161ab45f60344d096cb21f7022450d2707159234ce51e420ffdabe8068",
+      "name": "vitest",
+      "version": "4.1.11",
+      "engines": {
+        "node": "^20.0.0 || ^22.0.0 || >=24.0.0"
+      },
+      "peerDependencies": {
+        "vite": "^6.0.0 || ^7.0.0 || ^8.0.0",
+        "jsdom": "*",
+        "happy-dom": "*",
+        "@vitest/ui": "4.1.11",
+        "@types/node": "^20.0.0 || ^22.0.0 || >=24.0.0",
+        "@edge-runtime/vm": "*",
+        "@opentelemetry/api": "^1.9.0",
+        "@vitest/coverage-v8": "4.1.11",
+        "@vitest/browser-preview": "4.1.11",
+        "@vitest/coverage-istanbul": "4.1.11",
+        "@vitest/browser-playwright": "4.1.11",
+        "@vitest/browser-webdriverio": "4.1.11"
+      },
+      "peerDependenciesMeta": {
+        "vite": {
+          "optional": false
+        },
+        "jsdom": {
+          "optional": true
+        },
+        "happy-dom": {
+          "optional": true
+        },
+        "@vitest/ui": {
+          "optional": true
+        },
+        "@types/node": {
+          "optional": true
+        },
+        "@edge-runtime/vm": {
+          "optional": true
+        },
+        "@opentelemetry/api": {
+          "optional": true
+        },
+        "@vitest/coverage-v8": {
+          "optional": true
+        },
+        "@vitest/browser-preview": {
+          "optional": true
+        },
+        "@vitest/coverage-istanbul": {
+          "optional": true
+        },
+        "@vitest/browser-playwright": {
+          "optional": true
+        },
+        "@vitest/browser-webdriverio": {
+          "optional": true
+        }
+      },
+      "dist": {
+        "shasum": "1653c1521ae917f960d9b21877797c47dfd8bf21",
+        "tarball": "https://registry.npmjs.org/vitest/-/vitest-4.1.11.tgz",
+        "fileCount": 114,
+        "integrity": "sha512-fhACrNXUidIbGSBr5FlbuBkO7VWC1ZyLl0DO4CU2DrQoAPxX84Ysxs+HeGQpii5lZWV1Q4gBZTTu49mF+A6Edw==",
+        "signatures": [
+          {
+            "sig": "MEUCIBSU996mnW6tNJuA1U7CRmR/Ukpn/bd/zIY/j5QMSIkrAiEA533Mf1NVfToeCZQA9EXozqd37DRbe6ZzDbSFdgHQNVo=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "attestations": {
+          "url": "https://registry.npmjs.org/-/npm/v1/attestations/vitest@4.1.11",
+          "provenance": {
+            "predicateType": "https://slsa.dev/provenance/v1"
+          }
+        },
+        "unpackedSize": 1909160
+      }
+    },
+    "initializr": {
+      "url": "https://start.spring.io/metadata/client",
+      "final_url": "https://start.spring.io/metadata/client",
+      "http_status": 200,
+      "bytes": 78471,
+      "sha256": "ae3380c5441552a7f4e1fef5c7ad11ba057c433598becf21fec8b0ecb4577b23",
+      "bootVersion": {
+        "type": "single-select",
+        "default": "4.2.0.RELEASE",
+        "values": [
+          {
+            "id": "4.2.1.BUILD-SNAPSHOT",
+            "name": "4.2.1 (SNAPSHOT)"
+          },
+          {
+            "id": "4.2.0.RELEASE",
+            "name": "4.2.0"
+          },
+          {
+            "id": "4.1.4.BUILD-SNAPSHOT",
+            "name": "4.1.4 (SNAPSHOT)"
+          },
+          {
+            "id": "4.1.3.RELEASE",
+            "name": "4.1.3"
+          },
+          {
+            "id": "4.0.11.BUILD-SNAPSHOT",
+            "name": "4.0.11 (SNAPSHOT)"
+          },
+          {
+            "id": "4.0.10.RELEASE",
+            "name": "4.0.10"
+          }
+        ]
+      },
+      "javaVersion": {
+        "type": "single-select",
+        "default": "17",
+        "values": [
+          {
+            "id": "27",
+            "name": "27"
+          },
+          {
+            "id": "25",
+            "name": "25"
+          },
+          {
+            "id": "21",
+            "name": "21"
+          },
+          {
+            "id": "17",
+            "name": "17"
+          }
+        ]
+      }
+    },
+    "boot-bom": {
+      "url": "https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/4.2.0/spring-boot-dependencies-4.2.0.pom",
+      "final_url": "https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/4.2.0/spring-boot-dependencies-4.2.0.pom",
+      "http_status": 200,
+      "bytes": 142084,
+      "sha256": "804e5814943891a723f74537ac9b5d5ce710ccce7a76dc643b231a1e4c62fd91",
+      "versions": {
+        "flyway.version": "12.11.0",
+        "mysql.version": "26.10.0",
+        "spring-framework.version": "7.1.0",
+        "spring-security.version": "7.2.0",
+        "testcontainers.version": "2.0.5"
+      }
+    },
+    "starter": {
+      "url": "https://start.spring.io/starter.zip?type=maven-project&language=java&bootVersion=4.2.0&baseDir=campus-event-signup&groupId=io.github.rayalways&artifactId=campus-event-signup&name=campus-event-signup&packageName=io.github.rayalways.campuseventsignup&javaVersion=21&packaging=jar&dependencies=web%2Csecurity%2Cjdbc%2Cmysql%2Cflyway%2Cvalidation",
+      "final_url": "https://start.spring.io/starter.zip?type=maven-project&language=java&bootVersion=4.2.0&baseDir=campus-event-signup&groupId=io.github.rayalways&artifactId=campus-event-signup&name=campus-event-signup&packageName=io.github.rayalways.campuseventsignup&javaVersion=21&packaging=jar&dependencies=web%2Csecurity%2Cjdbc%2Cmysql%2Cflyway%2Cvalidation",
+      "http_status": 200,
+      "bytes": 17923,
+      "sha256": "e5dba27134b1585d8212a7170ede42b7457ddde9bdd4afe7847e00cf007509a9",
+      "wrapper": "wrapperVersion=3.3.4\ndistributionType=only-script\ndistributionUrl=https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.10.2/apache-maven-3.10.2-bin.zip\n",
+      "parentVersion": "4.2.0",
+      "javaVersion": "21",
+      "artifacts": [
+        "spring-boot-starter-flyway",
+        "spring-boot-starter-jdbc",
+        "spring-boot-starter-security",
+        "spring-boot-starter-validation",
+        "spring-boot-starter-webmvc",
+        "flyway-mysql",
+        "mysql-connector-j",
+        "spring-boot-starter-flyway-test",
+        "spring-boot-starter-jdbc-test",
+        "spring-boot-starter-security-test",
+        "spring-boot-starter-validation-test",
+        "spring-boot-starter-webmvc-test"
+      ]
+    },
+    "mysql-release": {
+      "url": "https://dev.mysql.com/doc/relnotes/mysql/8.4/en/news-8-4-13-1.html",
+      "final_url": "https://dev.mysql.com/doc/relnotes/mysql/8.4/en/news-8-4-13-1.html",
+      "http_status": 200,
+      "bytes": 33297,
+      "sha256": "e0124a2e8f5e5f532cee02a7d7f90f7d73ab18cc047e5ca3207024e7f601f933",
+      "containsExpectedVersion": true
+    },
+    "boot-system": {
+      "url": "https://docs.spring.io/spring-boot/4.2/system-requirements.html",
+      "final_url": "https://docs.spring.io/spring-boot/system-requirements.html",
+      "http_status": 200,
+      "bytes": 86727,
+      "sha256": "a42cc1fcef55b3c8eca0c097701e29a9b1c54be68f0d2be3b2db5a9ac135aa85",
+      "containsExpectedVersion": true,
+      "requirements_excerpt": [
+        "ject Stack Overflow Spring Boot System Requirements System Requirements Spring Boot 4.2.0 requires at least Java 17 and is compatible with versions up to and including Java 27. Spring Framework 7.1.0 or above is also required. Support for third-party projects may have add",
+        "ils. Explicit build support is provided for the following build tools: Build Tool Version Maven 3.6.3 or later Gradle Gradle 8.x (8.14 or later) and 9.x Servlet Containers Spring Boot supports the following embedded servlet containers: Name Servlet Version To"
+      ]
+    },
+    "create-vue-tarball": {
+      "url": "https://registry.npmjs.org/create-vue/-/create-vue-3.24.0.tgz",
+      "final_url": "https://registry.npmjs.org/create-vue/-/create-vue-3.24.0.tgz",
+      "http_status": 200,
+      "bytes": 62246,
+      "sha256": "ee7d1c7bd07d76e1dbf6d64bd97b9ecb7787bb60a83aacbabd0982db53d1d0f6",
+      "containsExpectedVersion": false,
+      "templates": {
+        "package/template/base/package.json": {
+          "private": true,
+          "type": "module",
+          "scripts": {
+            "dev": "vite",
+            "build": "vite build",
+            "preview": "vite preview"
+          },
+          "dependencies": {
+            "vue": "^3.5.42"
+          },
+          "devDependencies": {
+            "@vitejs/plugin-vue": "^6.0.8",
+            "vite": "^8.2.2",
+            "vite-plugin-vue-devtools": "^8.2.1"
+          },
+          "engines": {
+            "node": "^22.18.0 || >=24.12.0"
+          }
+        },
+        "package/template/config/router/package.json": {
+          "dependencies": {
+            "vue": "^3.5.42",
+            "vue-router": "^5.3.1"
+          }
+        },
+        "package/template/config/vitest/package.json": {
+          "scripts": {
+            "test:unit": "vitest"
+          },
+          "dependencies": {
+            "vue": "^3.5.42"
+          },
+          "devDependencies": {
+            "@vue/test-utils": "^2.5.0",
+            "jsdom": "^30.0.1",
+            "vitest": "^4.1.11"
+          }
+        }
+      }
+    },
+    "maven-fixed-distribution": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.10.1/apache-maven-3.10.1-bin.zip",
+      "method": "HEAD",
+      "http_status": 200,
+      "content_length": "9386023"
+    },
+    "connector-compatibility": {
+      "url": "https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html",
+      "http_status": 200,
+      "excerpt": [
+        "onnector/J Compatibility with MySQL and Java Versions What's New in Connector/J 26.10? Connector/J Installation Installing Connector/J from a Binary Distribution Installing Connector/J Using Maven Installing from Source Upgrading from an Older V",
+        "ersion Upgrading to MySQL Connector/J 26.10 from Connector/J 5.1 Running on the Java 8 Platform Changes in Connection Properties Changes in the Connector/J API Changes for Build Properties Change for Tes",
+        " MySQL and Java Versions Here is some compatibility information for Connector/J 26.10: JDBC versions : Connector/J 26.10 implements JDBC 4.2. While Connector/J 26.10 works with libraries of higher JDBC versions, it returns a SQLFeatureNotSupport",
+        "hods supported only by JDBC 4.3 and higher. MySQL Server versions : Connector/J 26.10 supports MySQL 8.4 and higher. JRE versions : Connector/J 26.10 supports JRE 8 or higher. JDK Required for Compilation : JDK 8.0 or higher is required for comp",
+        "iling Connector/J 26.10. Also, a customized JSSE provider might be required to use some later TLS versions and cipher suites when connecting to MySQL servers. For example, because Ora"
+      ]
+    }
+  },
+  "local_tools": {
+    "node": "v22.22.2",
+    "npm": "10.9.7"
+  }
+}

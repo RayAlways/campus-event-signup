@@ -21,11 +21,11 @@
 | 至少 1 个并发或一致性风险点 | PRD、架构与并发测试 | 已设计活动根锁、共享事务、队列顺序和通知一致性方案，尚未实现验证 |
 | 至少 5 条架构决策，每条包含被否决的备选方案及理由 | [架构说明](../_bmad-output/planning-artifacts/architecture.md)、[ADR](../_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/adrs.md) | 已有 8 条初稿，均含备选、理由、代价和验证计划；高层组合与故事采用约定已确认，架构整体及未采用建议仍待实施准备复核 |
 | 至少 3 个史诗、12 个故事，可测试的验收标准 | [epics.md](../_bmad-output/planning-artifacts/epics.md)、[最终验证](../_bmad-output/planning-artifacts/epics-final-validation-2026-12-04.md)与批准快照 | 3 个史诗、21 条规范/164 组 AC 已批准；Step 04 检查通过，D-048 确认工作流完成、epics.md 定稿为 final，软件未实施验证 |
-| 技术栈版本与至少 8 条具体实现规则 | project-context.md | 待完成 |
+| 技术栈版本与至少 8 条具体实现规则 | [project-context.md](../project-context.md)及[开发准备记录](development-preparation-2026-12-04.md) | 已形成17条共同规则与技术种子审阅稿；自动代理入口待批准，实际命令/环境待实施核实 |
 | 两个冲刺，状态持续更新，多次真实提交 | sprint-status.yaml 与 Git 历史 | 仅有建议安排，尚未执行 |
 | 源码可按 README 运行，每条 NFR 有测试证据 | 源码、测试、结果记录 | 待完成 |
 | 需求、ADR、故事、测试之间可追溯 | 编号引用、最终验证报告与实际测试记录 | FR/NFR→AD/ADR→故事/AC 的规划追溯已核对；真实测试及结果引用待实施后补齐 |
-| 至少 15 条决策，至少 5 条否决或实质修改 AI 输出 | decision-log.md 与原始会话证据 | 49 条真实决定；原 D-003/D-007 至 D-010 五条与 Epic 3 七次复审修改分别索引；流程恢复/批准不计实质修改，原始证据仍待保存，软件效果待验证 |
+| 至少 15 条决策，至少 5 条否决或实质修改 AI 输出 | decision-log.md 与原始会话证据 | 51 条真实决定；原 D-003/D-007 至 D-010 五条与 Epic 3 七次复审修改分别索引；流程恢复/批准不计实质修改，原始证据仍待保存，软件效果待验证 |
 | 实验 A，对照可比、控制条件、相同评审标准 | 实验记录与 retrospective.md | 待完成 |
 | 实验 A 五项指标及可信结论，说明局限 | 实验原始记录与 retrospective.md | 待完成 |
 | 度量与复盘：规划成本收益、项目规则作用与改进 | retrospective.md | 待完成 |

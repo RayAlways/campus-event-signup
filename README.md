@@ -2,7 +2,7 @@
 
 本项目用于 BMAD 与敏捷过程课程设计，提供活动发布与修改、两种报名模式、名单、按策略退出、公告和站内通知。发布后可切换报名模式；审核切为先到先得时，早先有效申请按时间优先录入，满额者保留顺序，空位后自动补录。未入名单可撤回；已入名单者按发起者设置自由退出，或提交理由经审核后退出，退出真正生效才释放名额。
 
-截至 2026 年 12 月 4 日，PRD 为当前需求基线，3 个史诗的 21 条故事规范及 164 组 AC 均已逐条批准。规划最终验证检查通过，用户已通过 [C] 确认定稿（D-048），当前工作流完成，详见[验证报告](_bmad-output/planning-artifacts/epics-final-validation-2026-12-04.md)。架构及 8 条 ADR 整体仍为初稿；应用开发、软件测试、两个真实冲刺、实验 A 和真实使用者验证尚未开始。
+截至 2026 年 12 月 4 日，PRD 为当前需求基线，3 个史诗的 21 条故事规范及 164 组 AC 均已逐条批准。规划最终验证检查通过，用户已通过 [C] 确认定稿（D-048），当前工作流完成，详见[验证报告](_bmad-output/planning-artifacts/epics-final-validation-2026-12-04.md)。架构及 8 条 ADR 已依据全部故事同步，并形成[开发准备审阅稿](docs/development-preparation-2026-12-04.md)，仍待集中确认；应用开发、软件测试、两个真实冲刺、实验 A 和真实使用者验证尚未开始。
 
 仓库地址：[RayAlways/campus-event-signup](https://github.com/RayAlways/campus-event-signup)。
 
@@ -30,13 +30,16 @@
 |---|---|---|
 | [组员与 Codex 交接报告](docs/handoff.md) | 历史规则、课程要求、实验边界和原启动提示词 | 11 月 27 日历史快照；最新进度另见本次验证报告及 Epic 3 交接 |
 | [产品简报](_bmad-output/planning-artifacts/product-brief.md) | 界定问题、用户、目标、范围及待验证事项 | 初稿，业务假设待验证 |
-| [决策日志](decision-log.md) | 记录真实选择、依据与后续验证 | 49 条决定；原 5 条与 Epic 3 七次实质修改分别索引，流程确认不冒充实质修改 |
+| [决策日志](decision-log.md) | 记录真实选择、依据与后续验证 | 51 条决定；原 5 条与 Epic 3 七次实质修改分别索引，流程确认不冒充实质修改 |
 | [作业要求核对表](docs/assignment-checklist.md) | 对照课件和老师补充说明检查缺项 | 已建立 |
 | [BMAD 配置记录](docs/bmad-setup.md) | 固定版本、复现安装、组员使用方式与验证结果 | 已安装 core、bmm 和 29 个 Codex 技能 |
 | [PRD](_bmad-output/planning-artifacts/prds/prd-campus-event-signup-2026-11-25/prd.md) | 编号需求与可测试的质量要求 | 已定稿为当前基线，23 条 FR、4 条 NFR；少量保留项在故事及测试设计前复核，不代表实现和测试已完成 |
-| [架构说明](_bmad-output/planning-artifacts/architecture.md) | 组件、数据关系、一致性与验证方案 | 快速初稿，高层方案已选；技术机制待审阅，尚未生成实现 |
+| [架构说明](_bmad-output/planning-artifacts/architecture.md) | 组件、数据关系、一致性与验证方案 | 已同步 Epic 3；高层组合与故事机制有采用依据，本轮精确契约/指令提案仍待集中确认 |
 | [架构约束](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/ARCHITECTURE-SPINE.md)与 [8 条 ADR](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/adrs.md) | 固定共享规则并说明备选、理由和代价 | 初稿；版本来源已核查，运行兼容性待实测 |
 | [史诗与故事规划](_bmad-output/planning-artifacts/epics.md) | 需求清单、用户价值分组及覆盖关系 | 21 条规范/164 组 AC 获批；Step 04 检查通过，D-048 已确认定稿为 final；尚未实施或进入冲刺 |
+| [共同实现规则](project-context.md) | 两位成员与 Codex 的具体实现约束 | 17 条规则及证据，审阅稿；实际运行命令待建立 |
+| [共同 API 契约](docs/api-contract.md) | 端点、DTO、版本、幂等及失败反馈 | 完整技术初稿，等待双方统一后并行实施 |
+| [Codex 指令入口提案](docs/agent-instructions-proposal.md) | 根 AGENTS.md 的完整拟写入内容 | 仅提案；尚未创建自动加载文件 |
 | 源码、测试与评审 | 功能、质量和修复证据 | 待完成 |
 | 实验 A 与复盘 | 对照测量及规划成本收益分析 | 待完成 |
 
