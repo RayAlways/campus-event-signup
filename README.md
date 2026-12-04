@@ -2,11 +2,11 @@
 
 本项目用于 BMAD 与敏捷过程课程设计，提供活动发布与修改、两种报名模式、名单、按策略退出、公告和站内通知。发布后可切换报名模式；审核切为先到先得时，早先有效申请按时间优先录入，满额者保留顺序，空位后自动补录。未入名单可撤回；已入名单者按发起者设置自由退出，或提交理由经审核后退出，退出真正生效才释放名额。
 
-当前完成选题、产品简报及 BMAD 6.12.1 项目配置，PRD 已于 2026 年 11 月 26 日形成需求基线，架构与 8 条 ADR 已有快速初稿。已创建公开 GitHub 仓库（主分支为 main），尚未开发软件。用户已选高层技术组合，其余技术建议与保留项明确标注；真实使用者访谈和试用仍未开展。
+截至 2026 年 12 月 4 日，PRD 为当前需求基线，3 个史诗的 21 条故事规范及 164 组 AC 均已逐条批准。规划最终验证检查通过，用户已通过 [C] 确认定稿（D-048），当前工作流完成，详见[验证报告](_bmad-output/planning-artifacts/epics-final-validation-2026-12-04.md)。架构及 8 条 ADR 整体仍为初稿；应用开发、软件测试、两个真实冲刺、实验 A 和真实使用者验证尚未开始。
 
 仓库地址：[RayAlways/campus-event-signup](https://github.com/RayAlways/campus-event-signup)。
 
-组员接手请先读[详细交接报告](docs/handoff.md)：包含当前快照、已确认规则、BMAD 接续位置、未决事项、工作顺序，以及可复制到组员 Codex 的启动提示词。本报告生成没有恢复已停止的业务流程。
+组员接手先读[本次最终验证与当前接续点](_bmad-output/planning-artifacts/epics-final-validation-2026-12-04.md)、[Epic 3 交接](docs/epic-3-handoff.md)，再查[原详细交接报告](docs/handoff.md)。原报告和原启动提示词是历史快照；当前以 epics.md 状态及 D-047 为准，当前故事规划已定稿，下一阶段先补齐架构和共同规则，再做实施就绪检查与冲刺规划。
 
 ## 项目约束
 
@@ -28,21 +28,21 @@
 
 | 材料 | 用途 | 状态 |
 |---|---|---|
-| [组员与 Codex 交接报告](docs/handoff.md) | 拉取仓库后的阅读顺序、规则与状态、恢复步骤、实验边界和启动提示词 | 已按 Epic 2 汇总后的基线编写；接手时核对最新提交 |
+| [组员与 Codex 交接报告](docs/handoff.md) | 历史规则、课程要求、实验边界和原启动提示词 | 11 月 27 日历史快照；最新进度另见本次验证报告及 Epic 3 交接 |
 | [产品简报](_bmad-output/planning-artifacts/product-brief.md) | 界定问题、用户、目标、范围及待验证事项 | 初稿，业务假设待验证 |
-| [决策日志](decision-log.md) | 记录真实选择、依据与后续验证 | 已记录 31 条决定，其中 D-003、D-007 至 D-010 为 5 条实质修改；技术 ADR 不冒充人工决定，后续验证仍待执行 |
+| [决策日志](decision-log.md) | 记录真实选择、依据与后续验证 | 49 条决定；原 5 条与 Epic 3 七次实质修改分别索引，流程确认不冒充实质修改 |
 | [作业要求核对表](docs/assignment-checklist.md) | 对照课件和老师补充说明检查缺项 | 已建立 |
 | [BMAD 配置记录](docs/bmad-setup.md) | 固定版本、复现安装、组员使用方式与验证结果 | 已安装 core、bmm 和 29 个 Codex 技能 |
 | [PRD](_bmad-output/planning-artifacts/prds/prd-campus-event-signup-2026-11-25/prd.md) | 编号需求与可测试的质量要求 | 已定稿为当前基线，23 条 FR、4 条 NFR；少量保留项在故事及测试设计前复核，不代表实现和测试已完成 |
 | [架构说明](_bmad-output/planning-artifacts/architecture.md) | 组件、数据关系、一致性与验证方案 | 快速初稿，高层方案已选；技术机制待审阅，尚未生成实现 |
 | [架构约束](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/ARCHITECTURE-SPINE.md)与 [8 条 ADR](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/adrs.md) | 固定共享规则并说明备选、理由和代价 | 初稿；版本来源已核查，运行兼容性待实测 |
-| [史诗与故事规划](_bmad-output/planning-artifacts/epics.md) | 需求清单、用户价值分组及覆盖关系 | 共 14 条规范/124 组 AC 已批准；Epic 2 九条/81 组 AC 已汇总，按 D-031 要求停止，无待审草稿；Epic 3 和全项目最终验证未完成，尚未实施或进入冲刺 |
+| [史诗与故事规划](_bmad-output/planning-artifacts/epics.md) | 需求清单、用户价值分组及覆盖关系 | 21 条规范/164 组 AC 获批；Step 04 检查通过，D-048 已确认定稿为 final；尚未实施或进入冲刺 |
 | 源码、测试与评审 | 功能、质量和修复证据 | 待完成 |
 | 实验 A 与复盘 | 对照测量及规划成本收益分析 | 待完成 |
 
-## 初步安排
+## 排期状态
 
-以下为按当前日期制定的计划，不代表已完成记录。
+2026 年 12 月 4 日核对：尚未开始真实冲刺，距离 12 月 9 日截止不足一周。下表保留 11 月 25 日的原建议排期，已经过期，不作为实际执行证据。下一阶段须依据双方容量重排两次冲刺、实验 A 和交付核对，不能倒填完成。
 
 | 日期 | 工作与阶段结果 |
 |---|---|
@@ -59,9 +59,9 @@
 
 ## AI 使用声明
 
-本次另使用 Codex 核对仓库并编写组员交接报告，未推进新的产品故事、开发或测试。
+本轮使用 Codex 读取组员分支、恢复 Step 04、核对需求/依赖/架构约定、比对批准快照并整理验证与进度文档，未生成业务代码或运行应用测试。
 
-截至当前，使用 Codex 辅助梳理课程材料、讨论选题、起草项目文档、创建 GitHub 仓库、上传准备材料并配置 BMAD 6.12.1。已使用 bmad-product-brief、bmad-prd，并按用户选择使用 bmad-architecture 快速起草架构与 ADR；通过官方 memlog 脚本记录确认、假设和修订。bmad-create-epics-and-stories 的 Epic 1 已逐条审阅通过 5 条规范及 43 组 AC，已汇总覆盖并获准进入 Epic 2；Story 2.1–2.9、自报名、名单字段/排序、两类理由输入及历史/重报保护已获批；Epic 2 覆盖已汇总，按用户要求停止，未进入 Epic 3 或执行冲刺。已核查官方技术资料及脚手架内容，未生成本项目实现、编译应用或运行集成测试，也未完成真实用户验证。具体模型版本尚未记录，需按实际界面补充。第三方 BMAD 技能与脚本属于工具依赖，不作为本组原创软件实现。后续继续保存关键会话，并如实声明代码和测试的 AI 使用情况。
+本项目使用 Codex 辅助选题、文档、GitHub 和 BMAD 6.12.1 配置，并使用 bmad-product-brief、bmad-prd、bmad-architecture、bmad-create-epics-and-stories。官方 memlog 脚本记录确认、修订和流程事件。Epic 1/2/3 的 5/9/7 条故事均已逐条批准；当前最终规划检查通过，epics.md 已由用户选择 C 确认定稿，当前工作流完成。已核查历史技术种子来源，但没有本项目编译、运行、集成测试、真实用户或实验结果。具体模型版本仍须按实际界面核实。第三方 BMAD 技能和脚本不作为本组原创软件实现；后续继续保存原始会话并如实声明 AI 使用。
 
 ## 待解决事项
 
