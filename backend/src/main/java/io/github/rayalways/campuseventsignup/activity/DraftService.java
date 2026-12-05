@@ -92,7 +92,7 @@ public class DraftService {
             f.title(),f.description(),f.location(),f.capacity(),f.enrollmentMode(),f.exitPolicy(),utc(f.registrationOpensAt()),
             utc(f.registrationClosesAt()),utc(f.startsAt()),utc(f.endsAt()),version,utc(now),id);
     }
-    private Map<String,Object> owned(String actor,String id,boolean lock) {
+    Map<String,Object> owned(String actor,String id,boolean lock) {
         return jdbc.query("SELECT * FROM activities WHERE activity_id=? AND owner_id=?"+(lock?" FOR UPDATE":""),
             (r,n) -> {
                 Map<String,Object> data = new LinkedHashMap<>();
@@ -109,7 +109,7 @@ public class DraftService {
         if (!receipt.digest().equals(digest)) throw new ApiFailure(409,"IDEMPOTENCY_CONFLICT","同一请求编号已用于不同操作，请确认结果后重新提交",Map.of());
         return new Result(receipt.status(),receipt.data(),true);
     }
-    private static String digest(String source) {
+    static String digest(String source) {
         try { return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(source.getBytes(StandardCharsets.UTF_8))); }
         catch (NoSuchAlgorithmException error) { throw new IllegalStateException(error); }
     }

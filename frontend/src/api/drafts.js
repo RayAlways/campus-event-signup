@@ -9,22 +9,27 @@ export function newSaveCommand(id, fields, version) {
   return { id, key: crypto.randomUUID(), body: JSON.stringify({ ...fields, ...(id ? { expectedConfigVersion: version } : {}) }) }
 }
 export class DraftSaveError extends Error {
-  constructor(uncertain, cause) {
-    super(uncertain ? '无法确认保存结果，请重试原保存；系统会避免重复创建。' : '安全令牌获取失败，尚未提交保存，请重试。', { cause })
+  constructor(uncertain, cause, action = '保存') {
+    super(uncertain ? '无法确认' + action + '结果，请重试原' + action + '；系统会避免重复执行。' : '安全令牌获取失败，尚未提交' + action + '，请重试。', { cause })
     this.uncertain = uncertain
   }
 }
-export async function saveDraft(command) {
+export const saveDraft = command => writeCommand(command, '保存')
+export const newPublishCommand = (id, version) => ({ id, key: crypto.randomUUID(), body: JSON.stringify({ expectedConfigVersion: version }) })
+export const publishDraft = command => writeCommand(command, '发布')
+async function writeCommand(command, action) {
   let csrf
-  try { csrf = await refreshCsrf() } catch (error) { throw new DraftSaveError(false, error) }
+  try { csrf = await refreshCsrf() } catch (error) { throw new DraftSaveError(false, error, action) }
   try {
-    return await request(command.id ? '/api/activities/' + encodeURIComponent(command.id) + '/draft' : '/api/activities/drafts', {
-      method: command.id ? 'PUT' : 'POST', credentials: 'same-origin', cache: 'no-store',
+    const publishing = action === '发布'
+    const url = command.id ? '/api/activities/' + encodeURIComponent(command.id) + (publishing ? '/publish' : '/draft') : '/api/activities/drafts'
+    return await request(url, {
+      method: publishing || !command.id ? 'POST' : 'PUT', credentials: 'same-origin', cache: 'no-store',
       headers: { 'Content-Type': 'application/json', [csrf.headerName]: csrf.token, 'Idempotency-Key': command.key }, body: command.body,
     })
   } catch (error) {
     if (error instanceof ApiError) throw error
-    throw new DraftSaveError(true, error)
+    throw new DraftSaveError(true, error, action)
   }
 }
 // datetime-local always represents Beijing time, independent of the browser's system timezone.

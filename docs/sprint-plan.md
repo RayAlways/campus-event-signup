@@ -8,7 +8,7 @@ actualSprintStart: 2026-12-05
 
 # 两次冲刺计划
 
-当前由用户与 Codex 顺序推进，额度不足时由组员接力；没有预分配组员的前端任务。Sprint1于 **2026-12-05** 实际开始，只拉取Story1.1；首轮10:40工作副本构建、前端6项/后端7项、Edge和正常重启通过，首轮独立中文目录干净候选源码复现已通过；评审修补及最终干净源码完整验证已完成（前端11项/后端9项），Story1.1已通过PR#3合并main并标done，Story1.2首轮工作副本及独立干净源码通过前端27项/后端16项、真实Edge及正常重启验证；独立评审修补及最终中文空格源码完整验证已通过（前端37项/后端18项），当前review待审阅合并。Story1.3已完成实现、集中评审及真实验证（前端44/后端28），review待审阅合并；其他18条故事维持backlog，Sprint2尚未开始。实际状态以 [sprint-status.yaml](../_bmad-output/implementation-artifacts/sprint-status.yaml) 和实现/测试/评审记录为准。
+当前由用户与Codex顺序推进，组员尚未认领实现。Sprint1于2026-12-05实际开始：Story1.1已合并main并done，Story1.2–1.4已实现、评审与真实验证，review待审阅合并。当前分支feature/1-4-publish-activity；最新完整Test前端51/后端40，真实Edge发布/匿名详情/正常重启通过。其余17条故事backlog，Sprint2及冲刺复盘尚未发生。实际状态以[sprint-status](../_bmad-output/implementation-artifacts/sprint-status.yaml)及验证记录为准。
 
 12 月 9 日是提交日期，具体截止时刻未知。本表为按当前日期提出的两次短迭代安排，不是已经发生的过程，也不是所有故事能按时完成的保证；第一次实际运行后据耗时、额度及反馈调整范围，保留调整依据。
 
@@ -51,3 +51,5 @@ actualSprintStart: 2026-12-05
 Story1.2工作副本实现与实测见[Story1.2证据](verification/story-1-2.md)；初轮独立干净源码复现已有通过证据，评审修补及最终独立源码完整验证已通过，实施卡done、冲刺故事review待审阅合并，不自动合并。
 
 Story1.3按D-060采用轻量流程，主代理实施、一次集中静态评审及修补后一次完整Test，真实浏览器/正常重启通过，当前review；见[草稿证据](verification/story-1-3.md)。
+
+Story1.4沿用D-060，集中独立静态评审未发现确定缺陷；一次最终完整Test及真实浏览器/重启通过，见[发布证据](verification/story-1-4.md)。

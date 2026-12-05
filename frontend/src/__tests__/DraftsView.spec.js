@@ -81,3 +81,55 @@ it('uses Beijing wall-clock input independent of the system timezone', () => {
   expect(api.utcInput('2020-01-01T08:00:00.123')).toBe('2020-01-01T00:00:00.123Z')
   expect(api.utcInput('')).toBe(null)
 })
+
+async function openSaved(wrapper) {
+  await flushPromises(); await wrapper.findAll('aside button')[1].trigger('click'); await flushPromises()
+}
+function existingDraft() {
+  api.listDrafts.mockResolvedValue({ items: [{ activityId: '9007199254740993', title: '已保存草稿' }] })
+  vi.spyOn(api, 'readDraft').mockResolvedValue(draft('已保存草稿'))
+}
+it('requires unsaved edits to be saved before publication and sends only the saved version', async () => {
+  existingDraft(); const publish = vi.spyOn(api, 'publishDraft').mockResolvedValue({ activityId: '9007199254740993', status: 'PUBLISHED', configVersion: '2', detailUrl: '/activities/9007199254740993' })
+  const wrapper = mountView(); await openSaved(wrapper)
+  const button = () => wrapper.findAll('button').find(b => b.text() === '发布活动')
+  expect(button().element.disabled).toBe(false)
+  await wrapper.get('#title').setValue('未保存内容')
+  expect(button().element.disabled).toBe(true); expect(wrapper.text()).toContain('请先保存成功后再发布')
+  await button().trigger('click'); expect(publish).not.toHaveBeenCalled()
+  await wrapper.get('#title').setValue('已保存草稿'); await button().trigger('click'); await flushPromises()
+  expect(JSON.parse(publish.mock.calls[0][0].body)).toEqual({ expectedConfigVersion: '1' })
+  expect(wrapper.text()).toContain('活动已发布'); expect(wrapper.text()).toContain('查看公开详情')
+  expect(wrapper.find('form').exists()).toBe(false); wrapper.unmount()
+})
+it('keeps incomplete draft fields available for correction after publication validation fails', async () => {
+  existingDraft(); vi.spyOn(api, 'publishDraft').mockRejectedValue(new ApiError({ code: 'VALIDATION_ERROR', message: '请检查草稿内容', details: { fields: { location: '发布前请先填写并保存此项' } } }, 'publish-request', 400))
+  const wrapper = mountView(); await openSaved(wrapper)
+  await wrapper.findAll('button').find(b => b.text() === '发布活动').trigger('click'); await flushPromises()
+  expect(wrapper.get('#title').element.value).toBe('已保存草稿');expect(wrapper.text()).toContain('发布前请先填写')
+  expect(wrapper.find('form').exists()).toBe(true);expect(wrapper.get('fieldset').element.disabled).toBe(false)
+  expect(wrapper.text()).not.toContain('活动已发布，可通过');wrapper.unmount()
+})
+it('retains the publication key and saved version through an unknown outcome and a CSRF retry failure', async () => {
+  existingDraft(); const publish = vi.spyOn(api, 'publishDraft')
+    .mockRejectedValueOnce(new api.DraftSaveError(true, new Error('lost'), '发布'))
+    .mockRejectedValueOnce(new api.DraftSaveError(false, new Error('csrf'), '发布'))
+    .mockResolvedValueOnce({ activityId: '9007199254740993', status: 'PUBLISHED', configVersion: '2', detailUrl: '/activities/9007199254740993' })
+  const wrapper = mountView();await openSaved(wrapper)
+  await wrapper.findAll('button').find(b => b.text() === '发布活动').trigger('click');await flushPromises()
+  const original = { ...publish.mock.calls[0][0] };expect(wrapper.get('fieldset').element.disabled).toBe(true)
+  for (let i = 0; i < 2; i++) {
+    await wrapper.findAll('button').find(b => b.text() === '重试原发布').trigger('click');await flushPromises()
+    expect(publish.mock.calls[i + 1][0]).toEqual(original)
+  }
+  expect(wrapper.text()).toContain('查看公开详情');wrapper.unmount()
+})
+it('ignores a late publication result after the logged-in account changes', async () => {
+  existingDraft();let finish
+  vi.spyOn(api, 'publishDraft').mockReturnValue(new Promise(resolve => { finish = resolve }))
+  const wrapper=mountView();await openSaved(wrapper)
+  await wrapper.findAll('button').find(b => b.text() === '发布活动').trigger('click')
+  session.state.user = { userId: '8' };await nextTick()
+  finish({ activityId: '9007199254740993', status: 'PUBLISHED', configVersion: '2', detailUrl: '/activities/9007199254740993' });await flushPromises()
+  expect(wrapper.text()).not.toContain('查看公开详情');expect(wrapper.get('#title').element.value).toBe('');wrapper.unmount()
+})
