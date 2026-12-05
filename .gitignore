@@ -25,6 +25,7 @@ Desktop.ini
 # Local dependency caches
 .gradle/
 node_modules/
+.local/
 
 # BMAD personal configuration and Python runtime caches
 _bmad/config.user.toml

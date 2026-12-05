@@ -8,6 +8,10 @@
 
 组员接手先读[本次最终验证与当前接续点](_bmad-output/planning-artifacts/epics-final-validation-2026-12-04.md)、[Epic 3 交接](docs/epic-3-handoff.md)，再查[原详细交接报告](docs/handoff.md)。原报告和原启动提示词是历史快照；当前以 epics.md 状态及 D-047 为准，当前故事规划已定稿，下一阶段先补齐架构和共同规则，再做实施就绪检查与冲刺规划。
 
+## 本机环境进度（2026-12-05）
+
+当前工作副本位于 K:/campus-event-signup。便携工具、开发/测试库连接、正常重启数据保留、账号跨库拒绝和 K 盘缓存已实测，环境脚本已完成独立审查及修补，验证入口可复现。使用方式见 [本地环境](docs/local-environment.md)，实测见 [环境验证](docs/verification/environment-2026-12-05.md)。应用源码与注册业务尚未开始；昨日暂停记录保留为历史，不再补交检查点。
+
 ## 项目约束
 
 | 项目 | 已知信息 |
@@ -30,7 +34,7 @@
 |---|---|---|
 | [组员与 Codex 交接报告](docs/handoff.md) | 历史规则、课程要求、实验边界和原启动提示词 | 11 月 27 日历史快照；最新进度另见本次验证报告及 Epic 3 交接 |
 | [产品简报](_bmad-output/planning-artifacts/product-brief.md) | 界定问题、用户、目标、范围及待验证事项 | 初稿，业务假设待验证 |
-| [决策日志](decision-log.md) | 记录真实选择、依据与后续验证 | 53 条决定；原 5 条与 Epic 3 七次实质修改分别索引，流程确认不冒充实质修改 |
+| [决策日志](decision-log.md) | 记录真实选择、依据与后续验证 | 56 条决定；原 5 条与 Epic 3 七次实质修改分别索引，流程确认不冒充实质修改 |
 | [作业要求核对表](docs/assignment-checklist.md) | 对照课件和老师补充说明检查缺项 | 已建立 |
 | [BMAD 配置记录](docs/bmad-setup.md) | 固定版本、复现安装、组员使用方式与验证结果 | 已安装 core、bmm 和 29 个 Codex 技能 |
 | [PRD](_bmad-output/planning-artifacts/prds/prd-campus-event-signup-2026-11-25/prd.md) | 编号需求与可测试的质量要求 | 已定稿为当前基线，23 条 FR、4 条 NFR；少量保留项在故事及测试设计前复核，不代表实现和测试已完成 |

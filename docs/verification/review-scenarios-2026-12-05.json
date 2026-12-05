@@ -1,0 +1,9 @@
+{
+  "checkedAt": "2026-12-05T02:14:30.9515785Z",
+  "foreignSameBinaryPidRejected": true,
+  "originalDatabaseRestored": true,
+  "freshSecureInitialization": true,
+  "emptyRootRejectedBeforeBootstrap": true,
+  "chineseAndSpacePath": true,
+  "initializationSecretRedacted": true
+}
