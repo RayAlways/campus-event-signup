@@ -1,0 +1,12 @@
+{
+  "verifiedAt": "2026-12-05T03:07:51.6831431Z",
+  "port": 8082,
+  "database": "campus_event_test",
+  "firstStatus": 201,
+  "afterRestartStatus": 409,
+  "apiMissingStatus": 404,
+  "userId": "79",
+  "username": "restart_a0f2a6af0c4c4773",
+  "shutdown": "normal application context close",
+  "passwordAndRowPersistence": "same password hash before and after normal restart; duplicate rejected"
+}

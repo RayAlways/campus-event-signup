@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-12-05T02:40:37.979Z",
+  "base": "http://127.0.0.1:8081",
+  "browser": "installed Microsoft Edge",
+  "username": "page_1796438437145",
+  "invalidStatus": 400,
+  "successStatus": 201,
+  "duplicateStatus": 409,
+  "csrfStatus": 403,
+  "api404": 404,
+  "duplicateSubmissionGuard": true,
+  "refreshDidNotResubmit": true,
+  "correctableFieldsRetained": true,
+  "sessionCookie": {
+    "httpOnly": true,
+    "sameSite": "Lax"
+  },
+  "pageErrors": []
+}

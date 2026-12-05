@@ -1,80 +1,78 @@
 # 班级与社团活动报名管理
 
-本项目用于 BMAD 与敏捷过程课程设计，提供活动发布与修改、两种报名模式、名单、按策略退出、公告和站内通知。发布后可切换报名模式；审核切为先到先得时，早先有效申请按时间优先录入，满额者保留顺序，空位后自动补录。未入名单可撤回；已入名单者按发起者设置自由退出，或提交理由经审核后退出，退出真正生效才释放名额。
+面向班级与社团的课程项目，完整产品规划包括活动发布、两种报名模式、名单、退出审批和通知。**2026-12-05 当前已实现 Story 1.1 网页注册账号；其他20条故事尚未实现。**注册成功保存账号并显示结果，不自动登录。
 
-截至 2026 年 12 月 4 日，PRD 为当前需求基线，3 个史诗的 21 条故事规范及 164 组 AC 均已逐条批准。规划最终验证检查通过，用户已通过 [C] 确认定稿（D-048），当前工作流完成，详见[验证报告](_bmad-output/planning-artifacts/epics-final-validation-2026-12-04.md)。架构及 8 条 ADR 已依据全部故事同步，并形成[开发准备审阅稿](docs/development-preparation-2026-12-04.md)，已由 D-052 确认定稿；根 AGENTS.md 已创建。应用开发、软件测试、两个真实冲刺、实验 A 和真实使用者验证尚未开始。
+仓库：[RayAlways/campus-event-signup](https://github.com/RayAlways/campus-event-signup)。实施分支 `feature/1-1-register-account`：注册实现、三项独立评审及修补、最终中文目录干净源码复现均已完成，前端11项/真实HTTP与MySQL后端9项通过。按实施流程，实施卡done、冲刺故事review，等待人工审阅及合并确认；未合并main。逐项证据见 [Story 1.1 验证](docs/verification/story-1-1.md)。
 
-仓库地址：[RayAlways/campus-event-signup](https://github.com/RayAlways/campus-event-signup)。
+## 环境
 
-组员接手先读[本次最终验证与当前接续点](_bmad-output/planning-artifacts/epics-final-validation-2026-12-04.md)、[Epic 3 交接](docs/epic-3-handoff.md)，再查[原详细交接报告](docs/handoff.md)。原报告和原启动提示词是历史快照；当前以 epics.md 状态及 D-047 为准，当前故事规划已定稿，下一阶段先补齐架构和共同规则，再做实施就绪检查与冲刺规划。
+Windows、K盘检出、PowerShell7、Node22.22.2/npm10.9.7，以及项目脚本供应的Temurin21.0.13.1+2、Maven3.10.1、MySQL8.4.13.1（引擎显示8.4.13）。工具供应及凭据说明见[本地环境](docs/local-environment.md)。工具、缓存、数据库、临时文件都在K盘 `.local/`，不提交真实凭据。
 
-## 本机环境进度（2026-12-05）
+Spring Boot4.2.0、Vue3.5.46、Router5.5.1、Vite8.3.8、plugin-vue6.0.8、Vitest4.1.11固定，前端提交lockfile，Wrapper固定Maven3.10.1/Wrapper3.3.4。官方Initializr/create-vue3.24.0来源和npm解析器修复见验证记录。
 
-当前工作副本位于 K:/campus-event-signup。便携工具、开发/测试库连接、正常重启数据保留、账号跨库拒绝和 K 盘缓存已实测，环境脚本已完成独立审查及修补，验证入口可复现。使用方式见 [本地环境](docs/local-environment.md)，实测见 [环境验证](docs/verification/environment-2026-12-05.md)。应用源码与注册业务尚未开始；昨日暂停记录保留为历史，不再补交检查点。
+## 构建与启动
 
-## 项目约束
+PowerShell7中执行（当前工作副本已实际运行）：
 
-| 项目 | 已知信息 |
-|---|---|
-| 团队 | 2 人；当前用户与 Codex 顺序推进，组员后续接力，实际贡献按提交及验收更新 |
-| 截止日期 | 2026 年 12 月 9 日，具体截止时刻未提供 |
-| 技术方案 | 发起人使用过 Spring Boot、MySQL、Vue，已选择三者及前后端分离、后端单体；具体版本与机制见正式架构，组员技能仍待补充 |
-| 业务规则 | 两种报名模式可切换，早先申请优先并按序补录；待审和候补不占名额，退出申请待审仍占位；退出生效才释放 |
-| 活动管理 | 可修改信息、报名模式和公告；修改或取消须说明情况，向名单用户发送可查看、带未读提示的站内通知 |
-| 取消后的展示 | 活动保留在列表末尾，标“活动已取消”，详情与历史可查；关闭待处理申请并停止报名、审核、退出及补录 |
-| 产品形态与开始边界 | 浏览器网页，未登录可浏览；开始后仅可改普通信息和公告，禁止改业务设置或整场取消；已截止报名不因改期重开 |
-| 新确认的规则 | 注册用户均可发起和报名，仅管理自己活动；发起者可手动报名自己的活动，同规则占正常名额、审核模式不自动通过；截止前提交的申请可审核至活动开始前；审核模式满额仍接收待审核申请，不自动通过 |
-| 使用者 | 面向班级或社团，尚未联系具体试用者 |
-| 交付方式 | 全部产物放入一个 GitHub 仓库，截止日前提交链接；课上不汇报演示 |
-| 实验 | 完成实验 A；按老师最新说明不做实验 B |
+```powershell
+Set-Location K:/campus-event-signup
+./scripts/install-tools.ps1 -Tool all
+. ./scripts/dev-env.ps1
+./scripts/mysql.ps1 -Action Start
+./scripts/app.ps1 -Action Build
+./scripts/app.ps1 -Action Start
+```
 
-## 作业材料入口
+打开 [注册页面](http://127.0.0.1:8080/register)。Build实际执行npm ci、Vue构建和Maven Wrapper clean/package；Test同样先clean后编译；Boot同源提供页面与 `/api`。首次应用启动由Flyway追加 `users`，不清库、不预建未来业务表。没有预置演示用户，通过页面注册账号。
 
-| 材料 | 用途 | 状态 |
-|---|---|---|
-| [组员与 Codex 交接报告](docs/handoff.md) | 历史规则、课程要求、实验边界和原启动提示词 | 11 月 27 日历史快照；最新进度另见本次验证报告及 Epic 3 交接 |
-| [产品简报](_bmad-output/planning-artifacts/product-brief.md) | 界定问题、用户、目标、范围及待验证事项 | 初稿，业务假设待验证 |
-| [决策日志](decision-log.md) | 记录真实选择、依据与后续验证 | 56 条决定；原 5 条与 Epic 3 七次实质修改分别索引，流程确认不冒充实质修改 |
-| [作业要求核对表](docs/assignment-checklist.md) | 对照课件和老师补充说明检查缺项 | 已建立 |
-| [BMAD 配置记录](docs/bmad-setup.md) | 固定版本、复现安装、组员使用方式与验证结果 | 已安装 core、bmm 和 29 个 Codex 技能 |
-| [PRD](_bmad-output/planning-artifacts/prds/prd-campus-event-signup-2026-11-25/prd.md) | 编号需求与可测试的质量要求 | 已定稿为当前基线，23 条 FR、4 条 NFR；少量保留项在故事及测试设计前复核，不代表实现和测试已完成 |
-| [架构说明](_bmad-output/planning-artifacts/architecture.md) | 组件、数据关系、一致性与验证方案 | 已同步 Epic 3；高层组合与故事机制有采用依据，本轮精确契约/指令已由 D-052 确认，架构正式定稿 |
-| [架构约束](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/ARCHITECTURE-SPINE.md)与 [8 条 ADR](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/adrs.md) | 固定共享规则并说明备选、理由和代价 | 已由 D-052 确认定稿；版本来源已复核，运行兼容性待实测 |
-| [史诗与故事规划](_bmad-output/planning-artifacts/epics.md) | 需求清单、用户价值分组及覆盖关系 | 21 条规范/164 组 AC 获批；Step 04 检查通过，D-048 已确认定稿为 final；尚未实施或进入冲刺 |
-| [共同实现规则](project-context.md) | 两位成员与 Codex 的具体实现约束 | 17 条规则及证据已定稿；实际运行命令待建立 |
-| [共同 API 契约](docs/api-contract.md) | 端点、DTO、版本、幂等及失败反馈 | 已确认的共同技术基线，按故事顺序实施 |
-| [Codex 指令入口提案](docs/agent-instructions-proposal.md) | 根 AGENTS.md 的完整拟写入内容 | 原提案为批准存档；[AGENTS.md](AGENTS.md) 已创建 |
-| [实施就绪检查](_bmad-output/planning-artifacts/implementation-readiness.md) | 核对整份计划是否可按记录实施 | PASS，属于规划检查；实际环境/应用/NFR 仍待执行 |
-| [冲刺计划](docs/sprint-plan.md)与[状态文件](_bmad-output/implementation-artifacts/sprint-status.yaml) | 两次迭代候选范围、顺序接力和真实状态 | 已生成 3 Epic/21 故事，全部 backlog；两个冲刺尚未实际开始 |
-| 源码、测试与评审 | 功能、质量和修复证据 | 待完成 |
-| 实验 A 与复盘 | 对照测量及规划成本收益分析 | 待完成 |
+```powershell
+./scripts/app.ps1 -Action Stop
+./scripts/app.ps1 -Action Start
+# 或者：
+./scripts/app.ps1 -Action Restart
+```
 
-## 排期状态
+Stop通过 `.local/run/` 私密进程专属文件请求Spring正常关闭，核对进程归属，不强杀；数据保留。应用停止后数据库可用 `./scripts/mysql.ps1 -Action Stop` 正常停止。
 
-2026 年 12 月 4 日核对：尚未开始真实冲刺，距离 12 月 9 日截止不足一周。下表保留 11 月 25 日的原建议排期，已经过期，不作为实际执行证据。下一阶段须依据双方容量重排两次冲刺、实验 A 和交付核对，不能倒填完成。
+凭据由 `.local/secrets/` 载入进程，不打印、不提交。配置使用下列环境变量，示例不是实际凭据：
 
-| 日期 | 工作与阶段结果 |
-|---|---|
-| 11 月 25 日至 28 日 | 联系使用者、确认简报、配置 BMAD、完成 PRD、架构与 ADR、故事拆分和就绪检查 |
-| 11 月 29 日至 12 月 3 日 | 冲刺 1：打通发布活动、两种模式的报名与审核、取消和名单查看的核心路径；测试、评审与第一次复盘 |
-| 12 月 4 日至 8 日 | 冲刺 2：完成其余故事与非功能验证；实施实验 A；评审、修复并整理复盘 |
-| 12 月 9 日 | 按 README 在干净环境验证，核对作业材料、仓库访问权限并提交链接 |
+```text
+SPRING_DATASOURCE_URL=jdbc:mysql://127.0.0.1:3307/campus_event_dev?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true
+SPRING_DATASOURCE_USERNAME=campus_dev
+SPRING_DATASOURCE_PASSWORD=<本机私密密码>
+CAMPUS_PORT=8080
+```
 
-实验 A 的故事应在实现前选定。对照路径使用干净会话，不携带上游规划材料；两条路径按课件要求由同一人、同一天、使用同一宿主和模型完成，采用相同评审标准。
+本机HTTP Cookie为HttpOnly/SameSite=Lax；实际HTTPS配置启用 `https` profile或 `CAMPUS_SESSION_COOKIE_SECURE=true` 并配置真实TLS。当前只验证该配置产生Secure Cookie，没有部署HTTPS站点。
 
-## 运行与测试
+## 测试
 
-当前还没有可运行实现。后续在此补充环境版本、配置、初始化数据、启动步骤、演示账号以及测试命令，不以未经验证的命令代替实际运行说明。
+```powershell
+./scripts/app.ps1 -Action Test
+./scripts/app.ps1 -Action Verify -Port 8081
+./scripts/app.ps1 -Action Stop -Port 8081
+```
+
+评审修补后，前端两文件11项与后端注册集成类8项定向通过；Test还包括独立HTTPS Cookie测试，最终完整重验由主代理执行。测试强制使用独立 `campus_event_test`，随机账号成功数据保留、不清库。覆盖字段/Unicode/UTF-8边界、BCrypt、并发同名、真实数据库失败回滚、响应/日志密码保护、CSRF、Cookie、额外角色无认证、API404。
+
+Start拒绝复用数据库类型不同的已运行实例，并报告实际库；Restart保留原库选择。Verify在指定空闲端口使用测试库，先执行仅测试库、可恢复的误用拒绝回归，再注册后正常停启，核对相同密码编码及409重名，然后运行真实Edge表单400/201/409、CSRF403、API404、防重复提交和刷新不重发。固定 `playwright-core1.65.2` 复用现有Edge，不下载浏览器。默认路径 `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`，可设置 `CAMPUS_BROWSER_PATH`；浏览器配置、截图均在K盘 `.local/`。Verify拒绝停止开发库应用或其他进程。
+
+调试前端时，先用app.ps1在8080启动后端，在另一个加载了dev-env.ps1的终端执行：
+
+```powershell
+Set-Location K:/campus-event-signup/frontend
+npm.cmd ci
+npm.cmd run dev
+```
+
+Vite只将 `/api` 代理到本机后端。页面保留可修正的用户名/昵称，错误渲染并恢复输入后聚焦首个非法字段。令牌和注册请求各限10秒，前者失败明确尚未提交，后者超时提示结果未知；不用localStorage认证或自动重试注册。
+
+## 项目过程
+
+[正式故事/164组AC](_bmad-output/planning-artifacts/epics.md)、[API契约](docs/api-contract.md)、[17条规则](project-context.md)、[架构与ADR](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/ARCHITECTURE-SPINE.md)、[冲刺计划](docs/sprint-plan.md)、[实施状态](_bmad-output/implementation-artifacts/sprint-status.yaml)、[课程核对](docs/assignment-checklist.md)、[决策日志](decision-log.md)、[历史交接](docs/handoff.md)。历史文档的“尚无源码”仅指原时点。
+
+Sprint1于2026-12-05实际开始，只拉取Story1.1，其他20条保持backlog。用户与Codex顺序推进，不预填组员贡献；12月9日提交，具体截止时刻未知。实验A候选2.5/2.6尚未编码或测量；真实使用者、课程人数与录屏要求仍按核对表落实。账号并发不计作NFR-01名额并发验收。
 
 ## AI 使用声明
 
-本轮使用 Codex 读取组员分支、恢复 Step 04、核对需求/依赖/架构约定、比对批准快照并整理验证与进度文档；D-052 后定稿共同基线、创建 AGENTS 入口并通过官方脚本生成全 backlog 实施状态。未生成业务代码或运行应用测试。
-
-本项目使用 Codex 辅助选题、文档、GitHub 和 BMAD 6.12.1 配置，并使用 bmad-product-brief、bmad-prd、bmad-architecture、bmad-create-epics-and-stories。官方 memlog 脚本记录确认、修订和流程事件。Epic 1/2/3 的 5/9/7 条故事均已逐条批准；当前最终规划检查通过，epics.md 已由用户选择 C 确认定稿，当前工作流完成。已核查历史技术种子来源，但没有本项目编译、运行、集成测试、真实用户或实验结果。具体模型版本仍须按实际界面核实。第三方 BMAD 技能和脚本不作为本组原创软件实现；后续继续保存原始会话并如实声明 AI 使用。
-
-## 待解决事项
-
-- 联系至少一位潜在组织者及参与者，核实活动场景与规则。
-- 课件原定 3–4 人组队，目前实际为 2 人。现有老师补充说明未明确放宽人数要求，应在已有课程通知中核实，必要时向老师确认。
-- 老师明确取消课堂汇报演示；录屏是否仍需提交没有单独说明，暂不把它写成已豁免或已确定的必交项。
-- 按顺序接力推进；组员接手时补充其实际认领、环境及贡献，不预填分工。
+Codex辅助规划、环境、Story1.1代码、测试、验证及文档，保留真实失败和修复证据，不伪造用户决定或实验。官方BMAD技能/脚本与官方生成器代码不计作本组原创实现。具体模型名按客户端记录核实，未参与成员不计完成贡献。

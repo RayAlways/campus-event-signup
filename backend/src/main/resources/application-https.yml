@@ -1,0 +1,6 @@
+# Activate alongside the deployment's TLS configuration.
+server:
+  servlet:
+    session:
+      cookie:
+        secure: true

@@ -1,0 +1,19 @@
+{
+  "candidateTree": "6df0cedeefa89ee5816a4c683181cabb03f04a9f",
+  "codeTrees": {
+    "backend": "e6650a677272d5f66c441b7f8bbfc0491197945c",
+    "frontend": "df194d79a1246cf9e762e80f1d58b0a7df608fb4",
+    "scripts": "2093386d16739f6b2160d5d5bf76c0fae0e705cc"
+  },
+  "cleanRoot": "K:\\campus-event-signup\\.local\\tmp\\注册复现-final",
+  "noNodeModulesBefore": true,
+  "noBackendTargetBefore": true,
+  "noFrontendDistBefore": true,
+  "environment": "existing pinned tools, prepared dependency caches and isolated MySQL test database; private credentials supplied separately",
+  "buildPassed": true,
+  "testsPassed": true,
+  "browserAndPersistencePassed": true,
+  "safetyRefusalsPassed": true,
+  "restartPreservesTestDatabase": true,
+  "verifiedAt": "2026-12-05T03:07:59.3790574Z"
+}

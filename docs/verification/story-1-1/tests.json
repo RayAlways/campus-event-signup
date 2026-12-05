@@ -1,0 +1,61 @@
+{
+  "backend": {
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "classname": "io.github.rayalways.campuseventsignup.HttpsCookieIntegrationTests",
+        "name": "httpsConfigurationAlwaysSetsSecureSessionCookie",
+        "result": "passed"
+      },
+      {
+        "classname": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+        "name": "duplicateAndConcurrentDuplicateNeverOverwriteOriginal",
+        "result": "passed"
+      },
+      {
+        "classname": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+        "name": "methodNotAllowedIncludesSupportedMethods",
+        "result": "passed"
+      },
+      {
+        "classname": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+        "name": "csrfIsSessionBoundCookieIsRestrictedAndApi404RemainsJson",
+        "result": "passed"
+      },
+      {
+        "classname": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+        "name": "everyFieldBoundaryUsesCodePointsAndUtf8BytesWithoutPartialWrites",
+        "result": "passed"
+      },
+      {
+        "classname": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+        "name": "realDatabaseFailureRollsBackAndAllPathsKeepSecretsOutOfResponsesAndLogs(CapturedOutput)",
+        "result": "passed"
+      },
+      {
+        "classname": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+        "name": "successPersistsNormalizedUserWithUnmodifiedBcryptPasswordAndNoAuthentication",
+        "result": "passed"
+      },
+      {
+        "classname": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+        "name": "malformedBodiesAndLoneSurrogatesAreFieldErrorsWithoutWrites",
+        "result": "passed"
+      },
+      {
+        "classname": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+        "name": "onlyUsersAndFlywayMetadataExistAndSchemaIsRealMysql",
+        "result": "passed"
+      }
+    ]
+  },
+  "frontend": {
+    "tests": 11,
+    "failures": 0,
+    "files": 2
+  },
+  "source": "final independent K-drive source; real HTTP and MySQL; Vitest"
+}
