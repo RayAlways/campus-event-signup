@@ -38,7 +38,7 @@ development_status:
   epic-1: in-progress
   1-1-通过网页注册账号: done
   1-2-登录并安全退出登录: review
-  1-3-保存和修改仅本人可见的活动草稿: backlog
+  1-3-保存和修改仅本人可见的活动草稿: review
   1-4-发布活动并选择初始报名模式和退出策略: backlog
   1-5-公开浏览已发布活动列表与详情: backlog
   epic-1-retrospective: optional

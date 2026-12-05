@@ -5,17 +5,17 @@ approvalDecision: D-052
 approvedOn: 2026-12-04
 created: 2026-12-04
 sourceCommit: 07ea505ecde6c0ee48d739978136b21f7a9540f2
-implementationStatus: partial-story-1-2
+implementationStatus: partial-story-1-3
 ---
 
 # 前后端共同接口契约
 
-这是已由用户在 D-052 确认的共同技术契约。2026-12-05 已实现第2节会话与账号的5个端点，并完成真实HTTP/MySQL、Edge与正常重启验证；活动等后续端点尚未实现。Story1.2的独立评审及提交状态见对应验证记录。业务依据为[正式故事](../_bmad-output/planning-artifacts/epics.md)；涉及原故事已有的端点保持兼容。新路径、精确 DTO、版本表示和错误子码已在本轮集中确认，两端使用同一份文档，不各自发明字段。按故事先后引入端点和必要结构，不要求 Story 1.1 提前实现完整契约。
+这是已由用户在 D-052 确认的共同技术契约。2026-12-05 已实现第2节会话与账号的5个端点，并完成真实HTTP/MySQL、Edge与正常重启验证；本轮另已实现第3节Story1.3的4个草稿端点；发布及后续活动端点尚未实现。Story1.2的独立评审及提交状态见对应验证记录。业务依据为[正式故事](../_bmad-output/planning-artifacts/epics.md)；涉及原故事已有的端点保持兼容。新路径、精确 DTO、版本表示和错误子码已在本轮集中确认，两端使用同一份文档，不各自发明字段。按故事先后引入端点和必要结构，不要求 Story 1.1 提前实现完整契约。
 
 ## 1. 通用约定
 
 - 前缀 `/api`，UTF-8。JSON 为 camelCase；业务写默认 `application/json`，仅登录为 `application/x-www-form-urlencoded`。
-- 所有数据库 BIGINT ID、version/configVersion/announcementVersion、applicationSeq 都传十进制字符串；无值为 null。禁止由前端转成 Number 再比较 ID。capacity 和各人数是 JSON 整数；capacity 必须为接口/存储共同可表达的正整数，不额外设置小型活动人数上限；DDL/DTO 选型时同时固定表示范围。
+- 所有数据库 BIGINT ID、version/configVersion/announcementVersion、applicationSeq 都传十进制字符串；无值为 null。禁止由前端转成 Number 再比较 ID。capacity 和各人数是 JSON 整数；capacity 必须为接口/存储共同可表达的正整数，不额外设置小型活动人数上限；当前DDL/DTO共同固定为1–2147483647（MySQL INT/Java Integer），超出明确400，不截断。
 - 响应时间为 UTC ISO-8601、以 Z 结尾，支持微秒精度；请求须有 Z 或明确时区偏移，解析为同一 Instant 后规范化 UTC，不接受无时区本地字符串。数据库 DATETIME(6)、连接时区 UTC；界面 Asia/Shanghai。队列和时限以服务端为准。
 - Session Cookie 携带凭据；开发经 Vite 同源代理。登录/退出后重新获取 CSRF。所有写接口包括注册、登录、退出须 `X-CSRF-TOKEN`；不能为联调关闭 CSRF。
 - 私人读取与认证响应 `Cache-Control: no-store`。公开活动 DTO 不含完整名单、申请人身份、退出理由或私人草稿。错误不泄露密码、SQL 或他人资源细节。
@@ -55,7 +55,7 @@ Story1.2实现细节：登录只读取表单请求体中的username/password，�
 
 默认闲置超时明确为30m，可由CAMPUS_SESSION_TIMEOUT配置；当前内存Session在正常重启后失效，账号数据保留。测试通过仅测试作用域的Session监听器将闲置时长精确设为2秒（Tomcat配置本身以分钟计），不把测试时长带入交付JAR。
 
-身份保护精确匹配/api/auth/me、/api/auth/logout与/api/_test/protected-write。最后一条仅为过滤链拒绝证据预留，处理器及执行计数只存在测试源码；交付中认证并携有效CSRF请求该路径仍为404。匿名认证探针仍由Story1.1测试夹具提供，未知API仍返回JSON404。实际证据见[Story1.2](verification/story-1-2.md)。
+身份保护精确匹配/api/auth/me、/api/auth/logout、当前4个草稿端点与/api/_test/protected-write。最后一条仅为过滤链拒绝证据预留，处理器及执行计数只存在测试源码；交付中认证并携有效CSRF请求该路径仍为404。匿名认证探针仍由Story1.1测试夹具提供，未知API仍返回JSON404。实际证据见[Story1.2](verification/story-1-2.md)。
 
 ## 3. 活动与草稿
 
@@ -212,3 +212,5 @@ PATCH 省略字段为保留当前值；只有 endsAt 可显式 null 清空；其
 D-052 已确认精确资源命名、DTO 与版本字符串、公告双版本、无变化回执，以及 Vue 3 组件采用 JavaScript。这些是技术落地细节，不新增业务功能。对应故事实现时仍须补充真实请求/响应、边界与回滚证据；不能提前勾选联调或验收完成。
 
 已批准故事/AC 不因具体契约被改写；若审阅发现真实业务冲突，先记录冲突并由用户确认所需变更。接口变动需同时更新本文、调用方和验收记录。
+
+Story1.3实施细节：Idempotency-Key为1–128个ASCII字母、数字或`._:-`，按actor唯一。草稿全量PUT额外返回changed布尔值；无变化不提升版本，仍保存成功回执。当前容量为1–2147483647；边界/回滚实测见[草稿验证](verification/story-1-3.md)。

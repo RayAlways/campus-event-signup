@@ -26,7 +26,7 @@ async function read(response) {
   return body.data
 }
 
-async function request(url, options) {
+export async function request(url, options) {
   const controller = new AbortController()
   let timer
   try {

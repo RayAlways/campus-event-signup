@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-12-05T13:03:47.847Z",
+  "base": "http://127.0.0.1:8081",
+  "database": "campus_event_test",
+  "browser": "installed Microsoft Edge",
+  "browserTimezone": "America/New_York",
+  "registration": 201,
+  "login": 200,
+  "emptyCreate": 201,
+  "nullsPreserved": true,
+  "invalidEdit": 400,
+  "inputPreserved": true,
+  "validEdit": 200,
+  "activityId": "26",
+  "configVersion": "2",
+  "independentModeAndPolicy": true,
+  "beijingUtcRoundTrip": true,
+  "pureText": true,
+  "refreshRestored": true,
+  "normalRestartRestored": true,
+  "oldSessionRejected": 401,
+  "pageErrors": []
+}

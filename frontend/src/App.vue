@@ -8,7 +8,7 @@ onMounted(session.restore)
 
 <template>
   <header class="session-bar">
-    <nav><RouterLink to="/login">登录</RouterLink> · <RouterLink to="/register">注册</RouterLink></nav>
+    <nav><RouterLink to="/drafts">我的草稿</RouterLink> · <RouterLink to="/login">登录</RouterLink> · <RouterLink to="/register">注册</RouterLink></nav>
     <span v-if="session.state.restoring">正在确认登录状态…</span>
     <span v-else-if="session.state.pending">{{ session.state.pendingAction === 'logout' ? '正在退出，请等待服务器确认…' : '正在登录，请等待服务器确认…' }}</span>
     <span v-else-if="session.state.status === 'unknown'">当前登录状态尚未确认。</span>
