@@ -1,0 +1,13 @@
+{
+  "verifiedAt": "2026-12-05T07:55:43.2885626Z",
+  "port": 8082,
+  "database": "campus_event_test",
+  "loginBeforeRestart": 200,
+  "identityBeforeRestart": 200,
+  "oldCookieMe": 401,
+  "oldCookieWrite": 403,
+  "anonymousValidCsrfWrite": 401,
+  "reLogin": 200,
+  "originalAccountAndPasswordHashUnchanged": true,
+  "shutdown": "normal application context close"
+}

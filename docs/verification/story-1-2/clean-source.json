@@ -1,0 +1,17 @@
+{
+  "candidateTree": "8eb17e1d8893b361cec466f2ddf1289eebaf2693",
+  "codeTrees": {
+    "backend": "d5ae846ec743bc96cb1d78689076dc7515155e7d",
+    "frontend": "f1de0161f18b07d9d71bf4b6608a542eac257063",
+    "scripts": "11be061655f119bc525f01222a0d6ec9b67116bb"
+  },
+  "cleanRoot": "K:\\campus-event-signup\\.local\\tmp\\登录 复现",
+  "noNodeModulesBefore": true,
+  "noBackendTargetBefore": true,
+  "noFrontendDistBefore": true,
+  "environment": "prepared pinned tools/dependency caches and real isolated test database; private credentials supplied separately",
+  "buildPassed": true,
+  "testsPassed": true,
+  "browserRestartAndSafetyPassed": true,
+  "verifiedAt": "2026-12-05T07:55:47.7917983Z"
+}

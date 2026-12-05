@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-12-05T08:26:36.135Z",
+  "base": "http://127.0.0.1:8082",
+  "browser": "installed Microsoft Edge",
+  "registered": 201,
+  "invalidInput": 400,
+  "wrongPassword": 401,
+  "login": 200,
+  "refreshRestored": true,
+  "sessionRotated": true,
+  "logout": 200,
+  "oldCookieMe": 401,
+  "oldCookieWrite": 403,
+  "anonymousValidCsrfWrite": 401,
+  "staleToken": 403,
+  "missingToken": 403,
+  "getLogout": 405,
+  "testHandlerAbsent": 404,
+  "reLogin": 200,
+  "cookie": {
+    "httpOnly": true,
+    "sameSite": "Lax"
+  },
+  "noLocalStorageAuth": true,
+  "noReadableSessionCookie": true,
+  "actualRequestMaterialCollected": true,
+  "secretsAbsentFromLogs": true,
+  "pageErrors": []
+}

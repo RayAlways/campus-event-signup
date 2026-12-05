@@ -5,12 +5,12 @@ approvalDecision: D-052
 approvedOn: 2026-12-04
 created: 2026-12-04
 sourceCommit: 07ea505ecde6c0ee48d739978136b21f7a9540f2
-implementationStatus: partial-story-1-1
+implementationStatus: partial-story-1-2
 ---
 
 # 前后端共同接口契约
 
-这是已由用户在 D-052 确认的共同技术契约。2026-12-05 已实现 GET /auth/csrf 和 POST /auth/register，并完成真实HTTP/MySQL及浏览器验证；其余端点尚未实现。业务依据为[正式故事](../_bmad-output/planning-artifacts/epics.md)；涉及原故事已有的端点保持兼容。新路径、精确 DTO、版本表示和错误子码已在本轮集中确认，两端使用同一份文档，不各自发明字段。按故事先后引入端点和必要结构，不要求 Story 1.1 提前实现完整契约。
+这是已由用户在 D-052 确认的共同技术契约。2026-12-05 已实现第2节会话与账号的5个端点，并完成真实HTTP/MySQL、Edge与正常重启验证；活动等后续端点尚未实现。Story1.2的独立评审及提交状态见对应验证记录。业务依据为[正式故事](../_bmad-output/planning-artifacts/epics.md)；涉及原故事已有的端点保持兼容。新路径、精确 DTO、版本表示和错误子码已在本轮集中确认，两端使用同一份文档，不各自发明字段。按故事先后引入端点和必要结构，不要求 Story 1.1 提前实现完整契约。
 
 ## 1. 通用约定
 
@@ -48,6 +48,14 @@ implementationStatus: partial-story-1-1
 | POST `/auth/logout` | 无业务载荷 → `{authenticated:false}`；注销当前 Session | 200；1.2 |
 
 User：`{userId,username,nickname}`，不返回密码或散列。注册用户名去首尾空白后须匹配 `[A-Za-z0-9_]{3,32}`，按小写标准化且唯一；昵称去首尾空白后 1–32 Unicode 码点。密码不得全为空白，不裁剪、不截断；注册至少 8 码点且 UTF-8 至多 72 字节，沿用 Story 1.1。登录字段非法为 400，合法格式但凭据错误统一 401；重复用户名为 409，不要求账号操作加入活动命令回执。
+
+Story1.2实现细节：登录只读取表单请求体中的username/password，不接受查询串凭据；成功使用框架策略轮换Session标识并清除旧CSRF，再显式保存认证上下文。User仅有以上3个字段，不返回全局角色。
+
+退出仅支持POST并要求当前认证和CSRF；有效匿名CSRF请求返回401，缺失/伪造/旧令牌先返回403。已登录GET退出返回405且不退出。退出通过框架清理CSRF、Session、认证上下文和JSESSIONID Cookie。登录/退出后页面重新GET令牌，后续每次主动提交也重新取令牌；令牌不持久保存。
+
+默认闲置超时明确为30m，可由CAMPUS_SESSION_TIMEOUT配置；当前内存Session在正常重启后失效，账号数据保留。测试通过仅测试作用域的Session监听器将闲置时长精确设为2秒（Tomcat配置本身以分钟计），不把测试时长带入交付JAR。
+
+身份保护精确匹配/api/auth/me、/api/auth/logout与/api/_test/protected-write。最后一条仅为过滤链拒绝证据预留，处理器及执行计数只存在测试源码；交付中认证并携有效CSRF请求该路径仍为404。匿名认证探针仍由Story1.1测试夹具提供，未知API仍返回JSON404。实际证据见[Story1.2](verification/story-1-2.md)。
 
 ## 3. 活动与草稿
 

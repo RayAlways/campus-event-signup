@@ -1,6 +1,8 @@
 <script setup>
 import { reactive, ref, nextTick } from 'vue'
 import { registerAccount, ApiError, SubmissionError } from '../api/auth.js'
+import { useSession } from '../composables/useSession.js'
+const session = useSession()
 
 const fields = reactive({ username: '', nickname: '', password: '' })
 const submitting = ref(false)
@@ -45,10 +47,14 @@ async function submit() {
       <p class="eyebrow">校园活动报名</p>
       <h1 id="title">创建你的账号</h1>
       <p class="intro">填写以下信息，建立你的校园活动账号。</p>
-      <div v-if="registered" class="success" role="status">
+      <div v-if="registered" class="success" role="status" data-registration-success>
         <strong>注册成功</strong>
         <p>账号：{{ registered.username }} · 昵称：{{ registered.nickname }}</p>
-        <p>账号已保存，当前尚未登录。</p>
+        <p>新账号已保存，未自动登录。</p>
+        <p v-if="session.state.status === 'authenticated' && session.state.user">当前仍登录为：{{ session.state.user.nickname }}（{{ session.state.user.username }}）。</p>
+        <p v-else-if="session.state.status === 'anonymous'">当前尚未登录。</p>
+        <p v-else>当前登录状态尚未确认，请确认当前身份。</p>
+        <a href="/login">前往登录</a>
       </div>
       <form v-else ref="form" @submit.prevent="submit" novalidate :aria-busy="submitting">
         <label for="username">用户名</label>
@@ -72,6 +78,7 @@ async function submit() {
         </div>
         <button type="submit" :disabled="submitting">{{ submitting ? '正在注册…' : '注册账号' }}</button>
       </form>
+      <p><a href="/login">已有账号？前往登录</a></p>
     </section>
   </main>
 </template>

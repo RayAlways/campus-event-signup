@@ -1,0 +1,54 @@
+{
+  "collectedAt": "2026-12-05T08:22:45.545Z",
+  "scope": "targeted review-fix checks only; complete verification remains with parent",
+  "frontendRuns": [
+    {
+      "files": [
+        "src/composables/useSession.spec.js",
+        "src/__tests__/App.spec.js",
+        "src/__tests__/LoginView.spec.js",
+        "src/__tests__/SessionBar.spec.js"
+      ],
+      "tests": 25,
+      "failures": 0,
+      "startedLocal": "2026-12-05T16:19:12+08:00"
+    },
+    {
+      "files": [
+        "src/composables/useSession.spec.js",
+        "src/__tests__/SessionBar.spec.js"
+      ],
+      "tests": 16,
+      "failures": 0,
+      "startedLocal": "2026-12-05T16:21:50+08:00",
+      "reason": "added pending-CSRF confirmed-result display checks"
+    }
+  ],
+  "backend": {
+    "selectedClasses": [
+      "SessionIntegrationTests",
+      "SessionTimeoutIntegrationTests",
+      "ConfiguredSessionTimeoutIntegrationTests"
+    ],
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "completedLocal": "2026-12-05T16:19:52+08:00",
+    "effectiveSessionSeconds": {
+      "default": 1800,
+      "CAMPUS_SESSION_TIMEOUT_7m": 420
+    },
+    "timeoutBindingTestsUseListener": false
+  },
+  "scripts": {
+    "verifySessionSyntax": true,
+    "verifyPageSyntax": true,
+    "actualRequestMaterialCollectorUnit": true,
+    "collectorAwaitBeforeScan": true,
+    "appPowerShellSyntax": true,
+    "newTimeoutFixtureExclusionPattern": true,
+    "browserExecution": "not rerun in this targeted repair pass"
+  },
+  "completeVerification": "pending parent"
+}

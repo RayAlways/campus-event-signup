@@ -1,0 +1,8 @@
+{
+  "mainCacheControl": "no-cache, no-store, max-age=0, must-revalidate",
+  "noStoreLookupObserved": true,
+  "checkedAt": "2026-12-05T08:12:01.965Z",
+  "browserCacheRestored": false,
+  "staleIdentityVisible": false,
+  "serverIdentityStatus": 401
+}

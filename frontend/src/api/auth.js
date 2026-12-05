@@ -1,6 +1,7 @@
 export class ApiError extends Error {
-  constructor(error, requestId) {
+  constructor(error, requestId, status) {
     super(error.message)
+    this.status = status
     this.code = error.code
     this.fields = error.details?.fields ?? {}
     this.requestId = requestId
@@ -21,7 +22,7 @@ export const REQUEST_TIMEOUT_MS = 10000
 
 async function read(response) {
   const body = await response.json()
-  if (!response.ok) throw new ApiError(body.error, body.requestId)
+  if (!response.ok) throw new ApiError(body.error, body.requestId, response.status)
   return body.data
 }
 
@@ -63,3 +64,32 @@ export async function registerAccount(fields) {
     throw new SubmissionError('register', error)
   }
 }
+export class SessionError extends Error {
+  constructor(action, stage, cause) {
+    const operation = action === 'login' ? '登录' : '退出'
+    super(stage === 'csrf' ? '安全令牌获取失败，尚未提交' + operation + '，请重试。'
+      : '无法确认' + operation + '结果，请检查网络后重新确认当前身份。', { cause })
+    this.stage = stage
+    this.requestId = cause?.requestId
+  }
+}
+
+export const refreshCsrf = () => request('/api/auth/csrf', { credentials: 'same-origin', cache: 'no-store' })
+export const currentUser = () => request('/api/auth/me', { credentials: 'same-origin', cache: 'no-store' })
+
+async function sessionWrite(action, fields) {
+  let csrf
+  try { csrf = await refreshCsrf() } catch (error) { throw new SessionError(action, 'csrf', error) }
+  try {
+    return await request('/api/auth/' + action, {
+      method: 'POST', credentials: 'same-origin', cache: 'no-store',
+      headers: { [csrf.headerName]: csrf.token, ...(fields ? { 'Content-Type': 'application/x-www-form-urlencoded' } : {}) },
+      ...(fields ? { body: new URLSearchParams(fields).toString() } : {}),
+    })
+  } catch (error) {
+    if (error instanceof ApiError) throw error
+    throw new SessionError(action, action, error)
+  }
+}
+export const loginAccount = fields => sessionWrite('login', fields)
+export const logoutAccount = () => sessionWrite('logout')

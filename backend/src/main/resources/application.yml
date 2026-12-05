@@ -18,6 +18,7 @@ server:
   port: ${CAMPUS_PORT:8080}
   servlet:
     session:
+      timeout: ${CAMPUS_SESSION_TIMEOUT:30m}
       cookie:
         http-only: true
         same-site: lax

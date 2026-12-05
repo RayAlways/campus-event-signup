@@ -16,7 +16,7 @@ scope: 两位成员与各自 Codex 的课程项目实施
 
 后端 Java 21、Spring Boot 4.2.0；前端 Vue 3.5.46、Router 5.5.1、Vite 8.3.8；数据库 MySQL 8.4.13.1。其余固定依赖以架构 Stack 及 [12 月 4 日复核](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/reviews/review-versions-2026-12-04.md)为准。前端使用 Vue 3，组件脚本采用 JavaScript（D-052）；框架选择未改变，不增加 TypeScript、Pinia 或 UI 框架作为前置。
 
-2026-12-05 已完成 K 盘环境，见 docs/local-environment.md；Story1.1已建立官方Vue/Boot脚手架、users迁移、注册页面/接口及真实MySQL测试，首轮10:40工作副本构建、前端6项/后端7项、Edge和正常重启通过，见 docs/verification/story-1-1.md。首轮独立中文目录干净候选源码复现已通过；三项独立评审及修补已完成，最终中文目录干净源码完整验证前端11项/后端9项通过，Story1.1已通过PR#3合并main并标done，下一步1.2仍为backlog；后续业务与CI未实现。下文未来模块仍为待实施约束。本机已实测便携 Temurin21.0.13.1+2、Maven3.10.1、MySQL8.4.13.1包及独立开发/测试库；本轮应用实测已有记录，不得把本机工具版本写成两人都已安装。
+2026-12-05 已完成K盘环境，见 docs/local-environment.md；Story1.1已通过PR#3合并main并done。Story1.2已实现login/me/logout、会话轮换/恢复与安全退出，独立评审修补及最终中文空格目录干净源码验证通过（前端37项/真实HTTP与MySQL后端18项），见 docs/verification/story-1-2.md；实施卡done、冲刺故事review待审阅合并。其余19条故事及CI未实现。工具、依赖种子及V1未变，下文未来模块仍是待实施约束，不把本机验证写成组员机器已通过。
 
 ## 必须共同遵守的实现规则
 

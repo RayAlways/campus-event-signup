@@ -1,10 +1,12 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import RegisterView from '../views/RegisterView.vue'
+import LoginView from '../views/LoginView.vue'
 
 export default createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
-    { path: '/', redirect: '/register' },
+    { path: '/', redirect: '/login' },
+    { path: '/login', component: LoginView },
     { path: '/register', component: RegisterView },
   ],
 })

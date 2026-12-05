@@ -1,8 +1,8 @@
 # 班级与社团活动报名管理
 
-面向班级与社团的课程项目，完整产品规划包括活动发布、两种报名模式、名单、退出审批和通知。**2026-12-05 当前已实现 Story 1.1 网页注册账号；其他20条故事尚未实现。**注册成功保存账号并显示结果，不自动登录。
+面向班级与社团的课程项目，完整产品规划包括活动发布、两种报名模式、名单、退出审批和通知。**2026-12-05 当前已实现 Story 1.1 网页注册及 Story 1.2 登录、身份恢复与安全退出；其他19条故事尚未实现。**注册成功保存账号并显示结果，不自动登录。
 
-仓库：[RayAlways/campus-event-signup](https://github.com/RayAlways/campus-event-signup)。注册实现、独立评审修补和干净源码复现已通过（前端11项/后端9项），已通过 [PR #3](https://github.com/RayAlways/campus-event-signup/pull/3) 合并到 main，Story 1.1 已完成；下一步准备登录与安全退出的实施卡。逐项证据见 [Story 1.1 验证](docs/verification/story-1-1.md)。
+仓库：[RayAlways/campus-event-signup](https://github.com/RayAlways/campus-event-signup)。Story1.1已通过[PR #3](https://github.com/RayAlways/campus-event-signup/pull/3)合并main。Story1.2位于 `feature/1-2-login-logout`：独立评审修补及最终干净源码复现均已通过，前端37项/真实HTTP与MySQL后端18项；实施卡done、冲刺故事review待审阅合并，尚未合并main。证据见[注册](docs/verification/story-1-1.md)与[登录退出](docs/verification/story-1-2.md)。
 
 ## 环境
 
@@ -23,7 +23,7 @@ Set-Location K:/campus-event-signup
 ./scripts/app.ps1 -Action Start
 ```
 
-打开 [注册页面](http://127.0.0.1:8080/register)。Build实际执行npm ci、Vue构建和Maven Wrapper clean/package；Test同样先clean后编译；Boot同源提供页面与 `/api`。首次应用启动由Flyway追加 `users`，不清库、不预建未来业务表。没有预置演示用户，通过页面注册账号。
+打开 [登录页面](http://127.0.0.1:8080/login)或[注册页面](http://127.0.0.1:8080/register)。登录后显示本人信息，刷新通过服务端确认身份，退出会注销当前会话。Build实际执行npm ci、Vue构建和Maven Wrapper clean/package；Test同样先clean后编译；Boot同源提供页面与 `/api`。首次应用启动由Flyway追加 `users`，不清库、不预建未来业务表。没有预置演示用户，通过页面注册账号。
 
 ```powershell
 ./scripts/app.ps1 -Action Stop
@@ -41,6 +41,7 @@ SPRING_DATASOURCE_URL=jdbc:mysql://127.0.0.1:3307/campus_event_dev?connectionTim
 SPRING_DATASOURCE_USERNAME=campus_dev
 SPRING_DATASOURCE_PASSWORD=<本机私密密码>
 CAMPUS_PORT=8080
+CAMPUS_SESSION_TIMEOUT=30m
 ```
 
 本机HTTP Cookie为HttpOnly/SameSite=Lax；实际HTTPS配置启用 `https` profile或 `CAMPUS_SESSION_COOKIE_SECURE=true` 并配置真实TLS。当前只验证该配置产生Secure Cookie，没有部署HTTPS站点。
@@ -53,9 +54,9 @@ CAMPUS_PORT=8080
 ./scripts/app.ps1 -Action Stop -Port 8081
 ```
 
-评审修补后，前端两文件11项与后端注册集成类8项定向通过；Test还包括独立HTTPS Cookie测试，最终完整重验由主代理执行。测试强制使用独立 `campus_event_test`，随机账号成功数据保留、不清库。覆盖字段/Unicode/UTF-8边界、BCrypt、并发同名、真实数据库失败回滚、响应/日志密码保护、CSRF、Cookie、额外角色无认证、API404。
+Story1.2评审修补后的最终独立干净源码完整验证通过：前端5文件37项、后端18项（注册8、HTTPS Cookie1、会话7、普通会话超时配置2），独立评审已关闭，无延期项。初轮27/16结果保留为历史证据。测试强制使用独立 `campus_event_test`，随机账号成功数据保留、不清库。覆盖字段/Unicode/UTF-8边界、BCrypt、并发同名、真实数据库失败回滚、响应/日志密码保护、CSRF、Cookie、额外角色无认证、API404。
 
-Start拒绝复用数据库类型不同的已运行实例，并报告实际库；Restart保留原库选择。Verify在指定空闲端口使用测试库，先执行仅测试库、可恢复的误用拒绝回归，再注册后正常停启，核对相同密码编码及409重名，然后运行真实Edge表单400/201/409、CSRF403、API404、防重复提交和刷新不重发。固定 `playwright-core1.65.2` 复用现有Edge，不下载浏览器。默认路径 `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`，可设置 `CAMPUS_BROWSER_PATH`；浏览器配置、截图均在K盘 `.local/`。Verify拒绝停止开发库应用或其他进程。
+Start拒绝复用数据库类型不同的已运行实例，并报告实际库；Restart保留原库选择。Verify在指定空闲端口使用测试库，先执行仅测试库、可恢复的误用拒绝回归，再注册后正常停启，核对相同密码编码及409重名，然后运行真实Edge表单400/201/409、CSRF403、API404、防重复提交和刷新不重发。Story1.2另验证真实Edge登录400/401/200、刷新身份、CSRF更新、退出与旧Cookie拒绝、再次登录，以及正常重启后旧会话拒绝、原账号/密码编码不变和重新登录。Build/Test/Verify均检查测试夹具不进入交付JAR；旧产物清理脚本 scripts/test-build-output.ps1 保留。固定 `playwright-core1.65.2` 复用现有Edge，不下载浏览器。默认路径 `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`，可设置 `CAMPUS_BROWSER_PATH`；浏览器配置、截图均在K盘 `.local/`。Verify拒绝停止开发库应用或其他进程。
 
 调试前端时，先用app.ps1在8080启动后端，在另一个加载了dev-env.ps1的终端执行：
 
@@ -65,14 +66,14 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Vite只将 `/api` 代理到本机后端。页面保留可修正的用户名/昵称，错误渲染并恢复输入后聚焦首个非法字段。令牌和注册请求各限10秒，前者失败明确尚未提交，后者超时提示结果未知；不用localStorage认证或自动重试注册。
+Vite只将 `/api` 代理到本机后端。页面保留可修正的用户名/昵称，错误渲染并恢复输入后聚焦首个非法字段。令牌和注册请求各限10秒，前者失败明确尚未提交，后者超时提示结果未知；不用localStorage认证或自动重试注册。登录/退出/身份请求也各限10秒并提供明确反馈；登录与退出后重新获取CSRF，较旧身份请求不能覆盖更新的登录/退出结果。默认Session闲置30分钟，可配置CAMPUS_SESSION_TIMEOUT；正常重启使内存会话失效，需要重新登录，账号数据保留。
 
 ## 项目过程
 
 [正式故事/164组AC](_bmad-output/planning-artifacts/epics.md)、[API契约](docs/api-contract.md)、[17条规则](project-context.md)、[架构与ADR](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/ARCHITECTURE-SPINE.md)、[冲刺计划](docs/sprint-plan.md)、[实施状态](_bmad-output/implementation-artifacts/sprint-status.yaml)、[课程核对](docs/assignment-checklist.md)、[决策日志](decision-log.md)、[历史交接](docs/handoff.md)。历史文档的“尚无源码”仅指原时点。
 
-Sprint1于2026-12-05实际开始，只拉取Story1.1，其他20条保持backlog。用户与Codex顺序推进，不预填组员贡献；12月9日提交，具体截止时刻未知。实验A候选2.5/2.6尚未编码或测量；真实使用者、课程人数与录屏要求仍按核对表落实。账号并发不计作NFR-01名额并发验收。
+Sprint1于2026-12-05实际开始，Story1.1已完成；Story1.2已实现并完成验证，当前review待审阅合并；其他19条保持backlog。用户与Codex顺序推进，不预填组员贡献；12月9日提交，具体截止时刻未知。实验A候选2.5/2.6尚未编码或测量；真实使用者、课程人数与录屏要求仍按核对表落实。账号并发不计作NFR-01名额并发验收。
 
 ## AI 使用声明
 
-Codex辅助规划、环境、Story1.1代码、测试、验证及文档，保留真实失败和修复证据，不伪造用户决定或实验。官方BMAD技能/脚本与官方生成器代码不计作本组原创实现。具体模型名按客户端记录核实，未参与成员不计完成贡献。
+Codex辅助规划、环境、Story1.1/1.2代码、测试、验证及文档，保留真实失败和修复证据，不伪造用户决定或实验。官方BMAD技能/脚本与官方生成器代码不计作本组原创实现。具体模型名按客户端记录核实，未参与成员不计完成贡献。

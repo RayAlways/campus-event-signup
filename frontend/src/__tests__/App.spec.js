@@ -1,8 +1,10 @@
-import { describe, it, expect, vi, afterEach } from 'vitest'
+import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import RegisterView from '../views/RegisterView.vue'
 import { ApiError, SubmissionError } from '../api/auth.js'
 import * as auth from '../api/auth.js'
+import * as sessions from '../composables/useSession.js'
+beforeEach(() => vi.spyOn(sessions, 'useSession').mockReturnValue({ state: { user: null, status: 'anonymous' } }))
 
 async function fill(wrapper) {
   await wrapper.get('#username').setValue(' Alice_1 ')
@@ -85,4 +87,18 @@ it('re-enables submission and distinguishes token failure from an uncertain resu
   await wrapper.get('form').trigger('submit'); await flushPromises()
   expect(wrapper.get('[role=alert]').text()).toContain('无法确认注册结果')
   expect(wrapper.get('button').element.disabled).toBe(false)
+})
+it('keeps the existing authenticated account when registering another account', async () => {
+  const existing = { userId: '7', username: 'existing_user', nickname: '原用户' }
+  const session = { state: { user: existing, status: 'authenticated' } }
+  sessions.useSession.mockReturnValue(session)
+  vi.spyOn(auth, 'registerAccount').mockResolvedValue({ userId: '8', username: 'new_user', nickname: '新用户' })
+  const login = vi.spyOn(auth, 'loginAccount')
+  const wrapper = mount(RegisterView); await fill(wrapper)
+  await wrapper.get('form').trigger('submit'); await flushPromises()
+  const result = wrapper.get('[data-registration-success]').text()
+  expect(result).toContain('new_user'); expect(result).toContain('未自动登录')
+  expect(result).toContain('当前仍登录为：原用户（existing_user）')
+  expect(result).not.toContain('当前尚未登录'); expect(session.state.user).toBe(existing)
+  expect(login).not.toHaveBeenCalled()
 })
