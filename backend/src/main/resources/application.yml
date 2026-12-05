@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: campus-event-signup
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    hikari:
+      connection-timeout: 3000
+      maximum-pool-size: 10
+  flyway:
+    clean-disabled: true
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: false
+server:
+  address: 127.0.0.1
+  port: ${CAMPUS_PORT:8080}
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: ${CAMPUS_SESSION_COOKIE_SECURE:false}
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+logging:
+  level:
+    org.springframework.jdbc: WARN
+    com.zaxxer.hikari: WARN

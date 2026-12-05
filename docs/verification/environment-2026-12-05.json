@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-12-05T02:16:11.0296338Z",
+  "projectPath": "K:\\campus-event-signup",
+  "restartChecked": true,
+  "markerPreserved": true,
+  "persistenceMarker": "f269140d-d752-49a9-8c8d-73d2dbd7be96",
+  "developmentLogin": true,
+  "testLogin": true,
+  "crossDatabaseDenied": true,
+  "loopbackOnly": true,
+  "port": 3307,
+  "privateDirectoryRestricted": true,
+  "repeatedEnvironmentLoadStable": true,
+  "repeatedStartStop": true,
+  "cachesOnK": true,
+  "server": {
+    "port": 3307,
+    "tmpdir": "K:/campus-event-signup/.local/tmp",
+    "datadir": "K:\\campus-event-signup\\.local\\data\\mysql\\",
+    "bindAddress": "127.0.0.1",
+    "engineVersion": "8.4.13"
+  },
+  "fileVersion": "8.4.13.1"
+}

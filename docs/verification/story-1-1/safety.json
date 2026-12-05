@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-12-05T03:02:18.6632875Z",
+  "port": 8081,
+  "backingDatabase": "campus_event_test",
+  "startWrongDatabaseRejected": true,
+  "verifyDevelopmentStateRejected": true,
+  "userCountUnchanged": true,
+  "ownedProcessAlive": true,
+  "originalStateRestored": true
+}

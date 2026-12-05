@@ -1,0 +1,7 @@
+{
+  "checkedAt": "2026-12-05T02:14:24.9757746Z",
+  "fixtureOnly": true,
+  "invalidZipDidNotPublish": true,
+  "retryAfterFailedExtractionPass": true,
+  "idempotentInstallerPass": true
+}

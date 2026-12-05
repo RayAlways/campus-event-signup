@@ -1,0 +1,13 @@
+{
+  "tree": "61ecc65e67945c43d64c82747adceb53bac3b6e7",
+  "cleanRoot": "K:\\campus-event-signup\\.local\\tmp\\注册复现",
+  "noNodeModulesBefore": true,
+  "noBackendTargetBefore": true,
+  "noFrontendDistBefore": true,
+  "preparedEnvironment": "existing pinned tools and isolated test database, private credentials provisioned without output",
+  "buildPassed": true,
+  "testsPassed": true,
+  "browserAndPersistencePassed": true,
+  "restartPreservesTestDatabase": true,
+  "verifiedAt": "2026-12-05T02:50:42.4080397Z"
+}
