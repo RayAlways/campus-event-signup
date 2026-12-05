@@ -5,12 +5,12 @@ approvalDecision: D-052
 approvedOn: 2026-12-04
 created: 2026-12-04
 sourceCommit: 07ea505ecde6c0ee48d739978136b21f7a9540f2
-implementationStatus: partial-story-1-4
+implementationStatus: partial-story-1-5
 ---
 
 # 前后端共同接口契约
 
-这是已由用户在 D-052 确认的共同技术契约。2026-12-05 已实现第2节会话与账号的5个端点，并完成真实HTTP/MySQL、Edge与正常重启验证；本轮另已实现第3节Story1.3的4个草稿端点；另已实现Story1.4发布及最小公开详情2个端点；公开列表与报名等后续端点尚未实现。Story1.2的独立评审及提交状态见对应验证记录。业务依据为[正式故事](../_bmad-output/planning-artifacts/epics.md)；涉及原故事已有的端点保持兼容。新路径、精确 DTO、版本表示和错误子码已在本轮集中确认，两端使用同一份文档，不各自发明字段。按故事先后引入端点和必要结构，不要求 Story 1.1 提前实现完整契约。
+这是已由用户在 D-052 确认的共同技术契约。2026-12-05 已实现第2节会话与账号的5个端点，并完成真实HTTP/MySQL、Edge与正常重启验证；本轮另已实现第3节Story1.3的4个草稿端点；另已实现Story1.4发布及最小公开详情2个端点；公开列表及真实名额也已实现；报名等后续写端点尚未实现。Story1.2的独立评审及提交状态见对应验证记录。业务依据为[正式故事](../_bmad-output/planning-artifacts/epics.md)；涉及原故事已有的端点保持兼容。新路径、精确 DTO、版本表示和错误子码已在本轮集中确认，两端使用同一份文档，不各自发明字段。按故事先后引入端点和必要结构，不要求 Story 1.1 提前实现完整契约。
 
 ## 1. 通用约定
 
@@ -215,4 +215,6 @@ D-052 已确认精确资源命名、DTO 与版本字符串、公告双版本、�
 
 Story1.3实施细节：Idempotency-Key为1–128个ASCII字母、数字或`._:-`，按actor唯一。草稿全量PUT额外返回changed布尔值；无变化不提升版本，仍保存成功回执。当前容量为1–2147483647；边界/回滚实测见[草稿验证](verification/story-1-3.md)。
 
-Story1.4阶段投影：发布成功与公开详情返回ActivityFields、activityId、status、configVersion、publishedAt、organizer、registrationPhase、hasStarted、hasEnded及detailUrl（相对路径`/activities/{activityId}`）。人数及公告/取消字段在对应故事真实接入前省略，不返回模拟人数。发布只接受expectedConfigVersion，其他字段400；草稿与不存在的公开详情404。该阶段边界沿用Story1.4的最小详情AC，不声称完整PublicActivity已交付。
+Story1.4阶段投影（历史边界，Story1.5已扩展）：发布成功与公开详情返回ActivityFields、activityId、status、configVersion、publishedAt、organizer、registrationPhase、hasStarted、hasEnded及detailUrl（相对路径`/activities/{activityId}`）。人数及公告/取消字段在对应故事真实接入前省略，不返回模拟人数。发布只接受expectedConfigVersion，其他字段400；草稿与不存在的公开详情404。该阶段边界沿用Story1.4的最小详情AC，不声称完整PublicActivity已交付。
+
+Story1.5阶段：列表data为{items:[PublicActivity]}，每项及详情增加serverTime（本次SQL的UTC时点）、confirmedCount、availableSeats。列表各项时间来自同一SQL；空列表只返回items:[]。阶段显示优先hasEnded、hasStarted，再registrationPhase；不依赖客户端时钟。尚未开放的公告/取消字段继续省略。registration_closed_at仅由未来写命令维护，本轮读取不写。若存量数据已超容量则明确500 INTERNAL_ERROR，不伪装正常名额或截断成0。

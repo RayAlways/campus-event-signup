@@ -36,15 +36,15 @@ class PublishIntegrationTests {
             assertEquals(id,id(published));assertEquals("PUBLISHED",published.get("status").asText());assertEquals("2",published.get("configVersion").asText());
             assertEquals(mode,published.get("enrollmentMode").asText());assertEquals(policy,published.get("exitPolicy").asText());
             assertFalse(Instant.parse(published.get("publishedAt").asText()).isBefore(before));assertFalse(Instant.parse(published.get("publishedAt").asText()).isAfter(now()));
-            var publicData=data(anonymous.get(publicPath(id)));assertEquals(published,publicData);
-            Set<String> allowed=new HashSet<>(DraftFields.NAMES);allowed.addAll(List.of("activityId","status","configVersion","publishedAt","organizer","registrationPhase","hasStarted","hasEnded","detailUrl"));
+            var publicData=data(anonymous.get(publicPath(id)));assertEquals(withoutReadTime(published),withoutReadTime(publicData));
+            Set<String> allowed=new HashSet<>(DraftFields.NAMES);allowed.addAll(List.of("activityId","status","configVersion","publishedAt","organizer","registrationPhase","hasStarted","hasEnded","detailUrl","serverTime","confirmedCount","availableSeats"));
             assertEquals(allowed,publicData.propertyNames());assertEquals(Set.of("displayName"),publicData.get("organizer").propertyNames());
             assertEquals("公开昵称",publicData.get("organizer").get("displayName").asText());assertFalse(publicData.toString().contains(actor.username));
             assertEquals("/activities/"+id,publicData.get("detailUrl").asText());assertTrue(publicData.get("hasEnded").isNull());
             error(actor.get(draftPath(id)),404,"NOT_FOUND");error(actor.save(id,key(),edit(draft)),409,"STATE_CONFLICT");
         }
         assertEquals(0,data(actor.get("/api/me/activity-drafts")).get("items").size());
-        assertEquals(Set.of("users","activities","command_receipts","flyway_schema_history"),new HashSet<>(jdbc.queryForList("SHOW TABLES",String.class)));
+        assertEquals(Set.of("users","activities","command_receipts","participation_slots","registration_attempts","flyway_schema_history"),new HashSet<>(jdbc.queryForList("SHOW TABLES",String.class)));
     }
     @Test void everyMissingRequiredFieldIsAFieldErrorAndLeavesTheDraftUntouched()throws Exception {
         Browser actor=account();
@@ -146,6 +146,7 @@ class PublishIntegrationTests {
         }
         assertNull(publishedAt(id));assertEquals(0,receiptCount(actor.actor,k));assertEquals(200,actor.publish(id,k,version(recovered)).statusCode());
     }
+    JsonNode withoutReadTime(JsonNode node){var copy=(tools.jackson.databind.node.ObjectNode)node.deepCopy();copy.remove("serverTime");return copy;}
     Instant now(){return jdbc.queryForObject("SELECT UTC_TIMESTAMP(6)",(r,n)->r.getObject(1,LocalDateTime.class).toInstant(ZoneOffset.UTC));}
     String publishedAt(String id){return jdbc.queryForObject("SELECT published_at FROM activities WHERE activity_id=?",String.class,id);}
     int receiptCount(String actor,String k){return jdbc.queryForObject("SELECT COUNT(*) FROM command_receipts WHERE actor_id=? AND command_key=?",Integer.class,actor,k);}

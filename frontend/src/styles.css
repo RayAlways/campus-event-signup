@@ -161,3 +161,23 @@ small, .field-help { display: block; font-size: 11px; color: #65728b; line-heigh
 .privacy-note, .account-state, .draft-item-meta, .sidebar-caption, .sidebar-empty, .auth-principles,
 .auth-switch, .activity-organizer, .activity-timeline dt, .activity-facts dt, .capacity-label,
 .share-note, .published-result p, .empty-state p { color: #65728b; }
+
+.primary-nav { gap: 26px; }
+.discovery-actions { display: flex; gap: 10px; }
+.discovery-count { margin-bottom: 18px; color: #64728c; font-size: 12px; }
+.discovery-count > span { margin-left: 15px; color: #7b879d; font-size: 11px; }
+.activity-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.activity-card { display: block; padding: 25px 28px 0; color: var(--ink); min-width: 0; transition: border-color .15s, box-shadow .15s; }
+.activity-card:hover { color: var(--ink); border-color: #c8d0ef; box-shadow: 0 7px 25px #374e8010; }
+.activity-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.activity-mode { font-size: 10px; color: #7381a0; }
+.activity-card h2 { font-size: 20px; margin-bottom: 8px; overflow-wrap: anywhere; }
+.activity-card-organizer { color: #74829a; font-size: 11px; }
+.activity-card-description { color: #687690; font-size: 12px; line-height: 1.9; margin-top: 18px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 45px; overflow-wrap: anywhere; }
+.activity-card-meta { display: grid; gap: 10px; margin: 18px 0; color: #6d7c96; font-size: 11px; }
+.activity-card-meta p { display: flex; align-items: center; gap: 8px; }
+.activity-card-seats { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 17px; }
+.activity-card-seats strong { color: #5265ba; font-size: 14px; font-weight: 600; }.activity-card-seats span { color: #73809b; font-size: 11px; }
+.activity-card-hint { color: #6d7a91; font-size: 11px; min-height: 35px; line-height: 1.8; padding-top: 8px; }
+.activity-card-footer { border-top: 1px solid var(--line); margin-top: 13px; padding: 15px 0; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #6f7e97; }.activity-card-footer > span { display: inline-flex; align-items: center; gap: 6px; }.activity-card-footer .detail-link { color: var(--accent); }
+.confirmed-copy { color: #6f7c93; font-size: 11px; margin: -12px 0 17px; }.participation-hint { padding: 12px; background: #f5f7fc; border-radius: 7px; font-size: 11px; color: #65738d; line-height: 1.9; margin-bottom: 22px; }

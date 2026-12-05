@@ -1,0 +1,29 @@
+{
+  "verifiedAt": "2026-12-05T14:39:07.237Z",
+  "base": "http://127.0.0.1:8081",
+  "database": "campus_event_test",
+  "browser": "installed Microsoft Edge",
+  "browserTimezone": "America/New_York",
+  "desktopWidths": [
+    1280,
+    1440
+  ],
+  "registration": 201,
+  "login": 200,
+  "save": 200,
+  "publish": 200,
+  "logout": 200,
+  "anonymousDiscovery": true,
+  "defaultRoute": "/activities",
+  "refresh": 200,
+  "expiredCookieStillPublic": true,
+  "privateDraftHidden": true,
+  "publicPrivateId": 404,
+  "realZeroConfirmed": true,
+  "remainingSeats": 16,
+  "fullModeHintsFromSqlFixtures": true,
+  "noClientClockEligibility": true,
+  "normalRestartPreservedRowsOrderAndCounts": true,
+  "readTimeRefreshed": true,
+  "pageErrors": []
+}

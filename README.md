@@ -1,8 +1,8 @@
 # 班级与社团活动报名管理
 
-面向班级与社团的课程项目，完整产品规划包括活动发布、两种报名模式、名单、退出审批和通知。**2026-12-05 当前已实现 Story 1.1 网页注册、Story 1.2 登录与安全退出、Story 1.3 本人活动草稿、Story 1.4 活动发布与最小公开详情；其他17条故事尚未实现。**注册成功保存账号并显示结果，不自动登录。
+面向班级与社团的课程项目，完整产品规划包括活动发布、两种报名模式、名单、退出审批和通知。**2026-12-05 当前已实现 Story 1.1 网页注册、Story 1.2 登录与安全退出、Story 1.3 本人活动草稿、Story 1.4 活动发布、Story 1.5 公开发现与真实名额；其他16条故事尚未实现。**注册成功保存账号并显示结果，不自动登录。
 
-仓库：[RayAlways/campus-event-signup](https://github.com/RayAlways/campus-event-signup)。Story1.1已通过[PR #3](https://github.com/RayAlways/campus-event-signup/pull/3)合并main。当前分支 `feature/ui-layout-refresh` 在发布阶段基础上优化电脑端界面，包含Story1.2–1.4及界面优化，均已验证并处于review，尚待审阅合并。证据见[注册](docs/verification/story-1-1.md)、[登录退出](docs/verification/story-1-2.md)、[活动草稿](docs/verification/story-1-3.md)、[发布活动](docs/verification/story-1-4.md)。
+仓库：[RayAlways/campus-event-signup](https://github.com/RayAlways/campus-event-signup)。Story1.1已通过[PR #3](https://github.com/RayAlways/campus-event-signup/pull/3)合并main。当前分支 `feature/1-5-public-activities` 在现有电脑端界面上完成公开活动发现，包含Story1.2–1.5及界面优化，均已验证并处于review，尚待审阅合并。证据见[注册](docs/verification/story-1-1.md)、[登录退出](docs/verification/story-1-2.md)、[活动草稿](docs/verification/story-1-3.md)、[发布活动](docs/verification/story-1-4.md)、[公开发现](docs/verification/story-1-5.md)。
 
 ## 环境
 
@@ -23,7 +23,7 @@ Set-Location K:/campus-event-signup
 ./scripts/app.ps1 -Action Start
 ```
 
-打开[本人草稿](http://127.0.0.1:8080/drafts)、[登录页面](http://127.0.0.1:8080/login)或[注册页面](http://127.0.0.1:8080/register)。登录后显示本人信息，刷新通过服务端确认身份，退出会注销当前会话。Build实际执行npm ci、Vue构建和Maven Wrapper clean/package；Test同样先clean后编译；Boot同源提供页面与 `/api`。应用启动由Flyway依序迁移 `users`、`activities` 和 `command_receipts`，不清库、不预建未来业务表。没有预置演示用户，通过页面注册账号。
+打开[活动广场](http://127.0.0.1:8080/activities)、[本人草稿](http://127.0.0.1:8080/drafts)、[登录页面](http://127.0.0.1:8080/login)或[注册页面](http://127.0.0.1:8080/register)。登录后显示本人信息，刷新通过服务端确认身份，退出会注销当前会话。Build实际执行npm ci、Vue构建和Maven Wrapper clean/package；Test同样先clean后编译；Boot同源提供页面与 `/api`。应用启动由Flyway依序迁移 `users`、`activities`、`command_receipts` 及当前读模型所需slot/attempt表，不清库、不预建未来业务表。没有预置演示用户，通过页面注册账号。
 
 ```powershell
 ./scripts/app.ps1 -Action Stop
@@ -54,7 +54,7 @@ CAMPUS_SESSION_TIMEOUT=30m
 ./scripts/app.ps1 -Action Stop -Port 8081
 ```
 
-当前完整Test通过前端7文件51项、真实HTTP/MySQL后端7类40项；新增发布12项后端及7项前端测试，包含身份与草稿回归。真实Edge发布、匿名详情、重启持久化及原回执通过。独立测试库成功数据保留；本轮按轻量约定未另建源码副本。
+当前完整Test通过前端8文件58项、真实HTTP/MySQL后端8类50项；新增公开读模型、真实人数/同SQL快照/时间阶段及匿名浏览测试，保留身份、草稿和发布回归。真实Edge发现/详情、满额提示与正常重启通过。独立测试库成功数据保留，不把SQL夹具记为真实报名或末位名额并发验收。
 
 Start拒绝复用数据库类型不同的已运行实例，并报告实际库；Restart保留原库选择。Verify在指定空闲端口使用测试库，先执行仅测试库、可恢复的误用拒绝回归，再注册后正常停启，核对相同密码编码及409重名，然后运行真实Edge表单400/201/409、CSRF403、API404、防重复提交和刷新不重发。Story1.2另验证真实Edge登录400/401/200、刷新身份、CSRF更新、退出与旧Cookie拒绝、再次登录，以及正常重启后旧会话拒绝、原账号/密码编码不变和重新登录。Build/Test/Verify均检查测试夹具不进入交付JAR；旧产物清理脚本 scripts/test-build-output.ps1 保留。固定 `playwright-core1.65.2` 复用现有Edge，不下载浏览器。默认路径 `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`，可设置 `CAMPUS_BROWSER_PATH`；浏览器配置、截图均在K盘 `.local/`。Verify拒绝停止开发库应用或其他进程。
 
@@ -72,11 +72,11 @@ Vite只将 `/api` 代理到本机后端。页面保留可修正的用户名/昵�
 
 [正式故事/164组AC](_bmad-output/planning-artifacts/epics.md)、[API契约](docs/api-contract.md)、[17条规则](project-context.md)、[架构与ADR](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/ARCHITECTURE-SPINE.md)、[冲刺计划](docs/sprint-plan.md)、[实施状态](_bmad-output/implementation-artifacts/sprint-status.yaml)、[课程核对](docs/assignment-checklist.md)、[决策日志](decision-log.md)、[历史交接](docs/handoff.md)。历史文档的“尚无源码”仅指原时点。
 
-Sprint1于2026-12-05实际开始，Story1.1已完成；Story1.2–1.4已实现并完成验证，当前review待审阅合并；其他17条保持backlog。用户与Codex顺序推进，不预填组员贡献；12月9日提交，具体截止时刻未知。实验A候选2.5/2.6尚未编码或测量；真实使用者、课程人数与录屏要求仍按核对表落实。账号并发不计作NFR-01名额并发验收。
+Sprint1于2026-12-05实际开始，Story1.1已完成；Story1.2–1.5已实现并完成验证，当前review待审阅合并；其他16条保持backlog。用户与Codex顺序推进，不预填组员贡献；12月9日提交，具体截止时刻未知。实验A候选2.5/2.6尚未编码或测量；真实使用者、课程人数与录屏要求仍按核对表落实。账号并发不计作NFR-01名额并发验收。
 
 ## AI 使用声明
 
-Codex辅助规划、环境、Story1.1–1.4代码、测试、验证及文档，保留真实失败和修复证据，不伪造用户决定或实验。官方BMAD技能/脚本与官方生成器代码不计作本组原创实现。具体模型名按客户端记录核实，未参与成员不计完成贡献。
+Codex辅助规划、环境、Story1.1–1.5代码、测试、验证及文档，保留真实失败和修复证据，不伪造用户决定或实验。官方BMAD技能/脚本与官方生成器代码不计作本组原创实现。具体模型名按客户端记录核实，未参与成员不计完成贡献。
 
 草稿页面在登录后访问 `/drafts`。仅本人可见，允许空草稿及未设字段；保存结果未知时使用“重试原保存”，不要换新请求。已有草稿版本冲突时先重新读取再编辑。
 
@@ -92,3 +92,5 @@ node ./scripts/verify-drafts.mjs
 发布活动：在本人草稿中补齐必填字段，先保存，再点击“发布活动”。发布后通过实际公开链接访问 `/activities/{id}`；草稿不再可编辑。公开列表和报名尚未实现，不显示模拟名额。发布浏览器与正常重启检查使用相同8081独立测试应用，执行 `node ./scripts/verify-publish.mjs`，完成后正常Stop。
 
 电脑端界面已统一优化，见[界面验证与截图](docs/verification/ui-refresh.md)。草稿采用分组编辑与集中操作；用户明确不需要手机适配。本轮前端51项及真实桌面流程通过，未重跑不变的后端套件。
+
+公开活动广场：`/`默认进入`/activities`，无需登录。人数来自同一SQL中的CONFIRMED真实计数，阶段使用服务器返回的标记；刷新重新读取。尚未提供报名写入口。完整Test后，8081独立测试应用可执行 `node ./scripts/verify-activities.mjs` 验证发现/详情与正常重启。

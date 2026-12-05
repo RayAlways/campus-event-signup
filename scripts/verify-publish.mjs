@@ -19,6 +19,7 @@ const page = await browser.newPage(), errors = []
 page.on('pageerror', error => errors.push(error.message))
 const username = 'publishui_' + Date.now(), password = 'publication-browser-test-password'
 const localTime = value => new Date(value + 8 * 3600000).toISOString().slice(0, 16)
+function withoutReadTime(data) { const { serverTime, ...stable } = data; return stable }
 async function response(method, endpoint, action) {
   const waiting = page.waitForResponse(r => r.url() === base + endpoint && r.request().method() === method)
   await action(); return await waiting
@@ -66,12 +67,12 @@ try {
   const body = await anonPage.locator('article').innerText()
   assert.equal(body.includes(username), false); assert.equal(body.includes('剩余名额'), false)
   const publicResponse = await anonymous.request.get(publicEndpoint); assert.equal(publicResponse.status(), 200)
-  assert.deepEqual((await publicResponse.json()).data, result)
+  assert.deepEqual(withoutReadTime((await publicResponse.json()).data), withoutReadTime(result))
   await anonPage.screenshot({ path: path.join(run, 'story-1-4-public.png'), fullPage: true })
   execFileSync('pwsh', ['-NoProfile', '-File', path.join(project, 'scripts/app.ps1'), '-Action', 'Restart', '-Port', port],
     { cwd: project, stdio: 'ignore', windowsHide: true, timeout: 90000 })
   assert.equal((await browser.request.get(base + '/api/auth/me')).status(), 401)
-  assert.deepEqual((await (await anonymous.request.get(publicEndpoint)).json()).data, result)
+  assert.deepEqual(withoutReadTime((await (await anonymous.request.get(publicEndpoint)).json()).data), withoutReadTime(result))
   await login()
   const token = (await (await browser.request.get(base + '/api/auth/csrf')).json()).data
   const replay = await browser.request.post(publicEndpoint + '/publish', { headers: { [token.headerName]: token.token, 'Idempotency-Key': originalKey }, data: originalBody })

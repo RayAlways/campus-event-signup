@@ -15,11 +15,12 @@ import tools.jackson.databind.ObjectMapper;
 public class PublishService {
     private final JdbcTemplate jdbc;
     private final DraftService drafts;
+    private final PublicActivityReader reader;
     private final CommandReceipts receipts;
     private final ObjectMapper json;
     private final TransactionTemplate tx;
-    public PublishService(JdbcTemplate jdbc,DraftService drafts,CommandReceipts receipts,ObjectMapper json,PlatformTransactionManager manager) {
-        this.jdbc=jdbc;this.drafts=drafts;this.receipts=receipts;this.json=json;
+    public PublishService(JdbcTemplate jdbc,DraftService drafts,CommandReceipts receipts,ObjectMapper json,PlatformTransactionManager manager,PublicActivityReader reader) {
+        this.jdbc=jdbc;this.drafts=drafts;this.reader=reader;this.receipts=receipts;this.json=json;
         tx=new TransactionTemplate(manager);tx.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
     }
     public DraftService.Result publish(String actor,String rawId,String key,Map<String,Object> input) {
@@ -58,26 +59,7 @@ public class PublishService {
         checkDeadline(fields,databaseTime());
         return new DraftService.Result(200,data,false);
     }
-    public Map<String,Object> publicActivity(String rawId) {
-        String id=DraftFields.positiveId(rawId,"activityId");
-        return jdbc.query("SELECT a.*,u.nickname,UTC_TIMESTAMP(6) AS read_time FROM activities a JOIN users u ON u.user_id=a.owner_id WHERE a.activity_id=? AND a.status='PUBLISHED' AND a.published_at IS NOT NULL",
-            (row,n) -> {
-                Map<String,Object> data=new LinkedHashMap<>();
-                data.put("activityId",row.getString("activity_id"));data.put("status",row.getString("status"));
-                data.put("title",row.getString("title"));data.put("description",row.getString("description"));data.put("location",row.getString("location"));
-                data.put("capacity",row.getObject("capacity",Integer.class));data.put("enrollmentMode",row.getString("enrollment_mode"));data.put("exitPolicy",row.getString("exit_policy"));
-                for(String[] time:List.of(new String[]{"registrationOpensAt","registration_opens_at"},new String[]{"registrationClosesAt","registration_closes_at"},
-                    new String[]{"startsAt","starts_at"},new String[]{"endsAt","ends_at"},new String[]{"publishedAt","published_at"})) {
-                    Instant value=instant(row,time[1]);data.put(time[0],value==null?null:value.toString());
-                }
-                Instant now=instant(row,"read_time"),opens=instant(row,"registration_opens_at"),closes=instant(row,"registration_closes_at");
-                Instant starts=instant(row,"starts_at"),ends=instant(row,"ends_at");
-                data.put("organizer",Map.of("displayName",row.getString("nickname")));data.put("configVersion",row.getString("config_version"));
-                data.put("registrationPhase",!now.isBefore(closes)?"CLOSED":now.isBefore(opens)?"NOT_OPEN":"OPEN");
-                data.put("hasStarted",!now.isBefore(starts));data.put("hasEnded",ends==null?null:!now.isBefore(ends));
-                data.put("detailUrl","/activities/"+id);return data;
-            },id).stream().findFirst().orElseThrow(() -> new ApiFailure(404,"NOT_FOUND","未找到已发布活动",Map.of()));
-    }
+    public Map<String,Object> publicActivity(String rawId) { return reader.detail(rawId); }
     private DraftService.Result replay(CommandReceipts.Receipt receipt,String digest) {
         if(!receipt.digest().equals(digest))throw new ApiFailure(409,"IDEMPOTENCY_CONFLICT","同一请求编号已用于不同操作",Map.of());
         return new DraftService.Result(receipt.status(),receipt.data(),true);
