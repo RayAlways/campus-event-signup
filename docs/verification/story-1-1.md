@@ -1,6 +1,6 @@
 # Story 1.1 实际验证记录
 
-2026-12-05，Asia/Shanghai。分支 `feature/1-1-register-account`，基线 `e2a487a779a8e8243b0f0cc8a5c5d59379c557b8`，当前用户与Codex执行。**首轮工作副本与独立干净候选源码复现已通过；本轮评审修补后处于review，最终完整重验、评审关闭及提交推送由主代理执行，尚未done。**
+2026-12-05，Asia/Shanghai。实现基线 `e2a487a779a8e8243b0f0cc8a5c5d59379c557b8`，成果提交 `0db2acef96a18a34dc7b5e0259566b506d2b93da`。最终验证、独立评审修补均通过，现已通过PR#3合并main，Story1.1完成；下文保留各历史轮次及实测证据。
 
 ## 环境及来源
 
@@ -48,7 +48,7 @@
 
 ## 未完成与限制
 
-独立代码评审与修补后完整验证已完成，冲刺故事review待人工确认及合并。仅本机Windows/Edge验证，未声称组员机器、生产部署或真实TLS站点通过。Story1.2和活动/报名、NFR名额并发、实验A、真实使用者与Sprint复盘均未开展。
+独立代码评审与修补后完整验证已完成，现已合并main并关闭Story1.1。仅本机Windows/Edge验证，未声称组员机器、生产部署或真实TLS站点通过。Story1.2和活动/报名、NFR名额并发、实验A、真实使用者与Sprint复盘均未开展。
 
 ## 独立候选源码复现及主代理审计
 
@@ -73,3 +73,7 @@
 最终证据：[源码及三个代码子树指纹](story-1-1/final-source.json)、[浏览器](story-1-1/final-page.json)、[正常重启](story-1-1/final-restart.json)、[误用拒绝](story-1-1/final-safety.json)。提交前核对backend/frontend/scripts子树不变，文档收尾不冒充源码重测。此前10:40/10:50和定向记录为历史轮次，最终以本段为准。
 
 三项独立评审共15条发现已逐条判定于实施卡，14条接受并完成修补或原任务文档同步；同根发现合组处理但不删原行。异常大请求总量限制为low且需增加过滤复杂度，按规则reject；涉及修改实施卡的建议reject，状态仅按流程更新。无defer，正式8组AC及矩阵5行均有实际证据。实施卡done，冲刺故事review等待人工确认及合并，main尚未更新。
+
+## 合并与关闭
+
+用户在上一轮建议“审阅合并，再实现登录与安全退出”后指示“继续进行下一步”。本轮核对代码及验证指纹未变、远程无额外变更后，通过[PR #3](https://github.com/RayAlways/campus-event-signup/pull/3)合并，合并提交 `6ee82529158fdcdc187d78e8d297de312bf109fd`。仅更新过程状态，不把文档关闭计作重新测试；正文各轮次中待合并的描述保留其历史时点。Story1.1由review转done，其余20条故事保持backlog。

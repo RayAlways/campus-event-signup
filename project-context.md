@@ -16,7 +16,7 @@ scope: 两位成员与各自 Codex 的课程项目实施
 
 后端 Java 21、Spring Boot 4.2.0；前端 Vue 3.5.46、Router 5.5.1、Vite 8.3.8；数据库 MySQL 8.4.13.1。其余固定依赖以架构 Stack 及 [12 月 4 日复核](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/reviews/review-versions-2026-12-04.md)为准。前端使用 Vue 3，组件脚本采用 JavaScript（D-052）；框架选择未改变，不增加 TypeScript、Pinia 或 UI 框架作为前置。
 
-2026-12-05 已完成 K 盘环境，见 docs/local-environment.md；Story1.1已建立官方Vue/Boot脚手架、users迁移、注册页面/接口及真实MySQL测试，首轮10:40工作副本构建、前端6项/后端7项、Edge和正常重启通过，见 docs/verification/story-1-1.md。首轮独立中文目录干净候选源码复现已通过；三项独立评审及修补已完成，最终中文目录干净源码完整验证前端11项/后端9项通过，实施卡done、冲刺故事review待人工确认及合并；后续业务与CI未实现。下文未来模块仍为待实施约束。本机已实测便携 Temurin21.0.13.1+2、Maven3.10.1、MySQL8.4.13.1包及独立开发/测试库；本轮应用实测已有记录，不得把本机工具版本写成两人都已安装。
+2026-12-05 已完成 K 盘环境，见 docs/local-environment.md；Story1.1已建立官方Vue/Boot脚手架、users迁移、注册页面/接口及真实MySQL测试，首轮10:40工作副本构建、前端6项/后端7项、Edge和正常重启通过，见 docs/verification/story-1-1.md。首轮独立中文目录干净候选源码复现已通过；三项独立评审及修补已完成，最终中文目录干净源码完整验证前端11项/后端9项通过，Story1.1已通过PR#3合并main并标done，下一步1.2仍为backlog；后续业务与CI未实现。下文未来模块仍为待实施约束。本机已实测便携 Temurin21.0.13.1+2、Maven3.10.1、MySQL8.4.13.1包及独立开发/测试库；本轮应用实测已有记录，不得把本机工具版本写成两人都已安装。
 
 ## 必须共同遵守的实现规则
 
@@ -45,7 +45,7 @@ PC-12 中“版本传字符串”、具体 API 资源路径以及公告双版本
 ## 协作、命令与敏感信息
 
 - 已有约定：阶段成果提交并推送到同一 GitHub 仓库；提交前核对远程，保留组员更新。是否合并 main 按当前任务授权执行，不能将“推送分支”当成“主分支已更新”。
-- 环境入口见 docs/local-environment.md；应用Build/Test/Start/Stop/Restart/Verify由 scripts/app.ps1 建立，README记录工作副本和首轮干净候选源码实测；最终评审修补及独立源码完整重验已通过，冲刺故事保持review待人工确认及合并。
+- 环境入口见 docs/local-environment.md；应用Build/Test/Start/Stop/Restart/Verify由 scripts/app.ps1 建立，README记录工作副本和首轮干净候选源码实测；最终评审修补及独立源码完整重验已通过，Story1.1已合并main并标done。
 - 官方 BMAD memlog 由 `_bmad/scripts/memlog.py` 追加，不手工伪造用户决定；仓库脚本需要实际 project-root 绝对路径，避免重复拼接目录。
 - 提交不含真实数据库密码、Cookie、CSRF 值或个人私密理由。示例配置使用占位，测试账号用独立测试数据；运行日志保留 requestId 但不泄露私密内容。
 - 未实施的自动检查：迁移不可改写、前后端契约同步、真实 MySQL 测试入口可在有源码后加入 CI；当前不能声称这些规则已被机器强制执行。

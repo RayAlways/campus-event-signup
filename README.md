@@ -2,7 +2,7 @@
 
 面向班级与社团的课程项目，完整产品规划包括活动发布、两种报名模式、名单、退出审批和通知。**2026-12-05 当前已实现 Story 1.1 网页注册账号；其他20条故事尚未实现。**注册成功保存账号并显示结果，不自动登录。
 
-仓库：[RayAlways/campus-event-signup](https://github.com/RayAlways/campus-event-signup)。实施分支 `feature/1-1-register-account`：注册实现、三项独立评审及修补、最终中文目录干净源码复现均已完成，前端11项/真实HTTP与MySQL后端9项通过。按实施流程，实施卡done、冲刺故事review，等待人工审阅及合并确认；未合并main。逐项证据见 [Story 1.1 验证](docs/verification/story-1-1.md)。
+仓库：[RayAlways/campus-event-signup](https://github.com/RayAlways/campus-event-signup)。注册实现、独立评审修补和干净源码复现已通过（前端11项/后端9项），已通过 [PR #3](https://github.com/RayAlways/campus-event-signup/pull/3) 合并到 main，Story 1.1 已完成；下一步准备登录与安全退出的实施卡。逐项证据见 [Story 1.1 验证](docs/verification/story-1-1.md)。
 
 ## 环境
 

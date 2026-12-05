@@ -106,3 +106,5 @@ context: [project-context.md, docs/api-contract.md]
 B1/B2/B3/B4/B6/B7/B8/B9/B10、E1/E2/E3、V1/V2均已按原判定落地；B5保持原reject理由。针对性结果：前端两文件11项通过，后端RegistrationIntegrationTests八项通过（含原SQL失败回滚）；仅测试库的Start/Verify误用拒绝回归通过。Build/Test均先Maven clean，旧资源/旧类JAR回归另见验证记录。当前review，未提交/推送，最终全量验证由主代理执行。
 
 2026-12-05 11:07 最终关闭记录：14条接受的发现已修补（同根合组处理），B5按low复杂度规则reject、B10涉及本实施卡的建议reject；无defer。最终新中文目录源码完成Build/Test/Verify，前端11项、真实HTTP/MySQL后端9项及安全拒绝、正常重启、Edge全部通过。Test以clean package运行，清理旧类同时保留Verify所需JAR。矩阵5行均有已运行通过测试；冻结块与批准版本一致。实施卡done，按流程将冲刺故事保持review，等待人工确认及合并；本阶段成果遵循用户既有同步GitHub要求。
+
+2026-12-05 合并后续记录：用户指示继续下一步，已通过PR#3合并至main，合并提交 `6ee82529158fdcdc187d78e8d297de312bf109fd`。既有测试源码未变，冲刺Story1.1由review转done；本实施卡冻结意图未改。
