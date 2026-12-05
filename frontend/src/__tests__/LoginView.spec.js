@@ -38,3 +38,10 @@ it('displays server-provided nicknames as text', () => {
   const wrapper = mount(LoginView, options)
   expect(wrapper.find('img').exists()).toBe(false); expect(wrapper.text()).toContain(state.user.nickname)
 })
+
+it('preserves a validated activity return link after login and rejects external redirects',()=>{
+ state.status='authenticated';state.user={username:'alice',nickname:'Alice'}
+ const render=returnTo=>mount(LoginView,{props:{returnTo},global:{stubs:{RouterLink:{props:['to'],template:'<a :href="to"><slot /></a>'}}}})
+ const valid=render('/activities/9007199254740993');expect(valid.find('a[href="/activities/9007199254740993"]').exists()).toBe(true);valid.unmount()
+ const unsafe=render('https://untrusted.example');expect(unsafe.text()).not.toContain('返回活动继续报名');unsafe.unmount()
+})

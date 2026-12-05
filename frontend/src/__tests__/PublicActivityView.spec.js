@@ -9,7 +9,7 @@ const activity = title => ({ activityId: '9', title, description: '<script>windo
   organizer: { displayName: '<img src=x onerror=bad()>' }, enrollmentMode: 'FIRST_COME_FIRST_SERVED', exitPolicy: 'APPROVAL_REQUIRED',
   registrationPhase: 'OPEN', registrationOpensAt: '2026-12-05T00:00:00Z', registrationClosesAt: '2026-12-06T00:00:00Z',
   startsAt: '2026-12-06T00:00:00Z', endsAt: null, publishedAt: '2026-12-05T00:00:00Z' })
-const mountView = () => mount(PublicActivityView, { props: { id: '9' }, global: { stubs: { RouterLink: { template: '<a><slot /></a>' } } } })
+const mountView = () => mount(PublicActivityView, { props: { id: '9' }, global: { stubs: { ParticipationPanel: true, RouterLink: { template: '<a><slot /></a>' } } } })
 it('renders public fields as text, Beijing time and independent participation conditions', async () => {
   vi.spyOn(api, 'readPublicActivity').mockResolvedValue(activity('公开活动'))
   const wrapper=mountView();await flushPromises()

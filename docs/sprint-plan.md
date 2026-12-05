@@ -8,7 +8,7 @@ actualSprintStart: 2026-12-05
 
 # 两次冲刺计划
 
-当前由用户与Codex顺序推进，组员尚未认领实现。Sprint1于2026-12-05实际开始：Story1.1已合并main并done，Story1.2–1.5已实现、评审与真实验证，review待审阅合并。当前分支feature/1-5-public-activities；最新完整Test前端58/后端50，真实Edge发现/详情/正常重启通过。其余16条故事backlog，Sprint2及冲刺复盘尚未发生。实际状态以[sprint-status](../_bmad-output/implementation-artifacts/sprint-status.yaml)及验证记录为准。
+当前由用户与Codex顺序推进，组员尚未认领实现。Sprint1于2026-12-05实际开始：Story1.1已合并main并done，Story1.2–1.5及2.1已实现、评审与真实验证，review待审阅合并。当前分支feature/2-1-first-come-enrollment；最新完整Test前端70/后端61，真实Edge报名/恢复/正常重启通过。其余15条故事backlog，Sprint2及冲刺复盘尚未发生。实际状态以[sprint-status](../_bmad-output/implementation-artifacts/sprint-status.yaml)及验证记录为准。
 
 12 月 9 日是提交日期，具体截止时刻未知。本表为按当前日期提出的两次短迭代安排，不是已经发生的过程，也不是所有故事能按时完成的保证；第一次实际运行后据耗时、额度及反馈调整范围，保留调整依据。
 
@@ -57,3 +57,5 @@ Story1.4沿用D-060，集中独立静态评审未发现确定缺陷；一次最�
 用户D-061对先前界面提出修改，现已完成电脑端布局优化，见[UI验证](verification/ui-refresh.md)。前端51项及实际桌面流程通过，未重跑不变后端；不提前标记Story1.5或记录组员贡献。
 
 Story1.5公开列表/真实名额已完成集中评审、完整Test和真实浏览器/重启，review待审阅合并。见[公开发现证据](verification/story-1-5.md)。Epic1的增量现已串联，但未伪填冲刺评审/复盘或将全部故事标done。
+
+Story2.1已接通先到先得报名与本人结果，review。最终最后一席10请求×3轮通过，定向与最终累计60个竞争请求；仍未声称50×20完整NFR预算已执行。见[报名证据](verification/story-2-1.md)。Sprint2/复盘尚未开始，未预填组员贡献。

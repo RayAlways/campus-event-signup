@@ -181,3 +181,7 @@ small, .field-help { display: block; font-size: 11px; color: #65728b; line-heigh
 .activity-card-hint { color: #6d7a91; font-size: 11px; min-height: 35px; line-height: 1.8; padding-top: 8px; }
 .activity-card-footer { border-top: 1px solid var(--line); margin-top: 13px; padding: 15px 0; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #6f7e97; }.activity-card-footer > span { display: inline-flex; align-items: center; gap: 6px; }.activity-card-footer .detail-link { color: var(--accent); }
 .confirmed-copy { color: #6f7c93; font-size: 11px; margin: -12px 0 17px; }.participation-hint { padding: 12px; background: #f5f7fc; border-radius: 7px; font-size: 11px; color: #65738d; line-height: 1.9; margin-bottom: 22px; }
+
+.participation-panel { margin: 20px 0; padding: 19px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.participation-panel h3 { font-size: 13px; }.enrollment-button { width: 100%; margin-top: 13px; }.own-state-refresh { margin: 9px auto 0; width: 100%; }
+.enrollment-success { margin-top: 13px; color: #3f8b70; }.enrollment-success > span { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; }.enrollment-success p { color: #69788e; font-size: 11px; line-height: 1.9; margin-top: 9px; }.enrollment-success small { color: #69788e; }

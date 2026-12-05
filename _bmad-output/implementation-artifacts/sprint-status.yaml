@@ -43,8 +43,8 @@ development_status:
   1-5-公开浏览已发布活动列表与详情: review
   epic-1-retrospective: optional
 
-  epic-2: backlog
-  2-1-先到先得报名并查看本人结果: backlog
+  epic-2: in-progress
+  2-1-先到先得报名并查看本人结果: review
   2-2-提交参加审核申请并查看待审状态: backlog
   2-3-发起者查看参加申请和当前成功名单: backlog
   2-4-发起者通过或拒绝参加申请: backlog

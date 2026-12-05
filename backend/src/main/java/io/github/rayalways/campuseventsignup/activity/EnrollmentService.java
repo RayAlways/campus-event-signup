@@ -1,0 +1,94 @@
+package io.github.rayalways.campuseventsignup.activity;
+
+import io.github.rayalways.campuseventsignup.web.ApiFailure;
+import java.sql.*;
+import java.time.*;
+import java.util.*;
+import org.springframework.dao.DuplicateKeyException;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.support.GeneratedKeyHolder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.*;
+import org.springframework.transaction.support.TransactionTemplate;
+import tools.jackson.databind.ObjectMapper;
+
+@Service
+public class EnrollmentService {
+    private final JdbcTemplate jdbc;private final CommandReceipts receipts;private final ObjectMapper json;private final TransactionTemplate tx;
+    private record Activity(String id,int capacity,String mode,String policy,Instant opens,Instant closes,Instant starts,Instant closedAt){}
+    public EnrollmentService(JdbcTemplate jdbc,CommandReceipts receipts,ObjectMapper json,PlatformTransactionManager manager){
+        this.jdbc=jdbc;this.receipts=receipts;this.json=json;tx=new TransactionTemplate(manager);tx.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
+    }
+    public DraftService.Result enroll(String actor,String rawId,String key,Map<String,Object> input){
+        String id=DraftFields.positiveId(rawId,"activityId");
+        if(key==null || !key.matches("[A-Za-z0-9._:-]{1,128}"))throw DraftFields.invalid(Map.of("idempotencyKey","缺少或非法的Idempotency-Key"));
+        for(String field:input.keySet())if(!Set.of("expectedEnrollmentMode","expectedPreviousAttemptId").contains(field))throw DraftFields.invalid(Map.of(field,"此字段不可写"));
+        Object rawMode=input.get("expectedEnrollmentMode");
+        if(!(rawMode instanceof String mode) || !Set.of("FIRST_COME_FIRST_SERVED","APPROVAL_REQUIRED").contains(mode))throw DraftFields.invalid(Map.of("expectedEnrollmentMode","请提供有效的报名模式"));
+        String previous=input.get("expectedPreviousAttemptId")==null?null:DraftFields.positiveId(input.get("expectedPreviousAttemptId"),"expectedPreviousAttemptId");
+        Map<String,Object> canonical=new TreeMap<>();canonical.put("method","POST");canonical.put("target",id+"/registrations");canonical.put("expectedEnrollmentMode",mode);canonical.put("expectedPreviousAttemptId",previous);
+        String digest=DraftService.digest(json.writeValueAsString(canonical));
+        try{return tx.execute(status->execute(actor,id,key,digest,mode,previous));}
+        catch(DuplicateKeyException race){return tx.execute(status->{activity(id,false);return receipts.find(actor,key).map(r->replay(r,digest)).orElseThrow(()->race);});}
+    }
+    private DraftService.Result execute(String actor,String id,String key,String digest,String expectedMode,String previous){
+        Activity a=activity(id,true);var prior=receipts.find(actor,key);if(prior.isPresent())return replay(prior.get(),digest);
+        Instant first=now();
+        var slots=jdbc.queryForList("SELECT slot_id,current_attempt_id FROM participation_slots WHERE activity_id=? AND user_id=?",id,actor);
+        String slot=slots.isEmpty()?null:slots.getFirst().get("slot_id").toString();
+        if(!slots.isEmpty() && slots.getFirst().get("current_attempt_id")!=null)throw failure("ALREADY_PARTICIPATING","已有当前报名，请先查询本人结果");
+        if(slot!=null && jdbc.queryForObject("SELECT COUNT(*) FROM registration_attempts WHERE slot_id=?",Long.class,slot)>0)throw failure("STATE_CONFLICT","已有报名历史，请查询本人结果；当前不接受重报");
+        if(previous!=null)throw failure("STATE_CONFLICT","先前报名记录不匹配，请重新查询");
+        validate(a,expectedMode,first);
+        long confirmed=jdbc.queryForObject("SELECT COUNT(*) FROM registration_attempts WHERE activity_id=? AND state='CONFIRMED'",Long.class,id);
+        if(confirmed>=a.capacity)throw failure("CAPACITY_FULL","活动名额已满，请刷新查看最新信息");
+        if(jdbc.queryForObject("SELECT COUNT(*) FROM registration_attempts WHERE activity_id=? AND state='WAITLISTED'",Long.class,id)>0)throw failure("STATE_CONFLICT","已有候补记录待处理，请刷新后重试");
+        Instant submitted=now();validate(a,expectedMode,submitted);
+        long max=jdbc.queryForObject("SELECT COALESCE(MAX(application_seq),0) FROM registration_attempts WHERE activity_id=?",Long.class,id);
+        if(max==Long.MAX_VALUE)throw failure("STATE_CONFLICT","受理序号已达上限");String seq=Long.toString(max+1);
+        if(slot==null){GeneratedKeyHolder keys=new GeneratedKeyHolder();jdbc.update(c->{var s=c.prepareStatement("INSERT INTO participation_slots(activity_id,user_id) VALUES (?,?)",Statement.RETURN_GENERATED_KEYS);s.setString(1,id);s.setString(2,actor);return s;},keys);slot=Objects.requireNonNull(keys.getKey()).toString();}
+        String actualSlot=slot;GeneratedKeyHolder keys=new GeneratedKeyHolder();
+        jdbc.update(c->{var s=c.prepareStatement("INSERT INTO registration_attempts(activity_id,slot_id,state,submitted_at,application_seq) VALUES (?,?,'CONFIRMED',?,?)",Statement.RETURN_GENERATED_KEYS);s.setString(1,id);s.setString(2,actualSlot);s.setObject(3,LocalDateTime.ofInstant(submitted,ZoneOffset.UTC));s.setString(4,seq);return s;},keys);
+        String attempt=Objects.requireNonNull(keys.getKey()).toString();jdbc.update("UPDATE participation_slots SET current_attempt_id=? WHERE slot_id=?",attempt,actualSlot);
+        Map<String,Object> data=new LinkedHashMap<>();data.put("activityId",id);data.put("attempt",attempt(attempt,id,"CONFIRMED",submitted.toString(),seq,"1",true));data.put("exitRequest",null);data.put("hasParticipation",true);
+        receipts.insert(actor,key,digest,id,201,data);validate(a,expectedMode,now());
+        return new DraftService.Result(201,data,false);
+    }
+    public Map<String,Object> mine(String actor,String rawId){
+        String id=DraftFields.positiveId(rawId,"activityId");
+        return jdbc.query("""
+            SELECT a.activity_id,a.exit_policy,a.starts_at,UTC_TIMESTAMP(6) AS read_time,
+              c.attempt_id AS current_id,c.state AS current_state,c.submitted_at AS current_submitted,c.application_seq AS current_seq,c.version AS current_version,
+              l.attempt_id AS latest_id,l.state AS latest_state,l.submitted_at AS latest_submitted,l.application_seq AS latest_seq,l.version AS latest_version
+            FROM activities a LEFT JOIN participation_slots s ON s.activity_id=a.activity_id AND s.user_id=?
+              LEFT JOIN registration_attempts c ON c.slot_id=s.slot_id AND c.attempt_id=s.current_attempt_id
+              LEFT JOIN registration_attempts l ON l.slot_id=s.slot_id AND l.attempt_id=(SELECT r.attempt_id FROM registration_attempts r WHERE r.slot_id=s.slot_id ORDER BY r.submitted_at DESC,r.application_seq DESC LIMIT 1)
+            WHERE a.activity_id=? AND a.status='PUBLISHED' AND a.published_at IS NOT NULL
+            """,(r,n)->{
+                Map<String,Object> current=readAttempt(r,"current",id,true),latest=readAttempt(r,"latest",id,Objects.equals(r.getString("current_id"),r.getString("latest_id")));
+                Map<String,Object> result=new LinkedHashMap<>();result.put("activityId",id);result.put("exitPolicy",r.getString("exit_policy"));result.put("currentAttempt",current);result.put("latestAttempt",latest);result.put("currentExitRequest",null);result.put("latestExitRequest",null);
+                result.put("hasParticipation",current!=null && "CONFIRMED".equals(current.get("state")));result.put("processingClosed",!time(r,"read_time").isBefore(time(r,"starts_at")));return result;
+            },actor,id).stream().findFirst().orElseThrow(EnrollmentService::missing);
+    }
+    private Activity activity(String id,boolean lock){return jdbc.query("SELECT activity_id,capacity,enrollment_mode,exit_policy,registration_opens_at,registration_closes_at,starts_at,registration_closed_at FROM activities WHERE activity_id=? AND status='PUBLISHED' AND published_at IS NOT NULL"+(lock?" FOR UPDATE":""),
+        (r,n)->new Activity(r.getString(1),r.getInt(2),r.getString(3),r.getString(4),time(r,"registration_opens_at"),time(r,"registration_closes_at"),time(r,"starts_at"),time(r,"registration_closed_at")),id).stream().findFirst().orElseThrow(EnrollmentService::missing);}
+    private static void validate(Activity a,String expected,Instant now){
+        if(!a.mode.equals(expected)||!a.mode.equals("FIRST_COME_FIRST_SERVED"))throw failure("STATE_CONFLICT","报名方式已变化或不支持直接加入，请刷新活动");
+        validateTime(now,a.opens,a.closes,a.starts,a.closedAt);
+    }
+    public static void validateTime(Instant now,Instant opens,Instant closes,Instant starts,Instant closedAt){
+        if(closedAt!=null || !now.isBefore(closes)||!now.isBefore(starts))throw failure("REGISTRATION_CLOSED","报名已截止或活动已开始");
+        if(now.isBefore(opens))throw failure("REGISTRATION_NOT_OPEN","报名尚未开始");
+    }
+    private static Map<String,Object> readAttempt(ResultSet r,String prefix,String id,boolean current)throws SQLException{
+        String attempt=r.getString(prefix+"_id");return attempt==null?null:attempt(attempt,id,r.getString(prefix+"_state"),time(r,prefix+"_submitted").toString(),r.getString(prefix+"_seq"),r.getString(prefix+"_version"),current);
+    }
+    private static Map<String,Object> attempt(String attempt,String id,String state,String submitted,String seq,String version,boolean current){
+        Map<String,Object> data=new LinkedHashMap<>();data.put("attemptId",attempt);data.put("activityId",id);data.put("state",state);data.put("submittedAt",submitted);data.put("applicationSeq",seq);data.put("version",version);data.put("pendingExitRequestId",null);data.put("isCurrent",current);return data;
+    }
+    private DraftService.Result replay(CommandReceipts.Receipt receipt,String digest){if(!receipt.digest().equals(digest))throw failure("IDEMPOTENCY_CONFLICT","同一请求编号已用于不同操作");return new DraftService.Result(receipt.status(),receipt.data(),true);}
+    private Instant now(){return jdbc.queryForObject("SELECT UTC_TIMESTAMP(6)",(r,n)->r.getObject(1,LocalDateTime.class).toInstant(ZoneOffset.UTC));}
+    private static Instant time(ResultSet r,String name)throws SQLException{LocalDateTime value=r.getObject(name,LocalDateTime.class);return value==null?null:value.toInstant(ZoneOffset.UTC);}
+    private static ApiFailure failure(String code,String message){return new ApiFailure(409,code,message,Map.of());}
+    private static ApiFailure missing(){return new ApiFailure(404,"NOT_FOUND","未找到已发布活动",Map.of());}
+}

@@ -11,7 +11,7 @@ const router = createRouter({
   routes: [
     { path: '/', redirect: '/activities' },
     { path: '/activities', component: ActivitiesView },
-    { path: '/login', component: LoginView },
+    { path: '/login', component: LoginView, props: route => ({ returnTo: typeof route.query.returnTo === 'string' ? route.query.returnTo : '' }) },
     { path: '/register', component: RegisterView },
     { path: '/drafts', component: DraftsView },
     { path: '/activities/:id', component: PublicActivityView, props: true },

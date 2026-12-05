@@ -16,7 +16,7 @@ scope: 两位成员与各自 Codex 的课程项目实施
 
 后端 Java 21、Spring Boot 4.2.0；前端 Vue 3.5.46、Router 5.5.1、Vite 8.3.8；数据库 MySQL 8.4.13.1。其余固定依赖以架构 Stack 及 [12 月 4 日复核](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/reviews/review-versions-2026-12-04.md)为准。前端使用 Vue 3，组件脚本采用 JavaScript（D-052）；框架选择未改变，不增加 TypeScript、Pinia 或 UI 框架作为前置。
 
-2026-12-05：K盘环境及Story1.1已合并main；Story1.2–1.5已实现并验证，review待审阅合并。当前feature/1-5-public-activities包含电脑端UI、登录/草稿/发布/匿名发现和真实名额。最新完整Test前端58/真实HTTP与MySQL后端50，真实Edge发现/详情及正常重启通过，见docs/verification/story-1-5.md。V4仅建最小slot/attempt及关闭事实字段，无报名/退出/通知写接口；其他16故事、CI、完整NFR及实验A未完成。D-060轻量流程、D-061电脑端设计继续适用。
+2026-12-05：Story1.1已合并main；Story1.2–1.5及2.1已实现、评审与验证，review待审阅合并。当前feature/2-1-first-come-enrollment包含电脑端进入/草稿/发布/发现和先到先得报名/本人查询。最新完整Test前端70/真实HTTP与MySQL后端61，真实Edge及正常重启通过，见docs/verification/story-2-1.md。最后一席最终10请求×3轮无超额，定向/最终累计60请求；不是完整50×20/NFR验收。没有新迁移或审批/退出/通知/重报能力，其他15故事、CI及实验A未完成。D-060轻量流程、D-061仅电脑端继续适用。
 
 ## 必须共同遵守的实现规则
 

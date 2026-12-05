@@ -5,12 +5,12 @@ approvalDecision: D-052
 approvedOn: 2026-12-04
 created: 2026-12-04
 sourceCommit: 07ea505ecde6c0ee48d739978136b21f7a9540f2
-implementationStatus: partial-story-1-5
+implementationStatus: partial-story-2-1
 ---
 
 # 前后端共同接口契约
 
-这是已由用户在 D-052 确认的共同技术契约。2026-12-05 已实现第2节会话与账号的5个端点，并完成真实HTTP/MySQL、Edge与正常重启验证；本轮另已实现第3节Story1.3的4个草稿端点；另已实现Story1.4发布及最小公开详情2个端点；公开列表及真实名额也已实现；报名等后续写端点尚未实现。Story1.2的独立评审及提交状态见对应验证记录。业务依据为[正式故事](../_bmad-output/planning-artifacts/epics.md)；涉及原故事已有的端点保持兼容。新路径、精确 DTO、版本表示和错误子码已在本轮集中确认，两端使用同一份文档，不各自发明字段。按故事先后引入端点和必要结构，不要求 Story 1.1 提前实现完整契约。
+这是已由用户在 D-052 确认的共同技术契约。2026-12-05 已实现第2节会话与账号的5个端点，并完成真实HTTP/MySQL、Edge与正常重启验证；本轮另已实现第3节Story1.3的4个草稿端点；另已实现Story1.4发布及最小公开详情2个端点；公开列表及真实名额也已实现；先到先得报名及本人状态2个端点已实现；审批、退出等后续写端点尚未实现。Story1.2的独立评审及提交状态见对应验证记录。业务依据为[正式故事](../_bmad-output/planning-artifacts/epics.md)；涉及原故事已有的端点保持兼容。新路径、精确 DTO、版本表示和错误子码已在本轮集中确认，两端使用同一份文档，不各自发明字段。按故事先后引入端点和必要结构，不要求 Story 1.1 提前实现完整契约。
 
 ## 1. 通用约定
 
@@ -202,7 +202,7 @@ PATCH 省略字段为保留当前值；只有 endsAt 可显式 null 清空；其
 | 403 | FORBIDDEN / CSRF_INVALID | 已登录但不是 owner/participant/recipient；缺失或伪造 CSRF |
 | 404 | NOT_FOUND | 不存在；私人草稿对他人不可见；嵌套资源不属于目标活动 |
 | 409 | STATE_CONFLICT | 对象/配置/公告版本、模式意图、指针、前次尝试或终态不匹配 |
-| 409 | CAPACITY_FULL / REGISTRATION_CLOSED / PROCESSING_CLOSED / IDEMPOTENCY_CONFLICT / USERNAME_TAKEN | 满额、报名截止、开始/取消后的禁用命令、同键异载荷、重名等；页面据子码刷新/提示 |
+| 409 | CAPACITY_FULL / REGISTRATION_NOT_OPEN / REGISTRATION_CLOSED / ALREADY_PARTICIPATING / PROCESSING_CLOSED / IDEMPOTENCY_CONFLICT / USERNAME_TAKEN | 满额、报名截止、开始/取消后的禁用命令、同键异载荷、重名等；页面据子码刷新/提示 |
 | 503 | RETRYABLE_FAILURE | 数据库锁超时/死锁等基础设施错误，整体回滚；原键可重试 |
 
 检查身份、资源归属与可见性，再处理成功回执；新执行才校验当前版本、状态和适用时限。无权请求不返回目标内容/回执。CSRF 由安全过滤链校验，缺令牌可能先返回 403，不承诺一切匿名写请求都先 401。公开查询 DRAFT 返回 404；仅 owner 可用的已发布活动管理接口，对其他已登录用户返回 403。不同端点不能随意交换错误，造成资源泄露。
@@ -218,3 +218,5 @@ Story1.3实施细节：Idempotency-Key为1–128个ASCII字母、数字或`._:-`
 Story1.4阶段投影（历史边界，Story1.5已扩展）：发布成功与公开详情返回ActivityFields、activityId、status、configVersion、publishedAt、organizer、registrationPhase、hasStarted、hasEnded及detailUrl（相对路径`/activities/{activityId}`）。人数及公告/取消字段在对应故事真实接入前省略，不返回模拟人数。发布只接受expectedConfigVersion，其他字段400；草稿与不存在的公开详情404。该阶段边界沿用Story1.4的最小详情AC，不声称完整PublicActivity已交付。
 
 Story1.5阶段：列表data为{items:[PublicActivity]}，每项及详情增加serverTime（本次SQL的UTC时点）、confirmedCount、availableSeats。列表各项时间来自同一SQL；空列表只返回items:[]。阶段显示优先hasEnded、hasStarted，再registrationPhase；不依赖客户端时钟。尚未开放的公告/取消字段继续省略。registration_closed_at仅由未来写命令维护，本轮读取不写。若存量数据已超容量则明确500 INTERNAL_ERROR，不伪装正常名额或截断成0。
+
+Story2.1阶段：POST报名只接受expectedEnrollmentMode及expectedPreviousAttemptId，首次历史为空时后者可缺省/null；本阶段只创建CONFIRMED，不开放重报/候补/审核。MyParticipation增加activityId、exitPolicy；已有6个状态字段保留，退出引用及attempt.pendingExitRequestId本阶段为null。GET不接受身份查询参数。新增409 REGISTRATION_NOT_OPEN、ALREADY_PARTICIPATING分别用于未开放及已有当前申请；已有当前记录先返回重复提示，原成功回执仍优先于新模式/时间检查。

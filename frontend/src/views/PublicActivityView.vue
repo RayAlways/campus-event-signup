@@ -2,16 +2,23 @@
 import { onBeforeUnmount, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import AppIcon from '../components/AppIcon.vue'
+import ParticipationPanel from '../components/ParticipationPanel.vue'
 import { activityStage, participationHint, modeLabels, exitLabels, beijingTime } from '../activityDisplay.js'
 import { readPublicActivity } from '../api/activities.js'
 const props = defineProps({ id: { type: String, required: true } })
-const activity = ref(null), loading = ref(false), failure = ref('')
+const activity = ref(null), loading = ref(false), failure = ref(''), refreshing = ref(false), availabilityFailure = ref('')
 let revision = 0
 async function load() {
-  const current = ++revision; loading.value = true; failure.value = ''; activity.value = null
+  const current = ++revision; loading.value = true; failure.value = ''; activity.value = null; refreshing.value = false; availabilityFailure.value = ''
   try { const data = await readPublicActivity(props.id); if (current === revision) activity.value = data }
   catch (error) { if (current === revision) failure.value = error.status === 404 ? '活动不存在或尚未发布。' : '暂时无法读取活动，请稍后重试。' }
   finally { if (current === revision) loading.value = false }
+}
+async function refreshAvailability() {
+  const current = ++revision; refreshing.value = true; availabilityFailure.value = ''
+  try { const data = await readPublicActivity(props.id); if (current === revision) activity.value = data }
+  catch { if (current === revision) availabilityFailure.value = '名额信息暂时无法刷新，请重试。' }
+  finally { if (current === revision) refreshing.value = false }
 }
 watch(() => props.id, load, { immediate: true })
 onBeforeUnmount(() => { ++revision })
@@ -36,6 +43,9 @@ onBeforeUnmount(() => { ++revision })
       </div>
       <aside class="panel activity-sidebar" aria-label="活动参与信息">
         <p class="capacity-label">剩余名额</p><p class="capacity-value">{{ activity.availableSeats }}<small>位</small></p><p class="confirmed-copy">已确认 {{ activity.confirmedCount }} 人 · 活动容量 {{ activity.capacity }} 人</p><p class="participation-hint">{{ participationHint(activity) }}</p>
+        <p v-if="refreshing" class="field-help" role="status">正在刷新活动名额…</p>
+        <p v-if="availabilityFailure" class="field-error" role="alert">{{ availabilityFailure }}<button class="btn btn-quiet btn-small" type="button" @click="refreshAvailability">刷新活动信息</button></p>
+        <ParticipationPanel :activity="activity" :availability-fresh="!refreshing && !availabilityFailure" @refresh="refreshAvailability" />
         <dl class="activity-facts"><div><dt><AppIcon name="pin" :size="16" />活动地点</dt><dd>{{ activity.location }}</dd></div>
           <div><dt><AppIcon name="users" :size="16" />报名模式</dt><dd>{{ modeLabels[activity.enrollmentMode] }}</dd></div>
           <div><dt><AppIcon name="lock" :size="16" />退出条件</dt><dd>{{ exitLabels[activity.exitPolicy] }}</dd></div>
