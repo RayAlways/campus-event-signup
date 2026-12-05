@@ -53,3 +53,5 @@ Story1.2工作副本实现与实测见[Story1.2证据](verification/story-1-2.md
 Story1.3按D-060采用轻量流程，主代理实施、一次集中静态评审及修补后一次完整Test，真实浏览器/正常重启通过，当前review；见[草稿证据](verification/story-1-3.md)。
 
 Story1.4沿用D-060，集中独立静态评审未发现确定缺陷；一次最终完整Test及真实浏览器/重启通过，见[发布证据](verification/story-1-4.md)。
+
+用户D-061对先前界面提出修改，现已完成电脑端布局优化，见[UI验证](verification/ui-refresh.md)。前端51项及实际桌面流程通过，未重跑不变后端；不提前标记Story1.5或记录组员贡献。

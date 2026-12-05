@@ -2,7 +2,7 @@
 
 面向班级与社团的课程项目，完整产品规划包括活动发布、两种报名模式、名单、退出审批和通知。**2026-12-05 当前已实现 Story 1.1 网页注册、Story 1.2 登录与安全退出、Story 1.3 本人活动草稿、Story 1.4 活动发布与最小公开详情；其他17条故事尚未实现。**注册成功保存账号并显示结果，不自动登录。
 
-仓库：[RayAlways/campus-event-signup](https://github.com/RayAlways/campus-event-signup)。Story1.1已通过[PR #3](https://github.com/RayAlways/campus-event-signup/pull/3)合并main。当前分支 `feature/1-4-publish-activity` 基于草稿阶段继续，包含Story1.2–1.4，均已验证并处于review，尚待审阅合并。证据见[注册](docs/verification/story-1-1.md)、[登录退出](docs/verification/story-1-2.md)、[活动草稿](docs/verification/story-1-3.md)、[发布活动](docs/verification/story-1-4.md)。
+仓库：[RayAlways/campus-event-signup](https://github.com/RayAlways/campus-event-signup)。Story1.1已通过[PR #3](https://github.com/RayAlways/campus-event-signup/pull/3)合并main。当前分支 `feature/ui-layout-refresh` 在发布阶段基础上优化电脑端界面，包含Story1.2–1.4及界面优化，均已验证并处于review，尚待审阅合并。证据见[注册](docs/verification/story-1-1.md)、[登录退出](docs/verification/story-1-2.md)、[活动草稿](docs/verification/story-1-3.md)、[发布活动](docs/verification/story-1-4.md)。
 
 ## 环境
 
@@ -90,3 +90,5 @@ node ./scripts/verify-drafts.mjs
 ```
 
 发布活动：在本人草稿中补齐必填字段，先保存，再点击“发布活动”。发布后通过实际公开链接访问 `/activities/{id}`；草稿不再可编辑。公开列表和报名尚未实现，不显示模拟名额。发布浏览器与正常重启检查使用相同8081独立测试应用，执行 `node ./scripts/verify-publish.mjs`，完成后正常Stop。
+
+电脑端界面已统一优化，见[界面验证与截图](docs/verification/ui-refresh.md)。草稿采用分组编辑与集中操作；用户明确不需要手机适配。本轮前端51项及真实桌面流程通过，未重跑不变的后端套件。

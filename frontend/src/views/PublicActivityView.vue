@@ -1,6 +1,7 @@
 <script setup>
 import { onBeforeUnmount, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
+import AppIcon from '../components/AppIcon.vue'
 import { readPublicActivity } from '../api/activities.js'
 const props = defineProps({ id: { type: String, required: true } })
 const activity = ref(null), loading = ref(false), failure = ref('')
@@ -22,31 +23,29 @@ onBeforeUnmount(() => { ++revision })
 
 <template>
   <main class="activity-page">
-    <p v-if="loading" role="status">正在读取活动…</p>
-    <div v-if="failure" role="alert"><p>{{ failure }}</p><button type="button" @click="load">重新读取</button></div>
-    <article v-if="activity">
-      <p>已发布活动 · {{ phases[activity.registrationPhase] }}</p>
-      <h1>{{ activity.title }}</h1>
-      <p>发起者：{{ activity.organizer.displayName }}</p>
-      <p class="description">{{ activity.description }}</p>
-      <dl>
-        <dt>活动地点</dt><dd>{{ activity.location }}</dd>
-        <dt>活动容量</dt><dd>{{ activity.capacity }} 人</dd>
-        <dt>报名模式</dt><dd>{{ labels[activity.enrollmentMode] }}</dd>
-        <dt>退出条件</dt><dd>{{ activity.exitPolicy === 'APPROVAL_REQUIRED' ? '退出须发起者审核' : '自由退出' }}</dd>
-        <dt>报名开始（北京时间）</dt><dd>{{ time(activity.registrationOpensAt) }}</dd>
-        <dt>报名截止（北京时间）</dt><dd>{{ time(activity.registrationClosesAt) }}</dd>
-        <dt>活动开始（北京时间）</dt><dd>{{ time(activity.startsAt) }}</dd>
-        <dt>活动结束（北京时间，可选）</dt><dd>{{ time(activity.endsAt) }}</dd>
-        <dt>发布时间（北京时间）</dt><dd>{{ time(activity.publishedAt) }}</dd>
-      </dl>
+    <nav class="breadcrumb" aria-label="页面位置"><RouterLink to="/drafts">我的活动草稿</RouterLink><span>/</span><span>公开活动详情</span></nav>
+    <div v-if="loading" class="panel empty-state" role="status"><AppIcon name="calendar" :size="35" /><p>正在读取活动…</p></div>
+    <div v-if="failure" class="panel empty-state" role="alert"><AppIcon name="file" :size="38" /><h2>暂时无法查看活动</h2><p>{{ failure }}</p><button class="btn btn-secondary" type="button" @click="load"><AppIcon name="refresh" :size="15" />重新读取</button></div>
+    <article v-if="activity" class="activity-layout">
+      <div class="panel activity-main">
+        <span class="status-badge is-published"><AppIcon name="globe" :size="12" />已发布活动 · {{ phases[activity.registrationPhase] }}</span>
+        <h1>{{ activity.title }}</h1>
+        <p class="activity-organizer"><span class="user-avatar"><AppIcon name="users" :size="14" /></span>发起者：{{ activity.organizer.displayName }}</p>
+        <section class="activity-section"><h2>活动介绍</h2><p class="description">{{ activity.description }}</p></section>
+        <section class="activity-section"><h2>时间安排 <span class="field-label-note">北京时间</span></h2><dl class="activity-timeline">
+          <div><dt>报名开始</dt><dd>{{ time(activity.registrationOpensAt) }}</dd></div><div><dt>报名截止</dt><dd>{{ time(activity.registrationClosesAt) }}</dd></div>
+          <div><dt>活动开始</dt><dd>{{ time(activity.startsAt) }}</dd></div><div><dt>活动结束（可选）</dt><dd>{{ time(activity.endsAt) }}</dd></div>
+        </dl></section>
+        <p class="field-help" style="margin-top: 28px">发布时间：{{ time(activity.publishedAt) }}（北京时间）</p>
+      </div>
+      <aside class="panel activity-sidebar" aria-label="活动参与信息">
+        <p class="capacity-label">活动容量</p><p class="capacity-value">{{ activity.capacity }}<small>人</small></p>
+        <dl class="activity-facts"><div><dt><AppIcon name="pin" :size="16" />活动地点</dt><dd>{{ activity.location }}</dd></div>
+          <div><dt><AppIcon name="users" :size="16" />报名模式</dt><dd>{{ labels[activity.enrollmentMode] }}</dd></div>
+          <div><dt><AppIcon name="lock" :size="16" />退出条件</dt><dd>{{ activity.exitPolicy === 'APPROVAL_REQUIRED' ? '退出须发起者审核' : '自由退出' }}</dd></div>
+        </dl>
+        <p class="share-note"><AppIcon name="globe" :size="14" />这是一份公开活动详情，<br />可以分享本页链接给同学。</p>
+      </aside>
     </article>
-    <p><RouterLink to="/drafts">我的活动草稿</RouterLink></p>
   </main>
 </template>
-
-<style scoped>
-.activity-page { max-width: 820px; margin: 32px auto; padding: 0 24px; }
-.description { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.8; }
-dt { color: #526a61; margin-top: 16px; } dd { margin: 6px 0 0; }
-</style>

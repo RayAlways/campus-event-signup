@@ -1,4 +1,6 @@
 <script setup>
+import AuthIntro from '../components/AuthIntro.vue'
+import AppIcon from '../components/AppIcon.vue'
 import { reactive, ref, nextTick } from 'vue'
 import { registerAccount, ApiError, SubmissionError } from '../api/auth.js'
 import { useSession } from '../composables/useSession.js'
@@ -42,11 +44,12 @@ async function submit() {
 </script>
 
 <template>
-  <main class="page">
-    <section class="card" aria-labelledby="title">
-      <p class="eyebrow">校园活动报名</p>
+  <main class="auth-page">
+    <AuthIntro />
+    <section class="auth-card" aria-labelledby="title">
+      <p class="eyebrow">JOIN YOUR CAMPUS</p>
       <h1 id="title">创建你的账号</h1>
-      <p class="intro">填写以下信息，建立你的校园活动账号。</p>
+      <p class="intro">创建账号，开始筹备你的第一场活动。</p>
       <div v-if="registered" class="success" role="status" data-registration-success>
         <strong>注册成功</strong>
         <p>账号：{{ registered.username }} · 昵称：{{ registered.nickname }}</p>
@@ -76,31 +79,9 @@ async function submit() {
         <div v-if="failure" class="failure" role="alert">
           <p>{{ failure }}</p><small v-if="requestId">请求编号：{{ requestId }}</small>
         </div>
-        <button type="submit" :disabled="submitting">{{ submitting ? '正在注册…' : '注册账号' }}</button>
+        <button class="btn btn-primary form-submit" type="submit" :disabled="submitting">{{ submitting ? '正在注册…' : '注册账号' }}</button>
       </form>
-      <p><a href="/login">已有账号？前往登录</a></p>
+      <p class="auth-switch">已有账号？<a href="/login">前往登录 <AppIcon name="arrow" :size="15" /></a></p>
     </section>
   </main>
 </template>
-
-<style>
-:root { font-family: system-ui, 'Microsoft YaHei', sans-serif; color: #183b35; background: #f1f5f2; font-synthesis: none; }
-* { box-sizing: border-box; }
-body { margin: 0; }
-.page { min-height: 100vh; display: grid; place-items: center; padding: 40px 20px; }
-.card { width: min(100%, 480px); background: white; border: 1px solid #d8e4df; border-radius: 18px; padding: 36px; box-shadow: 0 12px 45px #163a3010; }
-.eyebrow { color: #39725e; font-size: 14px; letter-spacing: .12em; }
-h1 { font-size: 28px; margin: 12px 0; }
-.intro { color: #67766f; line-height: 1.7; margin-bottom: 28px; }
-label { display: block; font-weight: 600; margin: 22px 0 8px; }
-input { display: block; width: 100%; padding: 12px; border: 1px solid #aebfb6; border-radius: 7px; font: inherit; }
-input:focus { outline: 3px solid #d4e9de; border-color: #28785b; }
-input[aria-invalid='true'] { border-color: #a5352a; }
-small { display: block; color: #69796f; font-size: 12px; margin-top: 7px; line-height: 1.6; }
-button { margin-top: 26px; width: 100%; padding: 13px; border: 0; border-radius: 7px; background: #1c654e; color: white; font: inherit; font-weight: 600; cursor: pointer; }
-button:disabled { opacity: .6; cursor: wait; }
-.field-error, .failure { color: #9b3028; font-size: 14px; }
-.failure, .success { border-radius: 7px; padding: 12px 16px; margin-top: 18px; background: #fcf0ec; overflow-wrap: anywhere; }
-.success { background: #e9f5ed; line-height: 1.7; }
-@media (max-width: 500px) { .card { padding: 26px 22px; } }
-</style>

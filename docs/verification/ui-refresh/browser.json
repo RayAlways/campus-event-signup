@@ -1,0 +1,63 @@
+{
+  "verifiedAt": "2026-12-05T13:56:42.495Z",
+  "base": "http://127.0.0.1:8081",
+  "browser": "installed Microsoft Edge",
+  "desktopOnly": true,
+  "viewports": [
+    {
+      "page": "login-1440",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "page": "register-1440",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "page": "workspace-1440",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "page": "workspace-1280",
+      "width": 1280,
+      "scrollWidth": 1280
+    },
+    {
+      "page": "detail-1440",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "page": "detail-1280",
+      "width": 1280,
+      "scrollWidth": 1280
+    }
+  ],
+  "contrastChecks": [
+    {
+      "selector": "#username-help",
+      "color": "rgb(101, 114, 139)",
+      "against": "white panel",
+      "ratio": 4.846435119656309
+    },
+    {
+      "selector": ".description",
+      "color": "rgb(101, 114, 139)",
+      "against": "white panel",
+      "ratio": 4.846435119656309
+    }
+  ],
+  "registration": 201,
+  "login": 200,
+  "emptyDraft": 201,
+  "save": 200,
+  "unsavedPublicationBlocked": true,
+  "refreshRestored": true,
+  "publish": 200,
+  "logout": 200,
+  "anonymousDetail": true,
+  "independentModesPreserved": true,
+  "pageErrors": []
+}

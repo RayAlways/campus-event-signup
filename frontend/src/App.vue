@@ -2,33 +2,39 @@
 import { onMounted } from 'vue'
 import { RouterLink, RouterView } from 'vue-router'
 import { useSession } from './composables/useSession.js'
+import AppIcon from './components/AppIcon.vue'
 const session = useSession()
 onMounted(session.restore)
 </script>
 
 <template>
-  <header class="session-bar">
-    <nav><RouterLink to="/drafts">我的草稿</RouterLink> · <RouterLink to="/login">登录</RouterLink> · <RouterLink to="/register">注册</RouterLink></nav>
-    <span v-if="session.state.restoring">正在确认登录状态…</span>
-    <span v-else-if="session.state.pending">{{ session.state.pendingAction === 'logout' ? '正在退出，请等待服务器确认…' : '正在登录，请等待服务器确认…' }}</span>
-    <span v-else-if="session.state.status === 'unknown'">当前登录状态尚未确认。</span>
-    <template v-else-if="session.state.user">
-      <span data-session-user>{{ session.state.user.nickname }}（{{ session.state.user.username }}）</span>
-      <button class="session-action" :disabled="session.state.pending" @click="session.logout">{{ session.state.pending ? '正在退出…' : '退出登录' }}</button>
-    </template>
-    <span v-else>当前尚未登录</span>
-    <button class="session-action" :disabled="session.state.pending || session.state.restoring" @click="session.restore">确认当前身份</button>
-    <p v-if="session.state.notice" role="status">{{ session.state.notice }}</p>
-    <div v-if="session.state.failure" class="failure" role="alert">{{ session.state.failure }}
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <RouterLink class="brand" to="/drafts" aria-label="校园活动工作台">
+          <span class="brand-mark"><AppIcon name="grid" :size="21" /></span>
+          <span class="brand-copy">校园活动<small>CAMPUS EVENTS</small></span>
+        </RouterLink>
+        <nav class="primary-nav" aria-label="主导航"><RouterLink to="/drafts"><AppIcon name="file" :size="17" /> 我的草稿</RouterLink></nav>
+        <div class="account-area">
+          <span v-if="session.state.restoring" class="account-state">正在确认登录状态…</span>
+          <span v-else-if="session.state.pending" class="account-state">{{ session.state.pendingAction === 'logout' ? '正在退出，请等待服务器确认…' : '正在登录，请等待服务器确认…' }}</span>
+          <span v-else-if="session.state.status === 'unknown'" class="account-state">当前登录状态尚未确认。</span>
+          <template v-else-if="session.state.user">
+            <span class="account-user" data-session-user :title="session.state.user.nickname + '（' + session.state.user.username + '）'"><span class="user-avatar"><AppIcon name="users" :size="16" /></span>{{ session.state.user.nickname }}<small>（{{ session.state.user.username }}）</small></span>
+            <button class="btn btn-quiet btn-small" :disabled="session.state.pending" @click="session.logout">退出登录</button>
+          </template>
+          <span v-else class="account-state">当前尚未登录</span>
+          <button class="btn btn-quiet btn-small identity-action" :disabled="session.state.pending || session.state.restoring" @click="session.restore"><AppIcon name="refresh" :size="14" />确认当前身份</button>
+          <nav v-if="!session.state.user" class="auth-nav" aria-label="账号入口"><RouterLink class="login-link" to="/login">登录</RouterLink><RouterLink class="btn btn-primary btn-small" to="/register">注册</RouterLink></nav>
+        </div>
+      </div>
+    </header>
+    <div v-if="session.state.failure || (session.state.notice && session.state.notice !== '请登录后继续。')" class="session-feedback">
+      <p v-if="session.state.notice && session.state.notice !== '请登录后继续。'" class="notice-inline" role="status"><AppIcon name="check" :size="15" />{{ session.state.notice }}</p>
+      <p v-if="session.state.failure" class="failure" role="alert">{{ session.state.failure }}</p>
     </div>
-  </header>
-  <RouterView />
+    <RouterView />
+    <footer class="site-footer"><span>校园活动工作台</span><span>为班级与社团的每一次相聚</span></footer>
+  </div>
 </template>
-
-<style>
-.session-bar { padding: 14px 24px; background: white; border-bottom: 1px solid #d8e4df; }
-.session-bar nav { display: inline; margin-right: 24px; }
-.session-action { width: auto; margin: 0 0 0 16px; padding: 8px 12px; }
-.session-bar p { margin: 8px 0 0; }
-a { color: #1c654e; }
-</style>

@@ -25,7 +25,7 @@
 | 两个冲刺，状态持续更新，多次真实提交 | [冲刺计划](sprint-plan.md)、[sprint-status.yaml](../_bmad-output/implementation-artifacts/sprint-status.yaml)与 Git 历史 | Sprint1于12月5日实际开始，Story1.1实现/验证/评审修补通过并已合并main、标done，Story1.2已完成验证和评审修补、处于review，Story1.3/1.4草稿及发布完成验证与集中评审、review，其余17故事backlog；Sprint2及两次复盘尚未执行 |
 | 源码可按 README 运行，每条 NFR 有测试证据 | 源码、测试、结果记录 | Story1.1/1.2历史干净源码复现通过；当前含Story1.4的完整Test前端51/后端40，发布/匿名详情和重启通过；全项目与每条NFR完整证据仍待完成 |
 | 需求、ADR、故事、测试之间可追溯 | 编号引用、最终验证报告与实际测试记录 | FR/NFR→AD/ADR→故事/AC 的规划追溯已核对；真实测试及结果引用待实施后补齐 |
-| 至少 15 条决策，至少 5 条否决或实质修改 AI 输出 | decision-log.md 与原始会话证据 | 60 条真实决定；原 D-003/D-007 至 D-010 五条与 Epic 3 七次复审修改分别索引；流程恢复/批准不计实质修改，原始证据仍待保存，软件效果待验证 |
+| 至少 15 条决策，至少 5 条否决或实质修改 AI 输出 | decision-log.md 与原始会话证据 | 61 条真实决定；原 D-003/D-007 至 D-010 五条与 Epic 3 七次复审修改分别索引；流程恢复/批准不计实质修改，原始证据仍待保存，软件效果待验证 |
 | 实验 A，对照可比、控制条件、相同评审标准 | 实验记录与 retrospective.md | 待完成 |
 | 实验 A 五项指标及可信结论，说明局限 | 实验原始记录与 retrospective.md | 待完成 |
 | 度量与复盘：规划成本收益、项目规则作用与改进 | retrospective.md | 待完成 |

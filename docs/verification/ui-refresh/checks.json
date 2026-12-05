@@ -1,0 +1,17 @@
+{
+  "verifiedAt": "2026-12-05T13:58:54.811173+00:00",
+  "frontendPassed": 51,
+  "backendRerun": false,
+  "backendUnchanged": true,
+  "apiAndSessionCodeUnchanged": true,
+  "buildPassed": true,
+  "finalPackaging": "Maven -DskipTests clean package after frontend contrast adjustment",
+  "jarSha256": "aadebdb61bc0f05f61f8a150a82493d7cf90e5749cca6c506112d8025fe043c5",
+  "staticAssetsExactlyMatchDist": true,
+  "testFixturesAbsent": true,
+  "desktopWidths": [
+    1280,
+    1440
+  ],
+  "mobileOutOfScope": true
+}

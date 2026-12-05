@@ -1,4 +1,6 @@
 <script setup>
+import AuthIntro from '../components/AuthIntro.vue'
+import AppIcon from '../components/AppIcon.vue'
 import { nextTick, reactive, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useSession } from '../composables/useSession.js'
@@ -20,11 +22,12 @@ async function submit() {
 </script>
 
 <template>
-  <main class="page">
-    <section class="card" aria-labelledby="login-title">
-      <p class="eyebrow">校园活动报名</p>
+  <main class="auth-page">
+    <AuthIntro />
+    <section class="auth-card" aria-labelledby="login-title">
+      <p class="eyebrow">WELCOME BACK</p>
       <h1 id="login-title">登录你的账号</h1>
-      <p class="intro">使用已注册的用户名和原密码登录。</p>
+      <p class="intro">登录后，继续准备和管理你的活动。</p>
       <p v-if="session.state.pending || session.state.restoring" role="status">正在确认当前身份…</p>
       <div v-else-if="session.state.status === 'authenticated' && session.state.user" class="success" role="status">当前已登录：{{ session.state.user.nickname }}（{{ session.state.user.username }}）</div>
       <form v-else ref="form" @submit.prevent="submit" novalidate :aria-busy="submitting">
@@ -38,9 +41,9 @@ async function submit() {
         <small id="password-help">密码中的空格会原样保留。</small>
         <p v-if="errors.password" id="password-error" class="field-error">{{ errors.password }}</p>
         <div v-if="failure" class="failure" role="alert"><p>{{ failure }}</p><small v-if="requestId">请求编号：{{ requestId }}</small></div>
-        <button type="submit" :disabled="submitting || session.state.pending">{{ submitting ? '正在登录…' : '登录' }}</button>
+        <button class="btn btn-primary form-submit" type="submit" :disabled="submitting || session.state.pending">{{ submitting ? '正在登录…' : '登录' }}</button>
       </form>
-      <p><RouterLink to="/register">还没有账号？注册账号</RouterLink></p>
+      <p class="auth-switch">还没有账号？<RouterLink to="/register">注册账号 <AppIcon name="arrow" :size="15" /></RouterLink></p>
     </section>
   </main>
 </template>

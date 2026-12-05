@@ -16,7 +16,7 @@ scope: 两位成员与各自 Codex 的课程项目实施
 
 后端 Java 21、Spring Boot 4.2.0；前端 Vue 3.5.46、Router 5.5.1、Vite 8.3.8；数据库 MySQL 8.4.13.1。其余固定依赖以架构 Stack 及 [12 月 4 日复核](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/reviews/review-versions-2026-12-04.md)为准。前端使用 Vue 3，组件脚本采用 JavaScript（D-052）；框架选择未改变，不增加 TypeScript、Pinia 或 UI 框架作为前置。
 
-2026-12-05：K盘环境及Story1.1已合并main；Story1.2–1.4已实现并验证，均review待审阅合并。当前feature/1-4-publish-activity包含登录退出、私有草稿、活动发布及匿名最小详情。最新完整Test前端51项/真实HTTP与MySQL后端40项，真实Edge发布及正常重启/原回执通过，见docs/verification/story-1-4.md。其余17故事、CI、完整NFR及实验A未完成。按D-060轻量实施和一次集中评审，业务规则不变。
+2026-12-05：K盘环境及Story1.1已合并main；Story1.2–1.4已实现并验证，均review待审阅合并。当前feature/ui-layout-refresh在发布阶段增加电脑端布局优化，用户明确不做手机适配；业务包含登录退出、私有草稿、活动发布及匿名最小详情。最新完整Test前端51项/真实HTTP与MySQL后端40项，真实Edge发布及正常重启/原回执通过，见docs/verification/story-1-4.md。其余17故事、CI、完整NFR及实验A未完成。按D-060轻量实施和一次集中评审，业务规则不变。D-061界面优化的前端51项与真实浏览器通过，见docs/verification/ui-refresh.md；本轮未重跑后端40项。
 
 ## 必须共同遵守的实现规则
 
