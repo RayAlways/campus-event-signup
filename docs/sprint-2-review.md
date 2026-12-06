@@ -19,3 +19,7 @@
 ## 12月6日历史与重报增量
 
 2.9已完成本人活动列表、逐次报名/退出历史及明确新一轮申请。最终前端172/后端148与真实Edge六种终态来源、旧页隔离、自然截止、正常应用/MySQL重启通过，见[实际证据](verification/story-2-9.md)。[Epic2固定设置覆盖](epic-2-implementation-check.md)已核对，2.7–2.9同在PR #7待合入，未提前进入Epic3。本增量仍无新的用户试用或全组会议记录；前述用户原话仍只用于2.5/2.6。
+
+## PR #7合并与Epic2完成
+
+2026-12-06，用户要求先合并main；PR #7成功合并，commit120af69fafafb0ad8871c6cd0a07c88358cd5ec3。2.7–2.9及Epic2标done，main共14条done，保留7条Epic3 backlog。本轮只有合并/状态同步，合并tree与已验证head完全相同，未虚构新测试或试用。见[合并核对](verification/pr-7-merge.md)。

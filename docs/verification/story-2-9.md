@@ -54,3 +54,5 @@
 ![退出获批后重新申请，原退出请求属于旧轮](story-2-9/EXIT_REVIEW-history.png)
 
 [manifest.json](story-2-9/manifest.json)保留原始字节SHA-256。截图账号/理由均为测试库合成数据，无Cookie/CSRF/密码。发布后变更、候补、通知及整场取消随Epic3；本批只预留CANCELLED历史查询范围，不把未来取消交错记为已测。完整NFR、原始AI聊天归档、真实使用者和课程最终复盘仍待补。
+
+合并补记（2026-12-06）：本故事已按用户指示随PR #7合入main，merge commit120af69fafafb0ad8871c6cd0a07c88358cd5ec3，sprint-status标done；上文保留实施时事实，原始证据不改。见[合并核对](pr-7-merge.md)。

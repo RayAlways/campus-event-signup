@@ -34,7 +34,7 @@ project: campus-event-signup
 project_key: NOKEY
 tracking_system: file-system
 story_location: _bmad-output/implementation-artifacts
-# 2026-12-06: main共11条done；2.7–2.9实现/验证完成，PR #7待合并；实验A已执行，Epic3七条backlog。
+# 2026-12-06: PR #7已合并main（120af69fafafb0ad8871c6cd0a07c88358cd5ec3）；Epic1/2共14条done，Epic3七条backlog；实验A已执行。
 development_status:
   epic-1: done
   1-1-通过网页注册账号: done
@@ -44,16 +44,16 @@ development_status:
   1-5-公开浏览已发布活动列表与详情: done
   epic-1-retrospective: optional
 
-  epic-2: in-progress
+  epic-2: done
   2-1-先到先得报名并查看本人结果: done
   2-2-提交参加审核申请并查看待审状态: done
   2-3-发起者查看参加申请和当前成功名单: done
   2-4-发起者通过或拒绝参加申请: done
   2-5-本人撤回尚未入名单的参加申请: done
   2-6-已报名成功者按自由退出策略退出: done
-  2-7-受限退出时提交理由并撤回待审退出申请: review
-  2-8-发起者审核退出请求并由参与者查询结果: review
-  2-9-查看本人报名历史并在允许时重新报名: review
+  2-7-受限退出时提交理由并撤回待审退出申请: done
+  2-8-发起者审核退出请求并由参与者查询结果: done
+  2-9-查看本人报名历史并在允许时重新报名: done
   epic-2-retrospective: optional
 
   epic-3: backlog

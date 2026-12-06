@@ -41,3 +41,5 @@ V9只追加reviewer_id/reviewed_at、审核人FK与字段配对约束；V1–V8�
 ![退出获批后名额释放及本人终态](story-2-8/APPROVAL_REQUIRED-approved.png)
 
 目录内[manifest.json](story-2-8/manifest.json)记录文件原始字节SHA-256；未保存Cookie、CSRF、密码或真实私人理由。图中账号/理由为独立测试库合成数据。
+
+合并补记（2026-12-06）：本故事已按用户指示随PR #7合入main，merge commit120af69fafafb0ad8871c6cd0a07c88358cd5ec3，sprint-status标done；上文保留实施时事实，原始证据不改。见[合并核对](pr-7-merge.md)。
