@@ -1,0 +1,107 @@
+<script setup>
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { RouterLink } from 'vue-router'
+import { useSession } from '../composables/useSession.js'
+import { readParticipationManagement } from '../api/participationManagement.js'
+import * as reviews from '../api/participationReviews.js'
+import { beijingTime, activityStage, modeLabels } from '../activityDisplay.js'
+import AppIcon from '../components/AppIcon.vue'
+const props = defineProps({ id: { type: String, required: true } })
+const session = useSession(), data = ref(null), loading = ref(false), failure = ref(''), view = ref('applications')
+const authenticated = computed(() => session.state.status === 'authenticated' && Boolean(session.state.user))
+const loginTarget = computed(() => ({ path: '/login', query: { returnTo: '/activities/' + props.id + '/participation-management' } }))
+const states = { PENDING: '待审核，尚未报名成功', CONFIRMED: '报名成功', WAITLISTED: '候补中', REJECTED: '申请已拒绝', WITHDRAWN: '申请已撤回', EXITED: '已退出', CLOSED_ACTIVITY_CANCELLED: '活动已取消' }
+const selected = ref(null), reason = ref(''), command = ref(null), uncertain = ref(false), submitting = ref(false), reviewFailure = ref(''), notice = ref('')
+const reasonLength = computed(() => [...reason.value.trim()].length)
+let revision = 0, generation = 0
+function active(ticket, actor, id) { return ticket === generation && authenticated.value && actor === session.state.user?.userId && id === props.id }
+function resetReview() { selected.value = null; reason.value = ''; command.value = null; uncertain.value = false; reviewFailure.value = '' }
+function canReview(item) { return item.isCurrent && item.state === 'PENDING' && data.value?.activity.enrollmentMode === 'APPROVAL_REQUIRED' && !data.value.activity.hasStarted }
+function chooseReview(item, action) { if (submitting.value || command.value || !canReview(item)) return; resetReview(); notice.value = ''; selected.value = { attemptId: item.attemptId, version: item.version, username: item.username, nickname: item.nickname, action } }
+async function submitReview() {
+  if (!selected.value || submitting.value || !authenticated.value) return
+  const ticket = generation, actor = session.state.user.userId, id = props.id
+  submitting.value = true; reviewFailure.value = ''; notice.value = ''
+  try {
+    if (command.value) { const fresh = await load(); if (!active(ticket, actor, id) || !fresh || !command.value) return }
+    if (!command.value && selected.value.action === 'reject' && reasonLength.value > 500) { reviewFailure.value = '拒绝理由至多500个字符。'; return }
+    command.value ??= reviews.newReviewCommand(id, selected.value, reason.value)
+    await reviews.reviewParticipation(command.value)
+    if (!active(ticket, actor, id)) return
+    resetReview()
+    const fresh = await load(); if (active(ticket, actor, id) && fresh) notice.value = '已重新读取最新结果，请查看申请与名单。'
+  } catch (error) {
+    if (!active(ticket, actor, id)) return
+    const keep = error.status !== 409 && (uncertain.value || error.uncertain || error.status >= 500)
+    uncertain.value = error.status !== 409 && (uncertain.value || Boolean(error.uncertain))
+    if (!keep) { command.value = null; if ([401, 403, 404, 409].includes(error.status)) { selected.value = null; reason.value = '' } }
+    reviewFailure.value = error.message || '审核提交失败，请重新读取后重试。'
+    if (error.status === 401) session.restore?.()
+    await load()
+  } finally { if (active(ticket, actor, id)) submitting.value = false }
+}
+async function load() {
+  const ticket = ++revision, actor = session.state.user?.userId
+  data.value = null; failure.value = ''; loading.value = false
+  if (!authenticated.value) return
+  loading.value = true
+  try {
+    const result = await readParticipationManagement(props.id)
+    if (ticket === revision && authenticated.value && actor === session.state.user?.userId) {
+      data.value = result
+      if (command.value) {
+        const target = result.applications.find(item => item.attemptId === command.value.attemptId)
+        if (!target || !target.isCurrent || target.state !== 'PENDING') { resetReview(); notice.value = '申请状态已变化，已显示最新记录。' }
+      }
+      return result
+    }
+  } catch (error) {
+    if (ticket !== revision || actor !== session.state.user?.userId) return
+    failure.value = error.status === 401 ? '登录已失效，请重新登录后查看。' : error.status === 403 ? '你没有权限查看这场活动的申请与名单。'
+      : error.status === 404 ? '活动不存在或不可见。' : error.code === 'ACTIVITY_NOT_PUBLISHED' ? '活动尚未发布，暂不能查看参加管理。' : '暂时无法读取申请与名单，请稍后重试。'
+    if (error.status === 401) session.restore?.()
+  } finally { if (ticket === revision) loading.value = false }
+  return null
+}
+watch([() => props.id, () => session.state.user?.userId ?? null, () => session.state.status], () => { ++generation; resetReview(); submitting.value = false; notice.value = ''; view.value = 'applications'; load() }, { immediate: true })
+onBeforeUnmount(() => { ++revision; ++generation })
+</script>
+
+<template>
+  <main class="activity-page management-page">
+    <nav class="breadcrumb" aria-label="页面位置"><RouterLink to="/activities">活动广场</RouterLink><span>/</span><RouterLink :to="'/activities/' + props.id">活动详情</RouterLink><span>/</span><span>参加管理</span></nav>
+    <section v-if="!authenticated" class="panel empty-state"><AppIcon name="lock" :size="35" /><h1>请先登录</h1><p>申请与名单仅活动发起者可见。</p><RouterLink class="btn btn-primary" :to="loginTarget">登录后管理活动</RouterLink></section>
+    <section v-else-if="loading" class="panel empty-state" role="status"><p>正在读取申请与名单…</p></section>
+    <section v-else-if="failure" class="panel empty-state" role="alert"><h1>暂时无法查看参加管理</h1><p>{{ failure }}</p><button class="btn btn-secondary" type="button" @click="load">重新读取</button><button v-if="command" class="btn btn-primary" type="button" :disabled="submitting" @click="submitReview">重试原审核</button></section>
+    <template v-else-if="data">
+      <header class="management-heading"><div><p class="eyebrow">活动参加管理</p><h1>{{ data.activity.title }}</h1><p class="field-help">{{ modeLabels[data.activity.enrollmentMode] }} · {{ activityStage(data.activity) }}</p></div><button class="btn btn-secondary management-refresh" type="button" :disabled="submitting" @click="load"><AppIcon name="refresh" :size="15" />刷新申请与名单</button></header>
+      <section class="management-summary" aria-label="活动人数汇总">
+        <div class="panel"><span>活动容量</span><strong data-summary="capacity">{{ data.summary.capacity }}</strong></div>
+        <div class="panel"><span>当前成功</span><strong data-summary="confirmed">{{ data.summary.confirmedCount }}</strong></div>
+        <div class="panel"><span>待审核</span><strong data-summary="pending">{{ data.summary.pendingCount }}</strong></div>
+        <div class="panel"><span>剩余名额</span><strong data-summary="available">{{ data.summary.availableSeats }}</strong></div>
+      </section>
+      <p v-if="data.activity.hasStarted" class="editor-warning" role="status">处理已截止：活动已开始，未处理申请保留原状态。</p>
+      <p v-if="notice" class="review-notice" role="status">{{ notice }}</p>
+      <p v-if="reviewFailure" class="field-error" role="alert">{{ reviewFailure }}</p>
+      <section v-if="selected" class="panel review-editor" aria-label="确认审核申请">
+        <h2>{{ selected.action === 'approve' ? '确认通过申请' : '确认拒绝申请' }}</h2>
+        <p>申请人：{{ selected.nickname }}（{{ selected.username }}）</p>
+        <p class="field-help">本次仅处理选中的这次申请。{{ selected.action === 'approve' ? '通过后将占用一个名额。' : '拒绝后保留申请记录，不影响其他参加者。' }}</p>
+        <template v-if="selected.action === 'reject'"><label class="review-reason-label" for="review-reason">拒绝理由（选填，仅本人和发起者可见）</label><textarea id="review-reason" v-model="reason" :disabled="submitting || Boolean(command)" rows="3" /><small class="field-help">{{ reasonLength }} / 500 字符</small></template>
+        <p v-if="uncertain" class="editor-warning">结果尚未确认，保留原审核请求；重试前先重新读取。</p>
+        <div class="review-editor-actions"><button class="btn btn-primary review-submit" type="button" :disabled="submitting || loading || (!command && selected.action === 'reject' && reasonLength > 500)" @click="submitReview">{{ submitting ? '正在核对审核结果…' : command ? '重试原审核' : selected.action === 'approve' ? '确认通过' : '确认拒绝' }}</button><button class="btn btn-quiet" type="button" :disabled="submitting || Boolean(command)" @click="resetReview">取消</button></div>
+      </section>
+      <section class="panel management-records">
+        <div class="management-tabs" aria-label="参加管理视图"><button type="button" :aria-pressed="view === 'applications'" @click="view = 'applications'">申请记录（{{ data.applications.length }}）</button><button type="button" :aria-pressed="view === 'roster'" @click="view = 'roster'">当前成功名单（{{ data.roster.length }}）</button></div>
+        <template v-if="view === 'applications'">
+          <p class="field-help management-note">按原提交时间和受理序号排列。待审核不代表报名成功；历史记录不会计入当前人数。</p>
+          <p v-if="!data.applications.length" class="management-empty">暂时没有参加申请。</p>
+          <table v-else class="management-table application-table"><thead><tr><th scope="col">用户名</th><th scope="col">昵称</th><th scope="col">报名状态</th><th scope="col">原提交时间（北京时间）</th><th scope="col">记录类型</th><th scope="col">操作</th></tr></thead><tbody><tr v-for="item in data.applications" :key="item.attemptId"><td>{{ item.username }}</td><td>{{ item.nickname }}</td><td><span class="management-state" :class="{ 'is-pending': item.state === 'PENDING' }">{{ states[item.state] || '状态待确认' }}</span><small v-if="item.participationReviewedAt" class="review-metadata">审核于 {{ beijingTime(item.participationReviewedAt) }}</small><small v-if="item.participationReviewReason" class="review-reason-copy">拒绝理由：{{ item.participationReviewReason }}</small></td><td>{{ beijingTime(item.submittedAt) }}</td><td>{{ item.isCurrent ? '当前记录' : '历史记录' }}</td><td><div v-if="canReview(item)" class="review-row-actions"><button class="btn btn-small btn-secondary review-approve" type="button" :disabled="submitting || Boolean(command) || data.summary.availableSeats < 1" @click="chooseReview(item, 'approve')">通过</button><button class="btn btn-small btn-quiet review-reject" type="button" :disabled="submitting || Boolean(command)" @click="chooseReview(item, 'reject')">拒绝</button></div><span v-else class="field-help">—</span></td></tr></tbody></table>
+        </template>
+        <template v-else><p class="field-help management-note">只列出当前报名成功、实际占用名额的参加者。</p><p v-if="!data.roster.length" class="management-empty">当前没有报名成功的参加者。</p><table v-else class="management-table roster-table"><thead><tr><th scope="col">用户名</th><th scope="col">昵称</th><th scope="col">报名状态</th></tr></thead><tbody><tr v-for="item in data.roster" :key="item.attemptId"><td>{{ item.username }}</td><td>{{ item.nickname }}</td><td>{{ states[item.state] || '状态待确认' }}</td></tr></tbody></table></template>
+        <p class="management-read-time">数据读取于 {{ beijingTime(data.activity.serverTime) }} · 切换视图使用本次同一份数据</p>
+      </section>
+    </template>
+  </main>
+</template>

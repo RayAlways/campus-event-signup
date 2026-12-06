@@ -120,7 +120,7 @@ function Read-TestHash([string]$Username) {
 function Assert-DeliveryArchive {
     $archive = [IO.Compression.ZipFile]::OpenRead($jarPath)
     try {
-        $fixtures = @($archive.Entries | Where-Object { $_.FullName -match 'EnrollmentIntegrationTests|EnrollmentFixture|EnrollmentProbe|PublicActivityIntegrationTests|PublishIntegrationTests|PublicationFixture|DraftIntegrationTests|RollbackFixture|SessionIntegrationTests|SessionTimeoutIntegrationTests|RegistrationIntegrationTests|ProtectedWrite|AuthenticationProbe|FailureFixture|TimeoutProbe|TimeoutFixture' })
+        $fixtures = @($archive.Entries | Where-Object { $_.FullName -match 'ParticipationReviewIntegrationTests|ReviewFixture|ReviewProbe|ParticipationManagementIntegrationTests|ManagementFixture|ManagementProbe|EnrollmentIntegrationTests|EnrollmentFixture|EnrollmentProbe|PublicActivityIntegrationTests|PublishIntegrationTests|PublicationFixture|DraftIntegrationTests|RollbackFixture|SessionIntegrationTests|SessionTimeoutIntegrationTests|RegistrationIntegrationTests|ProtectedWrite|AuthenticationProbe|FailureFixture|TimeoutProbe|TimeoutFixture' })
         Assert-Result ($fixtures.Count -eq 0) '测试专用处理器或夹具进入了交付JAR。'
         Assert-Result (@($archive.Entries | Where-Object { $_.FullName -eq 'BOOT-INF/classes/static/index.html' }).Count -eq 1) '交付JAR缺少前端入口。'
     } finally { $archive.Dispose() }

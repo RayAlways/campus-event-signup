@@ -40,40 +40,44 @@ public class EnrollmentService {
         if(slot!=null && jdbc.queryForObject("SELECT COUNT(*) FROM registration_attempts WHERE slot_id=?",Long.class,slot)>0)throw failure("STATE_CONFLICT","已有报名历史，请查询本人结果；当前不接受重报");
         if(previous!=null)throw failure("STATE_CONFLICT","先前报名记录不匹配，请重新查询");
         validate(a,expectedMode,first);
-        long confirmed=jdbc.queryForObject("SELECT COUNT(*) FROM registration_attempts WHERE activity_id=? AND state='CONFIRMED'",Long.class,id);
-        if(confirmed>=a.capacity)throw failure("CAPACITY_FULL","活动名额已满，请刷新查看最新信息");
-        if(jdbc.queryForObject("SELECT COUNT(*) FROM registration_attempts WHERE activity_id=? AND state='WAITLISTED'",Long.class,id)>0)throw failure("STATE_CONFLICT","已有候补记录待处理，请刷新后重试");
+        boolean direct="FIRST_COME_FIRST_SERVED".equals(a.mode);
+        String state=direct?"CONFIRMED":"PENDING";
+        if(direct){
+            long confirmed=jdbc.queryForObject("SELECT COUNT(*) FROM registration_attempts WHERE activity_id=? AND state='CONFIRMED'",Long.class,id);
+            if(confirmed>=a.capacity)throw failure("CAPACITY_FULL","活动名额已满，请刷新查看最新信息");
+            if(jdbc.queryForObject("SELECT COUNT(*) FROM registration_attempts WHERE activity_id=? AND state='WAITLISTED'",Long.class,id)>0)throw failure("STATE_CONFLICT","已有候补记录待处理，请刷新后重试");
+        }
         Instant submitted=now();validate(a,expectedMode,submitted);
         long max=jdbc.queryForObject("SELECT COALESCE(MAX(application_seq),0) FROM registration_attempts WHERE activity_id=?",Long.class,id);
         if(max==Long.MAX_VALUE)throw failure("STATE_CONFLICT","受理序号已达上限");String seq=Long.toString(max+1);
         if(slot==null){GeneratedKeyHolder keys=new GeneratedKeyHolder();jdbc.update(c->{var s=c.prepareStatement("INSERT INTO participation_slots(activity_id,user_id) VALUES (?,?)",Statement.RETURN_GENERATED_KEYS);s.setString(1,id);s.setString(2,actor);return s;},keys);slot=Objects.requireNonNull(keys.getKey()).toString();}
         String actualSlot=slot;GeneratedKeyHolder keys=new GeneratedKeyHolder();
-        jdbc.update(c->{var s=c.prepareStatement("INSERT INTO registration_attempts(activity_id,slot_id,state,submitted_at,application_seq) VALUES (?,?,'CONFIRMED',?,?)",Statement.RETURN_GENERATED_KEYS);s.setString(1,id);s.setString(2,actualSlot);s.setObject(3,LocalDateTime.ofInstant(submitted,ZoneOffset.UTC));s.setString(4,seq);return s;},keys);
+        jdbc.update(c->{var s=c.prepareStatement("INSERT INTO registration_attempts(activity_id,slot_id,state,submitted_at,application_seq) VALUES (?,?,?,?,?)",Statement.RETURN_GENERATED_KEYS);s.setString(1,id);s.setString(2,actualSlot);s.setString(3,state);s.setObject(4,LocalDateTime.ofInstant(submitted,ZoneOffset.UTC));s.setString(5,seq);return s;},keys);
         String attempt=Objects.requireNonNull(keys.getKey()).toString();jdbc.update("UPDATE participation_slots SET current_attempt_id=? WHERE slot_id=?",attempt,actualSlot);
-        Map<String,Object> data=new LinkedHashMap<>();data.put("activityId",id);data.put("attempt",attempt(attempt,id,"CONFIRMED",submitted.toString(),seq,"1",true));data.put("exitRequest",null);data.put("hasParticipation",true);
+        Map<String,Object> data=new LinkedHashMap<>();data.put("activityId",id);data.put("attempt",attempt(attempt,id,state,submitted.toString(),seq,"1",true));data.put("exitRequest",null);data.put("hasParticipation",direct);
         receipts.insert(actor,key,digest,id,201,data);validate(a,expectedMode,now());
         return new DraftService.Result(201,data,false);
     }
     public Map<String,Object> mine(String actor,String rawId){
         String id=DraftFields.positiveId(rawId,"activityId");
         return jdbc.query("""
-            SELECT a.activity_id,a.exit_policy,a.starts_at,UTC_TIMESTAMP(6) AS read_time,
-              c.attempt_id AS current_id,c.state AS current_state,c.submitted_at AS current_submitted,c.application_seq AS current_seq,c.version AS current_version,
-              l.attempt_id AS latest_id,l.state AS latest_state,l.submitted_at AS latest_submitted,l.application_seq AS latest_seq,l.version AS latest_version
+            SELECT a.activity_id,a.owner_id,a.exit_policy,a.starts_at,UTC_TIMESTAMP(6) AS read_time,
+              c.attempt_id AS current_id,c.state AS current_state,c.submitted_at AS current_submitted,c.application_seq AS current_seq,c.version AS current_version,c.participation_reviewed_at AS current_reviewed,c.participation_review_reason AS current_reason,
+              l.attempt_id AS latest_id,l.state AS latest_state,l.submitted_at AS latest_submitted,l.application_seq AS latest_seq,l.version AS latest_version,l.participation_reviewed_at AS latest_reviewed,l.participation_review_reason AS latest_reason
             FROM activities a LEFT JOIN participation_slots s ON s.activity_id=a.activity_id AND s.user_id=?
               LEFT JOIN registration_attempts c ON c.slot_id=s.slot_id AND c.attempt_id=s.current_attempt_id
               LEFT JOIN registration_attempts l ON l.slot_id=s.slot_id AND l.attempt_id=(SELECT r.attempt_id FROM registration_attempts r WHERE r.slot_id=s.slot_id ORDER BY r.submitted_at DESC,r.application_seq DESC LIMIT 1)
             WHERE a.activity_id=? AND a.status='PUBLISHED' AND a.published_at IS NOT NULL
             """,(r,n)->{
                 Map<String,Object> current=readAttempt(r,"current",id,true),latest=readAttempt(r,"latest",id,Objects.equals(r.getString("current_id"),r.getString("latest_id")));
-                Map<String,Object> result=new LinkedHashMap<>();result.put("activityId",id);result.put("exitPolicy",r.getString("exit_policy"));result.put("currentAttempt",current);result.put("latestAttempt",latest);result.put("currentExitRequest",null);result.put("latestExitRequest",null);
+                Map<String,Object> result=new LinkedHashMap<>();result.put("activityId",id);result.put("canManage",actor.equals(r.getString("owner_id")));result.put("exitPolicy",r.getString("exit_policy"));result.put("currentAttempt",current);result.put("latestAttempt",latest);result.put("currentExitRequest",null);result.put("latestExitRequest",null);
                 result.put("hasParticipation",current!=null && "CONFIRMED".equals(current.get("state")));result.put("processingClosed",!time(r,"read_time").isBefore(time(r,"starts_at")));return result;
             },actor,id).stream().findFirst().orElseThrow(EnrollmentService::missing);
     }
     private Activity activity(String id,boolean lock){return jdbc.query("SELECT activity_id,capacity,enrollment_mode,exit_policy,registration_opens_at,registration_closes_at,starts_at,registration_closed_at FROM activities WHERE activity_id=? AND status='PUBLISHED' AND published_at IS NOT NULL"+(lock?" FOR UPDATE":""),
         (r,n)->new Activity(r.getString(1),r.getInt(2),r.getString(3),r.getString(4),time(r,"registration_opens_at"),time(r,"registration_closes_at"),time(r,"starts_at"),time(r,"registration_closed_at")),id).stream().findFirst().orElseThrow(EnrollmentService::missing);}
     private static void validate(Activity a,String expected,Instant now){
-        if(!a.mode.equals(expected)||!a.mode.equals("FIRST_COME_FIRST_SERVED"))throw failure("STATE_CONFLICT","报名方式已变化或不支持直接加入，请刷新活动");
+        if(!a.mode.equals(expected))throw failure("STATE_CONFLICT","报名方式已变化，请刷新活动后重新确认操作");
         validateTime(now,a.opens,a.closes,a.starts,a.closedAt);
     }
     public static void validateTime(Instant now,Instant opens,Instant closes,Instant starts,Instant closedAt){
@@ -81,10 +85,11 @@ public class EnrollmentService {
         if(now.isBefore(opens))throw failure("REGISTRATION_NOT_OPEN","报名尚未开始");
     }
     private static Map<String,Object> readAttempt(ResultSet r,String prefix,String id,boolean current)throws SQLException{
-        String attempt=r.getString(prefix+"_id");return attempt==null?null:attempt(attempt,id,r.getString(prefix+"_state"),time(r,prefix+"_submitted").toString(),r.getString(prefix+"_seq"),r.getString(prefix+"_version"),current);
+        String attempt=r.getString(prefix+"_id");if(attempt==null)return null;
+        Map<String,Object> data=attempt(attempt,id,r.getString(prefix+"_state"),time(r,prefix+"_submitted").toString(),r.getString(prefix+"_seq"),r.getString(prefix+"_version"),current);Instant reviewed=time(r,prefix+"_reviewed");data.put("participationReviewedAt",reviewed==null?null:reviewed.toString());data.put("participationReviewReason",r.getString(prefix+"_reason"));return data;
     }
-    private static Map<String,Object> attempt(String attempt,String id,String state,String submitted,String seq,String version,boolean current){
-        Map<String,Object> data=new LinkedHashMap<>();data.put("attemptId",attempt);data.put("activityId",id);data.put("state",state);data.put("submittedAt",submitted);data.put("applicationSeq",seq);data.put("version",version);data.put("pendingExitRequestId",null);data.put("isCurrent",current);return data;
+    static Map<String,Object> attempt(String attempt,String id,String state,String submitted,String seq,String version,boolean current){
+        Map<String,Object> data=new LinkedHashMap<>();data.put("attemptId",attempt);data.put("activityId",id);data.put("state",state);data.put("submittedAt",submitted);data.put("applicationSeq",seq);data.put("version",version);data.put("pendingExitRequestId",null);data.put("isCurrent",current);data.put("participationReviewedAt",null);data.put("participationReviewReason",null);return data;
     }
     private DraftService.Result replay(CommandReceipts.Receipt receipt,String digest){if(!receipt.digest().equals(digest))throw failure("IDEMPOTENCY_CONFLICT","同一请求编号已用于不同操作");return new DraftService.Result(receipt.status(),receipt.data(),true);}
     private Instant now(){return jdbc.queryForObject("SELECT UTC_TIMESTAMP(6)",(r,n)->r.getObject(1,LocalDateTime.class).toInstant(ZoneOffset.UTC));}

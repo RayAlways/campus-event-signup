@@ -1,0 +1,212 @@
+{
+  "command": "scripts/app.ps1 -Action Test",
+  "startedAt": "2026-12-06T01:44:52.8103828Z",
+  "finishedAt": "2026-12-06T01:46:24.8230452Z",
+  "passed": true,
+  "baseline": "3d002fda5e7cd6e459ef7674353570a91fc98c11",
+  "candidateTree": "966ad4ccda8ee29ce853d6dc35e374497a47b64e",
+  "codeTrees": {
+    "backend": "eb9ba6de10ea69042bff7cf935790333f4df4ec1",
+    "frontend": "5ef451da2a53eccc35de4df45ec939de94b184ff",
+    "scripts": "acb573e488b2c6789fa5e407af39a121c8cc50a0"
+  },
+  "frontendFiles": 10,
+  "frontendPassed": 104,
+  "backendPassed": 88,
+  "backendSuites": [
+    {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "io.github.rayalways.campuseventsignup.ConfiguredSessionTimeoutIntegrationTests",
+      "cases": [
+        "applicationConfigurationSetsTheEffectiveSessionInterval"
+      ]
+    },
+    {
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "io.github.rayalways.campuseventsignup.DraftIntegrationTests",
+      "cases": [
+        "realLockTimeoutReturnsRetryableFailureWithoutPartialWrite",
+        "receiptsReplayOriginalResultsBeforeVersionChecksAndCanonicalizeTimes",
+        "fullFieldsUnicodeBeijingAndPastTimesRoundTripWithoutClosingDraft",
+        "duplicateKeyAcrossActivityTransactionsRollsBackTheLosingEdit",
+        "anonymousAndCsrfCannotReadOrMutateDrafts",
+        "emptyDraftIsPrivateNullableAndSameTitleDoesNotImposeUniqueness",
+        "invalidFieldsAndTimeCombinationsRejectEntireEditAndKeepVersion",
+        "onlyCurrentTablesExistAndMissingKeyIsRejected",
+        "failureAfterReceiptInsertRollsBackBothBusinessAndReceipt",
+        "concurrentSameKeyCreationAndStaleEditsCommitOnlyOnce"
+      ]
+    },
+    {
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests",
+      "cases": [
+        "samePersonRacesAndIdenticalReceiptReplaysNeverUseTwoSeats",
+        "pendingNewRequestBoundariesAndReadOnlyExpiryKeepTheOriginalApplication",
+        "pendingLockWaitAndSlowReceiptCrossingDeadlineRollBackAllWrites",
+        "lockWaitAndSlowReceiptCrossingDeadlineRollBackTheWholeCommand",
+        "pendingSqlFailureAndLockTimeoutLeaveNoPartialApplicationAndCanRetry",
+        "fullCapacityCreatesNoFailedSlotAttemptOrReceipt",
+        "freshRequestsRespectModeTimeVisibilityAndRejectForgedControlFields",
+        "sqlFailureAndLockTimeoutRollBackPointersAttemptsAndReceipt",
+        "unsupportedHistoryAndOldQueueCannotBeOverwrittenOrBypassed",
+        "sessionIsolationAndCsrfRemainEffectiveForPersonalEndpoints",
+        "pendingSessionCsrfPrivacyAndForgedFieldsRemainProtected",
+        "bothExitPoliciesKeepApplicationsPendingAndDirectEnrollmentConfirmed",
+        "lastSeatTenUsersAcrossThreeRealHttpRoundsNeverOversells",
+        "fullApprovalActivityAcceptsMultiplePendingRequestsWithoutUsingAnySeats",
+        "ownerCanManuallyJoinAndCurrentStateComesFromTheDatabaseAfterStart",
+        "exactOpeningIsAllowedAndClosingOrStartedInstantIsRejected",
+        "pendingSamePersonRacesAndReceiptsKeepOriginalIntentAndCurrentReadTruth",
+        "pendingCrossActivitySameKeyRaceRollsBackLosingObjectsAndSequence",
+        "crossActivityKeyCollisionRollsBackAllLosingObjectsAndSequence"
+      ]
+    },
+    {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "io.github.rayalways.campuseventsignup.HttpsCookieIntegrationTests",
+      "cases": [
+        "httpsConfigurationAlwaysSetsSecureSessionCookie"
+      ]
+    },
+    {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "io.github.rayalways.campuseventsignup.ParticipationManagementIntegrationTests",
+      "cases": [
+        "realDirectRegistrationsAndPendingApplicationsProduceTheCorrectViews",
+        "managementReadsTheCommittedSnapshotWithoutWaitingForAnUncommittedActivityWrite",
+        "aRealSqlFailureReturnsRetryableErrorWithoutPrivateRowsAndCanBeReadAgain",
+        "ownerReadsEmptyPublishedActivityAndPrivateCapabilityWithoutLeakingOwnerId",
+        "testOnlyHistoryFixturesStayDistinctAndNumericallyOrderedWithPrivateFieldsExcluded",
+        "oneStatementSnapshotStaysConsistentWhileTestOnlyTransactionsChangeCapacityAndState",
+        "closingAndStartingOnlyAffectDerivedHintsAndAllReadsLeaveBusinessRowsUntouched",
+        "authenticationOwnershipDraftVisibilityAndForgedQueryControlsAreEnforced"
+      ]
+    },
+    {
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "io.github.rayalways.campuseventsignup.ParticipationReviewIntegrationTests",
+      "cases": [
+        "sameAttemptConflictsAndIdenticalReceiptsNeverApplyTwice",
+        "crossActivityReceiptCollisionRollsBackAuditStatePointerAndSeat",
+        "lastSeatConcurrentReviewsAcrossThreeRoundsOnlyConfirmOneApplicant",
+        "exactStartBoundaryRejectsWhileThePreviousInstantAllowsReview",
+        "ownerMayReviewTheirOwnPendingApplicationAndPreservesOriginalOrderAndConfiguration",
+        "rejectingAtFullCapacityKeepsHistoryAndPrivateOptionalUnicodeReasons(CapturedOutput)",
+        "sqlFailuresAndLockTimeoutRollBackBothApprovalAndRejection",
+        "cutoffAllowsExistingReviewButStartedModeAndOldPointerRejectFreshCommands",
+        "invalidReasonsAndForgedControlsLeaveEveryReviewFieldAndReceiptUntouched",
+        "lockWaitAndSlowReceiptCrossingStartRollBackAllReviewWrites",
+        "csrfOwnershipTargetMembershipAndPrivateReasonBoundariesRemainEnforced"
+      ]
+    },
+    {
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "io.github.rayalways.campuseventsignup.PublicActivityIntegrationTests",
+      "cases": [
+        "readsDoNotChangeBusinessRowsVersionsOrClosureFacts",
+        "bothModesReadActualFullCapacityWithoutCreatingApplicationFlows",
+        "exactBoundaryFunctionUsesServerInstantAndPersistentClosureWinsBeforeStart",
+        "anonymousListUsesNumericStableOrderAndNeverExposesDraftsOrAccountFields",
+        "emptyReadModelUsesRealMysqlTemporaryIsolationWithoutClearingStoredData",
+        "allPublishedTimePhasesStayVisibleAndServerTimeIsFromDatabase",
+        "confirmedIsTheOnlySeatTruthAndSlotsEnforceActivityUserOwnership",
+        "capacityAndCountAlwaysShareOneSqlSnapshotDuringAtomicFixtureChanges",
+        "inconsistentOverCapacityDataFailsExplicitlyAndFixtureIsRestored",
+        "publicReadsWorkWithAnExpiredCookieWhilePrivateRoutesRemainProtected"
+      ]
+    },
+    {
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "io.github.rayalways.campuseventsignup.PublishIntegrationTests",
+      "cases": [
+        "finalDeadlineCheckRollsBackAWriteThatCrossedDuringReceiptInsert",
+        "concurrentPublishRetriesAndDifferentKeysCannotPublishTwice",
+        "waitingForTheRootAcrossDeadlineRechecksRealDatabaseTime",
+        "expiredDraftsStayEditableAndOpenOrFutureRegistrationCanPublish",
+        "successfulReceiptReplaysBeforeNewStateAndDeadlineChecks",
+        "crossActivitySameKeyCollisionRollsBackTheLosingPublication",
+        "savedVersionAndCommandKindArePartOfThePublicationIntent",
+        "sqlFailureAndActualLockTimeoutLeaveNoPartialPublicationAndOriginalKeyCanRetry",
+        "publicationRequiresOwnerSessionAndCsrfAndAcceptsOnlyControlFields",
+        "allFourIndependentCombinationsPublishSameIdAndExposeOnlyPublicFields",
+        "savingAndPublishingShareOneRootLockAndCannotOverwriteEachOther",
+        "everyMissingRequiredFieldIsAFieldErrorAndLeavesTheDraftUntouched"
+      ]
+    },
+    {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+      "cases": [
+        "duplicateAndConcurrentDuplicateNeverOverwriteOriginal",
+        "methodNotAllowedIncludesSupportedMethods",
+        "csrfIsSessionBoundCookieIsRestrictedAndApi404RemainsJson",
+        "everyFieldBoundaryUsesCodePointsAndUtf8BytesWithoutPartialWrites",
+        "realDatabaseFailureRollsBackAndAllPathsKeepSecretsOutOfResponsesAndLogs(CapturedOutput)",
+        "successPersistsNormalizedUserWithUnmodifiedBcryptPasswordAndNoAuthentication",
+        "malformedBodiesAndLoneSurrogatesAreFieldErrorsWithoutWrites",
+        "onlyUsersAndFlywayMetadataExistAndSchemaIsRealMysql"
+      ]
+    },
+    {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "io.github.rayalways.campuseventsignup.SessionIntegrationTests",
+      "cases": [
+        "logoutInvalidatesOldCookieAndProtectedWriteRejectsAnonymousIdentitySeparately",
+        "realRegistrationLoginRotatesSessionAndRestoresOnlyTheSessionIdentity",
+        "loginAndLogoutRequireCurrentCsrfAndGetNeverLogsOut",
+        "invalidCredentialsHaveIdenticalErrorsAndShortWrongPasswordsAreNotRegistrationValidation",
+        "responsesLogsAndAccountRowsPreserveBoundaries(CapturedOutput)",
+        "realIdleExpiryRejectsSavedCredentialsWithoutChangingTheAccount",
+        "inputBoundariesAreFieldErrorsAndCredentialsMustBeInFormBody"
+      ]
+    },
+    {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "name": "io.github.rayalways.campuseventsignup.SessionTimeoutIntegrationTests",
+      "cases": [
+        "applicationConfigurationSetsTheEffectiveSessionInterval"
+      ]
+    }
+  ],
+  "buildPassed": true,
+  "jarSha256": "c8ef48eca3c73fec156117591e17279d6b770f6ce5805d5e7e9a1080844d9104",
+  "newReviewIntegrationTests": 11,
+  "newReviewUiCases": 12,
+  "migration": "V5__participation_reviews.sql",
+  "fullNfr50x20Executed": false,
+  "environment": "Prepared K-drive tools/caches; real isolated campus_event_test; no extra clean export"
+}

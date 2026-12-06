@@ -1,0 +1,23 @@
+{
+  "verifiedAt": "2026-12-06T01:47:35.094Z",
+  "base": "http://127.0.0.1:8081",
+  "database": "campus_event_test",
+  "browser": "installed Microsoft Edge",
+  "twoRealPendingApplications": true,
+  "laterApplicantChosenManually": true,
+  "approvalResponseLostAfterActual200": true,
+  "approvalPosts": 1,
+  "aggregateReconciledConfirmed": true,
+  "fullApprovalRejected": 409,
+  "fullRejectionSucceeded": 200,
+  "rejectionReasonTrimmedAndPlainText": true,
+  "reasonOnlyOwnerAndApplicant": true,
+  "originalSubmissionOrderPreserved": true,
+  "confirmedCount": 1,
+  "availableSeats": 0,
+  "oldSessionAfterRestart": 401,
+  "ownerAndBothApplicantsReloggedIn": true,
+  "approvedAndRejectedSnapshotsPreserved": true,
+  "bothReceiptsReplayedAfterRestart": true,
+  "pageErrors": []
+}

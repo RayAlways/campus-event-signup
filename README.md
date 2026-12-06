@@ -1,8 +1,8 @@
 # 班级与社团活动报名管理
 
-面向班级与社团的课程项目，完整产品规划包括活动发布、两种报名模式、名单、退出审批和通知。**2026-12-06 当前 main 已实现 Story 1.1 网页注册、Story 1.2 登录与安全退出、Story 1.3 本人活动草稿、Story 1.4 活动发布、Story 1.5 公开发现与真实名额，以及 Story 2.1 先到先得报名与本人结果；其他15条故事尚未实现。**注册成功保存账号并显示结果，不自动登录。
+面向班级与社团的课程项目，完整产品规划包括活动发布、两种报名模式、名单、退出审批和通知。**2026-12-06：main已实现Story1.1–1.5及2.1（账号、草稿、发布、发现和先到先得报名）；当前功能分支另完成Story2.2审核申请、2.3参加管理与2.4通过/拒绝审核，其他12条故事尚未实现。**注册成功保存账号并显示结果，不自动登录。
 
-仓库：[RayAlways/campus-event-signup](https://github.com/RayAlways/campus-event-signup)。Story1.1已通过[PR #3](https://github.com/RayAlways/campus-event-signup/pull/3)合并main。Story1.2–1.5、2.1及电脑端界面已于2026-12-06通过[PR #4](https://github.com/RayAlways/campus-event-signup/pull/4)合并main，保留全部阶段提交；这些故事经实现、评审和验证后标为done。后续工作从最新main创建功能分支。证据见[注册](docs/verification/story-1-1.md)、[登录退出](docs/verification/story-1-2.md)、[活动草稿](docs/verification/story-1-3.md)、[发布活动](docs/verification/story-1-4.md)、[公开发现](docs/verification/story-1-5.md)、[先到先得报名](docs/verification/story-2-1.md)。
+仓库：[RayAlways/campus-event-signup](https://github.com/RayAlways/campus-event-signup)。Story1.1已通过[PR #3](https://github.com/RayAlways/campus-event-signup/pull/3)合并main。Story1.2–1.5、2.1及电脑端界面已于2026-12-06通过[PR #4](https://github.com/RayAlways/campus-event-signup/pull/4)合并main，保留全部阶段提交；这些故事经实现、评审和验证后标为done。本轮在已验证2.3分支上建立 `feature/2-4-review-applications`，完成发起者通过/拒绝与本人结果；2.2–2.4均review待合并main。证据见[注册](docs/verification/story-1-1.md)、[登录退出](docs/verification/story-1-2.md)、[活动草稿](docs/verification/story-1-3.md)、[发布活动](docs/verification/story-1-4.md)、[公开发现](docs/verification/story-1-5.md)、[先到先得报名](docs/verification/story-2-1.md)、[审核申请](docs/verification/story-2-2.md)、[申请与名单管理](docs/verification/story-2-3.md)、[通过与拒绝审核](docs/verification/story-2-4.md)。
 
 ## 环境
 
@@ -54,7 +54,7 @@ CAMPUS_SESSION_TIMEOUT=30m
 ./scripts/app.ps1 -Action Stop -Port 8081
 ```
 
-当前完整Test通过前端9文件70项、真实HTTP/MySQL后端9类61项。报名支持本人查询、原请求重试及发起者手动自报名；最后一席最终实测10请求×3轮，每轮1成功/9满额，定向与最终累计60个竞争请求。真实Edge丢失响应恢复、满额及正常重启通过；不是A-6的50请求×20轮或完整NFR-01验收。
+当前完整Test通过前端10文件104项、真实HTTP/MySQL后端11类88项，Vue/Maven构建通过。发起者可通过/拒绝当前待审，拒绝理由选填且仅本人/owner可见，报名截止后仍可审核至活动开始前。V5保存审核人/时间/理由，审核不改活动配置版本。最后一席审核2请求×3轮每轮唯一成功，原报名/满额申请/管理快照回归及真实Edge、响应丢失恢复、正常重启通过；不是50×20完整NFR验收。
 
 Start拒绝复用数据库类型不同的已运行实例，并报告实际库；Restart保留原库选择。Verify在指定空闲端口使用测试库，先执行仅测试库、可恢复的误用拒绝回归，再注册后正常停启，核对相同密码编码及409重名，然后运行真实Edge表单400/201/409、CSRF403、API404、防重复提交和刷新不重发。Story1.2另验证真实Edge登录400/401/200、刷新身份、CSRF更新、退出与旧Cookie拒绝、再次登录，以及正常重启后旧会话拒绝、原账号/密码编码不变和重新登录。Build/Test/Verify均检查测试夹具不进入交付JAR；旧产物清理脚本 scripts/test-build-output.ps1 保留。固定 `playwright-core1.65.2` 复用现有Edge，不下载浏览器。默认路径 `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`，可设置 `CAMPUS_BROWSER_PATH`；浏览器配置、截图均在K盘 `.local/`。Verify拒绝停止开发库应用或其他进程。
 
@@ -72,11 +72,11 @@ Vite只将 `/api` 代理到本机后端。页面保留可修正的用户名/昵�
 
 [正式故事/164组AC](_bmad-output/planning-artifacts/epics.md)、[API契约](docs/api-contract.md)、[17条规则](project-context.md)、[架构与ADR](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/ARCHITECTURE-SPINE.md)、[冲刺计划](docs/sprint-plan.md)、[实施状态](_bmad-output/implementation-artifacts/sprint-status.yaml)、[课程核对](docs/assignment-checklist.md)、[决策日志](decision-log.md)、[历史交接](docs/handoff.md)。历史文档的“尚无源码”仅指原时点。
 
-Sprint1于2026-12-05实际开始，Story1.1–1.5及2.1均已完成实现、评审、验证并合并main，故事标done；其他15条保持backlog。冲刺评审与复盘尚未执行。用户与Codex顺序推进，不预填组员贡献；12月9日提交，具体截止时刻未知。实验A候选2.5/2.6尚未编码或测量；真实使用者、课程人数与录屏要求仍按核对表落实。账号并发不计作NFR-01名额并发验收。
+Sprint1于2026-12-05实际开始，Story1.1–1.5及2.1均已完成实现、评审、验证并合并main，故事标done；Story2.2–2.4审核申请、参加管理和通过/拒绝已评审与验证、review待合并，其他12条保持backlog。冲刺评审与复盘尚未执行。用户与Codex顺序推进，不预填组员贡献；12月9日提交，具体截止时刻未知。实验A候选2.5/2.6尚未编码或测量；真实使用者、课程人数与录屏要求仍按核对表落实。账号并发不计作NFR-01名额并发验收。
 
 ## AI 使用声明
 
-Codex辅助规划、环境、Story1.1–1.5/2.1代码、测试、验证及文档，保留真实失败和修复证据，不伪造用户决定或实验。官方BMAD技能/脚本与官方生成器代码不计作本组原创实现。具体模型名按客户端记录核实，未参与成员不计完成贡献。
+Codex辅助规划、环境、Story1.1–1.5/2.1–2.4代码、测试、验证及文档，保留真实失败和修复证据，不伪造用户决定或实验。官方BMAD技能/脚本与官方生成器代码不计作本组原创实现。具体模型名按客户端记录核实，未参与成员不计完成贡献。
 
 草稿页面在登录后访问 `/drafts`。仅本人可见，允许空草稿及未设字段；保存结果未知时使用“重试原保存”，不要换新请求。已有草稿版本冲突时先重新读取再编辑。
 
@@ -96,3 +96,34 @@ node ./scripts/verify-drafts.mjs
 公开活动广场：`/`默认进入`/activities`，无需登录。人数来自同一SQL中的CONFIRMED真实计数，阶段使用服务器返回的标记；刷新重新读取。尚未提供报名写入口。完整Test后，8081独立测试应用可执行 `node ./scripts/verify-activities.mjs` 验证发现/详情与正常重启。
 
 先到先得报名：在开放且有名额的活动详情中登录后点击“报名参加”；结果从服务器查询，发起者也可手动占正常名额。网络结果未知时先查询本人结果，再用原请求重试。审批模式申请、退出、重报和通知尚未实现。完整Test后，8081独立测试应用可执行 `node ./scripts/verify-enrollment.mjs` 验证实际报名与重启。
+
+审核申请浏览器/重启检查（先运行Test，保留其独立测试库中的满额夹具）：
+
+```powershell
+./scripts/app.ps1 -Action Start -Port 8081 -TestDatabase
+$env:CAMPUS_VERIFY_PORT = "8081"
+node scripts/verify-approval.mjs
+./scripts/app.ps1 -Action Stop -Port 8081
+```
+
+当前阶段可提交/查询待审申请，发起者可从本人活动详情中的“管理申请与名单”查看记录并选择当前待审进行通过/拒绝；活动开始后停止审核。
+
+参加管理浏览器与重启验证（先完成Test构建）：
+
+```powershell
+./scripts/app.ps1 -Action Start -Port 8081 -TestDatabase
+$env:CAMPUS_VERIFY_PORT = "8081"
+node scripts/verify-management.mjs
+./scripts/app.ps1 -Action Stop -Port 8081
+```
+
+参加审核浏览器与重启验证（先完成Test构建）：
+
+```powershell
+./scripts/app.ps1 -Action Start -Port 8081 -TestDatabase
+$env:CAMPUS_VERIFY_PORT = "8081"
+node scripts/verify-review.mjs
+./scripts/app.ps1 -Action Stop -Port 8081
+```
+
+当前Sprint1候选功能已形成完整闭环，冲刺评审/复盘尚未执行；Story2.5/2.6仍保留实验A对照候选，落实真实安排后再编码。

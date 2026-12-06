@@ -185,3 +185,36 @@ small, .field-help { display: block; font-size: 11px; color: #65728b; line-heigh
 .participation-panel { margin: 20px 0; padding: 19px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .participation-panel h3 { font-size: 13px; }.enrollment-button { width: 100%; margin-top: 13px; }.own-state-refresh { margin: 9px auto 0; width: 100%; }
 .enrollment-success { margin-top: 13px; color: #3f8b70; }.enrollment-success > span { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; }.enrollment-success p { color: #69788e; font-size: 11px; line-height: 1.9; margin-top: 9px; }.enrollment-success small { color: #69788e; }
+
+.enrollment-pending { padding: 16px; border: 1px solid #c9d9f4; border-radius: 12px; background: #f1f6ff; color: #244872; margin-bottom: 16px; }
+.enrollment-pending strong { display: block; font-size: 15px; }
+.enrollment-pending p { margin: 8px 0; line-height: 1.7; font-size: 13px; }
+.enrollment-pending small { display: block; color: #596f8b; line-height: 1.6; }
+
+.management-heading { display: flex; align-items: center; justify-content: space-between; gap: 28px; margin: 8px 0 24px; }
+.management-heading h1 { margin: 7px 0 10px; font-size: 28px; overflow-wrap: anywhere; }
+.management-heading .field-help { margin: 0; }
+.management-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 24px; }
+.management-summary .panel { padding: 22px 26px; }
+.management-summary span { display: block; color: #71819a; font-size: 13px; }
+.management-summary strong { display: block; margin-top: 10px; font-size: 30px; color: #23456c; }
+.management-records { padding: 0 26px 20px; }
+.management-tabs { display: flex; gap: 26px; border-bottom: 1px solid #e5ebf4; }
+.management-tabs button { padding: 22px 4px 18px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: #6c7d96; font-weight: 600; cursor: pointer; }
+.management-tabs button[aria-pressed="true"] { color: #485de0; border-bottom-color: #485de0; }
+.management-note { margin: 20px 0; }
+.management-table { border-collapse: collapse; width: 100%; table-layout: fixed; font-size: 13px; }
+.management-table th { background: #f6f8fc; color: #677b98; text-align: left; font-weight: 500; }
+.management-table th, .management-table td { padding: 17px 14px; border-bottom: 1px solid #e8edf5; overflow-wrap: anywhere; line-height: 1.65; }
+.application-table th:nth-child(4) { width: 24%; }
+.management-state { color: #2e725f; }.management-state.is-pending { color: #846017; }
+.management-empty { padding: 55px 20px; text-align: center; color: #7c8ba1; }
+.management-read-time { color: #8c9ab0; font-size: 12px; margin: 22px 0 0; }
+.management-entry { margin: 14px 0 0; width: 100%; justify-content: center; }
+
+.review-editor { padding: 24px 28px; margin-bottom: 24px; }.review-editor h2 { margin: 0 0 12px; font-size: 19px; }
+.review-reason-label { display: block; margin: 18px 0 8px; font-size: 13px; }.review-editor textarea { width: 100%; resize: vertical; padding: 12px; border: 1px solid #d3ddef; border-radius: 8px; font: inherit; }
+.review-editor-actions { display: flex; gap: 12px; margin-top: 18px; }.review-row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.review-metadata, .review-reason-copy { display: block; margin-top: 7px; font-size: 11px; overflow-wrap: anywhere; white-space: pre-wrap; }.review-metadata { color: #7c8ca3; }
+.review-notice { padding: 12px 16px; color: #2c6d59; background: #edf8f3; border-radius: 9px; }
+.enrollment-rejected { padding: 16px; background: #fff6f1; border: 1px solid #efd9cd; border-radius: 12px; color: #8b5741; font-size: 13px; }.enrollment-rejected p { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; }.enrollment-rejected small { color: #987b6c; }

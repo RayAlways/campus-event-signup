@@ -54,3 +54,51 @@ it('offers a login return link without reading private state anonymously',async(
 it.each([{registrationPhase:'CLOSED'},{registrationPhase:'NOT_OPEN'},{hasStarted:true},{availableSeats:0}])('blocks a new command for an ineligible public snapshot %o',async change=>{
  const call=vi.spyOn(api,'enroll');const wrapper=mountPanel();await wrapper.setProps({activity:{...activity,...change}});await flushPromises();expect(wrapper.get('.enrollment-button').element.disabled).toBe(true);expect(call).not.toHaveBeenCalled();wrapper.unmount()
 })
+
+const pending=()=>({...empty(),currentAttempt:{attemptId:'9007199254740993',state:'PENDING',submittedAt:'2026-12-06T00:00:00Z',applicationSeq:'5'},latestAttempt:{attemptId:'9007199254740993',state:'PENDING'}})
+it('accepts an approval application even when full and shows pending without qualification',async()=>{
+ const call=vi.spyOn(api,'enroll').mockResolvedValue({...mutation,attempt:{...mutation.attempt,state:'PENDING'},hasParticipation:false})
+ api.myParticipation.mockResolvedValueOnce(empty()).mockResolvedValueOnce(pending())
+ const wrapper=mountPanel();await wrapper.setProps({activity:{...activity,enrollmentMode:'APPROVAL_REQUIRED',availableSeats:0}});await flushPromises()
+ expect(wrapper.get('.enrollment-button').text()).toBe('提交参加申请');expect(wrapper.get('.enrollment-button').element.disabled).toBe(false)
+ await wrapper.get('.enrollment-button').trigger('click');await flushPromises();expect(JSON.parse(call.mock.calls[0][0].body).expectedEnrollmentMode).toBe('APPROVAL_REQUIRED')
+ expect(wrapper.get('.enrollment-pending').text()).toContain('待审核，尚未报名成功');expect(wrapper.get('.enrollment-pending').text()).toContain('受理序号 5');expect(wrapper.find('.enrollment-success').exists()).toBe(false);expect(wrapper.find('.enrollment-button').exists()).toBe(false);wrapper.unmount()
+})
+it('recovers a lost application response through the personal query and stops original retries',async()=>{
+ const call=vi.spyOn(api,'enroll').mockRejectedValue(new api.EnrollmentError(true,new Error('lost')));api.myParticipation.mockResolvedValueOnce(empty()).mockResolvedValueOnce(pending())
+ const wrapper=mountPanel();await wrapper.setProps({activity:{...activity,enrollmentMode:'APPROVAL_REQUIRED'}});await flushPromises();await wrapper.get('.enrollment-button').trigger('click');await flushPromises()
+ expect(wrapper.find('.enrollment-pending').exists()).toBe(true);expect(wrapper.find('.enrollment-button').exists()).toBe(false);expect(wrapper.text()).not.toContain('结果尚未确认');expect(call).toHaveBeenCalledTimes(1);wrapper.unmount()
+})
+it('reads an existing pending application before a retry and does not send another POST',async()=>{
+ const call=vi.spyOn(api,'enroll').mockRejectedValue(new api.EnrollmentError(true,new Error('lost')))
+ const wrapper=mountPanel();await wrapper.setProps({activity:{...activity,enrollmentMode:'APPROVAL_REQUIRED'}});await flushPromises();await wrapper.get('.enrollment-button').trigger('click');await flushPromises()
+ expect(wrapper.get('.enrollment-button').text()).toBe('重试原申请');api.myParticipation.mockResolvedValueOnce(pending());await wrapper.get('.enrollment-button').trigger('click');await flushPromises();expect(call).toHaveBeenCalledTimes(1);expect(wrapper.find('.enrollment-pending').exists()).toBe(true);wrapper.unmount()
+})
+it('derives pending processing expiry from the server while retaining its original record',async()=>{
+ api.myParticipation.mockResolvedValue({...pending(),processingClosed:true})
+ const wrapper=mountPanel();await wrapper.setProps({activity:{...activity,enrollmentMode:'APPROVAL_REQUIRED',hasStarted:true}});await flushPromises()
+ expect(wrapper.get('.enrollment-pending').text()).toContain('待审核，处理已截止');expect(wrapper.text()).toContain('原申请记录保留');expect(wrapper.find('.enrollment-success').exists()).toBe(false);expect(wrapper.find('.enrollment-button').exists()).toBe(false);wrapper.unmount()
+})
+it('reads current confirmed facts after replaying an old pending receipt',async()=>{
+ vi.spyOn(api,'enroll').mockResolvedValue({...mutation,attempt:{...mutation.attempt,state:'PENDING'},hasParticipation:false});api.myParticipation.mockResolvedValueOnce(empty()).mockResolvedValueOnce(confirmed())
+ const wrapper=mountPanel();await wrapper.setProps({activity:{...activity,enrollmentMode:'APPROVAL_REQUIRED'}});await flushPromises();await wrapper.get('.enrollment-button').trigger('click');await flushPromises()
+ expect(wrapper.find('.enrollment-success').exists()).toBe(true);expect(wrapper.find('.enrollment-pending').exists()).toBe(false);wrapper.unmount()
+})
+it.each([{registrationPhase:'CLOSED'},{registrationPhase:'NOT_OPEN'},{hasStarted:true}])('blocks new approval commands outside the eligible server phase %o',async change=>{
+ const call=vi.spyOn(api,'enroll');const wrapper=mountPanel();await wrapper.setProps({activity:{...activity,enrollmentMode:'APPROVAL_REQUIRED',availableSeats:0,...change}});await flushPromises();expect(wrapper.get('.enrollment-button').element.disabled).toBe(true);expect(call).not.toHaveBeenCalled();wrapper.unmount()
+})
+
+it.each([true,false])('only offers the management link when the private capability is %s',async canManage=>{
+ api.myParticipation.mockResolvedValue({...empty(),canManage});const wrapper=mountPanel();await flushPromises();expect(wrapper.find('.management-entry').exists()).toBe(canManage);if(canManage)expect(wrapper.findAllComponents({name:'RouterLink'}).find(l=>l.props('to')==='/activities/42/participation-management')).toBeTruthy();wrapper.unmount()
+})
+
+const rejected=()=>({...empty(),latestAttempt:{attemptId:'9007199254740993',state:'REJECTED',participationReviewedAt:'2026-12-06T01:00:00Z',participationReviewReason:'<img src=x> 条件不符'}})
+it('shows the latest rejection with a private plain-text reason instead of pretending no application exists',async()=>{
+ api.myParticipation.mockResolvedValue(rejected());const wrapper=mountPanel();await flushPromises();expect(wrapper.get('.enrollment-rejected').text()).toContain('参加申请未通过');expect(wrapper.text()).toContain('<img src=x> 条件不符');expect(wrapper.find('img').exists()).toBe(false);expect(wrapper.find('.enrollment-button').exists()).toBe(false);wrapper.unmount()
+})
+it('keeps a newer current pending application ahead of an old rejection',async()=>{
+ api.myParticipation.mockResolvedValue({...rejected(),currentAttempt:pending().currentAttempt});const wrapper=mountPanel();await flushPromises();expect(wrapper.find('.enrollment-pending').exists()).toBe(true);expect(wrapper.find('.enrollment-rejected').exists()).toBe(false);wrapper.unmount()
+})
+it('resolves a lost enrollment response even when its new application has already been rejected',async()=>{
+ const call=vi.spyOn(api,'enroll').mockRejectedValue(new api.EnrollmentError(true,new Error('lost')));api.myParticipation.mockResolvedValueOnce(empty()).mockResolvedValueOnce(rejected());const wrapper=mountPanel();await flushPromises();await wrapper.get('.enrollment-button').trigger('click');await flushPromises();expect(wrapper.find('.enrollment-rejected').exists()).toBe(true);expect(wrapper.find('.enrollment-button').exists()).toBe(false);expect(wrapper.text()).not.toContain('结果尚未确认');expect(call).toHaveBeenCalledTimes(1);wrapper.unmount()
+})
