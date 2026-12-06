@@ -1,0 +1,24 @@
+{
+  "stage": "before first independent review",
+  "status": "self-check issues retained, corrected before first-reviewable commit",
+  "backend": {
+    "tests": 99,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "issue": "EnrollmentIntegrationTests strict Attempt fields omitted additive exitedAt",
+    "excerpts": [
+      "[ERROR]   EnrollmentIntegrationTests.ownerCanManuallyJoinAndCurrentStateComesFromTheDatabaseAfterStart:33 expected: <[isCurrent, applicationSeq, pendingExitRequestId, state, version, participationReviewedAt, attemptId, submittedAt, activityId, participationReviewReason]> but was: <[attemptId, activityId, state, submittedAt, applicationSeq, version, pendingExitRequestId, isCurrent, participationReviewedAt, participationReviewReason, exitedAt]>",
+      "[ERROR] Tests run: 99, Failures: 1, Errors: 0, Skipped: 0",
+      "[ERROR] BUILD FAILURE"
+    ]
+  },
+  "browser": {
+    "issue": "Node spawnSync pwsh ETIMEDOUT during normal restart harness; persistence assertions had not executed",
+    "excerpts": [
+      "Error: spawnSync pwsh ETIMEDOUT"
+    ],
+    "corrected": "file descriptors instead of inherited stdout/stderr pipes, later real browser run 9 checks passed"
+  },
+  "otherIssues": "Initial environment access and duplicate edits before compilation preserved in process.txt and IMPLEMENTATION-RECORD.txt; not independent-review rework"
+}

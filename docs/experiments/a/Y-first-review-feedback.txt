@@ -1,0 +1,8 @@
+继续当前 Y 实现聊天中的工作，目录仍为 K:/campus-event-experiments/a-20261206-f4849cb/control-y，保持 6.1 Sol / Extra High。首轮评审已冻结提交 00a69a3e9314c50b099f0b977184209b015d7588；请保留该提交，不 amend/reset，不改首次记录或原始证据。
+
+本轮只修复评审发现 Y-R01：
+受限退出策略的标准响应为 HTTP 409，error.code 必须是 EXIT_REVIEW_REQUIRED。目前 ParticipationExitService.validate 返回 EXIT_REQUIRES_APPROVAL，ParticipationExitIntegrationTests 第58行也断言了该错误拼写。将服务端与专项断言统一为 EXIT_REVIEW_REQUIRED，保留其他响应语义、当前参加/人数/回执不变的断言。不要更改业务规则，不增加其他功能。
+
+只使用本目录和本条反馈；不要读取原项目、X目录或其他规划材料，不启动代理或独立评审。先核对本目录 Git 和独立环境；确有运行需要才执行 . ./.local/experiment-bootstrap.ps1。针对这一处后端契约修复，运行已有 ParticipationExitIntegrationTests 专项并保存真实结果即可；未改前端无需重复整套前端/浏览器检查。如专项失败，修复后如实留存失败与最终结果。后续集成阶段再由原聊天进行最终完整回归。
+
+将修改提交为本目录新的本地 Git 提交，另写 REWORK-RECORD.txt，记录原提交、新提交、Y-R01 修复范围、实际命令/测试项数、失败和未完成项。不要推送远程或合入别的目录。正常停止本目录启动的应用和 MySQL，保留数据、原始首次评审证据及返工证据。完成后停下，报告本地提交和结果，操作者会回原编排聊天复核。

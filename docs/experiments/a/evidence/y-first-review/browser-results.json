@@ -1,0 +1,44 @@
+{
+  "verifiedAt": "2026-12-06T04:29:34.436Z",
+  "base": "http://127.0.0.1:8081",
+  "database": "campus_event_test",
+  "checks": [
+    {
+      "name": "FIRST_COME_FIRST_SERVED: real exit, lost response reconciled, stale second page, private result / owner history / roster / public seat agree",
+      "activityId": "318",
+      "postCount": 1,
+      "stalePosts": 0,
+      "exitedAt": "2026-12-06T04:29:20.738823Z"
+    },
+    {
+      "name": "another participant can take the released first-come seat while registration is open"
+    },
+    {
+      "name": "lost committed response plus failed own-result query: displays unknown, manual server query recovers without another write"
+    },
+    {
+      "name": "APPROVAL_REQUIRED: real exit, lost response reconciled, stale second page, private result / owner history / roster / public seat agree",
+      "activityId": "319",
+      "postCount": 1,
+      "stalePosts": 0,
+      "exitedAt": "2026-12-06T04:29:21.731509Z"
+    },
+    {
+      "name": "pending application stays pending after seat released"
+    },
+    {
+      "name": "approval-required exit has no direct action or automatic exit application"
+    },
+    {
+      "name": "failed public refresh hides stale count and recovers by querying server"
+    },
+    {
+      "name": "normal app and MySQL restart: old session rejected, real re-login, both histories / timestamps / rosters / receipts preserved"
+    },
+    {
+      "name": "no browser page errors"
+    }
+  ],
+  "errors": [],
+  "failure": null
+}

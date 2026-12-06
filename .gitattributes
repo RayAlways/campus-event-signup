@@ -8,3 +8,6 @@
 *.sh text eol=lf
 *.bat text eol=crlf
 *.cmd text eol=crlf
+
+# Preserve original experiment evidence byte for byte.
+docs/experiments/a/evidence/y-first-review/** -text -whitespace

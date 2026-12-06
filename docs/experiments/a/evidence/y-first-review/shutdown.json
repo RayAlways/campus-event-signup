@@ -1,0 +1,9 @@
+{
+  "checkedAt": "2026-12-06T04:30:43.9426026Z",
+  "appPort": 8081,
+  "appProcessExited": true,
+  "mysqlProcessExited": true,
+  "listenersOn8081Or3307": 0,
+  "shutdown": "normal application context close and MySQL SHUTDOWN",
+  "dataRetained": true
+}

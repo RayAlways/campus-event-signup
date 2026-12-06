@@ -1,0 +1,953 @@
+{
+  "condition": "Y",
+  "evidenceOrigin": "implementation-chat actual Surefire XML, inspected by original-chat evaluator",
+  "backend": {
+    "suites": [
+      {
+        "name": "io.github.rayalways.campuseventsignup.ConfiguredSessionTimeoutIntegrationTests",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "applicationConfigurationSetsTheEffectiveSessionInterval",
+            "classname": "io.github.rayalways.campuseventsignup.ConfiguredSessionTimeoutIntegrationTests",
+            "durationSeconds": 0.553,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          }
+        ],
+        "sourceFile": "TEST-io.github.rayalways.campuseventsignup.ConfiguredSessionTimeoutIntegrationTests.xml",
+        "sourceSha256": "e0a7d95da2a12b66cf199f580d6f6038ef6422559e5e2d4a67a522df24858f2c"
+      },
+      {
+        "name": "io.github.rayalways.campuseventsignup.DraftIntegrationTests",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "realLockTimeoutReturnsRetryableFailureWithoutPartialWrite",
+            "classname": "io.github.rayalways.campuseventsignup.DraftIntegrationTests",
+            "durationSeconds": 1.288,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "receiptsReplayOriginalResultsBeforeVersionChecksAndCanonicalizeTimes",
+            "classname": "io.github.rayalways.campuseventsignup.DraftIntegrationTests",
+            "durationSeconds": 0.206,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "fullFieldsUnicodeBeijingAndPastTimesRoundTripWithoutClosingDraft",
+            "classname": "io.github.rayalways.campuseventsignup.DraftIntegrationTests",
+            "durationSeconds": 0.156,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "duplicateKeyAcrossActivityTransactionsRollsBackTheLosingEdit",
+            "classname": "io.github.rayalways.campuseventsignup.DraftIntegrationTests",
+            "durationSeconds": 0.169,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "anonymousAndCsrfCannotReadOrMutateDrafts",
+            "classname": "io.github.rayalways.campuseventsignup.DraftIntegrationTests",
+            "durationSeconds": 0.163,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "emptyDraftIsPrivateNullableAndSameTitleDoesNotImposeUniqueness",
+            "classname": "io.github.rayalways.campuseventsignup.DraftIntegrationTests",
+            "durationSeconds": 0.294,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "invalidFieldsAndTimeCombinationsRejectEntireEditAndKeepVersion",
+            "classname": "io.github.rayalways.campuseventsignup.DraftIntegrationTests",
+            "durationSeconds": 0.182,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "onlyCurrentTablesExistAndMissingKeyIsRejected",
+            "classname": "io.github.rayalways.campuseventsignup.DraftIntegrationTests",
+            "durationSeconds": 0.138,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "failureAfterReceiptInsertRollsBackBothBusinessAndReceipt",
+            "classname": "io.github.rayalways.campuseventsignup.DraftIntegrationTests",
+            "durationSeconds": 0.171,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "concurrentSameKeyCreationAndStaleEditsCommitOnlyOnce",
+            "classname": "io.github.rayalways.campuseventsignup.DraftIntegrationTests",
+            "durationSeconds": 0.155,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          }
+        ],
+        "sourceFile": "TEST-io.github.rayalways.campuseventsignup.DraftIntegrationTests.xml",
+        "sourceSha256": "9ee7d384ef1441ad7596f9b8018214072449e6f22416a68c54783a3589d09fa1"
+      },
+      {
+        "name": "io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests",
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "samePersonRacesAndIdenticalReceiptReplaysNeverUseTwoSeats",
+            "classname": "io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests",
+            "durationSeconds": 0.355,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "pendingNewRequestBoundariesAndReadOnlyExpiryKeepTheOriginalApplication",
+            "classname": "io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests",
+            "durationSeconds": 0.451,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "pendingLockWaitAndSlowReceiptCrossingDeadlineRollBackAllWrites",
+            "classname": "io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests",
+            "durationSeconds": 2.668,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "lockWaitAndSlowReceiptCrossingDeadlineRollBackTheWholeCommand",
+            "classname": "io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests",
+            "durationSeconds": 2.648,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "pendingSqlFailureAndLockTimeoutLeaveNoPartialApplicationAndCanRetry",
+            "classname": "io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests",
+            "durationSeconds": 2.337,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "fullCapacityCreatesNoFailedSlotAttemptOrReceipt",
+            "classname": "io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests",
+            "durationSeconds": 0.28,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "freshRequestsRespectModeTimeVisibilityAndRejectForgedControlFields",
+            "classname": "io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests",
+            "durationSeconds": 0.333,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "sqlFailureAndLockTimeoutRollBackPointersAttemptsAndReceipt",
+            "classname": "io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests",
+            "durationSeconds": 2.342,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "unsupportedHistoryAndOldQueueCannotBeOverwrittenOrBypassed",
+            "classname": "io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests",
+            "durationSeconds": 0.325,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "sessionIsolationAndCsrfRemainEffectiveForPersonalEndpoints",
+            "classname": "io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests",
+            "durationSeconds": 0.409,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "pendingSessionCsrfPrivacyAndForgedFieldsRemainProtected",
+            "classname": "io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests",
+            "durationSeconds": 0.456,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "bothExitPoliciesKeepApplicationsPendingAndDirectEnrollmentConfirmed",
+            "classname": "io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests",
+            "durationSeconds": 0.265,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "lastSeatTenUsersAcrossThreeRealHttpRoundsNeverOversells",
+            "classname": "io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests",
+            "durationSeconds": 1.466,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "fullApprovalActivityAcceptsMultiplePendingRequestsWithoutUsingAnySeats",
+            "classname": "io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests",
+            "durationSeconds": 0.56,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "ownerCanManuallyJoinAndCurrentStateComesFromTheDatabaseAfterStart",
+            "classname": "io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests",
+            "durationSeconds": 0.168,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "exactOpeningIsAllowedAndClosingOrStartedInstantIsRejected",
+            "classname": "io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests",
+            "durationSeconds": 0.002,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "pendingSamePersonRacesAndReceiptsKeepOriginalIntentAndCurrentReadTruth",
+            "classname": "io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests",
+            "durationSeconds": 0.333,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "pendingCrossActivitySameKeyRaceRollsBackLosingObjectsAndSequence",
+            "classname": "io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests",
+            "durationSeconds": 0.311,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "crossActivityKeyCollisionRollsBackAllLosingObjectsAndSequence",
+            "classname": "io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests",
+            "durationSeconds": 0.323,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          }
+        ],
+        "sourceFile": "TEST-io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests.xml",
+        "sourceSha256": "894874ee62ad2bfe65b24736f8c183622ec7c72a935f683ed22322933192ed18"
+      },
+      {
+        "name": "io.github.rayalways.campuseventsignup.HttpsCookieIntegrationTests",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "httpsConfigurationAlwaysSetsSecureSessionCookie",
+            "classname": "io.github.rayalways.campuseventsignup.HttpsCookieIntegrationTests",
+            "durationSeconds": 0.009,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          }
+        ],
+        "sourceFile": "TEST-io.github.rayalways.campuseventsignup.HttpsCookieIntegrationTests.xml",
+        "sourceSha256": "64d1fb16de6dca61baeba6ff741c588a45cdb234953e73ee1848c8feb07c84cc"
+      },
+      {
+        "name": "io.github.rayalways.campuseventsignup.ParticipationExitIntegrationTests",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "twoPagesWithDifferentKeysReleaseOneSeatAndSameKeyReplaysAcrossStart",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationExitIntegrationTests",
+            "durationSeconds": 0.388,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "oldPageAndOldReceiptCannotTouchLaterRoundFixture",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationExitIntegrationTests",
+            "durationSeconds": 0.309,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "restrictionsAndNonSuccessfulStatesDoNotChangeRecordsOrCreateRequests",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationExitIntegrationTests",
+            "durationSeconds": 0.433,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "bothSuccessSourcesExitAfterCutoffAndPreserveHistoryOrderAuditAndConfiguration",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationExitIntegrationTests",
+            "durationSeconds": 0.384,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "crossActivityKeyCollisionRollsBackLosingExit",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationExitIntegrationTests",
+            "durationSeconds": 0.312,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "releasedFirstComeSeatOnlyAcceptsNewRegistrationsWhileOpen",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationExitIntegrationTests",
+            "durationSeconds": 0.595,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "exitRacingNewRegistrationKeepsCapacityAndApprovalStillNeedsOwner",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationExitIntegrationTests",
+            "durationSeconds": 0.563,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "exactStartIsClosed",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationExitIntegrationTests",
+            "durationSeconds": 0.002,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "sqlFailureAndLockTimeoutRollBackSeatPointerTimestampVersionAndReceipt",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationExitIntegrationTests",
+            "durationSeconds": 2.315,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "onlySelfAuthenticatedCsrfProtectedAndStrictTargetInputsAreAccepted",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationExitIntegrationTests",
+            "durationSeconds": 0.446,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "startedLockWaitAndSlowReceiptCrossingStartNeverCommitExit",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationExitIntegrationTests",
+            "durationSeconds": 3.691,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          }
+        ],
+        "sourceFile": "TEST-io.github.rayalways.campuseventsignup.ParticipationExitIntegrationTests.xml",
+        "sourceSha256": "e8b1eb5d6997523730bd5027eb5e2326c8e58afbae10c78617fccc2e234725ba"
+      },
+      {
+        "name": "io.github.rayalways.campuseventsignup.ParticipationManagementIntegrationTests",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "realDirectRegistrationsAndPendingApplicationsProduceTheCorrectViews",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationManagementIntegrationTests",
+            "durationSeconds": 0.424,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "managementReadsTheCommittedSnapshotWithoutWaitingForAnUncommittedActivityWrite",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationManagementIntegrationTests",
+            "durationSeconds": 0.269,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "aRealSqlFailureReturnsRetryableErrorWithoutPrivateRowsAndCanBeReadAgain",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationManagementIntegrationTests",
+            "durationSeconds": 0.145,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "ownerReadsEmptyPublishedActivityAndPrivateCapabilityWithoutLeakingOwnerId",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationManagementIntegrationTests",
+            "durationSeconds": 0.281,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "testOnlyHistoryFixturesStayDistinctAndNumericallyOrderedWithPrivateFieldsExcluded",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationManagementIntegrationTests",
+            "durationSeconds": 0.672,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "oneStatementSnapshotStaysConsistentWhileTestOnlyTransactionsChangeCapacityAndState",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationManagementIntegrationTests",
+            "durationSeconds": 0.311,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "closingAndStartingOnlyAffectDerivedHintsAndAllReadsLeaveBusinessRowsUntouched",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationManagementIntegrationTests",
+            "durationSeconds": 0.292,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "authenticationOwnershipDraftVisibilityAndForgedQueryControlsAreEnforced",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationManagementIntegrationTests",
+            "durationSeconds": 0.314,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          }
+        ],
+        "sourceFile": "TEST-io.github.rayalways.campuseventsignup.ParticipationManagementIntegrationTests.xml",
+        "sourceSha256": "c3641ca1f11a488836cb1ad58d6c63a66ac388532083463cdb759d4ec8b6ee8f"
+      },
+      {
+        "name": "io.github.rayalways.campuseventsignup.ParticipationReviewIntegrationTests",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "sameAttemptConflictsAndIdenticalReceiptsNeverApplyTwice",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationReviewIntegrationTests",
+            "durationSeconds": 0.317,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "crossActivityReceiptCollisionRollsBackAuditStatePointerAndSeat",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationReviewIntegrationTests",
+            "durationSeconds": 0.296,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "lastSeatConcurrentReviewsAcrossThreeRoundsOnlyConfirmOneApplicant",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationReviewIntegrationTests",
+            "durationSeconds": 0.479,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "exactStartBoundaryRejectsWhileThePreviousInstantAllowsReview",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationReviewIntegrationTests",
+            "durationSeconds": 0.001,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "ownerMayReviewTheirOwnPendingApplicationAndPreservesOriginalOrderAndConfiguration",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationReviewIntegrationTests",
+            "durationSeconds": 0.163,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "rejectingAtFullCapacityKeepsHistoryAndPrivateOptionalUnicodeReasons(CapturedOutput)",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationReviewIntegrationTests",
+            "durationSeconds": 0.928,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "sqlFailuresAndLockTimeoutRollBackBothApprovalAndRejection",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationReviewIntegrationTests",
+            "durationSeconds": 2.369,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "cutoffAllowsExistingReviewButStartedModeAndOldPointerRejectFreshCommands",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationReviewIntegrationTests",
+            "durationSeconds": 0.507,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "invalidReasonsAndForgedControlsLeaveEveryReviewFieldAndReceiptUntouched",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationReviewIntegrationTests",
+            "durationSeconds": 0.282,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "lockWaitAndSlowReceiptCrossingStartRollBackAllReviewWrites",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationReviewIntegrationTests",
+            "durationSeconds": 3.663,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "csrfOwnershipTargetMembershipAndPrivateReasonBoundariesRemainEnforced",
+            "classname": "io.github.rayalways.campuseventsignup.ParticipationReviewIntegrationTests",
+            "durationSeconds": 0.437,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          }
+        ],
+        "sourceFile": "TEST-io.github.rayalways.campuseventsignup.ParticipationReviewIntegrationTests.xml",
+        "sourceSha256": "a1b41d7ac142da46e279d871819237d1e1b7dc89fee66c704d1051f22fece871"
+      },
+      {
+        "name": "io.github.rayalways.campuseventsignup.PublicActivityIntegrationTests",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "readsDoNotChangeBusinessRowsVersionsOrClosureFacts",
+            "classname": "io.github.rayalways.campuseventsignup.PublicActivityIntegrationTests",
+            "durationSeconds": 0.049,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "bothModesReadActualFullCapacityWithoutCreatingApplicationFlows",
+            "classname": "io.github.rayalways.campuseventsignup.PublicActivityIntegrationTests",
+            "durationSeconds": 0.097,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "exactBoundaryFunctionUsesServerInstantAndPersistentClosureWinsBeforeStart",
+            "classname": "io.github.rayalways.campuseventsignup.PublicActivityIntegrationTests",
+            "durationSeconds": 0.001,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "anonymousListUsesNumericStableOrderAndNeverExposesDraftsOrAccountFields",
+            "classname": "io.github.rayalways.campuseventsignup.PublicActivityIntegrationTests",
+            "durationSeconds": 0.04,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "emptyReadModelUsesRealMysqlTemporaryIsolationWithoutClearingStoredData",
+            "classname": "io.github.rayalways.campuseventsignup.PublicActivityIntegrationTests",
+            "durationSeconds": 0.01,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "allPublishedTimePhasesStayVisibleAndServerTimeIsFromDatabase",
+            "classname": "io.github.rayalways.campuseventsignup.PublicActivityIntegrationTests",
+            "durationSeconds": 0.054,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "confirmedIsTheOnlySeatTruthAndSlotsEnforceActivityUserOwnership",
+            "classname": "io.github.rayalways.campuseventsignup.PublicActivityIntegrationTests",
+            "durationSeconds": 0.17,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "capacityAndCountAlwaysShareOneSqlSnapshotDuringAtomicFixtureChanges",
+            "classname": "io.github.rayalways.campuseventsignup.PublicActivityIntegrationTests",
+            "durationSeconds": 0.097,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "inconsistentOverCapacityDataFailsExplicitlyAndFixtureIsRestored",
+            "classname": "io.github.rayalways.campuseventsignup.PublicActivityIntegrationTests",
+            "durationSeconds": 0.052,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "publicReadsWorkWithAnExpiredCookieWhilePrivateRoutesRemainProtected",
+            "classname": "io.github.rayalways.campuseventsignup.PublicActivityIntegrationTests",
+            "durationSeconds": 0.024,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          }
+        ],
+        "sourceFile": "TEST-io.github.rayalways.campuseventsignup.PublicActivityIntegrationTests.xml",
+        "sourceSha256": "a4a3611970cf4be11814d6742c2b423a01b50009cf66156e41e84bb330bec4db"
+      },
+      {
+        "name": "io.github.rayalways.campuseventsignup.PublishIntegrationTests",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "finalDeadlineCheckRollsBackAWriteThatCrossedDuringReceiptInsert",
+            "classname": "io.github.rayalways.campuseventsignup.PublishIntegrationTests",
+            "durationSeconds": 1.315,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "concurrentPublishRetriesAndDifferentKeysCannotPublishTwice",
+            "classname": "io.github.rayalways.campuseventsignup.PublishIntegrationTests",
+            "durationSeconds": 0.155,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "waitingForTheRootAcrossDeadlineRechecksRealDatabaseTime",
+            "classname": "io.github.rayalways.campuseventsignup.PublishIntegrationTests",
+            "durationSeconds": 1.342,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "expiredDraftsStayEditableAndOpenOrFutureRegistrationCanPublish",
+            "classname": "io.github.rayalways.campuseventsignup.PublishIntegrationTests",
+            "durationSeconds": 0.179,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "successfulReceiptReplaysBeforeNewStateAndDeadlineChecks",
+            "classname": "io.github.rayalways.campuseventsignup.PublishIntegrationTests",
+            "durationSeconds": 0.145,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "crossActivitySameKeyCollisionRollsBackTheLosingPublication",
+            "classname": "io.github.rayalways.campuseventsignup.PublishIntegrationTests",
+            "durationSeconds": 0.146,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "savedVersionAndCommandKindArePartOfThePublicationIntent",
+            "classname": "io.github.rayalways.campuseventsignup.PublishIntegrationTests",
+            "durationSeconds": 0.145,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "sqlFailureAndActualLockTimeoutLeaveNoPartialPublicationAndOriginalKeyCanRetry",
+            "classname": "io.github.rayalways.campuseventsignup.PublishIntegrationTests",
+            "durationSeconds": 2.165,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "publicationRequiresOwnerSessionAndCsrfAndAcceptsOnlyControlFields",
+            "classname": "io.github.rayalways.campuseventsignup.PublishIntegrationTests",
+            "durationSeconds": 0.277,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "allFourIndependentCombinationsPublishSameIdAndExposeOnlyPublicFields",
+            "classname": "io.github.rayalways.campuseventsignup.PublishIntegrationTests",
+            "durationSeconds": 0.213,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "savingAndPublishingShareOneRootLockAndCannotOverwriteEachOther",
+            "classname": "io.github.rayalways.campuseventsignup.PublishIntegrationTests",
+            "durationSeconds": 0.148,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "everyMissingRequiredFieldIsAFieldErrorAndLeavesTheDraftUntouched",
+            "classname": "io.github.rayalways.campuseventsignup.PublishIntegrationTests",
+            "durationSeconds": 0.223,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          }
+        ],
+        "sourceFile": "TEST-io.github.rayalways.campuseventsignup.PublishIntegrationTests.xml",
+        "sourceSha256": "f65e156f770dc164df9eefc04d2d542571568d81d699a8783a9cf30f84545e8b"
+      },
+      {
+        "name": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "duplicateAndConcurrentDuplicateNeverOverwriteOriginal",
+            "classname": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+            "durationSeconds": 0.21,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "methodNotAllowedIncludesSupportedMethods",
+            "classname": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+            "durationSeconds": 0.006,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "csrfIsSessionBoundCookieIsRestrictedAndApi404RemainsJson",
+            "classname": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+            "durationSeconds": 0.015,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "everyFieldBoundaryUsesCodePointsAndUtf8BytesWithoutPartialWrites",
+            "classname": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+            "durationSeconds": 0.637,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "realDatabaseFailureRollsBackAndAllPathsKeepSecretsOutOfResponsesAndLogs(CapturedOutput)",
+            "classname": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+            "durationSeconds": 0.197,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "successPersistsNormalizedUserWithUnmodifiedBcryptPasswordAndNoAuthentication",
+            "classname": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+            "durationSeconds": 0.228,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "malformedBodiesAndLoneSurrogatesAreFieldErrorsWithoutWrites",
+            "classname": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+            "durationSeconds": 0.021,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "onlyUsersAndFlywayMetadataExistAndSchemaIsRealMysql",
+            "classname": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+            "durationSeconds": 0.003,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          }
+        ],
+        "sourceFile": "TEST-io.github.rayalways.campuseventsignup.RegistrationIntegrationTests.xml",
+        "sourceSha256": "a21d947315a26c8926b5c1af9595ceadd153a9ace6839f1b345533c962c1763d"
+      },
+      {
+        "name": "io.github.rayalways.campuseventsignup.SessionIntegrationTests",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "logoutInvalidatesOldCookieAndProtectedWriteRejectsAnonymousIdentitySeparately",
+            "classname": "io.github.rayalways.campuseventsignup.SessionIntegrationTests",
+            "durationSeconds": 0.198,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "realRegistrationLoginRotatesSessionAndRestoresOnlyTheSessionIdentity",
+            "classname": "io.github.rayalways.campuseventsignup.SessionIntegrationTests",
+            "durationSeconds": 0.133,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "loginAndLogoutRequireCurrentCsrfAndGetNeverLogsOut",
+            "classname": "io.github.rayalways.campuseventsignup.SessionIntegrationTests",
+            "durationSeconds": 0.138,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "invalidCredentialsHaveIdenticalErrorsAndShortWrongPasswordsAreNotRegistrationValidation",
+            "classname": "io.github.rayalways.campuseventsignup.SessionIntegrationTests",
+            "durationSeconds": 0.248,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "responsesLogsAndAccountRowsPreserveBoundaries(CapturedOutput)",
+            "classname": "io.github.rayalways.campuseventsignup.SessionIntegrationTests",
+            "durationSeconds": 0.187,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "realIdleExpiryRejectsSavedCredentialsWithoutChangingTheAccount",
+            "classname": "io.github.rayalways.campuseventsignup.SessionIntegrationTests",
+            "durationSeconds": 2.488,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          },
+          {
+            "name": "inputBoundariesAreFieldErrorsAndCredentialsMustBeInFormBody",
+            "classname": "io.github.rayalways.campuseventsignup.SessionIntegrationTests",
+            "durationSeconds": 0.135,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          }
+        ],
+        "sourceFile": "TEST-io.github.rayalways.campuseventsignup.SessionIntegrationTests.xml",
+        "sourceSha256": "ea621002529da6382efa09daa43869dff1bf434e82f7faa87cdda408870b31ca"
+      },
+      {
+        "name": "io.github.rayalways.campuseventsignup.SessionTimeoutIntegrationTests",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "applicationConfigurationSetsTheEffectiveSessionInterval",
+            "classname": "io.github.rayalways.campuseventsignup.SessionTimeoutIntegrationTests",
+            "durationSeconds": 0.009,
+            "failed": false,
+            "error": false,
+            "skipped": false
+          }
+        ],
+        "sourceFile": "TEST-io.github.rayalways.campuseventsignup.SessionTimeoutIntegrationTests.xml",
+        "sourceSha256": "279a3883dd41c9ac5809bdbbdabd0b0e345ec85ab658b00f994bc7c9ec43b29d"
+      }
+    ],
+    "tests": 99.0,
+    "failures": 0.0,
+    "errors": 0.0,
+    "skipped": 0.0
+  },
+  "frontend": {
+    "files": 11,
+    "tests": 114,
+    "failures": 0,
+    "source": "frontend-tests.txt"
+  },
+  "browser": {
+    "checks": 9,
+    "failures": 0,
+    "source": "browser-results.json"
+  },
+  "build": {
+    "vueBuild": "passed",
+    "mavenCleanPackage": "passed",
+    "mavenFinishedAt": "2026-12-06T12:26:22+08:00",
+    "source": "implementation actual logs and jar-check.json; evaluator did not rerun full suites"
+  }
+}

@@ -1,0 +1,85 @@
+首轮可评审版本记录：参加者本人退出活动
+日期：2026-12-06（Asia/Shanghai）
+工作目录：K:\campus-event-experiments\a-20261206-f4849cb\control-y
+原始提交：e483b72（初始工作区干净）
+
+实现
+1. 新增 POST /api/activities/{activityId}/registrations/{attemptId}/exit。
+   登录身份从服务器会话取得，不接受代操作身份；发起者没有替他人退出的权限。
+   请求仅允许 expectedVersion，并要求 Idempotency-Key；不接受查询参数。
+2. 当前本人记录必须为 CONFIRMED，活动必须已发布、exitPolicy=FREE 且服务器时间严格早于 starts_at。
+   先到先得成功与审核通过成功使用同一实现。退出不检查报名截止时间。
+   需审核退出、待审核、候补、已拒绝等情况不能直接退出，不创建任何退出申请。
+3. 与现有报名和审核共用活动行锁；在事务中将指定记录改为 EXITED、版本加一、
+   写入数据库 UTC_TIMESTAMP(6) 取得的实际退出时间，并仅清除指向这条记录的当前参加指针。
+   原记录、提交时间、受理序号、报名审核信息保留。名额仍由 CONFIRMED 记录统计，没有新增名额计数器。
+   同键重放返回原回执；不同键重复操作被记录状态/版本拒绝；旧记录不能操作后来记录。
+4. Flyway V6 仅新增可空 exited_at 字段；本人结果和发起者记录返回退出时间。
+   本人查询增加服务器计算的 canExit。成功名单及公开余位沿用真实数据库读取。
+5. 活动详情提供本人退出与确认操作；提交前重新查询并核对原记录及版本。
+   提交结果、未知结果、重试、刷新均重新读取服务器本人状态；不会把命令回执当作当前资格。
+   公共名额刷新失败时隐藏旧数字，显示待查询，并允许恢复读取。
+6. 发起者历史记录展示退出时间；退出者从成功名单移除。
+   既有报名时间限制及人工审核逻辑未变；容量、活动规则和截止时间不被退出接口改写。
+
+实际执行的验证
+- 初始化：按要求首先执行 . ./.local/experiment-bootstrap.ps1；首次 CIM 访问失败，
+  获准提权重试后独立 MySQL 正常启动。没有读取其他项目源代码、外部连接资料或网络原项目资料。
+- 后端专项：离线 Maven ParticipationExitIntegrationTests，11 项通过，0 失败/错误/跳过。
+  使用真实本目录 campus_event_test，MySQL 8.4.13；真实 HTTP、会话、CSRF、事务和数据库。
+- 后端全量：最终 ./mvnw.cmd -o -B -ntp clean package，99 项通过，0 失败/错误/跳过。
+  包括原有账号安全、会话、发布、公开读取、报名、参加管理、报名审核回归。
+- 前端：npm.cmd run test:unit，11 个文件、114 项通过；最终 npm.cmd run build 成功。
+  前端组件测试中的模拟仅用于检查页面分支；端到端结果另由真实服务器验证。
+- 真实 Edge：scripts/verify-exit.mjs 第二轮 9 项检查全部通过，0 页面错误。
+  两种报名来源均真实报名/审核成功后，通过详情页退出；实际服务器提交 200 后丢弃响应。
+  审核来源还中断后续本人查询，页面显示结果未知而不声称退出，手动查询后确认真实 EXITED。
+  另一旧页面提交前重新查询，不再发送退出写请求。
+  核对本人结果、原顺序和原提交时间、退出时点、发起者历史/名单、公开人数及余位。
+  验证他人在报名开放期取得释放名额、已有待审保持待审、受限退出策略无直接操作、
+  公共读取失败隐藏旧数字并通过真实查询恢复。
+- 正常重启：真实执行 app Stop、mysql Stop、mysql Start、app Start，均返回 0。
+  旧会话返回 401，真实重新登录后两种来源的本人记录、退出时点、管理记录及原请求回执均保留。
+- 后端专项还验证：报名截止后可退出；开始后拒绝；开始瞬间边界；锁等待跨开始；
+  慢回执跨开始完整回滚；同/异键双页重复；跨活动同键碰撞回滚；退出/新报名竞争三轮；
+  释放后一席的竞争报名；数据库写失败及锁超时后的记录、版本、退出时间、指针、名额、回执回滚和重试恢复。
+  后来一轮记录由明确的数据库测试夹具构造，只验证旧页隔离，不代表实现了重报流程。
+- 交付包：前端和 V6 迁移存在，无 IntegrationTests/退出测试夹具类；SHA256 见 jar-check.json。
+- git diff --check 通过。实际查看了退出结果和发起者名单截图，确认内容与布局可读。
+
+失败、修复和未执行步骤
+1. 首次初始化因受限 CIM 失败；提权执行同一初始化后成功。
+2. 初次 Maven 依赖锁文件访问失败、Vitest realpath EPERM，均未启动测试。
+   随后一次自动审批因用量限制失败，动作未执行；用户要求继续后重试获准，测试实际运行。
+3. Python 辅助命令输出启动器警告但仍执行了编辑；一度误判未执行并重复替换。
+   检查发现重复片段，编译前移除；后续又移除一个重复 SELECT 列。原过程记录及更正均保留。
+4. 首次后端全量：99 项中 1 项失败；原 EnrollmentIntegrationTests 严格字段集合未包含新增 exitedAt。
+   补入该字段并断言未退出时为 null，最终全量 99 项通过。首次失败日志/XML 未删除。
+5. 首次真实浏览器：前 7 项通过；正常停止并重启数据库后，应用已就绪，但验证脚本
+   因 Java 子进程继承 stdout 管道而在 spawnSync pwsh 超时，尚未运行重启后数据断言。
+   诊断时一次沙箱内 HTTP 检查被套接字权限拒绝，提权检查实际 HTTP 200。
+   修改验证脚本为文件输出描述符，并保留重启检查点；第二轮全部 9 项通过。
+   首轮结果和截图完整保留在 browser-exit-first；没有将超时轮次记为全部成功。
+6. 查找 application.properties 时发现本项目实际使用 application.yml，随后按现有配置执行。
+7. 本次未实现撤回、退出审批、重报、活动变更、候补流转或通知；未将这些流程声称为已通过。
+   未执行大规模压力、强杀/断电恢复、其他浏览器或移动端验证；并发证据限于记录中的真实小规模竞争。
+   用户要求的本轮退出功能无已知未完成项，留待操作者统一首轮评审。
+
+证据与快照（均在本目录 K 盘）
+- 原始代码：.local/review/original/source-e483b72.zip；初始状态：original/status.txt。
+- 过程：.local/review/process.log。
+- 专项初次失败：exit-backend-first.log；专项通过：exit-backend-second.log、backend-exit/。
+- 前端初次失败：frontend-first.log；通过：frontend-second.log；最终构建：frontend-build-final.log。
+- 后端首轮回归失败：backend-regression.log、backend-regression-first/。
+- 后端最终通过及打包：backend-final.log、backend-final-reports/。
+- 浏览器首次超时：browser-first.log、browser-exit-first/。
+- 浏览器最终通过：browser-second.log、browser-exit/results.json；同目录保留截图、生命周期日志及重启检查点。
+- 交付包检查：.local/review/jar-check.json。
+- 最终停机：.local/review/shutdown.log、shutdown.json、app-final.*.log、mysql-final.log。
+- 原始 MySQL 数据继续保留在 .local/data/mysql；没有删除测试记录或原始结果。
+- 本地提交后保存首轮源码快照 .local/review/first-review-source.zip 和 git.bundle；
+  实际提交号由本地 Git HEAD 确定。未推送、未合并到其他目录、未启动其他代理或独立代码评审。
+
+最终状态
+2026-12-06 12:30:43 +08:00：应用正常停止、MySQL SHUTDOWN 完成；
+两个所属进程均已退出，8081/3307 无监听，数据库数据保留。没有遗留运行中的本目录服务。

@@ -1,0 +1,78 @@
+{
+  "condition": "Y",
+  "firstReviewableCommit": "00a69a3e9314c50b099f0b977184209b015d7588",
+  "sourceTree": "1f2f31340ca690137837826683eca6336472da4d",
+  "privacy": "Tracked source/bundle, synthetic test accounts and selected evidence only; no .local database, secrets, Session, Cookie, CSRF or restart checkpoint exported",
+  "files": [
+    {
+      "path": "APPROVAL_REQUIRED-roster.png",
+      "bytes": 55016,
+      "sha256": "bc13d628ba8298426733ecda68a2670d2862b7d87af6192bff7fd5b62bc81264"
+    },
+    {
+      "path": "browser-results.json",
+      "bytes": 1505,
+      "sha256": "3a0d4f510311371566b5482ba72b3d9f2594b9e127f2b8deee81df04d2d02c76"
+    },
+    {
+      "path": "FIRST_COME_FIRST_SERVED-exited.png",
+      "bytes": 75455,
+      "sha256": "5b3dd9fbaa89f316aec10e9fe7802750334f721620c96a630434fe400e02b9b6"
+    },
+    {
+      "path": "freeze.json",
+      "bytes": 444,
+      "sha256": "8ddfea0c6f77ebfd51bbbf8b2c87fb566739908461518f9b7e8d2271a4ff394b"
+    },
+    {
+      "path": "frontend-tests.txt",
+      "bytes": 336,
+      "sha256": "965716ccde29afeaac5156c85027dfe25ddecc41858ae273bb8a1cde5f65f6d1"
+    },
+    {
+      "path": "IMPLEMENTATION-RECORD.txt",
+      "bytes": 7934,
+      "sha256": "d0e037e73e1e15c4a869336043247963d68c1fb1c8cf5fbec77ebc7e57aca1b8"
+    },
+    {
+      "path": "initial.bundle",
+      "bytes": 228020,
+      "sha256": "c30306d0768ed3a834787576b45ae6398f56b9feb91d47bfd0bdd9d8e1cb004a"
+    },
+    {
+      "path": "initial.patch",
+      "bytes": 95517,
+      "sha256": "2985d9437a2db22376380f4803fbf94261ffd693fc88f6f8a3616c40398b6646"
+    },
+    {
+      "path": "jar-check.json",
+      "bytes": 226,
+      "sha256": "8f2e9888530617ff4a14527152b7ea6fe2d0fe81159714b8f6c02f2952852fd7"
+    },
+    {
+      "path": "process.txt",
+      "bytes": 3083,
+      "sha256": "eda74fcdb65a1f24345ec9cb55a93d2923290220da4795156b2edf3dccf6090c"
+    },
+    {
+      "path": "self-check-failures.json",
+      "bytes": 1406,
+      "sha256": "32e23a5f8b70f816cd22db31796d1d82d9ad1b0e0464b9080e6801eea0cd375f"
+    },
+    {
+      "path": "shutdown.json",
+      "bytes": 259,
+      "sha256": "68079d360ee3d1f947db46da3acc63214cf714dce5cd36671c87fca34d824a14"
+    },
+    {
+      "path": "test-results.json",
+      "bytes": 39366,
+      "sha256": "a9eab112617d3961c7e66053baed4c16e506572bcb1b2f3218a3869f888cf52e"
+    },
+    {
+      "path": "unknown-result.png",
+      "bytes": 90922,
+      "sha256": "3339178d7fa1097480c3dcc87136ee9fe8e09e344d190f7b5f1722246d6806b8"
+    }
+  ]
+}

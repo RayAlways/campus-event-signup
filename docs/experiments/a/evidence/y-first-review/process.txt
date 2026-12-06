@@ -1,0 +1,19 @@
+2026-12-06 bootstrap attempt 1: . ./.local/experiment-bootstrap.ps1
+Result: failed before dev-env/MySQL setup; Get-NetTCPConnection/CIM: 无法从客户端中访问 CIM 资源。
+Original source snapshot: source-e483b72.zip; HEAD e483b72; working tree initially clean.
+Implementation helper: python launcher failed (real executable unavailable); no files changed by it; used PowerShell file edits.
+Correction: Python printed launcher warning but executed file edits. Reapplying replacements duplicated three fragments; inspected and removed duplicates before compilation.
+2026-12-06 12:21:37 +08:00 Exit integration: 11 tests, 0 failures/errors/skips, real campus_event_test MySQL 8.4; migration V5 -> V6 applied.
+2026-12-06 12:21:46 +08:00 Frontend: 11 files / 114 tests passed.
+Execution access: initial Maven named-lock and Vite realpath EPERM prevented startup under sandbox; elevation retry initially rejected by automatic review usage limit (action not executed). User continued; subsequent automatic review succeeded and tests ran.
+Self-check found an extra duplicate SQL select column from earlier replacement; removed before full regression.
+2026-12-06 12:23:30 +08:00 Full backend regression: 99 run / 1 failure / 0 errors / 0 skipped. Failure: EnrollmentIntegrationTests exact field list omitted additive exitedAt. Updated contract expectation and asserted exitedAt null before exit. Full reports preserved before rerun.
+2026-12-06 12:26:22 +08:00 Rebuilt frontend and offline clean package: 99 backend tests / 0 failures / 0 errors / 0 skipped; frontend build passed.
+2026-12-06 first real browser run: 7 checks passed before restart. Both enrollment sources exited through real UI, committed server 200 responses deliberately lost; approval source subsequent own-result GET also aborted, displayed unknown, manual real GET recovered.
+First browser restart: app normal Stop, MySQL normal Stop/Start executed. App Start actually ready at 12:27:08 and direct HTTP check at 12:28:24 returned 200; Node spawnSync pwsh ETIMEDOUT at 90s before persistence assertions. First results/screenshots retained in browser-exit-first.
+Harness repair: use file descriptors for child stdout/stderr instead of pipes inherited by Java; save restart checkpoint. No application behavior changed.
+2026-12-06 12:29:34 +08:00 Real browser second run: 9 checks passed / 0 page errors / no failure. Normal app+MySQL restart, session invalidation, relogin, two-source histories/timestamps/rosters and receipt replay passed.
+Final screenshots inspected: participant EXITED result and owner roster with 0 confirmed / 1 pending / 1 available; readable.
+Final shutdown: normal app context close + MySQL SHUTDOWN completed; owned processes exited and no listeners on 8081/3307; data, failed attempts, logs, screenshots retained.
+Final archive check: frontend and V6 migration included; no integration-test classes in JAR.
+Local commit 00a69a3e9314c50b099f0b977184209b015d7588; working tree clean; first-review-source.zip and git.bundle saved/verified. No remote push/merge performed.

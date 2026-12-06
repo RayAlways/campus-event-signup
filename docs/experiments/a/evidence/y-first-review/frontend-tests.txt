@@ -1,0 +1,13 @@
+
+> campus-event-signup-frontend@0.0.0 test:unit
+> vitest run
+
+
+ RUN  v4.1.11 K:/campus-event-experiments/a-20261206-f4849cb/control-y/frontend
+
+
+ Test Files  11 passed (11)
+      Tests  114 passed (114)
+   Start at  12:21:24
+   Duration  21.85s (transform 2.82s, setup 0ms, import 5.87s, tests 1.40s, environment 221.45s)
+

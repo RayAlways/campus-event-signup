@@ -16,7 +16,7 @@ scope: 两位成员与各自 Codex 的课程项目实施
 
 后端 Java 21、Spring Boot 4.2.0；前端 Vue 3.5.46、Router 5.5.1、Vite 8.3.8；数据库 MySQL 8.4.13.1。其余固定依赖以架构 Stack 及 [12 月 4 日复核](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/reviews/review-versions-2026-12-04.md)为准。前端使用 Vue 3，组件脚本采用 JavaScript（D-052）；框架选择未改变，不增加 TypeScript、Pinia 或 UI 框架作为前置。
 
-2026-12-06：Story1.1–1.5及2.1–2.4已验证并合并main、故事done；最新阶段见[PR #5](https://github.com/RayAlways/campus-event-signup/pull/5)，代码与104/88及Edge/重启证据一致。用户明确试用符合预期，Sprint1用户评审和技术复盘已记录，未虚构全组会议。共同代码基线f4849cb146c84c44474be2c46144d8dd3cd19699用于实验A，Y=2.6独立退出、X=2.5撤回，顺序Y→X；独立目录/提示词/统一评审/空指标已准备，详见docs/experiments/a/protocol.md。用户计划今天本人用6.1 Sol / Extra High（用户报告，非自动识别）；当前对话不可用作Y干净实现。2.5/2.6仍未编码，其他12故事、Sprint2、完整NFR/真实使用者及实验A结果未完成；D-060轻量流程、D-061仅电脑端继续适用。
+2026-12-06：Story1.1–1.5及2.1–2.4已验证并合并main、故事done；最新阶段见[PR #5](https://github.com/RayAlways/campus-event-signup/pull/5)，代码与104/88及Edge/重启证据一致。用户明确试用符合预期，Sprint1用户评审和技术复盘已记录，未虚构全组会议。共同代码基线f4849cb146c84c44474be2c46144d8dd3cd19699用于实验A，Y=2.6独立退出、X=2.5撤回，顺序Y→X；独立目录/提示词/统一评审已准备；Y首次版本00a69a3已冻结并首评未通过，仅发现1处退出错误码契约冲突，待原实现聊天返工；X未开始，完整故事保持backlog。详见docs/experiments/a/protocol.md及docs/experiments/a/y-first-review.md。用户计划今天本人用6.1 Sol / Extra High（用户报告，非自动识别）；当前对话不可用作Y干净实现。2.5/2.6仍未编码，其他12故事、Sprint2、完整NFR/真实使用者及实验A结果未完成；D-060轻量流程、D-061仅电脑端继续适用。
 
 ## 必须共同遵守的实现规则
 
