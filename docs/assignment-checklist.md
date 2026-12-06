@@ -22,8 +22,8 @@
 | 至少 5 条架构决策，每条包含被否决的备选方案及理由 | [架构说明](../_bmad-output/planning-artifacts/architecture.md)、[ADR](../_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/adrs.md) | 已有 8 条初稿，均含备选、理由、代价和验证计划；高层组合与故事采用约定已确认，架构/SPINE 与本轮契约已由 D-052 确认定稿，运行验证待实施 |
 | 至少 3 个史诗、12 个故事，可测试的验收标准 | [epics.md](../_bmad-output/planning-artifacts/epics.md)、[最终验证](../_bmad-output/planning-artifacts/epics-final-validation-2026-12-04.md)与批准快照 | 3 个史诗、21 条规范/164 组 AC 已批准；Step 04 检查通过，D-048 确认工作流完成、epics.md 定稿为 final，软件未实施验证 |
 | 技术栈版本与至少 8 条具体实现规则 | [project-context.md](../project-context.md)及[开发准备记录](development-preparation-2026-12-04.md) | 17条共同规则及技术种子已定稿；AGENTS.md已按D-052创建，K盘工具/数据库环境与脚本已验证，应用构建/业务测试待实施 |
-| 两个冲刺，状态持续更新，多次真实提交 | [冲刺计划](sprint-plan.md)、[sprint-status.yaml](../_bmad-output/implementation-artifacts/sprint-status.yaml)与 Git 历史 | Sprint1于12月5日实际开始；Story1.1–1.5及2.1已实现、评审、验证并合并main、标done，最新阶段见[PR #4](https://github.com/RayAlways/campus-event-signup/pull/4)；Epic1全部故事完成；Story2.2审核申请及2.3参加管理已评审、验证并处于review，其他13故事backlog；Sprint2及冲刺评审复盘尚未执行 |
-| 源码可按 README 运行，每条 NFR 有测试证据 | 源码、测试、结果记录 | Story1.1/1.2历史干净源码复现通过；当前含Story2.3的完整Test前端92/后端77、真实参加管理/申请/名单/403与重启通过；30次并发聚合读取一致，首轮1项测试路由错误已修复并复跑；末席实测10×3每轮唯一成功，完整50×20/NFR未执行；全项目与每条NFR完整证据仍待完成 |
+| 两个冲刺，状态持续更新，多次真实提交 | [冲刺计划](sprint-plan.md)、[sprint-status.yaml](../_bmad-output/implementation-artifacts/sprint-status.yaml)与 Git 历史 | Sprint1于12月5日实际开始；Story1.1–1.5及2.1已实现、评审、验证并合并main、标done，最新阶段见[PR #4](https://github.com/RayAlways/campus-event-signup/pull/4)；Epic1全部故事完成；Story2.2–2.4审核申请/参加管理/通过拒绝已评审、验证并处于review，其他12故事backlog；Sprint2及冲刺评审复盘尚未执行 |
+| 源码可按 README 运行，每条 NFR 有测试证据 | 源码、测试、结果记录 | Story1.1/1.2历史干净源码复现通过；当前含Story2.4的完整Test前端104/后端88、真实通过/拒绝/理由隐私/未知恢复与重启通过；审核最后一席2×3、原管理快照与报名回归通过；末席实测10×3每轮唯一成功，完整50×20/NFR未执行；全项目与每条NFR完整证据仍待完成 |
 | 需求、ADR、故事、测试之间可追溯 | 编号引用、最终验证报告与实际测试记录 | FR/NFR→AD/ADR→故事/AC 的规划追溯已核对；真实测试及结果引用待实施后补齐 |
 | 至少 15 条决策，至少 5 条否决或实质修改 AI 输出 | decision-log.md 与原始会话证据 | 61 条真实决定；原 D-003/D-007 至 D-010 五条与 Epic 3 七次复审修改分别索引；流程恢复/批准不计实质修改，原始证据仍待保存，软件效果待验证 |
 | 实验 A，对照可比、控制条件、相同评审标准 | 实验记录与 retrospective.md | 待完成 |

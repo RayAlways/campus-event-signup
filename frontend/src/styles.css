@@ -211,3 +211,10 @@ small, .field-help { display: block; font-size: 11px; color: #65728b; line-heigh
 .management-empty { padding: 55px 20px; text-align: center; color: #7c8ba1; }
 .management-read-time { color: #8c9ab0; font-size: 12px; margin: 22px 0 0; }
 .management-entry { margin: 14px 0 0; width: 100%; justify-content: center; }
+
+.review-editor { padding: 24px 28px; margin-bottom: 24px; }.review-editor h2 { margin: 0 0 12px; font-size: 19px; }
+.review-reason-label { display: block; margin: 18px 0 8px; font-size: 13px; }.review-editor textarea { width: 100%; resize: vertical; padding: 12px; border: 1px solid #d3ddef; border-radius: 8px; font: inherit; }
+.review-editor-actions { display: flex; gap: 12px; margin-top: 18px; }.review-row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.review-metadata, .review-reason-copy { display: block; margin-top: 7px; font-size: 11px; overflow-wrap: anywhere; white-space: pre-wrap; }.review-metadata { color: #7c8ca3; }
+.review-notice { padding: 12px 16px; color: #2c6d59; background: #edf8f3; border-radius: 9px; }
+.enrollment-rejected { padding: 16px; background: #fff6f1; border: 1px solid #efd9cd; border-radius: 12px; color: #8b5741; font-size: 13px; }.enrollment-rejected p { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; }.enrollment-rejected small { color: #987b6c; }

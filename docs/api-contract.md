@@ -5,12 +5,12 @@ approvalDecision: D-052
 approvedOn: 2026-12-04
 created: 2026-12-04
 sourceCommit: 07ea505ecde6c0ee48d739978136b21f7a9540f2
-implementationStatus: partial-story-2-3
+implementationStatus: partial-story-2-4
 ---
 
 # 前后端共同接口契约
 
-这是已由用户在 D-052 确认的共同技术契约。2026-12-05 已实现第2节会话与账号的5个端点，并完成真实HTTP/MySQL、Edge与正常重启验证；本轮另已实现第3节Story1.3的4个草稿端点；另已实现Story1.4发布及最小公开详情2个端点；公开列表及真实名额也已实现；先到先得与审核模式共用报名及本人状态2个端点已实现；发起者参加管理只读聚合已实现；发起者审核、退出等后续写端点尚未实现。Story1.2的独立评审及提交状态见对应验证记录。业务依据为[正式故事](../_bmad-output/planning-artifacts/epics.md)；涉及原故事已有的端点保持兼容。新路径、精确 DTO、版本表示和错误子码已在本轮集中确认，两端使用同一份文档，不各自发明字段。按故事先后引入端点和必要结构，不要求 Story 1.1 提前实现完整契约。
+这是已由用户在 D-052 确认的共同技术契约。2026-12-05 已实现第2节会话与账号的5个端点，并完成真实HTTP/MySQL、Edge与正常重启验证；本轮另已实现第3节Story1.3的4个草稿端点；另已实现Story1.4发布及最小公开详情2个端点；公开列表及真实名额也已实现；先到先得与审核模式共用报名及本人状态2个端点已实现；发起者参加管理只读聚合已实现；发起者通过/拒绝两个写端点及本人审核结果已实现；退出/撤回/重报等后续端点尚未实现。Story1.2的独立评审及提交状态见对应验证记录。业务依据为[正式故事](../_bmad-output/planning-artifacts/epics.md)；涉及原故事已有的端点保持兼容。新路径、精确 DTO、版本表示和错误子码已在本轮集中确认，两端使用同一份文档，不各自发明字段。按故事先后引入端点和必要结构，不要求 Story 1.1 提前实现完整契约。
 
 ## 1. 通用约定
 
@@ -95,13 +95,13 @@ PublicActivity：ActivityFields＋`activityId,status,organizer,configVersion,pub
 
 报名模式：`FIRST_COME_FIRST_SERVED | APPROVAL_REQUIRED`；退出策略：`FREE | APPROVAL_REQUIRED`。请求的 expectedEnrollmentMode 是页面操作意图，不授权客户端指定实际状态；与锁下当前模式不同返回 409。expectedPreviousAttemptId 必须匹配本人最近一次允许的终态；有历史却按首次请求提交时拒绝新执行。成功原回执仍优先重放。
 
-Attempt：`attemptId,activityId,state,submittedAt,applicationSeq,version,pendingExitRequestId`。状态仅为 PENDING/WAITLISTED/CONFIRMED/REJECTED/WITHDRAWN/EXITED/CLOSED_ACTIVITY_CANCELLED。`isCurrent` 与 `hasParticipation` 由服务端额外投影：待审/候补可为当前但尚未成功；退出待审仍 CONFIRMED；活动取消后的 CONFIRMED 历史不能据此恢复参加资格。
+Attempt：`attemptId,activityId,state,submittedAt,applicationSeq,version,pendingExitRequestId,participationReviewedAt,participationReviewReason`。状态仅为 PENDING/WAITLISTED/CONFIRMED/REJECTED/WITHDRAWN/EXITED/CLOSED_ACTIVITY_CANCELLED。`isCurrent` 与 `hasParticipation` 由服务端额外投影：待审/候补可为当前但尚未成功；退出待审仍 CONFIRMED；活动取消后的 CONFIRMED 历史不能据此恢复参加资格。
 
 MyParticipation：`{activityId,exitPolicy,canManage,currentAttempt,latestAttempt,currentExitRequest,latestExitRequest,hasParticipation,processingClosed}`。currentAttempt 为当前指针记录或 null；latestAttempt 是最近一轮，即便终态也可显示结果。currentExitRequest 为当前 attempt 上仍有效待审请求；latestExitRequest 与所属 attempt 明确关联，不能拿旧一轮请求遮盖新状态。无任何本人历史时这些对象均为 null。`processingClosed` 指活动已开始或已取消，页面提示未处理的申请不再处理；不自动改成批准/退出。
 
 ParticipationMutation：`{activityId,attempt,exitRequest,hasParticipation}`；exitRequest 无当次相关请求则 null。这是该命令生效时的结果快照，重放后页面须重新读 MyParticipation，不能把旧响应当成最新状态。
 
-ManagedAttempt：Attempt＋`username,nickname,isCurrent,participationReviewReason,exitRequest`；私人审核理由只在确有权限的管理/本人投影出现。RosterEntry 至少含 `attemptId,username,nickname,state,version,exitRequest`，仅当前 CONFIRMED 入名单，含退出待审；取消后的名单按历史标记展示。
+ManagedAttempt：Attempt＋`username,nickname,isCurrent,exitRequest`（审核时间/理由沿用Attempt）；私人审核理由只在确有权限的管理/本人投影出现。RosterEntry 至少含 `attemptId,username,nickname,state,version,exitRequest`，仅当前 CONFIRMED 入名单，含退出待审；取消后的名单按历史标记展示。
 
 ParticipationSummary：`{capacity,confirmedCount,pendingCount,waitlistedCount,availableSeats}`；集合与各人数来自同一 SQL 快照；退出请求 PENDING 不累加到参加 pendingCount。管理列表按 submittedAt/applicationSeq 升序；本人各次参加历史严格按 submittedAt DESC、applicationSeq 数值 DESC，最近在前；退出请求按其提交时间、请求 ID 数值倒序。“我的报名”活动分组沿用最近本人记录的服务端顺序，不在客户端重排候补。
 
@@ -223,4 +223,6 @@ Story2.1阶段（历史边界，Story2.2已扩展）：POST报名只接受expect
 
 Story2.2增量：相同POST按锁下模式创建CONFIRMED或PENDING；审核模式即使满额也受理PENDING，退出策略不影响分支。PENDING不占位、不自动通过；hasParticipation=false。本人GET保留PENDING，开始后processingClosed=true，仅派生处理截止提示。原key/body回执优先当前模式/时限，客户端随后重新GET，不以回执覆盖当前结果。无新增字段、迁移或审核写入口。
 
-Story2.3增量：实现既定GET participation-management，单SQL同时读取活动、全部尝试、当前指针和CONFIRMED计数，形成聚合与稳定顺序；私人no-store。匿名401，其他登录用户访问已发布活动403，未知/他人草稿404，本人草稿409 ACTIVITY_NOT_PUBLISHED；不接受ownerId/userId等查询参数。MyParticipation增canManage布尔能力，仅当前会话为活动发起者时true，页面据此显示管理入口，不向公开DTO增加ownerId。ManagedAttempt的participationReviewReason/exitRequest及pendingExitRequestId当前为null；名单可见列仅username/nickname/state，技术元数据仅用于定位。当前不提供审核、退出或重报写端点。
+Story2.3增量（历史边界，审核字段由2.4扩展）：实现既定GET participation-management，单SQL同时读取活动、全部尝试、当前指针和CONFIRMED计数，形成聚合与稳定顺序；私人no-store。匿名401，其他登录用户访问已发布活动403，未知/他人草稿404，本人草稿409 ACTIVITY_NOT_PUBLISHED；不接受ownerId/userId等查询参数。MyParticipation增canManage布尔能力，仅当前会话为活动发起者时true，页面据此显示管理入口，不向公开DTO增加ownerId。ManagedAttempt的participationReviewReason/exitRequest及pendingExitRequestId当前为null；名单可见列仅username/nickname/state，技术元数据仅用于定位。当前不提供审核、退出或重报写端点。
+
+Story2.4增量：既定approve/reject两个POST，200 ParticipationMutation。approve仅expectedVersion；reject另接受可选reason，Unicode去首尾空白后至多500码点，null/空白按未提供。新Attempt及ManagedAttempt补participationReviewedAt、participationReviewReason（无审核为null）；审核人仅服务端存储。本人最近终态即使无当前指针仍返回理由/时间；公开及RosterEntry不带理由。既有回执保持原快照兼容，新执行检查当前指针、PENDING、版本及当前审核模式，开始时409 REVIEW_CLOSED，报名截止不影响既有审核；满额仅拒绝通过，不阻止拒绝。原成功回执在权限和目标归属核对后优先上述新执行门槛。客户端未知结果先重读管理聚合，再原key/body重试；不得将回执当当前资格。

@@ -1,0 +1,1 @@
+{"rounds":[{"confirmed":1,"requests":2,"round":1,"capacityFull":1,"remainingPending":1},{"confirmed":1,"requests":2,"round":2,"capacityFull":1,"remainingPending":1},{"confirmed":1,"requests":2,"round":3,"capacityFull":1,"remainingPending":1}],"engine":"8.4.13","database":"campus_event_test","scope":"Actual owner approval commands; 2 requests x 3 rounds, not full NFR budget"}

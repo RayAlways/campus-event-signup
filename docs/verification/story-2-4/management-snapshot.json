@@ -1,0 +1,1 @@
+{"database":"campus_event_test","inconsistentResponses":0,"httpReads":30,"engine":"8.4.13","concurrentFixtureCommits":8,"scope":"SQL test fixtures atomically change capacity and attempt state; not an implemented review or capacity-edit endpoint"}

@@ -26,7 +26,7 @@ async function loadOwn() {
     const data = await api.myParticipation(props.activity.activityId)
     if (!active(view) || query !== queryRevision) return null
     result.value = data; loaded.value = true
-    if (data.currentAttempt) { uncertain.value = false; command.value = null; submitError.value = '' }
+    if (data.currentAttempt || data.latestAttempt) { uncertain.value = false; command.value = null; submitError.value = '' }
     return data
   } catch (error) {
     if (active(view) && query === queryRevision) {
@@ -43,7 +43,7 @@ async function submit() {
     if (command.value) {
       const fresh = await loadOwn()
       if (!active(view) || !fresh) return
-      if (fresh.currentAttempt) { emit('refresh'); return }
+      if (fresh.currentAttempt || fresh.latestAttempt) { emit('refresh'); return }
     }
     command.value ??= api.newEnrollmentCommand(props.activity.activityId, props.activity.enrollmentMode)
     await api.enroll(command.value)
@@ -81,6 +81,7 @@ onBeforeUnmount(() => { ++generation; ++queryRevision })
         <small v-if="result.currentAttempt.submittedAt">提交于 {{ beijingTime(result.currentAttempt.submittedAt) }} · 受理序号 {{ result.currentAttempt.applicationSeq }}</small>
       </div>
       <p v-else-if="result?.currentAttempt" class="field-help">已有当前报名记录，请以最新查询结果为准。</p>
+      <div v-else-if="result?.latestAttempt?.state === 'REJECTED'" class="enrollment-rejected" role="status"><strong>参加申请未通过</strong><p v-if="result.latestAttempt.participationReviewReason">拒绝理由：{{ result.latestAttempt.participationReviewReason }}</p><p v-else>发起者未填写拒绝理由。</p><small v-if="result.latestAttempt.participationReviewedAt">审核于 {{ beijingTime(result.latestAttempt.participationReviewedAt) }}</small></div>
       <p v-else-if="result?.latestAttempt" class="field-help">当前没有有效参加资格，原报名记录仍保留。</p>
       <p v-else-if="loaded" class="field-help">你尚未报名这场活动。</p>
       <p v-if="queryError" class="field-error" role="alert">{{ queryError }}</p>
