@@ -190,6 +190,10 @@ small, .field-help { display: block; font-size: 11px; color: #65728b; line-heigh
 .enrollment-pending strong { display: block; font-size: 15px; }
 .enrollment-pending p { margin: 8px 0; line-height: 1.7; font-size: 13px; }
 .enrollment-pending small { display: block; color: #596f8b; line-height: 1.6; }
+.enrollment-withdrawn { padding: 16px; margin-top: 13px; border: 1px solid #d8e0ee; border-radius: 12px; background: #f6f8fc; color: #4b5d78; font-size: 13px; }
+.enrollment-withdrawn p { margin: 8px 0; line-height: 1.7; }
+.enrollment-withdrawn small { display: block; color: #65728b; line-height: 1.6; }
+.withdrawal-button { width: 100%; margin-top: 13px; }
 
 .management-heading { display: flex; align-items: center; justify-content: space-between; gap: 28px; margin: 8px 0 24px; }
 .management-heading h1 { margin: 7px 0 10px; font-size: 28px; overflow-wrap: anywhere; }
@@ -218,3 +222,9 @@ small, .field-help { display: block; font-size: 11px; color: #65728b; line-heigh
 .review-metadata, .review-reason-copy { display: block; margin-top: 7px; font-size: 11px; overflow-wrap: anywhere; white-space: pre-wrap; }.review-metadata { color: #7c8ca3; }
 .review-notice { padding: 12px 16px; color: #2c6d59; background: #edf8f3; border-radius: 9px; }
 .enrollment-rejected { padding: 16px; background: #fff6f1; border: 1px solid #efd9cd; border-radius: 12px; color: #8b5741; font-size: 13px; }.enrollment-rejected p { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; }.enrollment-rejected small { color: #987b6c; }
+.enrollment-exited { margin-top: 13px; padding: 14px; background: #f5f7fc; border: 1px solid var(--line); border-radius: 9px; color: #52627d; font-size: 13px; }
+.enrollment-exited p, .exit-confirmation p { margin: 9px 0; font-size: 12px; line-height: 1.8; }
+.enrollment-exited small { display: block; color: #65728b; line-height: 1.7; }
+.exit-button, .exit-submit { margin-top: 14px; width: 100%; }
+.exit-confirmation { margin-top: 14px; padding-top: 9px; border-top: 1px solid var(--line); }
+.exit-cancel { margin-top: 7px; width: 100%; }

@@ -1,0 +1,10 @@
+{
+  "verifiedAt": "2026-12-06T06:59:07.7620175+00:00",
+  "base": "http://127.0.0.1:8080",
+  "database": "campus_event_dev",
+  "pageStatus": 200,
+  "publicApiStatus": 200,
+  "testApp8081Stopped": true,
+  "mysql": "original root-project portable MySQL retained for local preview",
+  "codeBranch": "codex/participation-withdrawal-exit"
+}

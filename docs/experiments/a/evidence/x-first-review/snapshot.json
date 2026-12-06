@@ -1,0 +1,23 @@
+{
+  "condition": "X",
+  "frozenAt": "2026-12-06T06:36:49.8215615+00:00",
+  "preparedHead": "b49cdc741c7baad493358a8910e65386dcf81010",
+  "firstReviewableCommit": "089c033cdce831691a43d9ce1febd7f60d33201e",
+  "tree": "2fabb077a10321f18a8e18608e17d2f3cb5fddc6",
+  "preparedTree": "a1e60c08e2de575478020758369f8cc0143abda1",
+  "upstreamBaselineTree": "a1e60c08e2de575478020758369f8cc0143abda1",
+  "worktreeClean": true,
+  "firstReviewOutcome": null,
+  "artifacts": [
+    {
+      "path": "initial.bundle",
+      "bytes": 31302,
+      "sha256": "45416d7c48b5e690a7a52a97b9249ed07fb8aff612e120d16a5a7a412de8b585"
+    },
+    {
+      "path": "initial.patch",
+      "bytes": 103698,
+      "sha256": "671003b10e5148e85b91200872e2d0b2038ccec18a18b7e29c18fc910800a47a"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "publicReconstruction": {
+    "base": "f4849cb146c84c44474be2c46144d8dd3cd19699",
+    "patch": "initial.patch",
+    "verifiedTree": "2fabb077a10321f18a8e18608e17d2f3cb5fddc6"
+  },
+  "files": [
+    {
+      "path": "browser-results.json",
+      "sha256": "c363b57861b4f1b6acb2bbb3c8bca0e0a46ad2ffb341f176a87d09d734dbd35f",
+      "bytes": 1043
+    },
+    {
+      "path": "first-review-manifest.json",
+      "sha256": "7c75f796840de645e8d8b2244344c71cf38e70c4a34acedfc5de1fe7d1966d8f",
+      "bytes": 1125
+    },
+    {
+      "path": "frontend-tests.txt",
+      "sha256": "1ea608914326e162db087d91bb6bb7e685444f7fcafd529dd2f2ba281cfacc0f",
+      "bytes": 334
+    },
+    {
+      "path": "implementation-record.md",
+      "sha256": "801a752e9091cd371d0b262066723d6f4ced63a397ea4a8a3fd61e4632cb60df",
+      "bytes": 10328
+    },
+    {
+      "path": "initial.bundle",
+      "sha256": "45416d7c48b5e690a7a52a97b9249ed07fb8aff612e120d16a5a7a412de8b585",
+      "bytes": 31302
+    },
+    {
+      "path": "initial.patch",
+      "sha256": "671003b10e5148e85b91200872e2d0b2038ccec18a18b7e29c18fc910800a47a",
+      "bytes": 103698
+    },
+    {
+      "path": "jar-check.json",
+      "sha256": "0572c92e0d43cd514eedaf7ccfb5644f4decd597bb9cd3b3c38c54234d55773d",
+      "bytes": 183
+    },
+    {
+      "path": "management-APPROVAL_REQUIRED.png",
+      "sha256": "8dabdb5e5cf641d33e41ca8af1a3d9b074fedea5ec7e836966894ae9e95d1a41",
+      "bytes": 64119
+    },
+    {
+      "path": "review-result.json",
+      "sha256": "4f08f18e4df8b1637631a015a589d9f08e109ea23b5b349b3fd68d1dd5ad8d76",
+      "bytes": 1027
+    },
+    {
+      "path": "shutdown.json",
+      "sha256": "e6bbd06f01abfc5877ee350e4d1752802a13733fac82bd236817c6f5f8785d8f",
+      "bytes": 248
+    },
+    {
+      "path": "snapshot.json",
+      "sha256": "f72b3b66b9253eae4fb441d5868e41e01d48c52c3f145d9639a1a72a4a4c22bd",
+      "bytes": 791
+    },
+    {
+      "path": "test-runs.json",
+      "sha256": "91d2c78ca517b2d05ea7945f09b658827ef55ba15a52b96c0b65e76a32f917a5",
+      "bytes": 6971
+    },
+    {
+      "path": "withdrawal-races.json",
+      "sha256": "0e9df1c347c3e13555f82cc511f825e661c8815ef18506bab1e1f029fc9f095e",
+      "bytes": 762
+    },
+    {
+      "path": "withdrawn-FREE.png",
+      "sha256": "a5dd77ab93ae10f11e5cbf9f6582b9ff1bf48a1b6d544e3331b884c7e6adb79c",
+      "bytes": 67381
+    }
+  ],
+  "baselineTreeEqualsUpstream": true,
+  "condition": "X"
+}

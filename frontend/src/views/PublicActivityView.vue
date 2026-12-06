@@ -42,7 +42,7 @@ onBeforeUnmount(() => { ++revision })
         <p class="field-help" style="margin-top: 28px">发布时间：{{ beijingTime(activity.publishedAt) }}（北京时间）</p>
       </div>
       <aside class="panel activity-sidebar" aria-label="活动参与信息">
-        <p class="capacity-label">剩余名额</p><p class="capacity-value">{{ activity.availableSeats }}<small>位</small></p><p class="confirmed-copy">已确认 {{ activity.confirmedCount }} 人 · 活动容量 {{ activity.capacity }} 人</p><p class="participation-hint">{{ participationHint(activity) }}</p>
+        <p class="capacity-label">剩余名额</p><p class="capacity-value">{{ refreshing || availabilityFailure ? '—' : activity.availableSeats }}<small>位</small></p><p class="confirmed-copy">已确认 {{ refreshing || availabilityFailure ? '待查询' : activity.confirmedCount }} 人 · 活动容量 {{ activity.capacity }} 人</p><p v-if="!refreshing && !availabilityFailure" class="participation-hint">{{ participationHint(activity) }}</p>
         <p v-if="refreshing" class="field-help" role="status">正在刷新活动名额…</p>
         <p v-if="availabilityFailure" class="field-error" role="alert">{{ availabilityFailure }}<button class="btn btn-quiet btn-small" type="button" @click="refreshAvailability">刷新活动信息</button></p>
         <ParticipationPanel :activity="activity" :availability-fresh="!refreshing && !availabilityFailure" @refresh="refreshAvailability" />
