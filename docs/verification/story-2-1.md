@@ -1,12 +1,16 @@
 ---
 title: Story2.1 先到先得报名验证
 created: 2026-12-05
-status: verified-awaiting-merge
+status: merged
+mergedOn: 2026-12-06
+mergeCommit: 48a8ec07c30f5016d8f0f369a1ceae19d0f57066
 branch: feature/2-1-first-come-enrollment
 baseline: e72ad9d0377bedec91adc1870a787f7f032469b4
 ---
 
 # 先到先得报名与本人结果
+
+2026-12-06更新：本阶段已通过[PR #4](https://github.com/RayAlways/campus-event-signup/pull/4)合并main。下文保留12月5日验证时点的分支、进度及测试记录；其中“待合并”描述已由本次合并完成，不代表新的测试或冲刺评审。
 
 已实现[实施卡](../../_bmad-output/implementation-artifacts/spec-2-1-first-come-enrollment.md)及原9组AC。复用V4现有关系，无新迁移；不添加审批、退出、重报或通知写入口。当前分支基于公开发现阶段，尚未合并main。其余15条故事、完整NFR/实验A/冲刺评审复盘仍待执行。
 

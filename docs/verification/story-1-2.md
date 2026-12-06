@@ -1,12 +1,16 @@
 ---
 title: Story1.2 登录与安全退出验证
 created: 2026-12-05
-status: verified-awaiting-merge
+status: merged
+mergedOn: 2026-12-06
+mergeCommit: 48a8ec07c30f5016d8f0f369a1ceae19d0f57066
 branch: feature/1-2-login-logout
 baseline: 34ebe2baa34894932753a9cc2d742c4ed8349ed9
 ---
 
 # Story1.2 验证记录
+
+2026-12-06更新：本阶段已通过[PR #4](https://github.com/RayAlways/campus-event-signup/pull/4)合并main。下文保留12月5日验证时点的分支、进度及测试记录；其中“待合并”描述已由本次合并完成，不代表新的测试或冲刺评审。
 
 本记录对应批准的[实施卡](../../_bmad-output/implementation-artifacts/spec-1-2-login-logout.md)及AC-1.2-01至08。实现使用现有users表、真实MySQL8.4.13、Session/CSRF与BCrypt；未改V1、依赖或引入新业务表。工作副本位于K:/campus-event-signup，分支feature/1-2-login-logout。首轮独立干净源码Build/Test/Verify已通过并保存下方证据；独立评审修补及最终独立源码完整验证均通过；实施卡done，冲刺故事review待审阅合并，尚未合并main。
 

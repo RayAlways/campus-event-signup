@@ -16,7 +16,7 @@ scope: 两位成员与各自 Codex 的课程项目实施
 
 后端 Java 21、Spring Boot 4.2.0；前端 Vue 3.5.46、Router 5.5.1、Vite 8.3.8；数据库 MySQL 8.4.13.1。其余固定依赖以架构 Stack 及 [12 月 4 日复核](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/reviews/review-versions-2026-12-04.md)为准。前端使用 Vue 3，组件脚本采用 JavaScript（D-052）；框架选择未改变，不增加 TypeScript、Pinia 或 UI 框架作为前置。
 
-2026-12-05：Story1.1已合并main；Story1.2–1.5及2.1已实现、评审与验证，review待审阅合并。当前feature/2-1-first-come-enrollment包含电脑端进入/草稿/发布/发现和先到先得报名/本人查询。最新完整Test前端70/真实HTTP与MySQL后端61，真实Edge及正常重启通过，见docs/verification/story-2-1.md。最后一席最终10请求×3轮无超额，定向/最终累计60请求；不是完整50×20/NFR验收。没有新迁移或审批/退出/通知/重报能力，其他15故事、CI及实验A未完成。D-060轻量流程、D-061仅电脑端继续适用。
+2026-12-06：Story1.1–1.5及2.1均已实现、评审、验证并合并main，故事done，Epic1的全部故事完成；冲刺评审与复盘仍未执行。最新阶段合并见[PR #4](https://github.com/RayAlways/campus-event-signup/pull/4)，保留原提交和功能分支。后续从最新main继续Story2.2。main包含电脑端进入/草稿/发布/发现和先到先得报名/本人查询。最新完整Test前端70/真实HTTP与MySQL后端61，真实Edge及正常重启通过，见docs/verification/story-2-1.md。最后一席最终10请求×3轮无超额，定向/最终累计60请求；不是完整50×20/NFR验收。Story2.1未新增迁移，尚无审批/退出/通知/重报能力，其他15故事、CI及实验A未完成。D-060轻量流程、D-061仅电脑端继续适用。
 
 ## 必须共同遵守的实现规则
 

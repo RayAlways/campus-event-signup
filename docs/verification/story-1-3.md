@@ -1,12 +1,16 @@
 ---
 title: Story1.3 活动草稿验证
 created: 2026-12-05
-status: verified-awaiting-merge
+status: merged
+mergedOn: 2026-12-06
+mergeCommit: 48a8ec07c30f5016d8f0f369a1ceae19d0f57066
 branch: feature/1-3-activity-drafts
 baseline: cf5aaa9ec2079417d27d03a498207ebc5d32e045
 ---
 
 # 本人活动草稿验证
+
+2026-12-06更新：本阶段已通过[PR #4](https://github.com/RayAlways/campus-event-signup/pull/4)合并main。下文保留12月5日验证时点的分支、进度及测试记录；其中“待合并”描述已由本次合并完成，不代表新的测试或冲刺评审。
 
 已实现[Story1.3实施卡](../../_bmad-output/implementation-artifacts/spec-1-3-activity-drafts.md)及原9组AC。当前分支基于尚待合并的登录阶段，包含注册、登录退出和草稿；未合并main。其余18条故事、完整NFR、真实使用者验证及实验A尚未完成。
 

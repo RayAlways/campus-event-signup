@@ -1,12 +1,16 @@
 ---
 title: Story1.4 发布活动验证
 created: 2026-12-05
-status: verified-awaiting-merge
+status: merged
+mergedOn: 2026-12-06
+mergeCommit: 48a8ec07c30f5016d8f0f369a1ceae19d0f57066
 branch: feature/1-4-publish-activity
 baseline: b750f1ea5309a0ed904139ce736a1108871048a5
 ---
 
 # 发布活动与最小公开详情
+
+2026-12-06更新：本阶段已通过[PR #4](https://github.com/RayAlways/campus-event-signup/pull/4)合并main。下文保留12月5日验证时点的分支、进度及测试记录；其中“待合并”描述已由本次合并完成，不代表新的测试或冲刺评审。
 
 已实现[实施卡](../../_bmad-output/implementation-artifacts/spec-1-4-publish-activity.md)及正式9组AC。当前分支基于草稿阶段，包含Story1.2–1.4，尚未合并main。新增V3仅为activities.published_at；旧迁移/依赖不改，没有报名/通知表或公开列表。
 

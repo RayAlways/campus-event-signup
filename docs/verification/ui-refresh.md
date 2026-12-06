@@ -1,12 +1,16 @@
 ---
 title: 电脑端界面布局优化
 created: 2026-12-05
-status: verified-awaiting-merge
+status: merged
+mergedOn: 2026-12-06
+mergeCommit: 48a8ec07c30f5016d8f0f369a1ceae19d0f57066
 branch: feature/ui-layout-refresh
 baseline: 9977c96f00829ae9508a3032622b025f44a42020
 ---
 
 # 电脑端界面优化
+
+2026-12-06更新：本阶段已通过[PR #4](https://github.com/RayAlways/campus-event-signup/pull/4)合并main。下文保留12月5日验证时点的分支、进度及测试记录；其中“待合并”描述已由本次合并完成，不代表新的测试或冲刺评审。
 
 用户D-061要求改善原界面的视觉与布局，随后明确“不需要适配手机”。本轮仅优化电脑端，不增加业务功能、依赖或虚构数据，不将界面工作计为Story1.5实现。
 
