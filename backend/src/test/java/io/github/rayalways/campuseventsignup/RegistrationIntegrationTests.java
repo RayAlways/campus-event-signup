@@ -199,7 +199,7 @@ class RegistrationIntegrationTests {
     @Test
     void onlyUsersAndFlywayMetadataExistAndSchemaIsRealMysql() {
         assertTrue(jdbc.queryForObject("SELECT VERSION()", String.class).startsWith("8.4.13"));
-        assertEquals(Set.of("users", "activities", "command_receipts", "participation_slots", "registration_attempts", "flyway_schema_history"), new HashSet<>(jdbc.queryForList("SHOW TABLES", String.class)));
+        assertEquals(Set.of("users", "activities", "command_receipts", "participation_slots", "registration_attempts", "flyway_schema_history","exit_requests"), new HashSet<>(jdbc.queryForList("SHOW TABLES", String.class)));
     }
 
     @Test

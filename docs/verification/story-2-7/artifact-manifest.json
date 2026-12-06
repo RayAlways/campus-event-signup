@@ -1,0 +1,60 @@
+{
+  "privacy": "Synthetic test accounts/reasons and selected evidence; no secrets, cookies, CSRF or real private reasons exported",
+  "files": [
+    {
+      "path": "browser-results.json",
+      "bytes": 977,
+      "sha256": "4478ce768617550614471b6b430374efbf1abbf72d153e965909dcd77189ece8"
+    },
+    {
+      "path": "delivery.json",
+      "bytes": 705,
+      "sha256": "a2d81e6a8d465408049613ee860d9ef34648d87b9035df1b4f3df6429009c4c3"
+    },
+    {
+      "path": "development-upgrade.txt",
+      "bytes": 611,
+      "sha256": "998c6a6c51becfaceb3aac87f3023edb29a42693b6cc98f27f7f0ee25f56b1ce"
+    },
+    {
+      "path": "organizer.png",
+      "bytes": 66439,
+      "sha256": "3673160bffe17cc03ef2957496ef7dda929bfff63b579e4776823274ff8a10cc"
+    },
+    {
+      "path": "participant.png",
+      "bytes": 92046,
+      "sha256": "aa5e7cb2471b99a2be2da24d74b5afcaa8348e6715171f660bac54a14172be6c"
+    },
+    {
+      "path": "preview.json",
+      "bytes": 254,
+      "sha256": "53e72c3804e03c21b6924a9b1ea9ae9fb6f1c206ed4e509382668518336707b4"
+    },
+    {
+      "path": "request-races.json",
+      "bytes": 578,
+      "sha256": "77f801ec11485cf22c563fadff728dbce77a709f985e27e532750220eb1ec0ef"
+    },
+    {
+      "path": "static-review.txt",
+      "bytes": 394,
+      "sha256": "ac8157637f81930a1be403ff4512ad85043b786af885929825f2f544a78344c5"
+    },
+    {
+      "path": "test-results.json",
+      "bytes": 14771,
+      "sha256": "0c623062363d65617b51132db0b77daffafae5be918c146afa78806c10655f41"
+    },
+    {
+      "path": "test-runs.json",
+      "bytes": 1227,
+      "sha256": "2fdd0b18e828e04de18356893029f964be8abc825cd239acf0e66174c4401d17"
+    },
+    {
+      "path": "test-summary.txt",
+      "bytes": 242,
+      "sha256": "e47a78cb67e55e7ce49f74a042fe6483de3aa4b2ef4f817a2a1f3bda27b612b3"
+    }
+  ]
+}

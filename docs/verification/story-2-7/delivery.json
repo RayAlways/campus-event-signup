@@ -1,0 +1,18 @@
+{
+  "review": "completed after usage-limit interruption",
+  "legacyMigrationsModified": false,
+  "codeTrees": {
+    "scripts": "3fa61764e940c07d526167e0b9d7741de8cca399",
+    "backend": "e653b4b9ece3f1af5f49c689e7e8ee1bb9b8fe41",
+    "frontend": "9fd4ca5cb6c6b266f79d03d7fbc6c556cfee7347"
+  },
+  "preview": "http://127.0.0.1:8080/activities",
+  "jarSha256": "b86a87988f3ee59afb0635e2adfdf18e0fc86c5ff5945ed2d6d48bca34065f25",
+  "testFixtureEntries": 0,
+  "baseline": "327617027956e00f184a837da7ac1793ee0295d4",
+  "branch": "codex/story-2-7-exit-requests",
+  "frontendIncluded": true,
+  "userTrialFeedback": null,
+  "checkedAt": "2026-12-06T10:01:37.0194005+00:00",
+  "v8Included": true
+}

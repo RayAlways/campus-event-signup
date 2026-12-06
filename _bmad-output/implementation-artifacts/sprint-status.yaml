@@ -51,7 +51,7 @@ development_status:
   2-4-发起者通过或拒绝参加申请: done
   2-5-本人撤回尚未入名单的参加申请: done
   2-6-已报名成功者按自由退出策略退出: done
-  2-7-受限退出时提交理由并撤回待审退出申请: backlog
+  2-7-受限退出时提交理由并撤回待审退出申请: review
   2-8-发起者审核退出请求并由参与者查询结果: backlog
   2-9-查看本人报名历史并在允许时重新报名: backlog
   epic-2-retrospective: optional

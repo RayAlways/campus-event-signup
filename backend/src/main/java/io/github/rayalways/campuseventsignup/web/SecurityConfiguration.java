@@ -52,6 +52,7 @@ public class SecurityConfiguration {
             .csrf(config -> config.csrfTokenRepository(csrf))
             .securityContext(config -> config.securityContextRepository(contexts))
             .authorizeHttpRequests(config -> config
+                .requestMatchers("/api/activities/*/registrations/*/exit-requests", "/api/activities/*/exit-requests", "/api/activities/*/exit-requests/*/withdraw").authenticated()
                 .requestMatchers("/api/activities/*/registrations/*/approve", "/api/activities/*/registrations/*/reject", "/api/activities/*/registrations/*/withdraw", "/api/activities/*/registrations/*/exit").authenticated()
                 .requestMatchers("/api/activities/*/registrations", "/api/activities/*/my-participation", "/api/activities/*/participation-management", "/api/activities/*/publish").authenticated()
                 .requestMatchers("/api/activities/drafts", "/api/me/activity-drafts", "/api/activities/*/draft").authenticated()

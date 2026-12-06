@@ -16,7 +16,7 @@ scope: 两位成员与各自 Codex 的课程项目实施
 
 后端 Java 21、Spring Boot 4.2.0；前端 Vue 3.5.46、Router 5.5.1、Vite 8.3.8；数据库 MySQL 8.4.13.1。其余固定依赖以架构 Stack 及 [12 月 4 日复核](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/reviews/review-versions-2026-12-04.md)为准。前端使用 Vue 3，组件脚本采用 JavaScript（D-052）；框架选择未改变，不增加 TypeScript、Pinia 或 UI 框架作为前置。
 
-2026-12-06：main的Story1.1–1.5及2.1–2.4共9条done。开发分支codex/participation-withdrawal-exit已整合2.5撤回和2.6自由退出，完整前端129/真实HTTP与MySQL后端112、Vue/Maven构建、两项真实Edge与正常重启通过；一次集中静态评审未发现确定新增缺陷；用户实际试用反馈两项符合预期，见docs/sprint-2-review.md及docs/verification/story-2-5-2-6.md。两故事已通过PR #6合入main并done，另10故事backlog。实验A基线f4849cb146c84c44474be2c46144d8dd3cd19699，Y独立首评0/1、规则/ADR冲突各1（同根因）、返工1；X首评1/1、冲突/返工0；实现聊天各1，模型均用户确认6.1 Sol / Extra High，同日同人，原始快照与局限见docs/experiments/a/comparison.md。原始聊天归档、完整NFR、真实班级/社团使用者和后续故事仍待完成；D-060轻量流程、D-061仅电脑端继续适用。
+2026-12-06：PR #6已合并main（35ed6da546b578e7c52b02b0c4d8f6d95618530a），1.1–1.5及2.1–2.6共11故事done，后续文档对齐327617027956e00f184a837da7ac1793ee0295d4。开发分支codex/story-2-7-exit-requests已实现受限退出申请提交/撤回及私人读取，前端142/真实HTTP与MySQL后端125、构建、真实Edge/正常重启均通过；额度中断后原评审代理恢复完成一次只读集中评审，未发现确定新增缺陷。2.7为review待PR合入，另9条backlog；尚无本故事用户试用反馈。新增V8请求表和父待审指针，未改V1–V7；待审请求始终CONFIRMED占位，理由只在本人/owner专用视图。审批在2.8，模式/策略变更、取消、候补及通知随Epic3。实验A原始结果与首评指标维持不变，原始聊天、完整NFR、真实班级/社团使用者待补。D-060轻量流程、D-061仅电脑端继续适用。
 
 ## 必须共同遵守的实现规则
 

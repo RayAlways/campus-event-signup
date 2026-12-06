@@ -1,0 +1,287 @@
+{
+  "backendFinalCommand": "./mvnw.cmd -o -B -ntp clean package",
+  "frontendAndBuildCommand": "scripts/app.ps1 -Action Test (frontend passed; first backend run failed before corrected final backend package)",
+  "backend": {
+    "errors": 0.0,
+    "suites": [
+      {
+        "failures": 0,
+        "skipped": 0,
+        "cases": [
+          "applicationConfigurationSetsTheEffectiveSessionInterval"
+        ],
+        "tests": 1,
+        "sourceSha256": "b6d2143d1c6efe9705a7103276aa3be63e5fac7424fe5d2a94236a8461859461",
+        "name": "io.github.rayalways.campuseventsignup.ConfiguredSessionTimeoutIntegrationTests",
+        "errors": 0
+      },
+      {
+        "failures": 0,
+        "skipped": 0,
+        "cases": [
+          "realLockTimeoutReturnsRetryableFailureWithoutPartialWrite",
+          "receiptsReplayOriginalResultsBeforeVersionChecksAndCanonicalizeTimes",
+          "fullFieldsUnicodeBeijingAndPastTimesRoundTripWithoutClosingDraft",
+          "duplicateKeyAcrossActivityTransactionsRollsBackTheLosingEdit",
+          "anonymousAndCsrfCannotReadOrMutateDrafts",
+          "emptyDraftIsPrivateNullableAndSameTitleDoesNotImposeUniqueness",
+          "invalidFieldsAndTimeCombinationsRejectEntireEditAndKeepVersion",
+          "onlyCurrentTablesExistAndMissingKeyIsRejected",
+          "failureAfterReceiptInsertRollsBackBothBusinessAndReceipt",
+          "concurrentSameKeyCreationAndStaleEditsCommitOnlyOnce"
+        ],
+        "tests": 10,
+        "sourceSha256": "417ffd1f303e388ea469d9d05560b430461cd7ee3222d65a1659735f4014a5c2",
+        "name": "io.github.rayalways.campuseventsignup.DraftIntegrationTests",
+        "errors": 0
+      },
+      {
+        "failures": 0,
+        "skipped": 0,
+        "cases": [
+          "samePersonRacesAndIdenticalReceiptReplaysNeverUseTwoSeats",
+          "pendingNewRequestBoundariesAndReadOnlyExpiryKeepTheOriginalApplication",
+          "pendingLockWaitAndSlowReceiptCrossingDeadlineRollBackAllWrites",
+          "lockWaitAndSlowReceiptCrossingDeadlineRollBackTheWholeCommand",
+          "pendingSqlFailureAndLockTimeoutLeaveNoPartialApplicationAndCanRetry",
+          "fullCapacityCreatesNoFailedSlotAttemptOrReceipt",
+          "freshRequestsRespectModeTimeVisibilityAndRejectForgedControlFields",
+          "sqlFailureAndLockTimeoutRollBackPointersAttemptsAndReceipt",
+          "unsupportedHistoryAndOldQueueCannotBeOverwrittenOrBypassed",
+          "sessionIsolationAndCsrfRemainEffectiveForPersonalEndpoints",
+          "pendingSessionCsrfPrivacyAndForgedFieldsRemainProtected",
+          "bothExitPoliciesKeepApplicationsPendingAndDirectEnrollmentConfirmed",
+          "lastSeatTenUsersAcrossThreeRealHttpRoundsNeverOversells",
+          "fullApprovalActivityAcceptsMultiplePendingRequestsWithoutUsingAnySeats",
+          "ownerCanManuallyJoinAndCurrentStateComesFromTheDatabaseAfterStart",
+          "exactOpeningIsAllowedAndClosingOrStartedInstantIsRejected",
+          "pendingSamePersonRacesAndReceiptsKeepOriginalIntentAndCurrentReadTruth",
+          "pendingCrossActivitySameKeyRaceRollsBackLosingObjectsAndSequence",
+          "crossActivityKeyCollisionRollsBackAllLosingObjectsAndSequence"
+        ],
+        "tests": 19,
+        "sourceSha256": "163783d6dbb458513ccdf4094930418504db344934e9ceed173bdfff5c47a6b8",
+        "name": "io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests",
+        "errors": 0
+      },
+      {
+        "failures": 0,
+        "skipped": 0,
+        "cases": [
+          "actualQualificationPolicyAndVersionGuardNewExecution",
+          "withdrawalResubmissionAndHistoricalReceiptsNeverClearTheNewRequest",
+          "lockWaitAndSlowReceiptCrossingStartRollBackBothOperations",
+          "crossActivityActorKeyCollisionRollsBackTheWholeLosingRequest",
+          "oldAttemptFixtureAndOldReceiptCannotOperateOnALaterParticipation",
+          "reasonIsRequiredUnicodeCodePointsAreBoundedAndClientFieldsCannotOverrideState",
+          "bothEnrollmentSourcesKeepTheirSeatAfterCutoffAndExposeReasonsOnlyInPrivateViews",
+          "concurrentWithdrawalDoesNotReleaseTheSeatTwiceOrChangeParentTwice",
+          "concurrentCreateHasOnePendingRequestAndSameKeyOnlyReplays",
+          "lockTimeoutIsRetryableAndOldReceiptReplaysAfterStart",
+          "sessionCsrfOwnershipAndDedicatedOwnerReadingCannotBeBypassed",
+          "sqlFailuresAfterRequestParentAndReceiptWritesRollBackSubmitAndWithdraw",
+          "exactStartClosesWritesButPrivateReadsRemainReadonlyAndPending"
+        ],
+        "tests": 13,
+        "sourceSha256": "32c5f29c6818570c7ae4521c8dbfc643b8474e954797f15a5db70f6b97c8f074",
+        "name": "io.github.rayalways.campuseventsignup.ExitRequestIntegrationTests",
+        "errors": 0
+      },
+      {
+        "failures": 0,
+        "skipped": 0,
+        "cases": [
+          "httpsConfigurationAlwaysSetsSecureSessionCookie"
+        ],
+        "tests": 1,
+        "sourceSha256": "8d509b091863b61ac850d0b485fa89ca2310cdaf9e32c9a5fed172fd075ad7f0",
+        "name": "io.github.rayalways.campuseventsignup.HttpsCookieIntegrationTests",
+        "errors": 0
+      },
+      {
+        "failures": 0,
+        "skipped": 0,
+        "cases": [
+          "twoPagesWithDifferentKeysReleaseOneSeatAndSameKeyReplaysAcrossStart",
+          "oldPageAndOldReceiptCannotTouchLaterRoundFixture",
+          "withdrawalAndExitShareReceiptNamespaceWithoutMixingTerminalTimestamps",
+          "restrictionsAndNonSuccessfulStatesDoNotChangeRecordsOrCreateRequests",
+          "bothSuccessSourcesExitAfterCutoffAndPreserveHistoryOrderAuditAndConfiguration",
+          "crossActivityKeyCollisionRollsBackLosingExit",
+          "releasedFirstComeSeatOnlyAcceptsNewRegistrationsWhileOpen",
+          "exitRacingNewRegistrationKeepsCapacityAndApprovalStillNeedsOwner",
+          "exactStartIsClosed",
+          "sqlFailureAndLockTimeoutRollBackSeatPointerTimestampVersionAndReceipt",
+          "onlySelfAuthenticatedCsrfProtectedAndStrictTargetInputsAreAccepted",
+          "startedLockWaitAndSlowReceiptCrossingStartNeverCommitExit"
+        ],
+        "tests": 12,
+        "sourceSha256": "686fdc8c1f472e8f6774f4ce9dc1689a794c2b4a15c8d5a9de3f25aa285237c3",
+        "name": "io.github.rayalways.campuseventsignup.ParticipationExitIntegrationTests",
+        "errors": 0
+      },
+      {
+        "failures": 0,
+        "skipped": 0,
+        "cases": [
+          "realDirectRegistrationsAndPendingApplicationsProduceTheCorrectViews",
+          "managementReadsTheCommittedSnapshotWithoutWaitingForAnUncommittedActivityWrite",
+          "aRealSqlFailureReturnsRetryableErrorWithoutPrivateRowsAndCanBeReadAgain",
+          "ownerReadsEmptyPublishedActivityAndPrivateCapabilityWithoutLeakingOwnerId",
+          "testOnlyHistoryFixturesStayDistinctAndNumericallyOrderedWithPrivateFieldsExcluded",
+          "oneStatementSnapshotStaysConsistentWhileTestOnlyTransactionsChangeCapacityAndState",
+          "closingAndStartingOnlyAffectDerivedHintsAndAllReadsLeaveBusinessRowsUntouched",
+          "authenticationOwnershipDraftVisibilityAndForgedQueryControlsAreEnforced"
+        ],
+        "tests": 8,
+        "sourceSha256": "1bf8b9f9dd98b017ae99db523c1def03fe6eff933ce77411bde71c42aff01def",
+        "name": "io.github.rayalways.campuseventsignup.ParticipationManagementIntegrationTests",
+        "errors": 0
+      },
+      {
+        "failures": 0,
+        "skipped": 0,
+        "cases": [
+          "sameAttemptConflictsAndIdenticalReceiptsNeverApplyTwice",
+          "crossActivityReceiptCollisionRollsBackAuditStatePointerAndSeat",
+          "lastSeatConcurrentReviewsAcrossThreeRoundsOnlyConfirmOneApplicant",
+          "exactStartBoundaryRejectsWhileThePreviousInstantAllowsReview",
+          "ownerMayReviewTheirOwnPendingApplicationAndPreservesOriginalOrderAndConfiguration",
+          "rejectingAtFullCapacityKeepsHistoryAndPrivateOptionalUnicodeReasons(CapturedOutput)",
+          "sqlFailuresAndLockTimeoutRollBackBothApprovalAndRejection",
+          "cutoffAllowsExistingReviewButStartedModeAndOldPointerRejectFreshCommands",
+          "invalidReasonsAndForgedControlsLeaveEveryReviewFieldAndReceiptUntouched",
+          "lockWaitAndSlowReceiptCrossingStartRollBackAllReviewWrites",
+          "csrfOwnershipTargetMembershipAndPrivateReasonBoundariesRemainEnforced"
+        ],
+        "tests": 11,
+        "sourceSha256": "dbaa821137e7b7b5ed19c2a202e45b9ea73c3bdd24d57294e8b4f92ba8d33310",
+        "name": "io.github.rayalways.campuseventsignup.ParticipationReviewIntegrationTests",
+        "errors": 0
+      },
+      {
+        "failures": 0,
+        "skipped": 0,
+        "cases": [
+          "staleVersionAndConfirmedOrRejectedAttemptsNeverBecomeWithdrawn",
+          "csrfSessionOwnershipAndStrictFieldsCannotBeBypassedByOrganizerOrClientIdentity",
+          "exactStartAndServerReadRetainPendingWithoutAutomaticRejection",
+          "crossActivitySameKeyCollisionRollsBackTheEntireLosingWithdrawal",
+          "oldAttemptAndOriginalReceiptNeverClearFixtureNewPointer",
+          "actualSqlFailureAfterStatePointerAndReceiptWritesRollsBackEveryStage",
+          "lockTimeoutReturnsRetryable503AndRetryTakesTheLockAgain",
+          "withdrawalVersusApproveAndRejectAcrossThreeRoundsEachHasExactlyOneWinner",
+          "bothExitPoliciesAllowSelfWithdrawalAfterRegistrationClosesWithoutChangingSeatsOrOrder",
+          "processingAcrossStartRollsBackStatePointerTimestampAndReceipt",
+          "identicalConcurrentCommandsReplayBeforeTimeAndNewKeysCannotRewriteHistory",
+          "waitingForActivityLockAcrossStartRejectsWithoutAnyWrite"
+        ],
+        "tests": 12,
+        "sourceSha256": "308704d895061da9beb8fb8963b69712bfb68afa70277efbd4806b40297f0214",
+        "name": "io.github.rayalways.campuseventsignup.ParticipationWithdrawalIntegrationTests",
+        "errors": 0
+      },
+      {
+        "failures": 0,
+        "skipped": 0,
+        "cases": [
+          "readsDoNotChangeBusinessRowsVersionsOrClosureFacts",
+          "bothModesReadActualFullCapacityWithoutCreatingApplicationFlows",
+          "exactBoundaryFunctionUsesServerInstantAndPersistentClosureWinsBeforeStart",
+          "anonymousListUsesNumericStableOrderAndNeverExposesDraftsOrAccountFields",
+          "emptyReadModelUsesRealMysqlTemporaryIsolationWithoutClearingStoredData",
+          "allPublishedTimePhasesStayVisibleAndServerTimeIsFromDatabase",
+          "confirmedIsTheOnlySeatTruthAndSlotsEnforceActivityUserOwnership",
+          "capacityAndCountAlwaysShareOneSqlSnapshotDuringAtomicFixtureChanges",
+          "inconsistentOverCapacityDataFailsExplicitlyAndFixtureIsRestored",
+          "publicReadsWorkWithAnExpiredCookieWhilePrivateRoutesRemainProtected"
+        ],
+        "tests": 10,
+        "sourceSha256": "af15f1e17da7732ef4b72d1183e405388f2e08ef5668b48060c03d31ae996914",
+        "name": "io.github.rayalways.campuseventsignup.PublicActivityIntegrationTests",
+        "errors": 0
+      },
+      {
+        "failures": 0,
+        "skipped": 0,
+        "cases": [
+          "finalDeadlineCheckRollsBackAWriteThatCrossedDuringReceiptInsert",
+          "concurrentPublishRetriesAndDifferentKeysCannotPublishTwice",
+          "waitingForTheRootAcrossDeadlineRechecksRealDatabaseTime",
+          "expiredDraftsStayEditableAndOpenOrFutureRegistrationCanPublish",
+          "successfulReceiptReplaysBeforeNewStateAndDeadlineChecks",
+          "crossActivitySameKeyCollisionRollsBackTheLosingPublication",
+          "savedVersionAndCommandKindArePartOfThePublicationIntent",
+          "sqlFailureAndActualLockTimeoutLeaveNoPartialPublicationAndOriginalKeyCanRetry",
+          "publicationRequiresOwnerSessionAndCsrfAndAcceptsOnlyControlFields",
+          "allFourIndependentCombinationsPublishSameIdAndExposeOnlyPublicFields",
+          "savingAndPublishingShareOneRootLockAndCannotOverwriteEachOther",
+          "everyMissingRequiredFieldIsAFieldErrorAndLeavesTheDraftUntouched"
+        ],
+        "tests": 12,
+        "sourceSha256": "ce3bc07ec7fa826501a9a4d7796cb9e798dbbe052fcf664e78dfa32ddc5098ba",
+        "name": "io.github.rayalways.campuseventsignup.PublishIntegrationTests",
+        "errors": 0
+      },
+      {
+        "failures": 0,
+        "skipped": 0,
+        "cases": [
+          "duplicateAndConcurrentDuplicateNeverOverwriteOriginal",
+          "methodNotAllowedIncludesSupportedMethods",
+          "csrfIsSessionBoundCookieIsRestrictedAndApi404RemainsJson",
+          "everyFieldBoundaryUsesCodePointsAndUtf8BytesWithoutPartialWrites",
+          "realDatabaseFailureRollsBackAndAllPathsKeepSecretsOutOfResponsesAndLogs(CapturedOutput)",
+          "successPersistsNormalizedUserWithUnmodifiedBcryptPasswordAndNoAuthentication",
+          "malformedBodiesAndLoneSurrogatesAreFieldErrorsWithoutWrites",
+          "onlyUsersAndFlywayMetadataExistAndSchemaIsRealMysql"
+        ],
+        "tests": 8,
+        "sourceSha256": "33b95de621222097b7e3d216149e69ca0b86411a1563633b446c88d8fd761aee",
+        "name": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+        "errors": 0
+      },
+      {
+        "failures": 0,
+        "skipped": 0,
+        "cases": [
+          "logoutInvalidatesOldCookieAndProtectedWriteRejectsAnonymousIdentitySeparately",
+          "realRegistrationLoginRotatesSessionAndRestoresOnlyTheSessionIdentity",
+          "loginAndLogoutRequireCurrentCsrfAndGetNeverLogsOut",
+          "invalidCredentialsHaveIdenticalErrorsAndShortWrongPasswordsAreNotRegistrationValidation",
+          "responsesLogsAndAccountRowsPreserveBoundaries(CapturedOutput)",
+          "realIdleExpiryRejectsSavedCredentialsWithoutChangingTheAccount",
+          "inputBoundariesAreFieldErrorsAndCredentialsMustBeInFormBody"
+        ],
+        "tests": 7,
+        "sourceSha256": "880bbc9b091bc215f61e6072a5444dee1bac439c8d1a2e6bd50495c04b4e8c43",
+        "name": "io.github.rayalways.campuseventsignup.SessionIntegrationTests",
+        "errors": 0
+      },
+      {
+        "failures": 0,
+        "skipped": 0,
+        "cases": [
+          "applicationConfigurationSetsTheEffectiveSessionInterval"
+        ],
+        "tests": 1,
+        "sourceSha256": "b350d23036a7ccd62e645d59b45bb4cdcfa67a7712efa64844dc6dac46efef52",
+        "name": "io.github.rayalways.campuseventsignup.SessionTimeoutIntegrationTests",
+        "errors": 0
+      }
+    ],
+    "failures": 0.0,
+    "skipped": 0.0,
+    "tests": 125.0
+  },
+  "frontend": {
+    "files": 13,
+    "failures": 0,
+    "tests": 142
+  },
+  "newTargeted": {
+    "backendTests": 13,
+    "frontendTests": 13,
+    "passed": true
+  }
+}

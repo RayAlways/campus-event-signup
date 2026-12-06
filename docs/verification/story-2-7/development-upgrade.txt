@@ -1,0 +1,3 @@
+2026-12-06T17:56:36.374+08:00  INFO 42344 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_dev`: 7
+2026-12-06T17:56:36.391+08:00  INFO 42344 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `campus_event_dev` to version "8 - exit requests"
+2026-12-06T17:56:36.653+08:00  INFO 42344 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema `campus_event_dev`, now at version v8 (execution time 00:00.235s)

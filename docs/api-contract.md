@@ -5,12 +5,12 @@ approvalDecision: D-052
 approvedOn: 2026-12-04
 created: 2026-12-04
 sourceCommit: 07ea505ecde6c0ee48d739978136b21f7a9540f2
-implementationStatus: partial-story-2-5-2-6
+implementationStatus: partial-story-2-7
 ---
 
 # 前后端共同接口契约
 
-这是已由用户在 D-052 确认的共同技术契约。2026-12-05 已实现第2节会话与账号的5个端点，并完成真实HTTP/MySQL、Edge与正常重启验证；本轮另已实现第3节Story1.3的4个草稿端点；另已实现Story1.4发布及最小公开详情2个端点；公开列表及真实名额也已实现；先到先得与审核模式共用报名及本人状态2个端点已实现；发起者参加管理只读聚合已实现；发起者通过/拒绝两个写端点及本人审核结果已实现；本实验已接入Story2.5本人当前PENDING撤回及撤回时点/最近终态读取；已接入Story2.6本人FREE直接退出及退出时点读取；候补撤回随Epic3接入，受限退出请求/重报等后续端点尚未实现。Story1.2的独立评审及提交状态见对应验证记录。业务依据为[正式故事](../_bmad-output/planning-artifacts/epics.md)；涉及原故事已有的端点保持兼容。新路径、精确 DTO、版本表示和错误子码已在本轮集中确认，两端使用同一份文档，不各自发明字段。按故事先后引入端点和必要结构，不要求 Story 1.1 提前实现完整契约。
+这是已由用户在 D-052 确认的共同技术契约。2026-12-05 已实现第2节会话与账号的5个端点，并完成真实HTTP/MySQL、Edge与正常重启验证；本轮另已实现第3节Story1.3的4个草稿端点；另已实现Story1.4发布及最小公开详情2个端点；公开列表及真实名额也已实现；先到先得与审核模式共用报名及本人状态2个端点已实现；发起者参加管理只读聚合已实现；发起者通过/拒绝两个写端点及本人审核结果已实现；本实验已接入Story2.5本人当前PENDING撤回及撤回时点/最近终态读取；已接入Story2.6本人FREE直接退出及退出时点读取；候补撤回随Epic3接入，本轮另接入受限退出申请提交/撤回及私人读取；退出审批/重报等后续端点尚未实现。Story1.2的独立评审及提交状态见对应验证记录。业务依据为[正式故事](../_bmad-output/planning-artifacts/epics.md)；涉及原故事已有的端点保持兼容。新路径、精确 DTO、版本表示和错误子码已在本轮集中确认，两端使用同一份文档，不各自发明字段。按故事先后引入端点和必要结构，不要求 Story 1.1 提前实现完整契约。
 
 ## 1. 通用约定
 
@@ -130,6 +130,8 @@ AttemptHistory：`{attempt,isCurrent,participationReviewedAt,participationReview
 ExitRequest：`exitRequestId,attemptId,state,reason,version,submittedAt,resolvedAt`。reason 去首尾空白后 1–500 Unicode 码点纯文本，仅本人和发起者可读。状态：PENDING/APPROVED/REJECTED/WITHDRAWN/CLOSED_ACTIVITY_CANCELLED/CLOSED_PARTICIPATION_ENDED。ManagedExitRequest 增加 username/nickname 及所属 attempt 的当前资格标记，不能把退出 PENDING 当成参加 PENDING。
 
 提交/撤回/处理退出请求时，父 attempt 的 pendingExitRequestId、父版本及请求状态/版本同步变更；不改 CONFIRMED 人数，除非实际退出获批。拒绝后重新提交使用新 exitRequestId。既有有效待审退出请求在策略切换后保留；直接退出时同事务关闭旧请求，不能再批准它释放第二次名额。开始前有效旧请求仍可由发起者审核，不额外要求当前退出策略仍为 APPROVAL_REQUIRED。
+
+Story2.7增量：提交退出请求只接受expectedVersion（父attempt版本）与必填reason，成功201；撤回只接受expectedVersion（退出请求版本），成功200。两者均提升父attempt版本、同步pendingExitRequestId，PENDING/WITHDRAWN不释放名额。开始后新执行409 EXIT_CLOSED，已有待审新键重复409 EXIT_REQUEST_PENDING，资格/策略/指针/版本冲突409 STATE_CONFLICT；原成功回执仍在权限后优先。本人currentExitRequest取当前attempt有效待审指针；latestExitRequest仅取当前attempt（没有当前时取最近attempt）的最新请求，按submittedAt及数值ID降序。owner GET返回{activityId,processingClosed,items}，各ManagedExitRequest另含attemptVersion、hasParticipation、isCurrent；全为同一SQL读取，其他登录用户403，未知/他人草稿404，本人草稿409 ACTIVITY_NOT_PUBLISHED，不接受查询参数。理由仅本人结果和独立owner退出申请视图可见，成功名单仍仅既有资料，不向公开DTO/名单返回理由；管理原聚合仅补真实pendingExitRequestId，exitRequest暂维持null，专用退出视图读取完整私人请求。
 
 ## 6. 通知与变更历史
 

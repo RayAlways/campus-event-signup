@@ -6,6 +6,7 @@ import { readParticipationManagement } from '../api/participationManagement.js'
 import * as reviews from '../api/participationReviews.js'
 import { beijingTime, activityStage, modeLabels } from '../activityDisplay.js'
 import AppIcon from '../components/AppIcon.vue'
+import ExitRequestManagement from '../components/ExitRequestManagement.vue'
 const props = defineProps({ id: { type: String, required: true } })
 const session = useSession(), data = ref(null), loading = ref(false), failure = ref(''), view = ref('applications')
 const authenticated = computed(() => session.state.status === 'authenticated' && Boolean(session.state.user))
@@ -93,14 +94,15 @@ onBeforeUnmount(() => { ++revision; ++generation })
         <div class="review-editor-actions"><button class="btn btn-primary review-submit" type="button" :disabled="submitting || loading || (!command && selected.action === 'reject' && reasonLength > 500)" @click="submitReview">{{ submitting ? '正在核对审核结果…' : command ? '重试原审核' : selected.action === 'approve' ? '确认通过' : '确认拒绝' }}</button><button class="btn btn-quiet" type="button" :disabled="submitting || Boolean(command)" @click="resetReview">取消</button></div>
       </section>
       <section class="panel management-records">
-        <div class="management-tabs" aria-label="参加管理视图"><button type="button" :aria-pressed="view === 'applications'" @click="view = 'applications'">申请记录（{{ data.applications.length }}）</button><button type="button" :aria-pressed="view === 'roster'" @click="view = 'roster'">当前成功名单（{{ data.roster.length }}）</button></div>
+        <div class="management-tabs" aria-label="参加管理视图"><button type="button" :aria-pressed="view === 'applications'" @click="view = 'applications'">申请记录（{{ data.applications.length }}）</button><button type="button" :aria-pressed="view === 'roster'" @click="view = 'roster'">当前成功名单（{{ data.roster.length }}）</button><button type="button" :aria-pressed="view === 'exitRequests'" :disabled="submitting || Boolean(command)" @click="resetReview(); view = 'exitRequests'">退出申请</button></div>
         <template v-if="view === 'applications'">
           <p class="field-help management-note">按原提交时间和受理序号排列。待审核不代表报名成功；历史记录不会计入当前人数。</p>
           <p v-if="!data.applications.length" class="management-empty">暂时没有参加申请。</p>
           <table v-else class="management-table application-table"><thead><tr><th scope="col">用户名</th><th scope="col">昵称</th><th scope="col">报名状态</th><th scope="col">原提交时间（北京时间）</th><th scope="col">记录类型</th><th scope="col">操作</th></tr></thead><tbody><tr v-for="item in data.applications" :key="item.attemptId"><td>{{ item.username }}</td><td>{{ item.nickname }}</td><td><span class="management-state" :class="{ 'is-pending': item.state === 'PENDING' }">{{ states[item.state] || '状态待确认' }}</span><small v-if="item.exitedAt" class="review-metadata">退出于 {{ beijingTime(item.exitedAt) }}</small><small v-if="item.participationReviewedAt" class="review-metadata">审核于 {{ beijingTime(item.participationReviewedAt) }}</small><small v-if="item.participationReviewReason" class="review-reason-copy">拒绝理由：{{ item.participationReviewReason }}</small></td><td>{{ beijingTime(item.submittedAt) }}</td><td>{{ item.isCurrent ? '当前记录' : '历史记录' }}</td><td><div v-if="canReview(item)" class="review-row-actions"><button class="btn btn-small btn-secondary review-approve" type="button" :disabled="submitting || Boolean(command) || data.summary.availableSeats < 1" @click="chooseReview(item, 'approve')">通过</button><button class="btn btn-small btn-quiet review-reject" type="button" :disabled="submitting || Boolean(command)" @click="chooseReview(item, 'reject')">拒绝</button></div><span v-else class="field-help">—</span></td></tr></tbody></table>
         </template>
-        <template v-else><p class="field-help management-note">只列出当前报名成功、实际占用名额的参加者。</p><p v-if="!data.roster.length" class="management-empty">当前没有报名成功的参加者。</p><table v-else class="management-table roster-table"><thead><tr><th scope="col">用户名</th><th scope="col">昵称</th><th scope="col">报名状态</th></tr></thead><tbody><tr v-for="item in data.roster" :key="item.attemptId"><td>{{ item.username }}</td><td>{{ item.nickname }}</td><td>{{ states[item.state] || '状态待确认' }}</td></tr></tbody></table></template>
-        <p class="management-read-time">数据读取于 {{ beijingTime(data.activity.serverTime) }} · 切换视图使用本次同一份数据</p>
+        <template v-else-if="view === 'roster'"><p class="field-help management-note">只列出当前报名成功、实际占用名额的参加者。</p><p v-if="!data.roster.length" class="management-empty">当前没有报名成功的参加者。</p><table v-else class="management-table roster-table"><thead><tr><th scope="col">用户名</th><th scope="col">昵称</th><th scope="col">报名状态</th></tr></thead><tbody><tr v-for="item in data.roster" :key="item.attemptId"><td>{{ item.username }}</td><td>{{ item.nickname }}</td><td>{{ states[item.state] || '状态待确认' }}</td></tr></tbody></table></template>
+        <ExitRequestManagement v-else :activity-id="props.id" />
+        <p v-if="view !== 'exitRequests'" class="management-read-time">数据读取于 {{ beijingTime(data.activity.serverTime) }} · 切换视图使用本次同一份数据</p>
       </section>
     </template>
   </main>
