@@ -72,7 +72,7 @@ Vite只将 `/api` 代理到本机后端。页面保留可修正的用户名/昵�
 
 [正式故事/164组AC](_bmad-output/planning-artifacts/epics.md)、[API契约](docs/api-contract.md)、[17条规则](project-context.md)、[架构与ADR](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/ARCHITECTURE-SPINE.md)、[冲刺计划](docs/sprint-plan.md)、[实施状态](_bmad-output/implementation-artifacts/sprint-status.yaml)、[课程核对](docs/assignment-checklist.md)、[决策日志](decision-log.md)、[历史交接](docs/handoff.md)。历史文档的“尚无源码”仅指原时点。
 
-Sprint1于2026-12-05实际开始，Story1.1–1.5及2.1均已完成实现、评审、验证并合并main，故事标done；Story2.2–2.4也已验证并合并main，其他12条保持backlog。用户已试用并反馈符合预期，[Sprint1评审](docs/sprint-1-review.md)及[技术复盘](retrospective.md)已记录；Sprint2未开始。用户与Codex顺序推进，不预填组员贡献；12月9日提交，具体截止时刻未知。实验A的Y（2.6独立增量）已保存首次实现并完成首评，1处契约问题待返工；X（2.5）未开始，完整故事及集成验收未完成；真实使用者、课程人数与录屏要求仍按核对表落实。账号并发不计作NFR-01名额并发验收。
+Sprint1于2026-12-05实际开始，Story1.1–1.5及2.1均已完成实现、评审、验证并合并main，故事标done；Story2.2–2.4也已验证并合并main，其他12条保持backlog。用户已试用并反馈符合预期，[Sprint1评审](docs/sprint-1-review.md)及[技术复盘](retrospective.md)已记录；Sprint2未开始。用户与Codex顺序推进，不预填组员贡献；12月9日提交，具体截止时刻未知。实验A的Y（2.6独立增量）已修复唯一首评问题并通过返工复核；X（2.5）未开始，完整故事及集成验收未完成；真实使用者、课程人数与录屏要求仍按核对表落实。账号并发不计作NFR-01名额并发验收。
 
 ## AI 使用声明
 
@@ -126,6 +126,6 @@ node scripts/verify-review.mjs
 ./scripts/app.ps1 -Action Stop -Port 8081
 ```
 
-Sprint1功能已形成完整闭环并获得用户试用通过反馈。实验A沿用同基线的独立Y/X目录与[冻结方案](docs/experiments/a/protocol.md)。Y已完成首次独立实现与[首轮评审](docs/experiments/a/y-first-review.md)：当前1个实现对话，首评0/1，共同规则/ADR冲突各1（同一根因），1条任务待返工。X未开始；主项目2.5/2.6保持backlog。
+Sprint1功能已形成完整闭环并获得用户试用通过反馈。实验A沿用同基线的独立Y/X目录与[冻结方案](docs/experiments/a/protocol.md)。Y已完成[首次评审](docs/experiments/a/y-first-review.md)及[返工复核](docs/experiments/a/y-rework-review.md)：最终1个实现对话，首评0/1，共同规则/ADR冲突各1（同一根因），1条返工任务已通过复核。X未开始；主项目2.5/2.6保持backlog。
 
-实验A下一步：把[Y返工文本](docs/experiments/a/Y-first-review-feedback.txt)发回原Y实现聊天，保持6.1 Sol / Extra High，修复受限退出错误码并提交本地新版本，再回原聊天复核。随后在未改动的X目录新建独立聊天，使用原[start-X.txt](docs/experiments/a/start-X.txt)；不要给X投喂Y的代码或评审。
+实验A下一步：在 `K:/campus-event-experiments/a-20261206-f4849cb/planned-x` 新建独立聊天，使用原[start-X.txt](docs/experiments/a/start-X.txt)，保持同一操作者、2026-12-06、6.1 Sol / Extra High。首次可评审版本完成后回原聊天统一首评；不要给X投喂Y的代码或评审。

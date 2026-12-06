@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-12-06T05:02:12.6042655Z",
+  "frozenFilesChecked": 92,
+  "frozenFilesChanged": 0,
+  "standaloneApplicationStarted": false,
+  "testJvmExited": true,
+  "mysqlShutdown": "normal SHUTDOWN",
+  "mysqlProcessExited": true,
+  "listenersOn3307_8080_8081_58011": 0,
+  "mysqlDataRetained": true
+}

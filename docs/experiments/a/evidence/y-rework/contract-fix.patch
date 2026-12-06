@@ -1,0 +1,26 @@
+diff --git a/backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ParticipationExitService.java b/backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ParticipationExitService.java
+index 980202e..6af6fc6 100644
+--- a/backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ParticipationExitService.java
++++ b/backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ParticipationExitService.java
+@@ -101,7 +101,7 @@ public class ParticipationExitService {
+     }
+ 
+     private static void validate(Activity activity, Instant now) {
+-        if (!"FREE".equals(activity.policy)) throw new ApiFailure(409, "EXIT_REQUIRES_APPROVAL", "此活动退出须审核，不能直接退出", Map.of());
++        if (!"FREE".equals(activity.policy)) throw new ApiFailure(409, "EXIT_REVIEW_REQUIRED", "此活动退出须审核，不能直接退出", Map.of());
+         validateTime(now, activity.starts);
+     }
+     public static void validateTime(Instant now, Instant starts) {
+diff --git a/backend/src/test/java/io/github/rayalways/campuseventsignup/ParticipationExitIntegrationTests.java b/backend/src/test/java/io/github/rayalways/campuseventsignup/ParticipationExitIntegrationTests.java
+index 41380ed..d83d71c 100644
+--- a/backend/src/test/java/io/github/rayalways/campuseventsignup/ParticipationExitIntegrationTests.java
++++ b/backend/src/test/java/io/github/rayalways/campuseventsignup/ParticipationExitIntegrationTests.java
+@@ -55,7 +55,7 @@ class ParticipationExitIntegrationTests {
+             String id=activity(owner,mode,"APPROVAL_REQUIRED","需审核退出"),attempt=join(a,id,mode);
+             if(mode.equals("APPROVAL_REQUIRED")) approve(owner,id,attempt);
+             var before=mine(a,id); assertFalse(before.get("canExit").asBoolean()); String k=key();
+-            error(exit(a,id,attempt,k,before.get("currentAttempt").get("version").asText()),409,"EXIT_REQUIRES_APPROVAL");
++            error(exit(a,id,attempt,k,before.get("currentAttempt").get("version").asText()),409,"EXIT_REVIEW_REQUIRED");
+             assertEquals(before,mine(a,id)); assertEquals(0,receipts(a,k));
+         }
+         String id=activity(owner,"APPROVAL_REQUIRED","FREE","待审核不能退出"),attempt=join(a,id,"APPROVAL_REQUIRED");

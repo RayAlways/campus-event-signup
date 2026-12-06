@@ -1,0 +1,6 @@
+{
+  "finishedAt": "2026-12-06T05:01:26.6069755Z",
+  "command": "./mvnw.cmd -o -B -ntp -Dtest=ParticipationExitIntegrationTests test",
+  "workingDirectory": "K:\\campus-event-experiments\\a-20261206-f4849cb\\control-y\\backend",
+  "exitCode": 0
+}

@@ -1,0 +1,21 @@
+{
+  "condition": "Y",
+  "checkedAt": "2026-12-06T05:06:57.8755524+00:00",
+  "originalCommit": "00a69a3e9314c50b099f0b977184209b015d7588",
+  "fixCommit": "0079d7c72509ac52c6cf35b6dc6c1d077561cecf",
+  "recordCommit": "74b32c676d4733bb281a3851bebffa863e213250",
+  "originalEvidenceFilesUnchanged": 92,
+  "trackedSourceDiff": "Exactly two one-line error-subcode substitutions; one subsequent REWORK-RECORD.txt only",
+  "compiledClassHasNewCode": true,
+  "compiledClassHasOldCode": false,
+  "targetedTestsPassed": 11,
+  "reworkReviewPassed": true,
+  "wholeStoryDone": false,
+  "requiresIntegrationWithX": true,
+  "implementationChats": 1,
+  "model": "6.1 Sol",
+  "reasoning": "Extra High",
+  "operatorEvidence": "用户确认：是，仍是原聊天、原模型和档位",
+  "evaluator": "Same original orchestration chat; static diff and actual targeted report verification; no new full test rerun",
+  "standaloneRuntime": "Not restarted by evaluator; implementer normal shutdown verified in final-checks.json"
+}

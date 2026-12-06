@@ -1,6 +1,6 @@
 # 实验A执行方案（2026-12-06冻结）
 
-> 冻结后执行进展：Y已完成首次实现并完成首评，1处错误码契约差异已提出返工；X尚未开始。原方案范围、顺序、指标与判定标准保持不变。实际结果见[y-first-review.md](y-first-review.md)及[runs/y.json](runs/y.json)。
+> 冻结后执行进展：Y首次评审的唯一错误码契约问题已修复并通过[返工复核](y-rework-review.md)，最终1个实现聊天，原首评0/1及一次返工保留；X尚未开始。原方案范围、顺序、指标与判定标准保持不变。实际记录见[y-first-review.md](y-first-review.md)及[runs/y.json](runs/y.json)。
 
 2026-12-06用户明确说“今天完成吧，codex是6.1sol extra high”。操作者为用户本人，计划当天顺序完成；模型和推理档位按用户报告记录为6.1 Sol / Extra High，未由工具自动识别。不倒填过去开发阶段的模型。
 

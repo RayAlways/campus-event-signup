@@ -1,0 +1,52 @@
+Y-R01 返工记录
+日期：2026-12-06（Asia/Shanghai）
+目录：K:/campus-event-experiments/a-20261206-f4849cb/control-y
+
+提交
+原冻结提交：00a69a3e9314c50b099f0b977184209b015d7588
+新修复提交：0079d7c72509ac52c6cf35b6dc6c1d077561cecf
+新修复提交直接继承原冻结提交；未 amend、reset 或改写原提交。
+本记录在修复提交之后另作本地记录提交，以便引用实际修复提交完整哈希。
+记录提交的完整哈希另存 .local/rework/Y-R01/delivery.json。
+
+修复范围
+仅将以下两处 EXIT_REQUIRES_APPROVAL 统一为 EXIT_REVIEW_REQUIRED：
+1. ParticipationExitService.validate（第104行）的受限策略 error.code。
+2. ParticipationExitIntegrationTests（第58行）的对应专项断言。
+修复提交共两个文件、两行替换。HTTP 409、中文提示、业务条件及其他响应语义未变。
+原有当前参加、人数和回执相关断言保留；未增加功能，未修改前端。
+
+独立环境核对与实际命令
+1. git status --short；git log -3 --oneline；git rev-parse HEAD。
+   初始工作区干净，HEAD 正是原冻结提交。
+2. 核对本目录 .local/run/runtime-ready.json、mysql-check.json 及现有脚本。
+   Get-NetTCPConnection 检查 3307/8080/8081 无监听；已初始化的独立数据目录和工具仍存在。
+   本轮无需重新初始化，未执行 experiment-bootstrap.ps1；没有读取原项目、X目录或其他规划材料。
+3. . ./scripts/dev-env.ps1
+   ./scripts/mysql.ps1 -Action Start
+   ./scripts/mysql.ps1 -Action Env
+   使用本目录真实 campus_event_test / MySQL 8.4.13，工具、缓存及返工证据均在 K 盘。
+4. 在 backend 目录运行：
+   ./mvnw.cmd -o -B -ntp -Dtest=ParticipationExitIntegrationTests test
+   2026-12-06 13:01:26 +08:00 完成；Maven 退出码0；11项，0失败、0错误、0跳过。
+   包括既有两种报名来源受限策略断言及完整退出专项，未删改原有其他断言。
+5. git diff --check：通过。
+6. ./scripts/mysql.ps1 -Action Stop：正常 SHUTDOWN 完成，数据保留。
+   本轮未启动独立应用；专项的嵌入式测试应用随测试JVM退出。
+   核对测试JVM及本轮 MySQL 进程已退出，3307/8080/8081/58011 无监听。
+7. 首次 .local/review 全部文件与 IMPLEMENTATION-RECORD.txt 共92个文件：
+   本轮前后 SHA256 对比，0个改变。原始首次记录、快照和失败/成功证据均未改写。
+
+失败与未完成项
+本轮专项首次执行即通过，没有测试失败或修复后重试。
+日志中两条数据库失败警告来自已有SQL失败注入/锁超时测试，专项最终失败数为0。
+Y-R01 无已知未完成项。按反馈仅运行后端专项，未重复前端、浏览器或后端完整回归；
+最终完整回归留待原聊天集成阶段执行，本记录不声称已执行。
+未启动代理或独立评审，未推送远程，未合并到其他目录。
+
+返工证据（另存，不覆盖首次证据）
+.local/rework/Y-R01/participation-exit-tests.log：实际完整专项输出。
+.local/rework/Y-R01/test-command.json、test-summary.json、surefire/：命令、退出码及真实JUnit结果。
+.local/rework/Y-R01/contract-fix.diff、fix-commit.json：两行修复差异与原/新提交。
+.local/rework/Y-R01/frozen-evidence-before.json、final-checks.json：首次证据哈希与停止状态核对。
+.local/rework/Y-R01/mysql-start.log、mysql-stop.log、mysql-after-stop.log：本轮数据库启动、正常停机及日志。

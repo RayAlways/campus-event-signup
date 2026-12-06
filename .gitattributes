@@ -11,3 +11,4 @@
 
 # Preserve original experiment evidence byte for byte.
 docs/experiments/a/evidence/y-first-review/** -text -whitespace
+docs/experiments/a/evidence/y-rework/** -text -whitespace

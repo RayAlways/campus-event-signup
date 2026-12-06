@@ -1,0 +1,15 @@
+{
+  "savedAt": "2026-12-06T05:03:01.0411879Z",
+  "originalCommit": "00a69a3e9314c50b099f0b977184209b015d7588",
+  "fixCommit": "0079d7c72509ac52c6cf35b6dc6c1d077561cecf",
+  "recordCommit": "74b32c676d4733bb281a3851bebffa863e213250",
+  "workingTreeClean": true,
+  "frozenEvidenceChecked": 92,
+  "frozenEvidenceChanged": 0,
+  "targetedTests": 11,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "servicesStopped": true,
+  "fullRegression": "deferred to original integration chat as requested"
+}

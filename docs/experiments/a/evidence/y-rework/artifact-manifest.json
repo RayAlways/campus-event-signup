@@ -1,0 +1,57 @@
+{
+  "condition": "Y",
+  "kind": "post-review rework",
+  "requiresOriginalBundle": "../y-first-review/initial.bundle",
+  "files": [
+    {
+      "path": "contract-fix.patch",
+      "bytes": 2307,
+      "sha256": "3b8cc4e2d21e025fbd9a50f40e5a095c12cb23e90a343281de1fec7dfa380597"
+    },
+    {
+      "path": "delivery.json",
+      "bytes": 509,
+      "sha256": "cf6a5fa80029d23db05a3588cee5c4b87c2f57d0d16ceb618e069410684284dd"
+    },
+    {
+      "path": "final-checks.json",
+      "bytes": 319,
+      "sha256": "6fd2dedd8fb8a57d50ca1ad506c25aa12643fff3762e8c9f6645fd09dc4dde4d"
+    },
+    {
+      "path": "participation-exit-tests.txt",
+      "bytes": 8835,
+      "sha256": "8638f47d1507261c8bf32e7597c22c11ace642c74dd543e22691cc18c3b35e96"
+    },
+    {
+      "path": "review-result.json",
+      "bytes": 1029,
+      "sha256": "5f18c25e1c6eb4e106d63107af1b2dd7f5bbedd030cc4dd858a2165f652264b2"
+    },
+    {
+      "path": "REWORK-RECORD.txt",
+      "bytes": 3504,
+      "sha256": "4c4685277516b70f15f13a0e6e8f2077a1aadc156b96345a0dfd665d7c20f1c4"
+    },
+    {
+      "path": "rework.bundle",
+      "bytes": 4060,
+      "sha256": "9379b690cf722dea3d4b0962a142c0bff9740e532f6542a3de02ba168345203d"
+    },
+    {
+      "path": "test-cases.json",
+      "bytes": 1624,
+      "sha256": "a3105aa4b0e24e70e56c5da722f9b2e55155e476579efdf6119bf34a899f800b"
+    },
+    {
+      "path": "test-command.json",
+      "bytes": 252,
+      "sha256": "83736d01b52dade384bdd128870e3db9032cf28961cca5b745e2f19fbb4c9fc7"
+    },
+    {
+      "path": "test-summary.json",
+      "bytes": 139,
+      "sha256": "4185176cc833e228b87a492dee2141692fa14094ec264c89be4082d0e1a09071"
+    }
+  ]
+}

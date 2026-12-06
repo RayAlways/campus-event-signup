@@ -1,0 +1,54 @@
+{
+  "name": "io.github.rayalways.campuseventsignup.ParticipationExitIntegrationTests",
+  "tests": 11,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "sourceSha256": "23b0c389a00e861f6885723ec1459892f74f184f30744c4423acb137d2cef07b",
+  "cases": [
+    {
+      "name": "twoPagesWithDifferentKeysReleaseOneSeatAndSameKeyReplaysAcrossStart",
+      "durationSeconds": 1.352
+    },
+    {
+      "name": "oldPageAndOldReceiptCannotTouchLaterRoundFixture",
+      "durationSeconds": 0.383
+    },
+    {
+      "name": "restrictionsAndNonSuccessfulStatesDoNotChangeRecordsOrCreateRequests",
+      "durationSeconds": 0.497
+    },
+    {
+      "name": "bothSuccessSourcesExitAfterCutoffAndPreserveHistoryOrderAuditAndConfiguration",
+      "durationSeconds": 0.467
+    },
+    {
+      "name": "crossActivityKeyCollisionRollsBackLosingExit",
+      "durationSeconds": 0.377
+    },
+    {
+      "name": "releasedFirstComeSeatOnlyAcceptsNewRegistrationsWhileOpen",
+      "durationSeconds": 0.648
+    },
+    {
+      "name": "exitRacingNewRegistrationKeepsCapacityAndApprovalStillNeedsOwner",
+      "durationSeconds": 0.619
+    },
+    {
+      "name": "exactStartIsClosed",
+      "durationSeconds": 0.003
+    },
+    {
+      "name": "sqlFailureAndLockTimeoutRollBackSeatPointerTimestampVersionAndReceipt",
+      "durationSeconds": 2.329
+    },
+    {
+      "name": "onlySelfAuthenticatedCsrfProtectedAndStrictTargetInputsAreAccepted",
+      "durationSeconds": 0.499
+    },
+    {
+      "name": "startedLockWaitAndSlowReceiptCrossingStartNeverCommitExit",
+      "durationSeconds": 3.742
+    }
+  ]
+}
