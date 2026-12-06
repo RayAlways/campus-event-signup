@@ -1,0 +1,75 @@
+{
+  "status": "prepared-not-started",
+  "preparedAt": "2026-12-06T02:10:18.169988+00:00",
+  "sourceCommit": "f4849cb146c84c44474be2c46144d8dd3cd19699",
+  "sourceTree": "a1e60c08e2de575478020758369f8cc0143abda1",
+  "codeTrees": {
+    "backend": "eb9ba6de10ea69042bff7cf935790333f4df4ec1",
+    "frontend": "5ef451da2a53eccc35de4df45ec939de94b184ff",
+    "scripts": "acb573e488b2c6789fa5e407af39a121c8cc50a0"
+  },
+  "operator": "用户本人（2026-12-06明确说明今天完成）",
+  "modelReportedByUser": "6.1 Sol",
+  "reasoningReportedByUser": "Extra High",
+  "modelAutomaticallyVerified": false,
+  "plannedDate": "2026-12-06",
+  "plannedOrder": [
+    "Y",
+    "X"
+  ],
+  "conditions": {
+    "Y": {
+      "path": "K:\\campus-event-experiments\\a-20261206-f4849cb\\control-y",
+      "story": "2.6",
+      "commonCodeCommit": "e483b72c1d83f1572aab214cf3b9c7abafd82e32",
+      "preparedHead": "e483b72c1d83f1572aab214cf3b9c7abafd82e32",
+      "codeTrees": {
+        "backend": "eb9ba6de10ea69042bff7cf935790333f4df4ec1",
+        "frontend": "5ef451da2a53eccc35de4df45ec939de94b184ff",
+        "scripts": "acb573e488b2c6789fa5e407af39a121c8cc50a0"
+      },
+      "implementationStarted": false,
+      "baselineEnvironmentCheck": {
+        "verifiedAt": "2026-12-06T02:17:22.8830500Z",
+        "condition": "Y",
+        "baselineOnly": true,
+        "newFeatureImplemented": false,
+        "buildPassed": true,
+        "pageStatus": 200,
+        "apiStatus": 200,
+        "ownedApplicationStop": true,
+        "ownedMysqlStop": true,
+        "worktreeClean": true
+      },
+      "bootstrapSha256": "542992c971abf31d21a09e78d36e74d987726560fc765ec4e7a1e31f619ff3de"
+    },
+    "X": {
+      "path": "K:\\campus-event-experiments\\a-20261206-f4849cb\\planned-x",
+      "story": "2.5",
+      "commonCodeCommit": "e483b72c1d83f1572aab214cf3b9c7abafd82e32",
+      "preparedHead": "b49cdc741c7baad493358a8910e65386dcf81010",
+      "codeTrees": {
+        "backend": "eb9ba6de10ea69042bff7cf935790333f4df4ec1",
+        "frontend": "5ef451da2a53eccc35de4df45ec939de94b184ff",
+        "scripts": "acb573e488b2c6789fa5e407af39a121c8cc50a0"
+      },
+      "implementationStarted": false,
+      "baselineEnvironmentCheck": {
+        "verifiedAt": "2026-12-06T02:20:51.0200577Z",
+        "condition": "X",
+        "baselineOnly": true,
+        "newFeatureImplemented": false,
+        "buildPassed": true,
+        "pageStatus": 200,
+        "apiStatus": 200,
+        "ownedApplicationStop": true,
+        "ownedMysqlStop": true,
+        "worktreeClean": true
+      },
+      "bootstrapSha256": "542992c971abf31d21a09e78d36e74d987726560fc765ec4e7a1e31f619ff3de"
+    }
+  },
+  "results": null,
+  "startedAt": null,
+  "environmentStatus": "both-independent-baselines-built-started-read-stopped"
+}

@@ -1,12 +1,16 @@
 ---
 title: Story2.2 审核申请与待审结果验证
 created: 2026-12-06
-status: verified-awaiting-merge
+status: merged
+mergedOn: 2026-12-06
+mergeCommit: f4849cb146c84c44474be2c46144d8dd3cd19699
 branch: feature/2-2-approval-applications
 baseline: 75dd69d4981c7935a8a7179e5f5b0c6e147f4590
 ---
 
 # 提交参加审核申请并查看待审状态
+
+2026-12-06更新：本阶段已通过[PR #5](https://github.com/RayAlways/campus-event-signup/pull/5)合并main；下文保留当时实现/验证时点的分支状态及限制，待合并描述由本次更新完成。用户试用反馈和实验准备见[Sprint1评审](../sprint-1-review.md)。
 
 已完成[实施卡](../../_bmad-output/implementation-artifacts/spec-2-2-approval-applications.md)及正式Story2.2的9组AC。相同报名端点按服务端模式创建CONFIRMED或PENDING，不新增端点、依赖或迁移。当前分支从最新main建立，包含2.2增量，尚未合并main。其他14条故事及完整NFR、真实使用者反馈、实验A与冲刺评审复盘仍未完成。
 

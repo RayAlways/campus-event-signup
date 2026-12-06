@@ -18,18 +18,18 @@
 | 产品简报包含目标用户、成功度量与范围边界 | product-brief.md | 已有初稿，业务假设待验证 |
 | 说明规划深度及选择理由 | PRD 第 8 节 | 已说明完整方案设计路径及两人规模裁剪，后续按实际过程执行 |
 | 功能需求编号、至少 2 条可测非功能需求 | [PRD](../_bmad-output/planning-artifacts/prds/prd-campus-event-signup-2026-11-25/prd.md) | 已形成当前基线，23 条 FR、4 条 NFR；少量保留项在故事及测试计划前复核；软件尚未完整实现验证 |
-| 至少 1 个并发或一致性风险点 | PRD、架构与并发测试 | 已设计活动根锁、共享事务、队列顺序和通知一致性方案，尚未实现验证 |
-| 至少 5 条架构决策，每条包含被否决的备选方案及理由 | [架构说明](../_bmad-output/planning-artifacts/architecture.md)、[ADR](../_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/adrs.md) | 已有 8 条初稿，均含备选、理由、代价和验证计划；高层组合与故事采用约定已确认，架构/SPINE 与本轮契约已由 D-052 确认定稿，运行验证待实施 |
-| 至少 3 个史诗、12 个故事，可测试的验收标准 | [epics.md](../_bmad-output/planning-artifacts/epics.md)、[最终验证](../_bmad-output/planning-artifacts/epics-final-validation-2026-12-04.md)与批准快照 | 3 个史诗、21 条规范/164 组 AC 已批准；Step 04 检查通过，D-048 确认工作流完成、epics.md 定稿为 final，软件未实施验证 |
-| 技术栈版本与至少 8 条具体实现规则 | [project-context.md](../project-context.md)及[开发准备记录](development-preparation-2026-12-04.md) | 17条共同规则及技术种子已定稿；AGENTS.md已按D-052创建，K盘工具/数据库环境与脚本已验证，应用构建/业务测试待实施 |
-| 两个冲刺，状态持续更新，多次真实提交 | [冲刺计划](sprint-plan.md)、[sprint-status.yaml](../_bmad-output/implementation-artifacts/sprint-status.yaml)与 Git 历史 | Sprint1于12月5日实际开始；Story1.1–1.5及2.1已实现、评审、验证并合并main、标done，最新阶段见[PR #4](https://github.com/RayAlways/campus-event-signup/pull/4)；Epic1全部故事完成；Story2.2–2.4审核申请/参加管理/通过拒绝已评审、验证并处于review，其他12故事backlog；Sprint2及冲刺评审复盘尚未执行 |
+| 至少 1 个并发或一致性风险点 | PRD、架构与并发测试 | 活动根锁/共享事务、末席竞争和同SQL快照已实际验证；队列/通知与完整NFR仍待实现/验证 |
+| 至少 5 条架构决策，每条包含被否决的备选方案及理由 | [架构说明](../_bmad-output/planning-artifacts/architecture.md)、[ADR](../_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/adrs.md) | 已有 8 条初稿，均含备选、理由、代价和验证计划；高层组合与故事采用约定已确认，架构/SPINE 与本轮契约已由 D-052 确认定稿，已实现阶段的运行证据见Story1.1–2.4，其余机制待相应故事 |
+| 至少 3 个史诗、12 个故事，可测试的验收标准 | [epics.md](../_bmad-output/planning-artifacts/epics.md)、[最终验证](../_bmad-output/planning-artifacts/epics-final-validation-2026-12-04.md)与批准快照 | 3 个史诗、21 条规范/164 组 AC 已批准；Step 04 检查通过，D-048 确认工作流完成、epics.md 定稿为 final，9条故事已实现验证并合并main，12条未完成 |
+| 技术栈版本与至少 8 条具体实现规则 | [project-context.md](../project-context.md)及[开发准备记录](development-preparation-2026-12-04.md) | 17条共同规则及技术种子已定稿；AGENTS.md已按D-052创建，K盘工具/数据库环境与脚本已验证，应用构建/104与88业务测试及实际浏览器通过 |
+| 两个冲刺，状态持续更新，多次真实提交 | [冲刺计划](sprint-plan.md)、[sprint-status.yaml](../_bmad-output/implementation-artifacts/sprint-status.yaml)与 Git 历史 | Sprint1于12月5日实际开始；Story1.1–1.5及2.1已实现、评审、验证并合并main、标done，最新阶段见[PR #4](https://github.com/RayAlways/campus-event-signup/pull/4)；Epic1全部故事完成；Story2.2–2.4已通过[PR #5](https://github.com/RayAlways/campus-event-signup/pull/5)合并并done，用户试用通过，Sprint1评审/技术小结已记录；其他12故事及Sprint2未开始 |
 | 源码可按 README 运行，每条 NFR 有测试证据 | 源码、测试、结果记录 | Story1.1/1.2历史干净源码复现通过；当前含Story2.4的完整Test前端104/后端88、真实通过/拒绝/理由隐私/未知恢复与重启通过；审核最后一席2×3、原管理快照与报名回归通过；末席实测10×3每轮唯一成功，完整50×20/NFR未执行；全项目与每条NFR完整证据仍待完成 |
-| 需求、ADR、故事、测试之间可追溯 | 编号引用、最终验证报告与实际测试记录 | FR/NFR→AD/ADR→故事/AC 的规划追溯已核对；真实测试及结果引用待实施后补齐 |
-| 至少 15 条决策，至少 5 条否决或实质修改 AI 输出 | decision-log.md 与原始会话证据 | 61 条真实决定；原 D-003/D-007 至 D-010 五条与 Epic 3 七次复审修改分别索引；流程恢复/批准不计实质修改，原始证据仍待保存，软件效果待验证 |
-| 实验 A，对照可比、控制条件、相同评审标准 | 实验记录与 retrospective.md | 待完成 |
-| 实验 A 五项指标及可信结论，说明局限 | 实验原始记录与 retrospective.md | 待完成 |
-| 度量与复盘：规划成本收益、项目规则作用与改进 | retrospective.md | 待完成 |
-| 启动步骤、分工、AI 工具与模型版本声明 | README.md | 已有入口，启动与分工待补充，模型版本待核实 |
+| 需求、ADR、故事、测试之间可追溯 | 编号引用、最终验证报告与实际测试记录 | FR/NFR→AD/ADR→故事/AC 的规划追溯已核对；已实现故事已有AC→实际测试/结果引用；未实现及完整NFR继续补齐 |
+| 至少 15 条决策，至少 5 条否决或实质修改 AI 输出 | decision-log.md 与原始会话证据 | 62 条真实决定；原 D-003/D-007 至 D-010 五条与 Epic 3 七次复审修改分别索引；流程恢复/批准不计实质修改，原始证据仍待保存，软件效果待验证 |
+| 实验 A，对照可比、控制条件、相同评审标准 | [执行方案](experiments/a/protocol.md)、[复盘](../retrospective.md) | 同基线Y/X目录、顺序/模型操作者、统一评审及空指标已准备；尚未开始实现/测量 |
+| 实验 A 五项指标及可信结论，说明局限 | [原始模板](experiments/a/runs-template.json)、[复盘](../retrospective.md) | 指标为null，待真实实现/首评/返工与会话证据；不预填结论 |
+| 度量与复盘：规划成本收益、项目规则作用与改进 | [retrospective.md](../retrospective.md) | Sprint1技术事实、用户反馈和改进已记录；实验结果/Sprint2/完整成本度量待完成 |
+| 启动步骤、分工、AI 工具与模型版本声明 | README.md | 实际启动/验证入口已记录；用户与Codex顺序实施，未预填组员贡献；12月6日实验模型按用户报告6.1 Sol / Extra High，过去阶段版本不倒填 |
 | 关键 AI 会话记录 | 匿名化导出或截图 | 待保存原始证据 |
 | GitHub 仓库链接与老师访问权限 | [RayAlways/campus-event-signup](https://github.com/RayAlways/campus-event-signup) | 已创建公开仓库，老师可直接访问 |
 

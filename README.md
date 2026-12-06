@@ -1,8 +1,8 @@
 # 班级与社团活动报名管理
 
-面向班级与社团的课程项目，完整产品规划包括活动发布、两种报名模式、名单、退出审批和通知。**2026-12-06：main已实现Story1.1–1.5及2.1（账号、草稿、发布、发现和先到先得报名）；当前功能分支另完成Story2.2审核申请、2.3参加管理与2.4通过/拒绝审核，其他12条故事尚未实现。**注册成功保存账号并显示结果，不自动登录。
+面向班级与社团的课程项目，完整产品规划包括活动发布、两种报名模式、名单、退出审批和通知。**2026-12-06：main已实现Story1.1–1.5及2.1–2.4（账号、草稿/发布/发现、两种报名、名单和通过/拒绝审核）；其他12条故事尚未实现。**注册成功保存账号并显示结果，不自动登录。
 
-仓库：[RayAlways/campus-event-signup](https://github.com/RayAlways/campus-event-signup)。Story1.1已通过[PR #3](https://github.com/RayAlways/campus-event-signup/pull/3)合并main。Story1.2–1.5、2.1及电脑端界面已于2026-12-06通过[PR #4](https://github.com/RayAlways/campus-event-signup/pull/4)合并main，保留全部阶段提交；这些故事经实现、评审和验证后标为done。本轮在已验证2.3分支上建立 `feature/2-4-review-applications`，完成发起者通过/拒绝与本人结果；2.2–2.4均review待合并main。证据见[注册](docs/verification/story-1-1.md)、[登录退出](docs/verification/story-1-2.md)、[活动草稿](docs/verification/story-1-3.md)、[发布活动](docs/verification/story-1-4.md)、[公开发现](docs/verification/story-1-5.md)、[先到先得报名](docs/verification/story-2-1.md)、[审核申请](docs/verification/story-2-2.md)、[申请与名单管理](docs/verification/story-2-3.md)、[通过与拒绝审核](docs/verification/story-2-4.md)。
+仓库：[RayAlways/campus-event-signup](https://github.com/RayAlways/campus-event-signup)。Story1.1已通过[PR #3](https://github.com/RayAlways/campus-event-signup/pull/3)合并main。Story1.2–1.5、2.1及电脑端界面已于2026-12-06通过[PR #4](https://github.com/RayAlways/campus-event-signup/pull/4)合并main，保留全部阶段提交；这些故事经实现、评审和验证后标为done。Story2.2–2.4已通过[PR #5](https://github.com/RayAlways/campus-event-signup/pull/5)合并main并标done，保留原阶段提交和验证记录。证据见[注册](docs/verification/story-1-1.md)、[登录退出](docs/verification/story-1-2.md)、[活动草稿](docs/verification/story-1-3.md)、[发布活动](docs/verification/story-1-4.md)、[公开发现](docs/verification/story-1-5.md)、[先到先得报名](docs/verification/story-2-1.md)、[审核申请](docs/verification/story-2-2.md)、[申请与名单管理](docs/verification/story-2-3.md)、[通过与拒绝审核](docs/verification/story-2-4.md)。
 
 ## 环境
 
@@ -72,7 +72,7 @@ Vite只将 `/api` 代理到本机后端。页面保留可修正的用户名/昵�
 
 [正式故事/164组AC](_bmad-output/planning-artifacts/epics.md)、[API契约](docs/api-contract.md)、[17条规则](project-context.md)、[架构与ADR](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/ARCHITECTURE-SPINE.md)、[冲刺计划](docs/sprint-plan.md)、[实施状态](_bmad-output/implementation-artifacts/sprint-status.yaml)、[课程核对](docs/assignment-checklist.md)、[决策日志](decision-log.md)、[历史交接](docs/handoff.md)。历史文档的“尚无源码”仅指原时点。
 
-Sprint1于2026-12-05实际开始，Story1.1–1.5及2.1均已完成实现、评审、验证并合并main，故事标done；Story2.2–2.4审核申请、参加管理和通过/拒绝已评审与验证、review待合并，其他12条保持backlog。冲刺评审与复盘尚未执行。用户与Codex顺序推进，不预填组员贡献；12月9日提交，具体截止时刻未知。实验A候选2.5/2.6尚未编码或测量；真实使用者、课程人数与录屏要求仍按核对表落实。账号并发不计作NFR-01名额并发验收。
+Sprint1于2026-12-05实际开始，Story1.1–1.5及2.1均已完成实现、评审、验证并合并main，故事标done；Story2.2–2.4也已验证并合并main，其他12条保持backlog。用户已试用并反馈符合预期，[Sprint1评审](docs/sprint-1-review.md)及[技术复盘](retrospective.md)已记录；Sprint2未开始。用户与Codex顺序推进，不预填组员贡献；12月9日提交，具体截止时刻未知。实验A候选2.5/2.6尚未编码或测量；真实使用者、课程人数与录屏要求仍按核对表落实。账号并发不计作NFR-01名额并发验收。
 
 ## AI 使用声明
 
@@ -126,4 +126,6 @@ node scripts/verify-review.mjs
 ./scripts/app.ps1 -Action Stop -Port 8081
 ```
 
-当前Sprint1候选功能已形成完整闭环，冲刺评审/复盘尚未执行；Story2.5/2.6仍保留实验A对照候选，落实真实安排后再编码。
+Sprint1功能已形成完整闭环并获得用户试用通过反馈。实验A已准备同基线的独立Y/X目录与[启动方案](docs/experiments/a/protocol.md)，尚未开始两项实现或记录指标；2.5/2.6保持backlog。
+
+实验A下一步：先在 `K:/campus-event-experiments/a-20261206-f4849cb/control-y` 新建独立对话，使用[start-Y.txt](docs/experiments/a/start-Y.txt)。保持用户确认的6.1 Sol / Extra High设置；首次可评审版本完成后回原对话统一首评，再进行X。当前对话已有规划上下文，Y使用全新对话。

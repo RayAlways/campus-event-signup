@@ -1,12 +1,16 @@
 ---
 title: Story2.4 参加申请通过与拒绝验证
 created: 2026-12-06
-status: verified-awaiting-merge
+status: merged
+mergedOn: 2026-12-06
+mergeCommit: f4849cb146c84c44474be2c46144d8dd3cd19699
 branch: feature/2-4-review-applications
 baseline: 3d002fda5e7cd6e459ef7674353570a91fc98c11
 ---
 
 # 发起者通过或拒绝参加申请
+
+2026-12-06更新：本阶段已通过[PR #5](https://github.com/RayAlways/campus-event-signup/pull/5)合并main；下文保留当时实现/验证时点的分支状态及限制，待合并描述由本次更新完成。用户试用反馈和实验准备见[Sprint1评审](../sprint-1-review.md)。
 
 已实现[实施卡](../../_bmad-output/implementation-artifacts/spec-2-4-review-applications.md)及正式Story2.4的9组AC。管理页对明确尝试确认通过/拒绝，参加者可在原详情读取成功或最近拒绝/理由。新增V5仅给现有attempts加审核人FK、审核时间及可选理由；原迁移/依赖不改，无退出/通知/重报结构。当前分支承接2.2/2.3，三条故事review待合并；main仍是1.1–1.5及2.1。剩余12条故事及完整NFR、真实使用者、实验A和冲刺评审复盘未完成。
 

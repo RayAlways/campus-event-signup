@@ -1,12 +1,16 @@
 ---
 title: Story2.3 发起者申请与成功名单验证
 created: 2026-12-06
-status: verified-awaiting-merge
+status: merged
+mergedOn: 2026-12-06
+mergeCommit: f4849cb146c84c44474be2c46144d8dd3cd19699
 branch: feature/2-3-participation-management
 baseline: 95c269f6089f69eea1ccf336536e72981e00d58e
 ---
 
 # 发起者查看申请和当前成功名单
+
+2026-12-06更新：本阶段已通过[PR #5](https://github.com/RayAlways/campus-event-signup/pull/5)合并main；下文保留当时实现/验证时点的分支状态及限制，待合并描述由本次更新完成。用户试用反馈和实验准备见[Sprint1评审](../sprint-1-review.md)。
 
 已实现[实施卡](../../_bmad-output/implementation-artifacts/spec-2-3-participation-management.md)及正式Story2.3九组AC。新增只读GET participation-management，复用V4与公开活动投影；本人状态增canManage能力，仅本人显示管理入口，无公开ownerId、审批/退出写操作、新依赖或迁移。当前分支承接尚未合并的2.2；main仍包含1.1–1.5及2.1，2.2/2.3故事review待合并。其余13故事、完整NFR、实验A、真实使用者反馈及冲刺评审复盘未完成。
 

@@ -16,7 +16,7 @@ scope: 两位成员与各自 Codex 的课程项目实施
 
 后端 Java 21、Spring Boot 4.2.0；前端 Vue 3.5.46、Router 5.5.1、Vite 8.3.8；数据库 MySQL 8.4.13.1。其余固定依赖以架构 Stack 及 [12 月 4 日复核](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/reviews/review-versions-2026-12-04.md)为准。前端使用 Vue 3，组件脚本采用 JavaScript（D-052）；框架选择未改变，不增加 TypeScript、Pinia 或 UI 框架作为前置。
 
-2026-12-06：Story1.1–1.5及2.1已验证、合并main并done，见[PR #4](https://github.com/RayAlways/campus-event-signup/pull/4)。当前feature/2-4-review-applications承接2.2/2.3并完成2.4通过/拒绝；三条故事review待合并，实施卡done。最新完整Test前端104/真实HTTP与MySQL后端88、真实Edge通过/拒绝/理由隐私/响应丢失/正常重启通过，见docs/verification/story-2-4.md。V5仅追加审核字段，旧迁移与依赖不改；审核根锁事务、原回执优先、未开始门槛及本人最近拒绝读取已接通。最后一席审核2请求×3轮唯一成功，原报名10×3、满额申请及管理快照回归，不是完整NFR。其他12故事、CI、真实使用者、实验A及冲刺评审/复盘未完成。下一步建议阶段合并与Sprint1小结，并先落实实验A对照再编码2.5/2.6；D-060轻量流程、D-061仅电脑端继续适用。
+2026-12-06：Story1.1–1.5及2.1–2.4已验证并合并main、故事done；最新阶段见[PR #5](https://github.com/RayAlways/campus-event-signup/pull/5)，代码与104/88及Edge/重启证据一致。用户明确试用符合预期，Sprint1用户评审和技术复盘已记录，未虚构全组会议。共同代码基线f4849cb146c84c44474be2c46144d8dd3cd19699用于实验A，Y=2.6独立退出、X=2.5撤回，顺序Y→X；独立目录/提示词/统一评审/空指标已准备，详见docs/experiments/a/protocol.md。用户计划今天本人用6.1 Sol / Extra High（用户报告，非自动识别）；当前对话不可用作Y干净实现。2.5/2.6仍未编码，其他12故事、Sprint2、完整NFR/真实使用者及实验A结果未完成；D-060轻量流程、D-061仅电脑端继续适用。
 
 ## 必须共同遵守的实现规则
 
