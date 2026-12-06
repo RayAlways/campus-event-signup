@@ -228,3 +228,32 @@ small, .field-help { display: block; font-size: 11px; color: #65728b; line-heigh
 .exit-button, .exit-submit { margin-top: 14px; width: 100%; }
 .exit-confirmation { margin-top: 14px; padding-top: 9px; border-top: 1px solid var(--line); }
 .exit-cancel { margin-top: 7px; width: 100%; }
+
+.exit-request-panel { border-top: 1px solid #e4e9f2; margin-top: 18px; padding-top: 18px; }
+.exit-request-panel h4 { margin: 0 0 12px; font-size: 14px; }
+.exit-request-panel label { display: block; font-size: 12px; margin: 12px 0 8px; }
+.exit-request-panel textarea { box-sizing: border-box; width: 100%; resize: vertical; padding: 10px; border: 1px solid #d8e0ee; border-radius: 8px; font: inherit; line-height: 1.6; }
+.exit-request-panel .btn { width: 100%; margin-top: 10px; }
+.exit-request-current, .exit-request-last { background: #f6f8fc; border: 1px solid #d8e0ee; border-radius: 10px; padding: 12px; font-size: 12px; line-height: 1.7; }
+.exit-request-reason { white-space: pre-wrap; overflow-wrap: anywhere; }
+.exit-request-heading { display: flex; align-items: center; justify-content: space-between; margin: 18px 0; }
+.exit-request-heading h2 { margin: 0; font-size: 18px; }
+.exit-requests-table td { vertical-align: top; }
+.exit-requests-table td:nth-child(3) { width: 35%; }
+
+/* 本人活动和逐次报名历史：沿用电脑端页面宽度。 */
+.participation-records { display: grid; gap: 22px; }
+.participation-record { padding: 28px 32px; }
+.participation-record-header, .attempt-history-title { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.participation-record-header h2 { margin: 14px 0 10px; }
+.participation-record-summary { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 24px; padding: 22px 0; margin-top: 18px; border-top: 1px solid #e5eaf3; }
+.participation-record-summary > div { display: grid; gap: 8px; }
+.participation-record-summary small { color: #7183a0; }
+.history-toggle { margin-left: -12px; }
+.attempt-history { margin-top: 16px; border-top: 1px solid #e5eaf3; }
+.attempt-history-entry { padding: 22px 0; border-bottom: 1px solid #e5eaf3; }
+.attempt-history-title h3 { font-size: 16px; margin: 0; }
+.attempt-history-entry p { margin: 10px 0; }
+.history-private-reason { white-space: pre-wrap; overflow-wrap: anywhere; }
+.exit-history-list { list-style: none; padding: 0 0 0 18px; margin: 18px 0 0; border-left: 3px solid #dce2fb; }
+.exit-history-list li { padding: 10px 16px; margin: 10px 0; background: #f6f8fd; border-radius: 8px; }

@@ -5,12 +5,12 @@ approvalDecision: D-052
 approvedOn: 2026-12-04
 created: 2026-12-04
 sourceCommit: 07ea505ecde6c0ee48d739978136b21f7a9540f2
-implementationStatus: partial-story-2-5-2-6
+implementationStatus: partial-story-2-9
 ---
 
 # 前后端共同接口契约
 
-这是已由用户在 D-052 确认的共同技术契约。2026-12-05 已实现第2节会话与账号的5个端点，并完成真实HTTP/MySQL、Edge与正常重启验证；本轮另已实现第3节Story1.3的4个草稿端点；另已实现Story1.4发布及最小公开详情2个端点；公开列表及真实名额也已实现；先到先得与审核模式共用报名及本人状态2个端点已实现；发起者参加管理只读聚合已实现；发起者通过/拒绝两个写端点及本人审核结果已实现；本实验已接入Story2.5本人当前PENDING撤回及撤回时点/最近终态读取；已接入Story2.6本人FREE直接退出及退出时点读取；候补撤回随Epic3接入，受限退出请求/重报等后续端点尚未实现。Story1.2的独立评审及提交状态见对应验证记录。业务依据为[正式故事](../_bmad-output/planning-artifacts/epics.md)；涉及原故事已有的端点保持兼容。新路径、精确 DTO、版本表示和错误子码已在本轮集中确认，两端使用同一份文档，不各自发明字段。按故事先后引入端点和必要结构，不要求 Story 1.1 提前实现完整契约。
+这是已由用户在 D-052 确认的共同技术契约。2026-12-05 已实现第2节会话与账号的5个端点，并完成真实HTTP/MySQL、Edge与正常重启验证；本轮另已实现第3节Story1.3的4个草稿端点；另已实现Story1.4发布及最小公开详情2个端点；公开列表及真实名额也已实现；先到先得与审核模式共用报名及本人状态2个端点已实现；发起者参加管理只读聚合已实现；发起者通过/拒绝两个写端点及本人审核结果已实现；本实验已接入Story2.5本人当前PENDING撤回及撤回时点/最近终态读取；已接入Story2.6本人FREE直接退出及退出时点读取；候补撤回随Epic3接入，本轮另接入受限退出申请提交/撤回及私人读取；已接入发起者通过/拒绝退出审核；本人历史与重报在本轮接入。Story1.2的独立评审及提交状态见对应验证记录。业务依据为[正式故事](../_bmad-output/planning-artifacts/epics.md)；涉及原故事已有的端点保持兼容。新路径、精确 DTO、版本表示和错误子码已在本轮集中确认，两端使用同一份文档，不各自发明字段。按故事先后引入端点和必要结构，不要求 Story 1.1 提前实现完整契约。
 
 ## 1. 通用约定
 
@@ -117,6 +117,9 @@ AttemptHistory：`{attempt,isCurrent,participationReviewedAt,participationReview
 
 参加拒绝 reason 选填、去首尾空白后至多 500 码点，空白按未提供；不能用拒绝参加移除 CONFIRMED。本人撤回待审/候补无需理由和审批，可在截止后开始前执行；自由退出实际按锁下策略判断。普通先到先得满额失败不会自动建立 WAITLISTED。
 
+Story2.9增量：两条本人GET均仅取会话，拒绝全部查询参数，private/no-store；列表为{items:[MyActivityParticipation]}，history为{activityId,currentAttemptId,items:[AttemptHistory]}。集合、当前/最近资格与理由关联在同一SQL快照读取；列表按最近报名原submittedAt DESC、活动数值ID DESC，历史按submittedAt DESC/applicationSeq数值DESC，退出请求按submittedAt DESC/数值ID DESC。没有记录200空集合，不可见活动404。历史endedAt在WITHDRAWN取withdrawnAt、EXITED取exitedAt，其余当前阶段null；REJECTED的处理时点另显participationReviewedAt。
+重报复用POST：current为空、最近为REJECTED/WITHDRAWN/EXITED且expectedPreviousAttemptId匹配才创建新attempt；无历史必须缺省/null，有历史却缺省/null或旧前次ID为409 STATE_CONFLICT。当前有效申请仍409 ALREADY_PARTICIPATING，退出请求被拒/撤回不改变参加资格。重新使用唯一slot、新ID/原始时间/新递增seq/版本1；原摘要canonical中的null保持兼容，原成功回执优先于新前次/时限检查。当前模式、名额、开放/截止/开始及持久关闭沿用原裁决。旧操作仍按目标/版本/当前指针校验，不能修改后来的参加。当前不新增表或迁移，V1–V9不变，未来取消读取和终结语义在Epic3与取消入口同批验证。
+
 ## 5. 退出请求
 
 | 方法与路径 | 请求 | data / 故事 |
@@ -127,9 +130,13 @@ AttemptHistory：`{attempt,isCurrent,participationReviewedAt,participationReview
 | POST `/activities/{activityId}/exit-requests/{exitRequestId}/approve` | `{expectedVersion}`；同上 | ParticipationMutation，200；2.8 |
 | POST `/activities/{activityId}/exit-requests/{exitRequestId}/reject` | `{expectedVersion}`；不新增审核理由字段 | ParticipationMutation，200；2.8 |
 
-ExitRequest：`exitRequestId,attemptId,state,reason,version,submittedAt,resolvedAt`。reason 去首尾空白后 1–500 Unicode 码点纯文本，仅本人和发起者可读。状态：PENDING/APPROVED/REJECTED/WITHDRAWN/CLOSED_ACTIVITY_CANCELLED/CLOSED_PARTICIPATION_ENDED。ManagedExitRequest 增加 username/nickname 及所属 attempt 的当前资格标记，不能把退出 PENDING 当成参加 PENDING。
+ExitRequest：`exitRequestId,attemptId,state,reason,version,submittedAt,resolvedAt,reviewedAt`。reason 去首尾空白后 1–500 Unicode 码点纯文本，仅本人和发起者可读。状态：PENDING/APPROVED/REJECTED/WITHDRAWN/CLOSED_ACTIVITY_CANCELLED/CLOSED_PARTICIPATION_ENDED。ManagedExitRequest 增加 username/nickname 及所属 attempt 的当前资格标记，不能把退出 PENDING 当成参加 PENDING。
 
 提交/撤回/处理退出请求时，父 attempt 的 pendingExitRequestId、父版本及请求状态/版本同步变更；不改 CONFIRMED 人数，除非实际退出获批。拒绝后重新提交使用新 exitRequestId。既有有效待审退出请求在策略切换后保留；直接退出时同事务关闭旧请求，不能再批准它释放第二次名额。开始前有效旧请求仍可由发起者审核，不额外要求当前退出策略仍为 APPROVAL_REQUIRED。
+
+Story2.7增量：提交退出请求只接受expectedVersion（父attempt版本）与必填reason，成功201；撤回只接受expectedVersion（退出请求版本），成功200。两者均提升父attempt版本、同步pendingExitRequestId，PENDING/WITHDRAWN不释放名额。开始后新执行409 EXIT_CLOSED，已有待审新键重复409 EXIT_REQUEST_PENDING，资格/策略/指针/版本冲突409 STATE_CONFLICT；原成功回执仍在权限后优先。本人currentExitRequest取当前attempt有效待审指针；latestExitRequest仅取当前attempt（没有当前时取最近attempt）的最新请求，按submittedAt及数值ID降序。owner GET返回{activityId,processingClosed,items}，各ManagedExitRequest另含attemptVersion、hasParticipation、isCurrent；全为同一SQL读取，其他登录用户403，未知/他人草稿404，本人草稿409 ACTIVITY_NOT_PUBLISHED，不接受查询参数。理由仅本人结果和独立owner退出申请视图可见，成功名单仍仅既有资料，不向公开DTO/名单返回理由；管理原聚合仅补真实pendingExitRequestId，exitRequest暂维持null，专用退出视图读取完整私人请求。
+
+Story2.8增量：owner通过/拒绝仅接受退出请求的expectedVersion字符串，不接受reason、reviewerId、reviewedAt或任何状态字段。200时请求APPROVED/REJECTED、version+1、resolvedAt/reviewedAt取服务端数据库UTC处理时间，reviewer_id仅作数据库审计，不向公开或名单DTO暴露。父attempt同步version+1并清pendingExitRequestId；通过还写EXITED/exitedAt并清当前槽位，恰释放一个CONFIRMED名额；拒绝保持CONFIRMED/当前槽位，允许2.7用父新版本新建请求。已有请求在报名截止后、活动开始前仍能审核，不要求当前策略仍受限。开始后新执行409 EXIT_REVIEW_CLOSED；目标状态、指针或版本过期409 STATE_CONFLICT。身份及owner权限先于目标解析，原成功回执先于新执行时限校验；同键异命令409 IDEMPOTENCY_CONFLICT。通过后的本人结果currentAttempt/currentExitRequest为null，latestAttempt/latestExitRequest保留真实终态；拒绝退出明确区别于参加被拒。V9追加审核人/审核时间字段，V1–V8不改写。候补补录随Epic3、真实重新报名随2.9接入。
 
 ## 6. 通知与变更历史
 

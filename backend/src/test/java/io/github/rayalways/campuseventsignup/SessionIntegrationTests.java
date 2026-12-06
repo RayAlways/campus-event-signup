@@ -170,7 +170,7 @@ class SessionIntegrationTests {
         for (String hidden : hiddenValues)
             assertFalse(output.getAll().contains(hidden), "Application log disclosed authentication material");
         assertEquals(original, account(browser.username));
-        assertEquals(Set.of("users", "activities", "command_receipts", "participation_slots", "registration_attempts", "flyway_schema_history"), new HashSet<>(jdbc.queryForList("SHOW TABLES", String.class)));
+        assertEquals(Set.of("users", "activities", "command_receipts", "participation_slots", "registration_attempts", "flyway_schema_history","exit_requests"), new HashSet<>(jdbc.queryForList("SHOW TABLES", String.class)));
         error(browser.get("/api/not-a-session-endpoint"), 404, "NOT_FOUND");
         assertEquals(200, browser.get("/login").statusCode());
     }

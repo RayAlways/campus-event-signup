@@ -1,0 +1,9 @@
+{
+  "verifiedAt": "2026-12-06T09:56:38.3185192+00:00",
+  "base": "http://127.0.0.1:8080",
+  "database": "campus_event_dev",
+  "pageStatus": 200,
+  "apiStatus": 200,
+  "testApp8081Stopped": true,
+  "codeBranch": "codex/story-2-7-exit-requests"
+}

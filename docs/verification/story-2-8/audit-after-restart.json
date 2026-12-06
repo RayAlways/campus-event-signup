@@ -1,0 +1,58 @@
+{
+  "checkedAt": "2026-12-06T10:38:33.5075597Z",
+  "scope": "After real app/MySQL restart; synthetic browser activities only",
+  "rows": [
+    {
+      "state": "REJECTED",
+      "attemptId": "1206",
+      "resolvedAt": "2026-12-06T10:36:59.463399Z",
+      "reviewedAt": "2026-12-06T10:36:59.463399Z",
+      "parentState": "EXITED",
+      "exitRequestId": "201",
+      "parentVersion": "5",
+      "currentPointer": null,
+      "requestVersion": "2",
+      "pendingExitPointer": null,
+      "reviewerMatchesOwner": true
+    },
+    {
+      "state": "APPROVED",
+      "attemptId": "1206",
+      "resolvedAt": "2026-12-06T10:36:59.832463Z",
+      "reviewedAt": "2026-12-06T10:36:59.832463Z",
+      "parentState": "EXITED",
+      "exitRequestId": "202",
+      "parentVersion": "5",
+      "currentPointer": null,
+      "requestVersion": "2",
+      "pendingExitPointer": null,
+      "reviewerMatchesOwner": true
+    },
+    {
+      "state": "REJECTED",
+      "attemptId": "1207",
+      "resolvedAt": "2026-12-06T10:37:10.162189Z",
+      "reviewedAt": "2026-12-06T10:37:10.162189Z",
+      "parentState": "EXITED",
+      "exitRequestId": "203",
+      "parentVersion": "6",
+      "currentPointer": null,
+      "requestVersion": "2",
+      "pendingExitPointer": null,
+      "reviewerMatchesOwner": true
+    },
+    {
+      "state": "APPROVED",
+      "attemptId": "1207",
+      "resolvedAt": "2026-12-06T10:37:10.530551Z",
+      "reviewedAt": "2026-12-06T10:37:10.530551Z",
+      "parentState": "EXITED",
+      "exitRequestId": "204",
+      "parentVersion": "6",
+      "currentPointer": null,
+      "requestVersion": "2",
+      "pendingExitPointer": null,
+      "reviewerMatchesOwner": true
+    }
+  ]
+}

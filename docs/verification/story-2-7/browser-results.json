@@ -1,0 +1,36 @@
+{
+  "verifiedAt": "2026-12-06T09:53:05.418Z",
+  "database": "campus_event_test",
+  "browser": "installed Microsoft Edge",
+  "base": "http://127.0.0.1:8081",
+  "cases": [
+    {
+      "mode": "FIRST_COME_FIRST_SERVED",
+      "activityId": "1314",
+      "realRegistrationClosed": true,
+      "initialRequestPosts": 1,
+      "sameKeyOnRetry": null,
+      "stalePagePosts": 0,
+      "reasonPureText": true,
+      "pendingStillConfirmed": true,
+      "oldWithdrawReplayDoesNotClearNewRequest": true,
+      "confirmedCount": 1,
+      "availableSeats": 0
+    },
+    {
+      "mode": "APPROVAL_REQUIRED",
+      "activityId": "1315",
+      "realRegistrationClosed": true,
+      "initialRequestPosts": 2,
+      "sameKeyOnRetry": true,
+      "stalePagePosts": 0,
+      "reasonPureText": true,
+      "pendingStillConfirmed": true,
+      "oldWithdrawReplayDoesNotClearNewRequest": true,
+      "confirmedCount": 1,
+      "availableSeats": 0
+    }
+  ],
+  "normalRestart": true,
+  "errors": []
+}

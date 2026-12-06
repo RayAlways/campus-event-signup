@@ -1,0 +1,36 @@
+{
+  "verifiedAt": "2026-12-06T10:37:38.569Z",
+  "database": "campus_event_test",
+  "browser": "installed Microsoft Edge",
+  "base": "http://127.0.0.1:8081",
+  "cases": [
+    {
+      "mode": "FIRST_COME_FIRST_SERVED",
+      "activityId": "1590",
+      "registrationClosed": true,
+      "rejectPosts": 1,
+      "sameKeyAndBodyOnRetry": true,
+      "failedPreQueryDoesNotPost": false,
+      "staleOwnerPagePosts": 0,
+      "rejectionKeepsSeat": true,
+      "reapplicationCreatesNewRequest": true,
+      "approvalReleasesOneSeat": true,
+      "privateReasonPureText": true
+    },
+    {
+      "mode": "APPROVAL_REQUIRED",
+      "activityId": "1591",
+      "registrationClosed": true,
+      "rejectPosts": 2,
+      "sameKeyAndBodyOnRetry": true,
+      "failedPreQueryDoesNotPost": true,
+      "staleOwnerPagePosts": 0,
+      "rejectionKeepsSeat": true,
+      "reapplicationCreatesNewRequest": true,
+      "approvalReleasesOneSeat": true,
+      "privateReasonPureText": true
+    }
+  ],
+  "normalRestart": true,
+  "errors": []
+}

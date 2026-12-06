@@ -1,0 +1,9 @@
+{
+  "checkedAt": "2026-12-06T10:38:33.5521185Z",
+  "sha256": "1e63577618a3c7d7c6682952271b5dbbd8aca7d25188499f55ede0dfceda7043",
+  "testFixturesAbsent": true,
+  "frontendIncluded": true,
+  "v9Included": true,
+  "backendTestsReusedFrom": "full-validation-before-ui-review.txt; backend source unchanged in later UI-only repair",
+  "finalPackage": "package-final.txt (-DskipTests package after final Vue tests/build)"
+}

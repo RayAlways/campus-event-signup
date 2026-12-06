@@ -15,7 +15,7 @@ onMounted(session.restore)
           <span class="brand-mark"><AppIcon name="grid" :size="21" /></span>
           <span class="brand-copy">校园活动<small>CAMPUS EVENTS</small></span>
         </RouterLink>
-        <nav class="primary-nav" aria-label="主导航"><RouterLink to="/activities"><AppIcon name="grid" :size="17" /> 活动广场</RouterLink><RouterLink to="/drafts"><AppIcon name="file" :size="17" /> 我的草稿</RouterLink></nav>
+        <nav class="primary-nav" aria-label="主导航"><RouterLink to="/activities"><AppIcon name="grid" :size="17" /> 活动广场</RouterLink><RouterLink to="/my/participations"><AppIcon name="users" :size="17" /> 我的报名</RouterLink><RouterLink to="/drafts"><AppIcon name="file" :size="17" /> 我的草稿</RouterLink></nav>
         <div class="account-area">
           <span v-if="session.state.restoring" class="account-state">正在确认登录状态…</span>
           <span v-else-if="session.state.pending" class="account-state">{{ session.state.pendingAction === 'logout' ? '正在退出，请等待服务器确认…' : '正在登录，请等待服务器确认…' }}</span>

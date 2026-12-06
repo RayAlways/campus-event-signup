@@ -1,0 +1,43 @@
+{
+  "frontend": {
+    "finalFull": 142,
+    "targeted": 13,
+    "fullRepeatedAfterBackendTestOnlyFix": false
+  },
+  "review": {
+    "resumed": "same reviewer completed one read-only focused review",
+    "confirmedFindings": 0,
+    "initialAttempt": "usage limit; no review result"
+  },
+  "secondTargetedBackend": {
+    "errors": 0,
+    "failures": 0,
+    "tests": 13
+  },
+  "initialTargetedBackend": {
+    "failure": "MySQL not running; application context failed before business tests",
+    "sourceLogSha256": "b1b4720e61b063ba0ff1f37337f3dc2a173bfb4a2fe6b26ad12535626b32af62",
+    "errors": 13,
+    "tests": 13
+  },
+  "firstFullBackend": {
+    "errors": 0,
+    "failures": 4,
+    "tests": 125,
+    "cause": "Four exact SHOW TABLES expectations omitted newly introduced exit_requests; updated strict sets, no weakening"
+  },
+  "finalFullBackend": {
+    "failures": 0,
+    "skipped": 0,
+    "tests": 125,
+    "sourceLogSha256": "3082ccdcb88a2bfaf98c97b607fb1056808fec3f782e2e7764e9e38a58aa580e",
+    "finishedAt": "2026-12-06T15:58:55+08:00",
+    "package": "passed",
+    "errors": 0
+  },
+  "unmeasured": {
+    "cost": null,
+    "implementationElapsed": null,
+    "tokens": null
+  }
+}

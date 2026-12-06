@@ -1,0 +1,90 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir="K:\campus-event-signup\.local\tmp" -Duser.home="K:\campus-event-signup\.local\user" -Djansi.tmpdir="K:\campus-event-signup\.local\tmp"
+[INFO] Scanning for projects...
+[INFO] Loaded 24766 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --------------< io.github.rayalways:campus-event-signup >---------------
+[INFO] Building campus-event-signup 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 24766 auto-discovered prefixes for remote repository maven-central (prefixes-maven-central.txt)
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to flyway-community-db-support (https://maven.pkg.github.com/flyway/flyway-community-db-support): HTTP Status: 401
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to MavenFeed (https://red-gate.pkgs.visualstudio.com/MavenFeed/_packaging/MavenFeed/maven/v1/): HTTP Status: 401
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ campus-event-signup ---
+[INFO] Copying 11 resources from src\main\resources to target\classes
+[INFO] Copying 4 resources from ..\frontend\dist to target\classes\static
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ campus-event-signup ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 38 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ campus-event-signup ---
+[INFO] skip non existing resourceDirectory K:\campus-event-signup\backend\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ campus-event-signup ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 15 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] /K:/campus-event-signup/backend/src/test/java/io/github/rayalways/campuseventsignup/DraftIntegrationTests.java: ĳЩ�����ļ�ʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /K:/campus-event-signup/backend/src/test/java/io/github/rayalways/campuseventsignup/DraftIntegrationTests.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ campus-event-signup ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir="K:\campus-event-signup\.local\tmp" -Duser.home="K:\campus-event-signup\.local\user" -Djansi.tmpdir="K:\campus-event-signup\.local\tmp"
+[INFO] Running io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests
+19:43:47.883 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration io.github.rayalways.campuseventsignup.CampusEventSignupApplication for test class io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-06T19:43:48.249+08:00  INFO 47388 --- [campus-event-signup] [           main] r.c.ParticipationHistoryIntegrationTests : Starting ParticipationHistoryIntegrationTests using Java 21.0.13.1 with PID 47388 (started by Ray in K:\campus-event-signup\backend)
+2026-12-06T19:43:48.251+08:00  INFO 47388 --- [campus-event-signup] [           main] r.c.ParticipationHistoryIntegrationTests : No active profile set, falling back to 1 default profile: "default"
+2026-12-06T19:43:49.405+08:00  INFO 47388 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-06T19:43:49.418+08:00  INFO 47388 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-06T19:43:49.419+08:00  INFO 47388 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-06T19:43:49.459+08:00  INFO 47388 --- [campus-event-signup] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1186 ms
+2026-12-06T19:43:50.135+08:00  INFO 47388 --- [campus-event-signup] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:3307/campus_event_test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-06T19:43:50.283+08:00  INFO 47388 --- [campus-event-signup] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 9 migrations (execution time 00:00.026s)
+2026-12-06T19:43:50.297+08:00  INFO 47388 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 9
+2026-12-06T19:43:50.300+08:00  INFO 47388 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Schema `campus_event_test` is up to date. No migration necessary.
+2026-12-06T19:43:50.551+08:00  INFO 47388 --- [campus-event-signup] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name noDefaultUser
+2026-12-06T19:43:50.754+08:00  INFO 47388 --- [campus-event-signup] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-06T19:43:51.205+08:00  INFO 47388 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 54688 (http) with context path '/'
+2026-12-06T19:43:51.213+08:00  INFO 47388 --- [campus-event-signup] [           main] r.c.ParticipationHistoryIntegrationTests : Started ParticipationHistoryIntegrationTests in 3.224 seconds (process running for 4.54)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (K:\campus-event-signup\.local\cache\maven-repository\net\bytebuddy\byte-buddy-agent\1.18.17\byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-06T19:43:51.791+08:00  INFO 47388 --- [campus-event-signup] [1-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-06T19:43:51.792+08:00  INFO 47388 --- [campus-event-signup] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-06T19:43:51.793+08:00  INFO 47388 --- [campus-event-signup] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.602 s -- in io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ campus-event-signup ---
+[INFO] Building jar: K:\campus-event-signup\backend\target\campus-event-signup-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:4.2.0:repackage (repackage) @ campus-event-signup ---
+[INFO] Replacing main artifact K:\campus-event-signup\backend\target\campus-event-signup-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to K:\campus-event-signup\backend\target\campus-event-signup-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  13.711 s
+[INFO] Finished at: 2026-12-06T19:43:53+08:00
+[INFO] ------------------------------------------------------------------------
