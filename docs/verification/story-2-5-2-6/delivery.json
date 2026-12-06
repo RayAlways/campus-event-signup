@@ -1,0 +1,20 @@
+{
+  "userFeedback": "已实际试用，两项流程符合预期",
+  "checkedAt": "2026-12-06T07:03:16.8123107+00:00",
+  "fixturesInJar": 0,
+  "codeTrees": {
+    "backend": "f3d0d3dd19e2ebc24e39ae11bb0cad7d23094787",
+    "frontend": "0d8d4abb140526d5b2a430adfc1cac5eac3aba4e",
+    "scripts": "dedc373f16920ec4c874c9611fba0ce7341f9ef6"
+  },
+  "baseline": "475cb186c989bcf86f13c3bda27fbbc2a85e9e8b",
+  "legacyMigrationsChanged": false,
+  "jarSha256": "3cc98e962a5c713a07dc23782d226f23b19778245a172b56f815c96ca88e1cae",
+  "withdrawalMigrationIncluded": true,
+  "localPreview": "http://127.0.0.1:8080/activities",
+  "testApp8081": "normal stop",
+  "userFeedbackSource": "current project operator; no class/club user feedback supplied",
+  "rootDevelopmentUpgrade": "actual V5 -> V6 withdrawal -> V7 exits, normal app startup",
+  "frontendIncluded": true,
+  "exitMigrationIncluded": true
+}

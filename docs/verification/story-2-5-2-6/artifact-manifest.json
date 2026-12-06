@@ -1,0 +1,61 @@
+{
+  "privacy": "Synthetic test accounts, source hashes and selected evidence; raw restart checkpoints/Cookie/CSRF/secrets not exported",
+  "scope": "post-experiment integration only",
+  "files": [
+    {
+      "path": "delivery.json",
+      "bytes": 902,
+      "sha256": "b5ce5bca3d0e70d70a323c639c5e1a6a3f39798005eb7f0cd39ef65193d844fd"
+    },
+    {
+      "path": "development-upgrade.txt",
+      "bytes": 825,
+      "sha256": "c04aad13a59843d5f661a3c1b3ef2298a646b7055dda88e73f148ddad3836fad"
+    },
+    {
+      "path": "exit-browser.json",
+      "bytes": 1505,
+      "sha256": "5e2ac1561f4955832238af20fafdd0e5eb8b1d35bc0391146a7b4b290fc9cd3e"
+    },
+    {
+      "path": "exited.png",
+      "bytes": 76586,
+      "sha256": "c79a7c8d51945b9fe9b18897d5010e684ecbc33a5a8b1f04beb7aa7537b8624e"
+    },
+    {
+      "path": "preview.json",
+      "bytes": 345,
+      "sha256": "4daff6dc33d19208335bec6904208d5eb898b195a4c91f956cdfac598b83a3d0"
+    },
+    {
+      "path": "static-review.txt",
+      "bytes": 351,
+      "sha256": "6ee6fad333d8c9616677e54f455fe7f2ef2930e363211471924576b8514d2f35"
+    },
+    {
+      "path": "test-build-summary.txt",
+      "bytes": 3102,
+      "sha256": "d0421aeb6f2adb429ce8528d718cdf14e1fae941c8ea91f5c18e95386569b9b2"
+    },
+    {
+      "path": "test-results.json",
+      "bytes": 13367,
+      "sha256": "3b06a092bd963f23eafdfadb1d2dc1d98013b71db7a4dcb8307230178125fdb3"
+    },
+    {
+      "path": "withdrawal-browser.json",
+      "bytes": 1043,
+      "sha256": "3df97453ad31ac8c74aeb14568accc6d00d607ddb7c10d92401d09675ae13dea"
+    },
+    {
+      "path": "withdrawal-races.json",
+      "bytes": 761,
+      "sha256": "b4da0eac493dac24c27315432b7f1edbca21e481047bc49c4add6abadd7da067"
+    },
+    {
+      "path": "withdrawn.png",
+      "bytes": 67428,
+      "sha256": "cc6731c16a43c5cc5212742c084846b0e6b84e799fb6c5b1765b5dcc9d3bb581"
+    }
+  ]
+}

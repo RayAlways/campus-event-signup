@@ -1,0 +1,1032 @@
+diff --git a/README.md b/README.md
+index 056ad2a06d21d2deb62fc1da2d2486265b36749f..1417a322393053100c0189a6cdc0e858815a0792 100644
+--- a/README.md
++++ b/README.md
+@@ -1,5 +1,9 @@
+ # 班级与社团活动报名管理
+ 
++本实验目录增量（2026-12-06）：Story 2.5 接通本人当前 PENDING 申请的撤回及最近撤回结果；截止后、活动开始前仍可操作，服务端控制权限/版本/时限。后文项目路径与阶段说明保留历史记录，本次一律在当前 `planned-x` 目录运行，不切回原路径。实施卡与实际自检/失败记录见 [Story 2.5](docs/verification/story-2-5.md)；首个可评审版本仅本地保存，等待统一独立首评。候补、退出及重报按未来故事接入。
++
++复现本轮页面自检：在当前目录加载 `scripts/dev-env.ps1`，启动本目录 MySQL，执行原测试/构建入口后，用 `./scripts/app.ps1 -Action Start -Port 8081 -TestDatabase` 启动，再执行 `$env:CAMPUS_VERIFY_PORT='8081'; node scripts/verify-withdrawal.mjs`。脚本用真实测试库/会话和 Edge 验证两种策略截止后撤回、丢失响应、管理读取及正常停启；不伪造服务器状态。结束用本目录 `app.ps1 -Action Stop -Port 8081` 与 `mysql.ps1 -Action Stop` 正常关闭，保留数据。
++
+ 面向班级与社团的课程项目，完整产品规划包括活动发布、两种报名模式、名单、退出审批和通知。**2026-12-06：main已实现Story1.1–1.5及2.1（账号、草稿、发布、发现和先到先得报名）；当前功能分支另完成Story2.2审核申请、2.3参加管理与2.4通过/拒绝审核，其他12条故事尚未实现。**注册成功保存账号并显示结果，不自动登录。
+ 
+ 仓库：[RayAlways/campus-event-signup](https://github.com/RayAlways/campus-event-signup)。Story1.1已通过[PR #3](https://github.com/RayAlways/campus-event-signup/pull/3)合并main。Story1.2–1.5、2.1及电脑端界面已于2026-12-06通过[PR #4](https://github.com/RayAlways/campus-event-signup/pull/4)合并main，保留全部阶段提交；这些故事经实现、评审和验证后标为done。本轮在已验证2.3分支上建立 `feature/2-4-review-applications`，完成发起者通过/拒绝与本人结果；2.2–2.4均review待合并main。证据见[注册](docs/verification/story-1-1.md)、[登录退出](docs/verification/story-1-2.md)、[活动草稿](docs/verification/story-1-3.md)、[发布活动](docs/verification/story-1-4.md)、[公开发现](docs/verification/story-1-5.md)、[先到先得报名](docs/verification/story-2-1.md)、[审核申请](docs/verification/story-2-2.md)、[申请与名单管理](docs/verification/story-2-3.md)、[通过与拒绝审核](docs/verification/story-2-4.md)。
+diff --git a/_bmad-output/implementation-artifacts/spec-2-5-withdraw-application.md b/_bmad-output/implementation-artifacts/spec-2-5-withdraw-application.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..6a46cb742d0ea5600d31d017f97e1f56281cd924
+--- /dev/null
++++ b/_bmad-output/implementation-artifacts/spec-2-5-withdraw-application.md
+@@ -0,0 +1,24 @@
++---
++title: 本人撤回尚未入名单的参加申请
++created: 2026-12-06
++status: review
++route: inline-lightweight
++baseline_commit: b49cdc7
++story_key: 2-5-本人撤回尚未入名单的参加申请
++---
++
++本卡沿用 epics.md 中完整 AC-2.5-01～08（D-027）、共同 API 契约、PC-01～17 和 AD-1～8，不替代或删减原 AC。用户本轮授权仅在 planned-x 实施 2.5，完成必要自检、保存首个可评审快照并本地提交，停止在统一独立首评之前。没有分派代理、推送或合入授权。
++
++实现范围：本人当前 PENDING → WITHDRAWN/version+1，清当前指针，保留原 submittedAt/applicationSeq，追加 withdrawnAt。根锁、READ_COMMITTED、Session/CSRF、严格字段、本人目标归属、回执优先、数据库 UTC 锁后/写前/提交前复核沿用现有机制。报名截止不阻止撤回，开始边界为 409 WITHDRAWAL_CLOSED。既有通过/拒绝共用活动锁，任一先成功后其余状态冲突；不释放名额或生成通知。
++
++代码范围：新撤回 service/controller、V6 追加列；原本人/管理单 SQL 投影新增时点；本人面板与撤回 API 增加操作、未知结果查询和原键/载荷重试，当前/最近结果以服务器读取为准。
++
++必要自检计划（尚未执行）：真实 HTTP/MySQL 验证两种退出策略、截止/开始边界、通过/拒绝竞争、同键/异键/跨活动键冲突、旧版本/指针、权限/CSRF、写失败/锁超时及跨开始整体回滚；前端验证结果未知/身份与活动切换；完整现有测试及真实 Edge 页面、正常应用重启后结果/回执持久性。
++
++边界：WAITLISTED 在 Epic 3 真实产生时接入；重报在 2.9 接入。旧指针测试可以使用明确标注的独立测试库夹具，不宣称实现未来流程。无退出请求、候补、通知新表，无无效未来按钮。Story 保持 review 待统一首评，不标 done。
++
++过程与实际执行结果追加到 docs/verification/story-2-5.md；原始运行产物保存在本目录 .local/run/story-2-5。编码前已保存 baseline-b49cdc7.zip（SHA256 B86D8197E69DAC69D5D3365A10F1C80BCC671B8C53E67C5B001AFF071C730266）。
++
++实际交付：上述代码及 V6 已实现；前端118项与构建通过，后端全量100项初次仅旧字段快照1失败，修正后报名19项及撤回12项分别定向通过，离线打包通过；真实Edge两种策略截止后撤回、响应丢失/原请求恢复、管理读取与正常停启通过。保留CIM/npm权限失败、字段快照失败、过期未知提示修复及浏览器重启管道超时记录，不声称最终全量再次重跑。仅必要自检，无独立首评或评审返工。
++
++停止点：本地分支 `experiment/story-2-5-first-review`，标签 `story-2.5-first-review-20261206` 标识原始首评版本；源码 ZIP、JAR 与指纹保存在 `.local/run/story-2-5/`。应用及MySQL正常停止，数据日志保留。独立评审、未来故事和完整NFR仍未完成，不标done、不推送。
+diff --git a/_bmad-output/implementation-artifacts/sprint-status.yaml b/_bmad-output/implementation-artifacts/sprint-status.yaml
+index 9d98e94afe2b938f82fa0ad82728a7beff4c0cf4..17ed93eeaed7cfd4dd14f71d788a4f9078d1e97e 100644
+--- a/_bmad-output/implementation-artifacts/sprint-status.yaml
++++ b/_bmad-output/implementation-artifacts/sprint-status.yaml
+@@ -49,7 +49,7 @@ development_status:
+   2-2-提交参加审核申请并查看待审状态: review
+   2-3-发起者查看参加申请和当前成功名单: review
+   2-4-发起者通过或拒绝参加申请: review
+-  2-5-本人撤回尚未入名单的参加申请: backlog
++  2-5-本人撤回尚未入名单的参加申请: review # planned-x首个可评审版本；必要自检已执行，统一独立首评未开始
+   2-6-已报名成功者按自由退出策略退出: backlog
+   2-7-受限退出时提交理由并撤回待审退出申请: backlog
+   2-8-发起者审核退出请求并由参与者查询结果: backlog
+diff --git a/backend/src/main/java/io/github/rayalways/campuseventsignup/activity/EnrollmentService.java b/backend/src/main/java/io/github/rayalways/campuseventsignup/activity/EnrollmentService.java
+index e6dee74aef3025394957b082933876a8bf258c05..5475d0446f290a7f4bbcec84a11ad081efd5a27a 100644
+--- a/backend/src/main/java/io/github/rayalways/campuseventsignup/activity/EnrollmentService.java
++++ b/backend/src/main/java/io/github/rayalways/campuseventsignup/activity/EnrollmentService.java
+@@ -62,8 +62,8 @@ public class EnrollmentService {
+         String id=DraftFields.positiveId(rawId,"activityId");
+         return jdbc.query("""
+             SELECT a.activity_id,a.owner_id,a.exit_policy,a.starts_at,UTC_TIMESTAMP(6) AS read_time,
+-              c.attempt_id AS current_id,c.state AS current_state,c.submitted_at AS current_submitted,c.application_seq AS current_seq,c.version AS current_version,c.participation_reviewed_at AS current_reviewed,c.participation_review_reason AS current_reason,
+-              l.attempt_id AS latest_id,l.state AS latest_state,l.submitted_at AS latest_submitted,l.application_seq AS latest_seq,l.version AS latest_version,l.participation_reviewed_at AS latest_reviewed,l.participation_review_reason AS latest_reason
++              c.attempt_id AS current_id,c.state AS current_state,c.submitted_at AS current_submitted,c.application_seq AS current_seq,c.version AS current_version,c.participation_reviewed_at AS current_reviewed,c.participation_review_reason AS current_reason,c.withdrawn_at AS current_withdrawn,
++              l.attempt_id AS latest_id,l.state AS latest_state,l.submitted_at AS latest_submitted,l.application_seq AS latest_seq,l.version AS latest_version,l.participation_reviewed_at AS latest_reviewed,l.participation_review_reason AS latest_reason,l.withdrawn_at AS latest_withdrawn
+             FROM activities a LEFT JOIN participation_slots s ON s.activity_id=a.activity_id AND s.user_id=?
+               LEFT JOIN registration_attempts c ON c.slot_id=s.slot_id AND c.attempt_id=s.current_attempt_id
+               LEFT JOIN registration_attempts l ON l.slot_id=s.slot_id AND l.attempt_id=(SELECT r.attempt_id FROM registration_attempts r WHERE r.slot_id=s.slot_id ORDER BY r.submitted_at DESC,r.application_seq DESC LIMIT 1)
+@@ -86,10 +86,10 @@ public class EnrollmentService {
+     }
+     private static Map<String,Object> readAttempt(ResultSet r,String prefix,String id,boolean current)throws SQLException{
+         String attempt=r.getString(prefix+"_id");if(attempt==null)return null;
+-        Map<String,Object> data=attempt(attempt,id,r.getString(prefix+"_state"),time(r,prefix+"_submitted").toString(),r.getString(prefix+"_seq"),r.getString(prefix+"_version"),current);Instant reviewed=time(r,prefix+"_reviewed");data.put("participationReviewedAt",reviewed==null?null:reviewed.toString());data.put("participationReviewReason",r.getString(prefix+"_reason"));return data;
++        Map<String,Object> data=attempt(attempt,id,r.getString(prefix+"_state"),time(r,prefix+"_submitted").toString(),r.getString(prefix+"_seq"),r.getString(prefix+"_version"),current);Instant reviewed=time(r,prefix+"_reviewed");data.put("participationReviewedAt",reviewed==null?null:reviewed.toString());data.put("participationReviewReason",r.getString(prefix+"_reason"));Instant withdrawn=time(r,prefix+"_withdrawn");data.put("withdrawnAt",withdrawn==null?null:withdrawn.toString());return data;
+     }
+     static Map<String,Object> attempt(String attempt,String id,String state,String submitted,String seq,String version,boolean current){
+-        Map<String,Object> data=new LinkedHashMap<>();data.put("attemptId",attempt);data.put("activityId",id);data.put("state",state);data.put("submittedAt",submitted);data.put("applicationSeq",seq);data.put("version",version);data.put("pendingExitRequestId",null);data.put("isCurrent",current);data.put("participationReviewedAt",null);data.put("participationReviewReason",null);return data;
++        Map<String,Object> data=new LinkedHashMap<>();data.put("attemptId",attempt);data.put("activityId",id);data.put("state",state);data.put("submittedAt",submitted);data.put("applicationSeq",seq);data.put("version",version);data.put("pendingExitRequestId",null);data.put("isCurrent",current);data.put("participationReviewedAt",null);data.put("participationReviewReason",null);data.put("withdrawnAt",null);return data;
+     }
+     private DraftService.Result replay(CommandReceipts.Receipt receipt,String digest){if(!receipt.digest().equals(digest))throw failure("IDEMPOTENCY_CONFLICT","同一请求编号已用于不同操作");return new DraftService.Result(receipt.status(),receipt.data(),true);}
+     private Instant now(){return jdbc.queryForObject("SELECT UTC_TIMESTAMP(6)",(r,n)->r.getObject(1,LocalDateTime.class).toInstant(ZoneOffset.UTC));}
+diff --git a/backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ParticipationManagementReader.java b/backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ParticipationManagementReader.java
+index 2faff7800e3986f4f3f45318d75a88b9742b42a0..0a005909f921fef59325087cc54db129c739b032 100644
+--- a/backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ParticipationManagementReader.java
++++ b/backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ParticipationManagementReader.java
+@@ -19,7 +19,7 @@ public class ParticipationManagementReader {
+         return jdbc.query("""
+             SELECT a.*,o.nickname,UTC_TIMESTAMP(6) AS read_time,
+               (SELECT COUNT(*) FROM registration_attempts x WHERE x.activity_id=a.activity_id AND x.state='CONFIRMED') AS confirmed_count,
+-              s.current_attempt_id,r.attempt_id,r.state AS attempt_state,r.submitted_at,r.application_seq,r.version AS attempt_version,r.participation_reviewed_at,r.participation_review_reason,
++              s.current_attempt_id,r.attempt_id,r.state AS attempt_state,r.submitted_at,r.application_seq,r.version AS attempt_version,r.participation_reviewed_at,r.participation_review_reason,r.withdrawn_at,
+               u.username,u.nickname AS participant_nickname
+             FROM activities a JOIN users o ON o.user_id=a.owner_id
+               LEFT JOIN participation_slots s ON s.activity_id=a.activity_id AND a.owner_id=?
+@@ -44,7 +44,7 @@ public class ParticipationManagementReader {
+                     Map<String,Object> item=new LinkedHashMap<>();
+                     item.put("attemptId",attemptId);item.put("activityId",id);item.put("state",state);
+                     item.put("submittedAt",r.getObject("submitted_at",LocalDateTime.class).toInstant(ZoneOffset.UTC).toString());item.put("applicationSeq",r.getString("application_seq"));item.put("version",r.getString("attempt_version"));
+-                    item.put("pendingExitRequestId",null);item.put("isCurrent",current);item.put("username",r.getString("username"));item.put("nickname",r.getString("participant_nickname"));LocalDateTime reviewed=r.getObject("participation_reviewed_at",LocalDateTime.class);item.put("participationReviewedAt",reviewed==null?null:reviewed.toInstant(ZoneOffset.UTC).toString());item.put("participationReviewReason",r.getString("participation_review_reason"));item.put("exitRequest",null);applications.add(item);
++                    item.put("pendingExitRequestId",null);item.put("isCurrent",current);item.put("username",r.getString("username"));item.put("nickname",r.getString("participant_nickname"));LocalDateTime reviewed=r.getObject("participation_reviewed_at",LocalDateTime.class);item.put("participationReviewedAt",reviewed==null?null:reviewed.toInstant(ZoneOffset.UTC).toString());item.put("participationReviewReason",r.getString("participation_review_reason"));LocalDateTime withdrawn=r.getObject("withdrawn_at",LocalDateTime.class);item.put("withdrawnAt",withdrawn==null?null:withdrawn.toInstant(ZoneOffset.UTC).toString());item.put("exitRequest",null);applications.add(item);
+                     if(!current)continue;
+                     if("PENDING".equals(state))pending++;if("WAITLISTED".equals(state))waiting++;
+                     if("CONFIRMED".equals(state)){
+diff --git a/backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ParticipationWithdrawalService.java b/backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ParticipationWithdrawalService.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..a4b73dd88f9116ed75c657445bc06e989d6e25f2
+--- /dev/null
++++ b/backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ParticipationWithdrawalService.java
+@@ -0,0 +1,106 @@
++package io.github.rayalways.campuseventsignup.activity;
++
++import io.github.rayalways.campuseventsignup.web.ApiFailure;
++import java.sql.*;
++import java.time.*;
++import java.util.*;
++import org.springframework.dao.DuplicateKeyException;
++import org.springframework.jdbc.core.JdbcTemplate;
++import org.springframework.stereotype.Service;
++import org.springframework.transaction.*;
++import org.springframework.transaction.support.TransactionTemplate;
++import tools.jackson.databind.ObjectMapper;
++
++@Service
++public class ParticipationWithdrawalService {
++    private final JdbcTemplate jdbc;
++    private final CommandReceipts receipts;
++    private final ObjectMapper json;
++    private final TransactionTemplate tx;
++    private record Activity(String status, Instant starts) { }
++    private record Target(String slot, String current, String state, String version, Instant submitted, String seq) { }
++
++    public ParticipationWithdrawalService(JdbcTemplate jdbc, CommandReceipts receipts, ObjectMapper json, PlatformTransactionManager manager) {
++        this.jdbc = jdbc; this.receipts = receipts; this.json = json;
++        tx = new TransactionTemplate(manager);
++        tx.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
++    }
++
++    public DraftService.Result withdraw(String actor, String rawId, String rawAttempt, String key, Map<String,Object> input) {
++        String id = DraftFields.positiveId(rawId, "activityId"), attempt = DraftFields.positiveId(rawAttempt, "attemptId");
++        if (key == null || !key.matches("[A-Za-z0-9._:-]{1,128}")) throw invalid("idempotencyKey", "缺少或非法的Idempotency-Key");
++        for (String field : input.keySet()) if (!field.equals("expectedVersion")) throw invalid(field, "此字段不可写");
++        String version = DraftFields.positiveId(input.get("expectedVersion"), "expectedVersion");
++        Map<String,Object> intent = new TreeMap<>();
++        intent.put("method", "POST"); intent.put("target", id + "/registrations/" + attempt + "/withdraw"); intent.put("expectedVersion", version);
++        String digest = DraftService.digest(json.writeValueAsString(intent));
++        try {
++            return tx.execute(s -> execute(actor, id, attempt, key, digest, version));
++        } catch (DuplicateKeyException race) {
++            // The failed business transaction has rolled back before looking up a competing receipt.
++            return tx.execute(s -> {
++                activity(id, false); target(actor, id, attempt);
++                return receipts.find(actor, key).map(r -> replay(r, digest)).orElseThrow(() -> race);
++            });
++        }
++    }
++
++    private DraftService.Result execute(String actor, String id, String attempt, String key, String digest, String version) {
++        Activity activity = activity(id, true);
++        Target target = target(actor, id, attempt);
++        var old = receipts.find(actor, key);
++        if (old.isPresent()) return replay(old.get(), digest);
++        Instant first = now();
++        if (!attempt.equals(target.current) || !"PENDING".equals(target.state) || !version.equals(target.version)
++                || Long.parseLong(version) == Long.MAX_VALUE) throw conflict("申请状态或版本已变化，请重新查询本人结果");
++        validate(activity, first);
++        Instant withdrawn = now(); validate(activity, withdrawn);
++        int changed = jdbc.update("UPDATE registration_attempts SET state='WITHDRAWN',version=version+1,withdrawn_at=? WHERE attempt_id=? AND state='PENDING' AND version=?",
++                LocalDateTime.ofInstant(withdrawn, ZoneOffset.UTC), attempt, version);
++        if (changed != 1) throw conflict("申请状态或版本已变化，请重新查询本人结果");
++        if (jdbc.update("UPDATE participation_slots SET current_attempt_id=NULL WHERE slot_id=? AND current_attempt_id=?", target.slot, attempt) != 1)
++            throw conflict("当前申请已变化，请重新查询本人结果");
++        Map<String,Object> resultAttempt = EnrollmentService.attempt(attempt, id, "WITHDRAWN", target.submitted.toString(), target.seq,
++                Long.toString(Long.parseLong(version) + 1), false);
++        resultAttempt.put("withdrawnAt", withdrawn.toString());
++        Map<String,Object> data = new LinkedHashMap<>();
++        data.put("activityId", id); data.put("attempt", resultAttempt); data.put("exitRequest", null); data.put("hasParticipation", false);
++        receipts.insert(actor, key, digest, id, 200, data);
++        validate(activity, now());
++        return new DraftService.Result(200, data, false);
++    }
++
++    private Activity activity(String id, boolean lock) {
++        return jdbc.query("SELECT status,starts_at,published_at FROM activities WHERE activity_id=?" + (lock ? " FOR UPDATE" : ""), (r,n) -> {
++            if ("DRAFT".equals(r.getString("status")) || r.getObject("published_at") == null) throw missing();
++            return new Activity(r.getString("status"), time(r, "starts_at"));
++        }, id).stream().findFirst().orElseThrow(ParticipationWithdrawalService::missing);
++    }
++
++    private Target target(String actor, String id, String attempt) {
++        return jdbc.query("""
++            SELECT r.slot_id,s.current_attempt_id,r.state,r.version,r.submitted_at,r.application_seq
++            FROM registration_attempts r JOIN participation_slots s ON s.slot_id=r.slot_id AND s.activity_id=r.activity_id
++            WHERE r.activity_id=? AND r.attempt_id=? AND s.user_id=?
++            """, (r,n) -> new Target(r.getString("slot_id"), r.getString("current_attempt_id"), r.getString("state"),
++                r.getString("version"), time(r, "submitted_at"), r.getString("application_seq")), id, attempt, actor)
++            .stream().findFirst().orElseThrow(ParticipationWithdrawalService::missing);
++    }
++
++    private static void validate(Activity activity, Instant now) {
++        if (!"PUBLISHED".equals(activity.status)) throw conflict("活动状态已变化，请刷新后重试");
++        validateTime(now, activity.starts);
++    }
++    public static void validateTime(Instant now, Instant starts) {
++        if (!now.isBefore(starts)) throw new ApiFailure(409, "WITHDRAWAL_CLOSED", "活动已开始，撤回处理已截止", Map.of());
++    }
++    private DraftService.Result replay(CommandReceipts.Receipt receipt, String digest) {
++        if (!receipt.digest().equals(digest)) throw new ApiFailure(409, "IDEMPOTENCY_CONFLICT", "同一请求编号已用于不同操作", Map.of());
++        return new DraftService.Result(receipt.status(), receipt.data(), true);
++    }
++    private Instant now() { return jdbc.queryForObject("SELECT UTC_TIMESTAMP(6)", (r,n) -> r.getObject(1, LocalDateTime.class).toInstant(ZoneOffset.UTC)); }
++    private static Instant time(ResultSet r, String column) throws SQLException { return r.getObject(column, LocalDateTime.class).toInstant(ZoneOffset.UTC); }
++    private static ApiFailure invalid(String field, String message) { return new ApiFailure(400, "VALIDATION_ERROR", "请检查撤回请求", Map.of("fields", Map.of(field, message))); }
++    private static ApiFailure conflict(String message) { return new ApiFailure(409, "STATE_CONFLICT", message, Map.of()); }
++    private static ApiFailure missing() { return new ApiFailure(404, "NOT_FOUND", "未找到可撤回的活动或本人申请", Map.of()); }
++}
+diff --git a/backend/src/main/java/io/github/rayalways/campuseventsignup/web/ParticipationWithdrawalController.java b/backend/src/main/java/io/github/rayalways/campuseventsignup/web/ParticipationWithdrawalController.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..54279103860cffebdfab90e7aa67381ec363eff4
+--- /dev/null
++++ b/backend/src/main/java/io/github/rayalways/campuseventsignup/web/ParticipationWithdrawalController.java
+@@ -0,0 +1,25 @@
++package io.github.rayalways.campuseventsignup.web;
++
++import io.github.rayalways.campuseventsignup.activity.ParticipationWithdrawalService;
++import io.github.rayalways.campuseventsignup.identity.User;
++import jakarta.servlet.http.HttpServletRequest;
++import java.util.Map;
++import org.springframework.http.ResponseEntity;
++import org.springframework.security.core.Authentication;
++import org.springframework.web.bind.annotation.*;
++
++@RestController
++public class ParticipationWithdrawalController {
++    private final ParticipationWithdrawalService service;
++    public ParticipationWithdrawalController(ParticipationWithdrawalService service) { this.service = service; }
++    @PostMapping("/api/activities/{id}/registrations/{attempt}/withdraw")
++    ResponseEntity<?> withdraw(@PathVariable String id, @PathVariable String attempt,
++            @RequestHeader(value="Idempotency-Key", required=false) String key, @RequestBody Map<String,Object> body,
++            Authentication auth, HttpServletRequest request) {
++        if (!request.getParameterMap().isEmpty()) throw new ApiFailure(400, "VALIDATION_ERROR", "撤回不接受查询参数", Map.of());
++        var result = service.withdraw(((User)auth.getPrincipal()).userId(), id, attempt, key, body);
++        var response = ResponseEntity.status(result.status()).header("Cache-Control", "no-store");
++        if (result.replayed()) response.header("Idempotency-Replayed", "true");
++        return response.body(Responses.success(result.data(), request));
++    }
++}
+diff --git a/backend/src/main/java/io/github/rayalways/campuseventsignup/web/SecurityConfiguration.java b/backend/src/main/java/io/github/rayalways/campuseventsignup/web/SecurityConfiguration.java
+index b7656da55e4f688e730ac200770c6327146212ed..f0313a4948851e477ad814d1ed098d55ef93df13 100644
+--- a/backend/src/main/java/io/github/rayalways/campuseventsignup/web/SecurityConfiguration.java
++++ b/backend/src/main/java/io/github/rayalways/campuseventsignup/web/SecurityConfiguration.java
+@@ -52,7 +52,7 @@ public class SecurityConfiguration {
+             .csrf(config -> config.csrfTokenRepository(csrf))
+             .securityContext(config -> config.securityContextRepository(contexts))
+             .authorizeHttpRequests(config -> config
+-                .requestMatchers("/api/activities/*/registrations/*/approve", "/api/activities/*/registrations/*/reject").authenticated()
++                .requestMatchers("/api/activities/*/registrations/*/approve", "/api/activities/*/registrations/*/reject", "/api/activities/*/registrations/*/withdraw").authenticated()
+                 .requestMatchers("/api/activities/*/registrations", "/api/activities/*/my-participation", "/api/activities/*/participation-management", "/api/activities/*/publish").authenticated()
+                 .requestMatchers("/api/activities/drafts", "/api/me/activity-drafts", "/api/activities/*/draft").authenticated()
+                 .requestMatchers("/api/auth/me", "/api/auth/logout", "/api/_test/protected-write").authenticated()
+diff --git a/backend/src/main/resources/db/migration/V6__participation_withdrawal.sql b/backend/src/main/resources/db/migration/V6__participation_withdrawal.sql
+new file mode 100644
+index 0000000000000000000000000000000000000000..8cd954884c38b85e2fe99c291ad9e8871c2f0748
+--- /dev/null
++++ b/backend/src/main/resources/db/migration/V6__participation_withdrawal.sql
+@@ -0,0 +1,2 @@
++ALTER TABLE registration_attempts
++    ADD COLUMN withdrawn_at DATETIME(6) NULL;
+diff --git a/backend/src/test/java/io/github/rayalways/campuseventsignup/EnrollmentIntegrationTests.java b/backend/src/test/java/io/github/rayalways/campuseventsignup/EnrollmentIntegrationTests.java
+index f51a4d57d973acfe6a60cb1d442f36768dfa6e7a..28a103072f80664af258b6d7b52729f8effb2ee0 100644
+--- a/backend/src/test/java/io/github/rayalways/campuseventsignup/EnrollmentIntegrationTests.java
++++ b/backend/src/test/java/io/github/rayalways/campuseventsignup/EnrollmentIntegrationTests.java
+@@ -30,7 +30,8 @@ class EnrollmentIntegrationTests {
+         String config=jdbc.queryForObject("SELECT config_version FROM activities WHERE activity_id=?",String.class,id);Instant first=now();var response=owner.join(id,key(),body());assertEquals(201,response.statusCode());var mutation=data(response);var attempt=mutation.get("attempt");
+         assertEquals("CONFIRMED",attempt.get("state").asText());assertTrue(attempt.get("attemptId").isTextual());assertEquals("1",attempt.get("version").asText());assertEquals("1",attempt.get("applicationSeq").asText());assertTrue(attempt.get("pendingExitRequestId").isNull());
+         assertFalse(Instant.parse(attempt.get("submittedAt").asText()).isBefore(first));assertFalse(Instant.parse(attempt.get("submittedAt").asText()).isAfter(now()));
+-        assertEquals(Set.of("attemptId","activityId","state","submittedAt","applicationSeq","version","pendingExitRequestId","isCurrent","participationReviewedAt","participationReviewReason"),attempt.propertyNames());
++        assertEquals(Set.of("attemptId","activityId","state","submittedAt","applicationSeq","version","pendingExitRequestId","isCurrent","participationReviewedAt","participationReviewReason","withdrawnAt"),attempt.propertyNames());
++        assertTrue(attempt.get("withdrawnAt").isNull());
+         var current=data(owner.get(privatePath(id)));assertEquals(attempt,current.get("currentAttempt"));assertTrue(current.get("hasParticipation").asBoolean());assertEquals("FREE",current.get("exitPolicy").asText());
+         assertEquals(attempt.get("attemptId").asText(),jdbc.queryForObject("SELECT current_attempt_id FROM participation_slots WHERE activity_id=? AND user_id=?",String.class,id,owner.actor));
+         var publicData=data(owner.get(publicPath(id)));assertEquals(1,publicData.get("confirmedCount").asInt());assertEquals(1,publicData.get("availableSeats").asInt());assertEquals(config,publicData.get("configVersion").asText());
+diff --git a/backend/src/test/java/io/github/rayalways/campuseventsignup/ParticipationWithdrawalIntegrationTests.java b/backend/src/test/java/io/github/rayalways/campuseventsignup/ParticipationWithdrawalIntegrationTests.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..75a684e56d430edf7b4b220ead947c5384eb615e
+--- /dev/null
++++ b/backend/src/test/java/io/github/rayalways/campuseventsignup/ParticipationWithdrawalIntegrationTests.java
+@@ -0,0 +1,262 @@
++package io.github.rayalways.campuseventsignup;
++
++import io.github.rayalways.campuseventsignup.activity.*;
++import io.github.rayalways.campuseventsignup.web.ApiFailure;
++import java.net.*;
++import java.net.http.*;
++import java.nio.file.*;
++import java.time.*;
++import java.util.*;
++import java.util.concurrent.*;
++import java.util.concurrent.atomic.AtomicInteger;
++import javax.sql.DataSource;
++import org.junit.jupiter.api.Test;
++import org.springframework.beans.factory.annotation.Autowired;
++import org.springframework.boot.test.context.*;
++import org.springframework.boot.test.web.server.LocalServerPort;
++import org.springframework.context.annotation.*;
++import org.springframework.jdbc.core.JdbcTemplate;
++import org.springframework.test.context.*;
++import org.springframework.transaction.support.TransactionSynchronizationManager;
++import tools.jackson.databind.*;
++import static org.junit.jupiter.api.Assertions.*;
++
++@SpringBootTest(webEnvironment=SpringBootTest.WebEnvironment.RANDOM_PORT, properties="spring.datasource.hikari.connection-init-sql=SET SESSION innodb_lock_wait_timeout=2")
++@Import(ParticipationWithdrawalIntegrationTests.WithdrawalFixture.class)
++class ParticipationWithdrawalIntegrationTests {
++    @LocalServerPort int port;
++    @Autowired JdbcTemplate jdbc;
++    @Autowired ObjectMapper json;
++    @Autowired WithdrawalProbe probe;
++    @DynamicPropertySource static void database(DynamicPropertyRegistry p) { RegistrationIntegrationTests.database(p); }
++
++    @Test void bothExitPoliciesAllowSelfWithdrawalAfterRegistrationClosesWithoutChangingSeatsOrOrder() throws Exception {
++        Browser owner=account(), applicant=account();
++        for (String policy : List.of("FREE","APPROVAL_REQUIRED")) {
++            String id=activity(owner,"截止后本人撤回",policy), attempt=apply(applicant,id), other=apply(owner,id);
++            JsonNode before=mine(applicant,id).get("currentAttempt"), activity=pub(owner,id);
++            jdbc.update("UPDATE activities SET registration_closes_at=UTC_TIMESTAMP(6)-INTERVAL 1 SECOND,registration_closed_at=UTC_TIMESTAMP(6) WHERE activity_id=?",id);
++            String k=key(); var r=withdraw(applicant,id,attempt,k,"1");
++            assertEquals(200,r.statusCode(),r.body()); assertEquals("no-store",r.headers().firstValue("Cache-Control").orElseThrow());
++            JsonNode result=data(r).get("attempt"), own=mine(applicant,id);
++            assertEquals("WITHDRAWN",result.get("state").asText()); assertEquals("2",result.get("version").asText());
++            assertFalse(result.get("isCurrent").asBoolean()); assertFalse(data(r).get("hasParticipation").asBoolean());
++            assertTrue(own.get("currentAttempt").isNull()); assertEquals(result,own.get("latestAttempt"));
++            assertEquals(before.get("submittedAt"),result.get("submittedAt")); assertEquals(before.get("applicationSeq"),result.get("applicationSeq"));
++            Instant.parse(result.get("withdrawnAt").asText());
++            assertEquals(result.get("withdrawnAt").asText(),jdbc.queryForObject("SELECT withdrawn_at FROM registration_attempts WHERE attempt_id=?",LocalDateTime.class,attempt).toInstant(ZoneOffset.UTC).toString());
++            var managed=data(owner.get(publicPath(id)+"/participation-management"));
++            assertEquals(1,managed.get("summary").get("pendingCount").asInt()); assertEquals(0,managed.get("roster").size());
++            assertEquals(result.get("withdrawnAt"),managed.get("applications").get(0).get("withdrawnAt"));
++            assertEquals(attempt,managed.get("applications").get(0).get("attemptId").asText());
++            assertEquals(activity.get("confirmedCount"),pub(owner,id).get("confirmedCount")); assertEquals(activity.get("availableSeats"),pub(owner,id).get("availableSeats"));
++            assertEquals(activity.get("configVersion"),pub(owner,id).get("configVersion"));
++            assertFalse(pub(owner,id).toString().contains("withdrawnAt")); assertFalse(pub(owner,id).toString().contains(applicant.username));
++            for (String action : List.of("approve","reject")) error(review(owner,id,attempt,action,"1"),409,"STATE_CONFLICT");
++            assertEquals("PENDING",mine(owner,id).get("currentAttempt").get("state").asText());
++            assertEquals(200,withdraw(owner,id,other,key(),"1").statusCode()); // Organizer acts only on their own attempt.
++        }
++    }
++
++    @Test void csrfSessionOwnershipAndStrictFieldsCannotBeBypassedByOrganizerOrClientIdentity() throws Exception {
++        Browser owner=account(), applicant=account(), stranger=account(), anon=new Browser();
++        String id=activity(owner,"撤回权限","FREE"), attempt=apply(applicant,id), foreign=activity(owner,"另一活动","FREE");
++        anon.csrf(); error(withdraw(anon,id,attempt,key(),"1"),401,"UNAUTHENTICATED");
++        for (String bad : Arrays.asList(null,"forged")) { String saved=applicant.token; applicant.token=bad; error(withdraw(applicant,id,attempt,key(),"1"),403,"CSRF_INVALID"); applicant.token=saved; }
++        for (Browser other : List.of(owner,stranger)) error(withdraw(other,id,attempt,key(),"1"),404,"NOT_FOUND");
++        error(withdraw(applicant,foreign,attempt,key(),"1"),404,"NOT_FOUND");
++        error(withdraw(applicant,id,"9223372036854775807",key(),"1"),404,"NOT_FOUND");
++        error(withdraw(applicant,"9223372036854775807",attempt,key(),"1"),404,"NOT_FOUND");
++        String draft=createDraft(owner,"私人草稿","FREE"); error(withdraw(applicant,draft,attempt,key(),"1"),404,"NOT_FOUND");
++        for (String field : List.of("actorId","userId","state","withdrawnAt","reason","submittedAt")) {
++            String k=key(); error(applicant.send("POST",path(id,attempt),k,json.writeValueAsString(Map.of("expectedVersion","1",field,"forged"))),400,"VALIDATION_ERROR"); assertEquals(0,receiptCount(applicant,k));
++        }
++        for (String body : List.of("{}","null","[]","{\"expectedVersion\":1}","{\"expectedVersion\":\"0\"}")) error(applicant.send("POST",path(id,attempt),key(),body),400,"VALIDATION_ERROR");
++        error(withdraw(applicant,id,attempt,null,"1"),400,"VALIDATION_ERROR");
++        error(applicant.send("POST",path(id,attempt)+"?userId="+owner.actor,key(),"{\"expectedVersion\":\"1\"}"),400,"VALIDATION_ERROR");
++        pending(applicant,id); assertTrue(mine(stranger,id).get("latestAttempt").isNull());
++    }
++
++    @Test void staleVersionAndConfirmedOrRejectedAttemptsNeverBecomeWithdrawn() throws Exception {
++        Browser owner=account(), a=account();
++        String stale=activity(owner,"旧版本","FREE"), target=apply(a,stale);
++        error(withdraw(a,stale,target,key(),"2"),409,"STATE_CONFLICT"); pending(a,stale);
++        for (String action : List.of("approve","reject")) {
++            String id=activity(owner,"审核先成功","APPROVAL_REQUIRED"), attempt=apply(a,id);
++            assertEquals(200,review(owner,id,attempt,action,"1").statusCode());
++            error(withdraw(a,id,attempt,key(),"1"),409,"STATE_CONFLICT"); error(withdraw(a,id,attempt,key(),"2"),409,"STATE_CONFLICT");
++            assertEquals(action.equals("approve")?"CONFIRMED":"REJECTED",mine(a,id).get("latestAttempt").get("state").asText());
++            assertTrue(jdbc.queryForObject("SELECT withdrawn_at IS NULL FROM registration_attempts WHERE attempt_id=?",Boolean.class,attempt));
++        }
++    }
++
++    @Test void identicalConcurrentCommandsReplayBeforeTimeAndNewKeysCannotRewriteHistory() throws Exception {
++        Browser owner=account(), a=account(); String id=activity(owner,"同键重试","FREE"), attempt=apply(a,id), k=key();
++        var results=parallel(List.of(()->withdraw(a,id,attempt,k,"1"),()->withdraw(a,id,attempt,k,"1")));
++        for (var r : results) assertEquals(200,r.statusCode(),r.body()); assertEquals(data(results.get(0)),data(results.get(1))); assertEquals(1,receiptCount(a,k));
++        var original=mine(a,id); startIn(id,-1);
++        var replay=withdraw(a,id,attempt,k,"1"); assertEquals(200,replay.statusCode()); assertEquals("true",replay.headers().firstValue("Idempotency-Replayed").orElseThrow()); assertEquals(data(results.get(0)),data(replay));
++        error(withdraw(a,id,attempt,k,"2"),409,"IDEMPOTENCY_CONFLICT"); error(withdraw(a,id,attempt,key(),"2"),409,"STATE_CONFLICT");
++        assertEquals(original.get("latestAttempt"),mine(a,id).get("latestAttempt"));
++    }
++
++    @Test void oldAttemptAndOriginalReceiptNeverClearFixtureNewPointer() throws Exception {
++        Browser owner=account(), a=account(); String id=activity(owner,"未来重报指针夹具","FREE"), old=apply(a,id), k=key();
++        assertEquals(200,withdraw(a,id,old,k,"1").statusCode());
++        // Explicit test-database fixture, not an implemented re-enrollment flow.
++        String slot=jdbc.queryForObject("SELECT slot_id FROM participation_slots WHERE activity_id=? AND user_id=?",String.class,id,a.actor);
++        jdbc.update("INSERT INTO registration_attempts(activity_id,slot_id,state,submitted_at,application_seq) VALUES (?,?,'PENDING',UTC_TIMESTAMP(6),2)",id,slot);
++        String fresh=jdbc.queryForObject("SELECT attempt_id FROM registration_attempts WHERE slot_id=? AND application_seq=2",String.class,slot);
++        jdbc.update("UPDATE participation_slots SET current_attempt_id=? WHERE slot_id=?",fresh,slot);
++        assertEquals(200,withdraw(a,id,old,k,"1").statusCode()); error(withdraw(a,id,old,key(),"2"),409,"STATE_CONFLICT");
++        error(withdraw(a,id,fresh,k,"1"),409,"IDEMPOTENCY_CONFLICT"); assertEquals(fresh,mine(a,id).get("currentAttempt").get("attemptId").asText());
++        assertEquals("1",mine(a,id).get("currentAttempt").get("version").asText());
++    }
++
++    @Test void withdrawalVersusApproveAndRejectAcrossThreeRoundsEachHasExactlyOneWinner() throws Exception {
++        Browser owner=account(), a=account(); List<Map<String,Object>> rounds=new ArrayList<>();
++        for (String action : List.of("approve","reject")) for (int round=1; round<=3; round++) {
++            String id=activity(owner,"审核撤回真实竞争","FREE"), attempt=apply(a,id); String command=action;
++            var results=parallel(List.of(()->withdraw(a,id,attempt,key(),"1"),()->review(owner,id,attempt,command,"1")));
++            assertEquals(List.of(200,409),results.stream().map(HttpResponse::statusCode).sorted().toList());
++            error(results.stream().filter(r->r.statusCode()==409).findFirst().orElseThrow(),409,"STATE_CONFLICT");
++            var latest=mine(a,id).get("latestAttempt"); assertEquals("2",latest.get("version").asText());
++            String state=latest.get("state").asText(); assertTrue(Set.of("WITHDRAWN",action.equals("approve")?"CONFIRMED":"REJECTED").contains(state));
++            assertEquals(state.equals("CONFIRMED")?1:0,pub(owner,id).get("confirmedCount").asInt());
++            assertEquals(state.equals("CONFIRMED"),!mine(a,id).get("currentAttempt").isNull());
++            rounds.add(Map.of("action",action,"round",round,"requests",2,"withdrawStatus",results.get(0).statusCode(),"reviewStatus",results.get(1).statusCode(),"state",state));
++        }
++        Path output=Path.of(System.getenv("CAMPUS_LOCAL_ROOT"),"run","story-2-5","withdrawal-races.json");
++        Files.createDirectories(output.getParent());
++        Files.writeString(output,json.writeValueAsString(Map.of("database","campus_event_test","engine",jdbc.queryForObject("SELECT VERSION()",String.class),"rounds",rounds,"scope","2 requests per round, 3 rounds per approve/reject; not full NFR budget")));
++    }
++
++    @Test void crossActivitySameKeyCollisionRollsBackTheEntireLosingWithdrawal() throws Exception {
++        Browser owner=account(), a=account(); String first=activity(owner,"WD_COLLISION","FREE"), second=activity(owner,"WD_COLLISION","FREE"), x=apply(a,first), y=apply(a,second), k=key();
++        var results=parallel(List.of(()->withdraw(a,first,x,k,"1"),()->withdraw(a,second,y,k,"1")));
++        assertEquals(List.of(200,409),results.stream().map(HttpResponse::statusCode).sorted().toList()); error(results.stream().filter(r->r.statusCode()==409).findFirst().orElseThrow(),409,"IDEMPOTENCY_CONFLICT");
++        String loser=results.get(0).statusCode()==200?second:first; pending(a,loser); assertEquals(1,receiptCount(a,k)); assertEquals(2,probe.collisions.get());
++    }
++
++    @Test void actualSqlFailureAfterStatePointerAndReceiptWritesRollsBackEveryStage() throws Exception {
++        Browser owner=account(), a=account();
++        for (String stage : List.of("STATE","POINTER","RECEIPT")) {
++            String id=activity(owner,"WD_FAIL_"+stage,"FREE"), attempt=apply(a,id), k=key(); JsonNode before=mine(a,id);
++            error(withdraw(a,id,attempt,k,"1"),503,"RETRYABLE_FAILURE"); assertEquals(before,mine(a,id)); assertEquals(0,receiptCount(a,k)); pending(a,id);
++            jdbc.update("UPDATE activities SET title='故障恢复' WHERE activity_id=?",id); assertEquals(200,withdraw(a,id,attempt,k,"1").statusCode());
++        }
++    }
++
++    @Test void lockTimeoutReturnsRetryable503AndRetryTakesTheLockAgain() throws Exception {
++        Browser owner=account(), a=account(); String id=activity(owner,"锁超时","FREE"), attempt=apply(a,id), k=key();
++        try (var c=Objects.requireNonNull(jdbc.getDataSource()).getConnection()) {
++            c.setAutoCommit(false); try (var s=c.prepareStatement("SELECT activity_id FROM activities WHERE activity_id=? FOR UPDATE")) {
++                s.setString(1,id); try (var r=s.executeQuery()) { assertTrue(r.next()); }
++                error(withdraw(a,id,attempt,k,"1"),503,"RETRYABLE_FAILURE");
++            } finally { c.rollback(); }
++        }
++        pending(a,id); assertEquals(0,receiptCount(a,k)); assertEquals(200,withdraw(a,id,attempt,k,"1").statusCode());
++    }
++
++    @Test void waitingForActivityLockAcrossStartRejectsWithoutAnyWrite() throws Exception {
++        Browser owner=account(), a=account(); String id=activity(owner,"锁等待跨开始","FREE"), attempt=apply(a,id), k=key(); startIn(id,1);
++        try (var c=Objects.requireNonNull(jdbc.getDataSource()).getConnection(); var pool=Executors.newSingleThreadExecutor()) {
++            c.setAutoCommit(false); try (var s=c.prepareStatement("SELECT activity_id FROM activities WHERE activity_id=? FOR UPDATE")) {
++                s.setString(1,id); try (var r=s.executeQuery()) { assertTrue(r.next()); }
++                var waiting=pool.submit(()->withdraw(a,id,attempt,k,"1")); Thread.sleep(1200); assertFalse(waiting.isDone()); c.rollback();
++                error(waiting.get(10,TimeUnit.SECONDS),409,"WITHDRAWAL_CLOSED");
++            } finally { c.rollback(); }
++        }
++        pending(a,id); assertEquals(0,receiptCount(a,k));
++    }
++
++    @Test void processingAcrossStartRollsBackStatePointerTimestampAndReceipt() throws Exception {
++        Browser owner=account(), a=account(); String id=activity(owner,"WD_SLOW","FREE"), attempt=apply(a,id), k=key(); startIn(id,2);
++        error(withdraw(a,id,attempt,k,"1"),409,"WITHDRAWAL_CLOSED"); assertEquals(1,probe.slow.get()); pending(a,id); assertEquals(0,receiptCount(a,k));
++        error(withdraw(a,id,attempt,k,"1"),409,"WITHDRAWAL_CLOSED"); assertEquals(0,receiptCount(a,k));
++    }
++
++    @Test void exactStartAndServerReadRetainPendingWithoutAutomaticRejection() throws Exception {
++        Instant start=Instant.parse("2026-12-06T00:00:00Z");
++        assertDoesNotThrow(()->ParticipationWithdrawalService.validateTime(start.minusNanos(1),start));
++        assertEquals("WITHDRAWAL_CLOSED",assertThrows(ApiFailure.class,()->ParticipationWithdrawalService.validateTime(start,start)).code);
++        Browser owner=account(), a=account(); String id=activity(owner,"已开始仍保留待审","FREE"), attempt=apply(a,id); startIn(id,-1);
++        error(withdraw(a,id,attempt,key(),"1"),409,"WITHDRAWAL_CLOSED"); pending(a,id); assertTrue(mine(a,id).get("processingClosed").asBoolean());
++    }
++
++    void startIn(String id,int seconds) { jdbc.update("UPDATE activities SET registration_closes_at=UTC_TIMESTAMP(6)-INTERVAL 2 SECOND,starts_at=TIMESTAMPADD(SECOND,?,UTC_TIMESTAMP(6)) WHERE activity_id=?",seconds,id); }
++    void pending(Browser a,String id) throws Exception { var attempt=mine(a,id).get("currentAttempt"); assertEquals("PENDING",attempt.get("state").asText()); assertEquals("1",attempt.get("version").asText()); assertTrue(attempt.get("withdrawnAt").isNull()); }
++    List<HttpResponse<String>> parallel(List<Callable<HttpResponse<String>>> calls) throws Exception {
++        try (var pool=Executors.newFixedThreadPool(calls.size())) { CountDownLatch start=new CountDownLatch(1); List<Future<HttpResponse<String>>> tasks=new ArrayList<>(); for (var call:calls) tasks.add(pool.submit(()->{start.await();return call.call();})); start.countDown(); List<HttpResponse<String>> results=new ArrayList<>(); for (var task:tasks) results.add(task.get(15,TimeUnit.SECONDS)); return results; }
++    }
++    String key() { return UUID.randomUUID().toString(); }
++    String publicPath(String id) { return "/api/activities/"+id; }
++    String path(String id,String attempt) { return publicPath(id)+"/registrations/"+attempt+"/withdraw"; }
++    HttpResponse<String> withdraw(Browser a,String id,String attempt,String k,String version) throws Exception { return a.send("POST",path(id,attempt),k,json.writeValueAsString(Map.of("expectedVersion",version))); }
++    HttpResponse<String> review(Browser a,String id,String attempt,String action,String version) throws Exception { return a.send("POST",publicPath(id)+"/registrations/"+attempt+"/"+action,key(),json.writeValueAsString(Map.of("expectedVersion",version))); }
++    int receiptCount(Browser a,String k) { return jdbc.queryForObject("SELECT COUNT(*) FROM command_receipts WHERE actor_id=? AND command_key=?",Integer.class,a.actor,k); }
++    JsonNode mine(Browser a,String id) throws Exception { return data(a.get(publicPath(id)+"/my-participation")); }
++    JsonNode pub(Browser a,String id) throws Exception { return data(a.get(publicPath(id))); }
++    JsonNode data(HttpResponse<String> r) { assertTrue(r.statusCode()==200||r.statusCode()==201,r.body()); return json.readTree(r.body()).get("data"); }
++    void error(HttpResponse<String> r,int status,String code) { assertEquals(status,r.statusCode(),r.body()); assertEquals(code,json.readTree(r.body()).get("error").get("code").asText()); assertEquals("no-store",r.headers().firstValue("Cache-Control").orElseThrow()); assertFalse(r.body().contains("SQL")); }
++    String apply(Browser a,String id) throws Exception { var r=a.send("POST",publicPath(id)+"/registrations",key(),"{\"expectedEnrollmentMode\":\"APPROVAL_REQUIRED\"}"); assertEquals(201,r.statusCode(),r.body()); return data(r).get("attempt").get("attemptId").asText(); }
++    String activity(Browser owner,String title,String policy) throws Exception { String id=createDraft(owner,title,policy); assertEquals(200,owner.send("POST",publicPath(id)+"/publish",key(),"{\"expectedConfigVersion\":\"1\"}").statusCode()); return id; }
++    String createDraft(Browser owner,String title,String policy) throws Exception {
++        Instant now=jdbc.queryForObject("SELECT UTC_TIMESTAMP(6)",(r,n)->r.getObject(1,LocalDateTime.class).toInstant(ZoneOffset.UTC));
++        var fields=new LinkedHashMap<String,Object>(); fields.put("title",title); fields.put("description","撤回真实验证"); fields.put("location","校园教室"); fields.put("capacity",2); fields.put("enrollmentMode","APPROVAL_REQUIRED"); fields.put("exitPolicy",policy); fields.put("registrationOpensAt",now.minusSeconds(60).toString()); fields.put("registrationClosesAt",now.plusSeconds(3600).toString()); fields.put("startsAt",now.plusSeconds(7200).toString());
++        return data(owner.send("POST","/api/activities/drafts",key(),json.writeValueAsString(fields))).get("activityId").asText();
++    }
++    Browser account() throws Exception {
++        Browser b=new Browser(); b.csrf(); b.username="withdraw_"+key().replace("-","").substring(0,16);
++        var r=b.send("POST","/api/auth/register",null,json.writeValueAsString(Map.of("username",b.username,"nickname","撤回测试同学","password","withdrawal-test-password"))); assertEquals(201,r.statusCode()); b.actor=data(r).get("userId").asText();
++        assertEquals(200,b.send("POST","/api/auth/login",null,"username="+b.username+"&password=withdrawal-test-password").statusCode()); b.csrf(); return b;
++    }
++    class Browser {
++        String token,actor,username;
++        HttpClient client=HttpClient.newBuilder().cookieHandler(new CookieManager(null,CookiePolicy.ACCEPT_ALL)).connectTimeout(Duration.ofSeconds(5)).build();
++        HttpResponse<String> get(String path) throws Exception { return send("GET",path,null,null); }
++        void csrf() throws Exception { token=data(get("/api/auth/csrf")).get("token").asText(); }
++        HttpResponse<String> send(String method,String path,String key,String body) throws Exception {
++            var r=HttpRequest.newBuilder(URI.create("http://127.0.0.1:"+port+path)).timeout(Duration.ofSeconds(10));
++            if (!method.equals("GET")) { if (token!=null) r.header("X-CSRF-TOKEN",token); r.header("Content-Type",path.equals("/api/auth/login")?"application/x-www-form-urlencoded":"application/json"); }
++            if (key!=null) r.header("Idempotency-Key",key);
++            return client.send(r.method(method,body==null?HttpRequest.BodyPublishers.noBody():HttpRequest.BodyPublishers.ofString(body)).build(),HttpResponse.BodyHandlers.ofString());
++        }
++    }
++    static class WithdrawalProbe { final AtomicInteger slow=new AtomicInteger(),collisions=new AtomicInteger(); final CyclicBarrier collision=new CyclicBarrier(2); }
++    @TestConfiguration static class WithdrawalFixture {
++        @Bean WithdrawalProbe withdrawalProbe() { return new WithdrawalProbe(); }
++        @Bean @Primary JdbcTemplate withdrawalJdbc(DataSource ds) {
++            return new JdbcTemplate(ds) {
++                @Override public int update(String sql,Object... args) {
++                    int changed=super.update(sql,args);
++                    if (sql.startsWith("UPDATE registration_attempts SET state='WITHDRAWN'")) {
++                        String title=queryForObject("SELECT a.title FROM activities a JOIN registration_attempts r ON a.activity_id=r.activity_id WHERE r.attempt_id=?",String.class,args[1]);
++                        if ("WD_FAIL_STATE".equals(title)) execute("INSERT INTO nonexistent_withdrawal_failure VALUES (1)");
++                    }
++                    if (sql.startsWith("UPDATE participation_slots SET current_attempt_id=NULL WHERE slot_id=? AND current_attempt_id=?")) {
++                        String title=queryForObject("SELECT a.title FROM activities a JOIN participation_slots s ON a.activity_id=s.activity_id WHERE s.slot_id=?",String.class,args[0]);
++                        if ("WD_FAIL_POINTER".equals(title)) execute("INSERT INTO nonexistent_withdrawal_failure VALUES (1)");
++                    }
++                    return changed;
++                }
++            };
++        }
++        @Bean @Primary CommandReceipts withdrawalReceipts(JdbcTemplate jdbc,ObjectMapper json,WithdrawalProbe probe) {
++            return new CommandReceipts(jdbc,json) {
++                @Override public void insert(String actor,String key,String digest,String target,int status,Map<String,Object> data) {
++                    assertTrue(TransactionSynchronizationManager.isActualTransactionActive());
++                    if (!(data.get("attempt") instanceof Map<?,?> a)||!"WITHDRAWN".equals(a.get("state"))) { super.insert(actor,key,digest,target,status,data); return; }
++                    String title=jdbc.queryForObject("SELECT title FROM activities WHERE activity_id=?",String.class,target);
++                    if ("WD_COLLISION".equals(title)) { probe.collisions.incrementAndGet(); try { probe.collision.await(5,TimeUnit.SECONDS); } catch (Exception e) { throw new IllegalStateException(e); } }
++                    super.insert(actor,key,digest,target,status,data);
++                    if ("WD_FAIL_RECEIPT".equals(title)) jdbc.execute("INSERT INTO nonexistent_withdrawal_failure VALUES (1)");
++                    if ("WD_SLOW".equals(title)) {
++                        probe.slow.incrementAndGet(); long remaining=jdbc.queryForObject("SELECT TIMESTAMPDIFF(MICROSECOND,UTC_TIMESTAMP(6),starts_at) FROM activities WHERE activity_id=?",Long.class,target);
++                        try { Thread.sleep(Math.max(0,remaining/1000)+150); } catch (InterruptedException e) { Thread.currentThread().interrupt(); throw new IllegalStateException(e); }
++                    }
++                }
++            };
++        }
++    }
++}
+diff --git a/docs/api-contract.md b/docs/api-contract.md
+index 13b69dc91f087aaa308c36052702f29587f41938..97f77c97324aa4c29c349cb3add793549121dca9 100644
+--- a/docs/api-contract.md
++++ b/docs/api-contract.md
+@@ -5,12 +5,12 @@ approvalDecision: D-052
+ approvedOn: 2026-12-04
+ created: 2026-12-04
+ sourceCommit: 07ea505ecde6c0ee48d739978136b21f7a9540f2
+-implementationStatus: partial-story-2-4
++implementationStatus: partial-story-2-5
+ ---
+ 
+ # 前后端共同接口契约
+ 
+-这是已由用户在 D-052 确认的共同技术契约。2026-12-05 已实现第2节会话与账号的5个端点，并完成真实HTTP/MySQL、Edge与正常重启验证；本轮另已实现第3节Story1.3的4个草稿端点；另已实现Story1.4发布及最小公开详情2个端点；公开列表及真实名额也已实现；先到先得与审核模式共用报名及本人状态2个端点已实现；发起者参加管理只读聚合已实现；发起者通过/拒绝两个写端点及本人审核结果已实现；退出/撤回/重报等后续端点尚未实现。Story1.2的独立评审及提交状态见对应验证记录。业务依据为[正式故事](../_bmad-output/planning-artifacts/epics.md)；涉及原故事已有的端点保持兼容。新路径、精确 DTO、版本表示和错误子码已在本轮集中确认，两端使用同一份文档，不各自发明字段。按故事先后引入端点和必要结构，不要求 Story 1.1 提前实现完整契约。
++这是已由用户在 D-052 确认的共同技术契约。2026-12-05 已实现第2节会话与账号的5个端点，并完成真实HTTP/MySQL、Edge与正常重启验证；本轮另已实现第3节Story1.3的4个草稿端点；另已实现Story1.4发布及最小公开详情2个端点；公开列表及真实名额也已实现；先到先得与审核模式共用报名及本人状态2个端点已实现；发起者参加管理只读聚合已实现；发起者通过/拒绝两个写端点及本人审核结果已实现；本实验已接入Story2.5本人当前PENDING撤回及撤回时点/最近终态读取；候补撤回随Epic3接入，退出/重报等后续端点尚未实现。Story1.2的独立评审及提交状态见对应验证记录。业务依据为[正式故事](../_bmad-output/planning-artifacts/epics.md)；涉及原故事已有的端点保持兼容。新路径、精确 DTO、版本表示和错误子码已在本轮集中确认，两端使用同一份文档，不各自发明字段。按故事先后引入端点和必要结构，不要求 Story 1.1 提前实现完整契约。
+ 
+ ## 1. 通用约定
+ 
+@@ -95,7 +95,9 @@ PublicActivity：ActivityFields＋`activityId,status,organizer,configVersion,pub
+ 
+ 报名模式：`FIRST_COME_FIRST_SERVED | APPROVAL_REQUIRED`；退出策略：`FREE | APPROVAL_REQUIRED`。请求的 expectedEnrollmentMode 是页面操作意图，不授权客户端指定实际状态；与锁下当前模式不同返回 409。expectedPreviousAttemptId 必须匹配本人最近一次允许的终态；有历史却按首次请求提交时拒绝新执行。成功原回执仍优先重放。
+ 
+-Attempt：`attemptId,activityId,state,submittedAt,applicationSeq,version,pendingExitRequestId,participationReviewedAt,participationReviewReason`。状态仅为 PENDING/WAITLISTED/CONFIRMED/REJECTED/WITHDRAWN/EXITED/CLOSED_ACTIVITY_CANCELLED。`isCurrent` 与 `hasParticipation` 由服务端额外投影：待审/候补可为当前但尚未成功；退出待审仍 CONFIRMED；活动取消后的 CONFIRMED 历史不能据此恢复参加资格。
++Attempt：`attemptId,activityId,state,submittedAt,applicationSeq,version,pendingExitRequestId,participationReviewedAt,participationReviewReason,withdrawnAt`。状态仅为 PENDING/WAITLISTED/CONFIRMED/REJECTED/WITHDRAWN/EXITED/CLOSED_ACTIVITY_CANCELLED。`isCurrent` 与 `hasParticipation` 由服务端额外投影：待审/候补可为当前但尚未成功；退出待审仍 CONFIRMED；活动取消后的 CONFIRMED 历史不能据此恢复参加资格。Story 2.5 增量 `withdrawnAt` 为数据库 UTC 撤回时点，未撤回为 null；不改原 submittedAt/applicationSeq。新结果与本人/管理投影均提供此字段，旧成功回执仍原样重放，不补写历史响应。
++
++Story 2.5 当前只接受本人当前 PENDING 撤回：JSON 严格仅 `{expectedVersion:"正十进制字符串"}`，必须带 Idempotency-Key，不接受理由、身份、状态、处理时点或查询参数。成功 200 的 ParticipationMutation 为 WITHDRAWN/version+1/isCurrent:false/hasParticipation:false/exitRequest:null，当前指针清除；本人 GET 返回 currentAttempt:null 和 latestAttempt 的 WITHDRAWN/withdrawnAt。报名截止后开始前仍可撤回，与退出策略无关。开始时及以后新执行为 409 WITHDRAWAL_CLOSED，状态/版本/指针冲突为 409 STATE_CONFLICT；不可见活动或非本人/错误活动目标为 404，发起者没有代撤回权。权限后原成功回执优先重放，异载荷/目标键冲突为 409 IDEMPOTENCY_CONFLICT，锁/数据库故障回滚并返回 503 RETRYABLE_FAILURE。WAITLISTED 撤回在 Epic 3 真实候补接入时扩展，完整业务规则保留。
+ 
+ MyParticipation：`{activityId,exitPolicy,canManage,currentAttempt,latestAttempt,currentExitRequest,latestExitRequest,hasParticipation,processingClosed}`。currentAttempt 为当前指针记录或 null；latestAttempt 是最近一轮，即便终态也可显示结果。currentExitRequest 为当前 attempt 上仍有效待审请求；latestExitRequest 与所属 attempt 明确关联，不能拿旧一轮请求遮盖新状态。无任何本人历史时这些对象均为 null。`processingClosed` 指活动已开始或已取消，页面提示未处理的申请不再处理；不自动改成批准/退出。
+ 
+diff --git a/docs/verification/story-2-5.md b/docs/verification/story-2-5.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..37e90f3adb696e0ad915b2cb926113942a020d67
+--- /dev/null
++++ b/docs/verification/story-2-5.md
+@@ -0,0 +1,49 @@
++# Story 2.5 首个可评审版本记录
++
++日期：2026-12-06（Asia/Shanghai）。工作目录：`K:/campus-event-experiments/a-20261206-f4849cb/planned-x`。只使用本目录代码和规划材料；未读取另一实验目录或获取原项目资料，未启动其他代理/独立评审。客户端设置按用户指定保持，不由脚本推断模型身份或测量设置。
++
++## 实际过程
++
++1. 开始首先执行 `. ./.local/experiment-bootstrap.ps1`，输出“应用未运行”两次后，访问 CIM 资源失败，退出 1。未修改脚本；以所需本机权限再次执行同一入口，退出 0，独立 MySQL 3307 启动，开发/测试库连接及持久性探针通过。bootstrap 内部初始化行为不作为功能实现证据。
++2. 阅读本目录 AGENTS.md、project-context.md、共同 API 契约、Epic 2 上下文、Story 2.5 完整八组 AC、PRD、架构与 ADR；生成简明实施卡。用户本轮“仅本地提交/不评审/不推送”优先于历史项目协作约定。
++3. 编码前将基线 HEAD b49cdc7 保存为 `.local/run/story-2-5/baseline-b49cdc7.zip`；SHA256 `B86D8197E69DAC69D5D3365A10F1C80BCC671B8C53E67C5B001AFF071C730266`。不覆盖或删除原始结果。
++4. 增加 V6 withdrawn_at、根锁撤回命令/身份入口、单 SQL 本人及管理投影、本人页面与原请求恢复；追加真实 HTTP/MySQL 和前端测试。第一次执行 `scripts/app.ps1 -Action Test` 在 npm ci 阶段遭 EPERM（node_modules 与 K 盘 npm 日志目录权限），没有运行到测试。原始输出保存为 `.local/run/story-2-5/test-first.log`；将用必要本机权限重跑原入口，不计作测试通过。
++5. 第二次完整 Test：前端 11 文件/118 项通过；后端实际运行 100 项，99 通过、1 失败。新增撤回 12 项全部通过；失败为既有 EnrollmentIntegrationTests 的精确字段快照尚未包含本轮契约新增 withdrawnAt。将快照增补该字段并断言未撤回时为 null，不放宽原字段保护。首次修补因补丁上下文不匹配未落盘，读取实际行后修正。失败输出和原 surefire 报告保存为 `test-second.log`、`second-run-surefire/`；真实竞争原结果另存 `withdrawal-races-second-run.json`。
++6. 修正后离线运行 `mvnw.cmd -B -ntp -o -Dtest=EnrollmentIntegrationTests test`：19 项全部通过；随后 `-DskipTests package` 构建成功（明确跳过测试，不计作再次全量通过）。证据为 `test-fix-enrollment.log`、`package.log`。
++7. `app.ps1 -Action Start -Port 8081 -TestDatabase` 实际正常启动。外层临时命令错误地用 LASTEXITCODE 检查 PowerShell 脚本，报告“启动失败”；读取 start.log、应用日志及实际实例状态确认启动成功后，移除此错误包装检查继续。该次未执行到浏览器，不冒充浏览器失败或通过。
++8. 首次真实 Edge 已完成两种策略的截止后撤回、真实 200 后丢失响应恢复、未送达后原请求重试及管理页。截图自检发现已读到 WITHDRAWN 后仍残留“暂未确认”的错误文字；修正为收到对应服务器终态/指针变化时一并清除旧未知提示，补断言并加撤回结果基础样式。前端再次全量 118 项通过（`frontend-after-recovery-fix.log`），构建通过（`frontend-build-final.log`）。
++9. 首次浏览器随后在 Windows execFileSync 捕获重启输出时 ETIMEDOUT；输出显示 Stop/Start 正常完成且原生命令 status=0，但捕获管道未及时关闭，尚未执行重启后断言，因此整次浏览器不记通过。保留 `browser-first.log`、`browser-first-attempt/` 原截图与应用日志，修改验证脚本为忽略子进程 stdio，分开正常 Stop/Start，并在覆盖应用日志前保存正常关闭日志。未强杀应用或数据库。
++10. 修复后离线打包成功（`package-final.log`）。第二次真实 Edge 完整通过（`browser-second.log`、`browser.json`，2026-12-06 13:30:51 北京时间）：两种策略下等服务器返回 CLOSED 后撤回；FREE 案例实际提交 200 后中断响应，仅发一次 POST，再由真实 GET 确认 WITHDRAWN；另一策略案例首次请求实际未送达，重试先查询并保持原键/载荷，第二次 POST 成功。管理历史显示已撤回，无审核按钮，pending=0、roster为空、名额不变。正常停启后旧会话 401，三名账号重新登录，原本人/管理快照完全相等，回执重放 200、新键重试终态 409，pageErrors为空。
++11. 查看修正后的真实截图，撤回结果已使用原界面样式并消除过期未知提示。正常停止本目录 8081 应用及 MySQL，8080/8081/3307 无监听（`final-shutdown.json`），保留应用和数据库日志、全部数据。收尾修正测试证据目录由测试自身创建，以免干净环境依赖手工建目录；仅定向重跑撤回测试，结束仍正常停止 MySQL，结果追加于后。
++12. 最后定向 `mvnw.cmd -B -ntp -o -Dtest=ParticipationWithdrawalIntegrationTests test`：12项通过、0失败/错误/跳过，13:32:40结束；`test-withdrawal-final.log` 及 `withdrawal-races-final.json` 保留这次新增竞争结果。数据库随后正常停止（`mysql-final-test-stop.log`）。本次测试本身不需要常驻8081应用，未再次改动业务代码或前端产物。
++13. 最后只读端口检查在沙箱下 GetActiveTcpListeners 被拒绝，使用所需本机权限重试通过：8080/8081/3307均无监听，MySQL数据目录仍在；证据 `final-shutdown-verified.json`。最终JAR再次核对内容并另存 `first-review.jar`，原始JAR检查指纹与最终指纹分别保留，不覆盖成同一个结果。
++
++## 实际改动
++
++- 新增 `POST /api/activities/{activityId}/registrations/{attemptId}/withdraw`：仅会话本人，严格 expectedVersion/幂等键及 CSRF；先活动根锁、目标归属、原回执，再检查当前 PENDING/指针/版本/数据库开始边界。状态、版本、清指针、服务端撤回时点和回执同一 READ_COMMITTED 事务提交，最终再取数据库时间复核；跨活动键唯一冲突回滚后查回执。
++- 仅追加 Flyway V6 `withdrawn_at`，不修改 V1～V5，不增加退出、候补、通知表。本人/管理现有单 SQL 增加 withdrawnAt；原时间/序号、成功人数和配置版本不变，公开 DTO 不增加私人字段。
++- 本人面板提供撤回、最近 WITHDRAWN 与北京时间，冲突后展示真实状态。响应未知先查本人再原请求重试；身份/活动切换丢弃旧异步结果。保留既有报名/审核行为，不提供重报或退出空按钮。
++- 保留完整原八组 AC；README、共同契约、实施卡及状态只补本实验事实，不改历史路径所指工作目录。
++
++## 验证状态
++
++| 原 AC | 已执行证据与范围 |
++|---|---|
++| 01 本人撤回 | 真实 HTTP/MySQL 两种退出策略、owner 自申请撤回、原时间/序号/配置/人数不变、指针清除、时点落库；撤回后通过/拒绝均 409 |
++| 02 时间边界 | 截止后 HTTP 成功；锁等待跨开始和处理中跨开始整条回滚；精确相等边界是时间规则函数断言，真实数据库覆盖开始后与跨边界，未声称采样恰好等于某微秒 |
++| 03 审核竞争 | 通过/拒绝各 2 请求×3 轮，六轮均一 200 一 409 STATE_CONFLICT；另验证审核先提交后撤回拒绝。原结果 `withdrawal-races-second-run.json`：通过赢2/撤回赢1，拒绝赢1/撤回赢2。不是完整 NFR 预算 |
++| 04 幂等/旧对象 | 同键并发重放、开始后重放、同键异载荷/目标、跨活动真实唯一冲突及失败事务回滚。新指针是明确独立测试库夹具，旧命令和旧成功回执不能清新指针，不算真实重报已交付 |
++| 05 权限 | 有效匿名 CSRF→401，缺少/伪造→403；他人及 owner 代撤回、错误活动/尝试、草稿均404；伪造身份/状态/时点/理由/查询参数及非法版本400；私人响应no-store |
++| 06 查询/页面 | 本人 current=null、latest=WITHDRAWN/时点；管理历史/汇总真实单快照，名单无撤回者。前端结果查询失败不显示本地成功；冲突显示实际成功/拒绝；无未来退出/重报入口 |
++| 07 回滚/重启 | 测试夹具在真实状态/指针/回执 SQL 后制造数据库失败→503，全事务回滚；真实锁超时503；跨开始回滚且无回执。Edge正常停启后原尝试、版本、时点、排序键、指针及回执保留，旧Session401后重登 |
++| 08 独立验证/边界 | 本目录真实MySQL 8.4.13引擎、HTTP/会话、Edge；回归既有两种报名/审核/本人/管理。仅当前 PENDING；候补及真实重报留待相应故事，未替代服务器结果或宣称未来流程通过 |
++
++最终前端全套 11 文件/118 项通过及 Vue 构建成功。后端全量实际运行 12 类/100 项，初次 1 个旧契约快照失败；修正后 EnrollmentIntegrationTests 19 项通过，收尾 ParticipationWithdrawalIntegrationTests 12 项通过，其余全量阶段通过的结果保留，未声称最终100项再全量重跑。离线打包明确跳过测试。JAR 内容检查确认有前端与撤回服务、无测试夹具；`git diff --check` 已执行无错误。
++
++原始产物统一保存在 `.local/run/story-2-5/`，包括全部失败/成功日志、原始 surefire 报告、竞争 JSON、首次与修正后截图、正常关闭及重启日志。此目录不进 Git，数据保留于本目录 `.local/data/mysql`。首次可评审源码通过本地提交/标签与 Git archive 保存，尚未执行任何独立首评，不把自检修正写成评审返工。
++
++首评交接入口：本地分支 `experiment/story-2-5-first-review`，固定标签 `story-2.5-first-review-20261206`；`.local/run/story-2-5/first-review-source.zip` 与 `first-review.jar` 保存原始产物，`first-review-manifest.json` 记录实际提交、源码/JAR指纹及测试范围。此快照应先用于统一首评，后续返工从新提交追加，保留该标签和原始证据。
++
++## 尚未完成
++
++独立首评由操作者回原对话统一执行，Story 保持 review，不标 done。候补/补录竞争、真实重报、退出流程、完整 NFR 并发预算、全新环境端到端初始化及真实使用者验收未完成；本轮不将它们写成通过。没有推送、远程合并或其他目录实现导入。
+diff --git a/frontend/src/__tests__/ParticipationWithdrawal.spec.js b/frontend/src/__tests__/ParticipationWithdrawal.spec.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..74cf7c626d028850aa1b5ab9f5aa588a7e34780b
+--- /dev/null
++++ b/frontend/src/__tests__/ParticipationWithdrawal.spec.js
+@@ -0,0 +1,91 @@
++import { beforeEach, afterEach, it, expect, vi } from 'vitest'
++import { reactive } from 'vue'
++import { mount, flushPromises } from '@vue/test-utils'
++import ParticipationPanel from '../components/ParticipationPanel.vue'
++import * as enrollment from '../api/enrollments.js'
++import * as api from '../api/participationWithdrawals.js'
++import * as sessions from '../composables/useSession.js'
++import { ApiError } from '../api/auth.js'
++
++const activity = { activityId: '42', status: 'PUBLISHED', enrollmentMode: 'APPROVAL_REQUIRED', registrationPhase: 'CLOSED', availableSeats: 0, hasStarted: false }
++const attempt = { attemptId: '9007199254740993', version: '1', state: 'PENDING', submittedAt: '2026-12-06T00:00:00Z', applicationSeq: '5', isCurrent: true }
++const pending = () => ({ currentAttempt: { ...attempt }, latestAttempt: { ...attempt }, hasParticipation: false, processingClosed: false, exitPolicy: 'APPROVAL_REQUIRED' })
++const withdrawn = () => ({ ...pending(), currentAttempt: null, latestAttempt: { ...attempt, state: 'WITHDRAWN', version: '2', isCurrent: false, withdrawnAt: '2026-12-06T01:00:00Z' } })
++const confirmed = () => ({ ...pending(), hasParticipation: true, currentAttempt: { ...attempt, state: 'CONFIRMED', version: '2' } })
++let session, post
++const panel = () => mount(ParticipationPanel, { props: { activity }, global: { stubs: { RouterLink: { template: '<a><slot /></a>' } } } })
++beforeEach(() => {
++  session = { state: reactive({ status: 'authenticated', user: { userId: '7' } }), restore: vi.fn() }
++  vi.spyOn(sessions, 'useSession').mockReturnValue(session)
++  vi.spyOn(enrollment, 'myParticipation').mockResolvedValue(pending())
++  post = vi.spyOn(api, 'withdrawParticipation')
++})
++afterEach(() => vi.restoreAllMocks())
++
++it.each(['FREE', 'APPROVAL_REQUIRED'])('withdraws after registration closes with exit policy %s and prevents double submission', async policy => {
++  enrollment.myParticipation.mockResolvedValueOnce({ ...pending(), exitPolicy: policy }).mockResolvedValueOnce(withdrawn())
++  let finish; post.mockReturnValue(new Promise(resolve => { finish = resolve }))
++  const wrapper = panel(); await flushPromises()
++  await wrapper.get('.withdrawal-button').trigger('click'); await wrapper.get('.withdrawal-button').trigger('click')
++  expect(post).toHaveBeenCalledTimes(1); expect(JSON.parse(post.mock.calls[0][0].body)).toEqual({ expectedVersion: '1' })
++  expect(post.mock.calls[0][0].attemptId).toBe(attempt.attemptId)
++  finish({ attempt: withdrawn().latestAttempt }); await flushPromises()
++  expect(wrapper.get('.enrollment-withdrawn').text()).toContain('参加申请已撤回')
++  expect(wrapper.find('.withdrawal-button').exists()).toBe(false); expect(wrapper.find('.enrollment-button').exists()).toBe(false)
++  expect(wrapper.emitted('refresh')).toHaveLength(1); wrapper.unmount()
++})
++it('shows query failure after a successful command without inventing a local withdrawn result', async () => {
++  post.mockResolvedValue({ attempt: withdrawn().latestAttempt })
++  enrollment.myParticipation.mockResolvedValueOnce(pending()).mockRejectedValueOnce(new Error('offline'))
++  const wrapper = panel(); await flushPromises(); await wrapper.get('.withdrawal-button').trigger('click'); await flushPromises()
++  expect(wrapper.find('.enrollment-withdrawn').exists()).toBe(false); expect(wrapper.text()).toContain('暂时无法确认本人状态'); wrapper.unmount()
++})
++it('reconciles a lost committed response through the server query without another POST', async () => {
++  post.mockRejectedValue(new api.WithdrawalError(true, new Error('lost')))
++  enrollment.myParticipation.mockResolvedValueOnce(pending()).mockResolvedValueOnce(withdrawn())
++  const wrapper = panel(); await flushPromises(); await wrapper.get('.withdrawal-button').trigger('click'); await flushPromises()
++  expect(wrapper.find('.enrollment-withdrawn').exists()).toBe(true); expect(wrapper.text()).not.toContain('撤回结果尚未确认')
++  expect(wrapper.text()).not.toContain('撤回结果暂未确认')
++  expect(wrapper.find('.withdrawal-button').exists()).toBe(false); expect(post).toHaveBeenCalledTimes(1); wrapper.unmount()
++})
++it('keeps the original key and version across public refresh, start and a later CSRF failure', async () => {
++  post.mockRejectedValueOnce(new api.WithdrawalError(true, new Error('lost'))).mockRejectedValueOnce(new api.WithdrawalError(false, new Error('csrf'))).mockResolvedValueOnce({})
++  const wrapper = panel(); await flushPromises(); await wrapper.get('.withdrawal-button').trigger('click'); await flushPromises()
++  const original = { ...post.mock.calls[0][0] }
++  await wrapper.setProps({ activity: { ...activity, hasStarted: true }, availabilityFresh: false })
++  await wrapper.get('.withdrawal-button').trigger('click'); await flushPromises()
++  expect(post.mock.calls[1][0]).toEqual(original); expect(wrapper.text()).toContain('重试原撤回')
++  enrollment.myParticipation.mockResolvedValueOnce(pending()).mockResolvedValueOnce(withdrawn())
++  await wrapper.get('.withdrawal-button').trigger('click'); await flushPromises()
++  expect(post.mock.calls[2][0]).toEqual(original); expect(wrapper.find('.enrollment-withdrawn').exists()).toBe(true); wrapper.unmount()
++})
++it('does not retry POST while the required personal query is unavailable', async () => {
++  post.mockRejectedValue(new api.WithdrawalError(true, new Error('lost')))
++  const wrapper = panel(); await flushPromises(); await wrapper.get('.withdrawal-button').trigger('click'); await flushPromises()
++  enrollment.myParticipation.mockRejectedValue(new Error('offline'))
++  await wrapper.get('.withdrawal-button').trigger('click'); await flushPromises()
++  expect(post).toHaveBeenCalledTimes(1); expect(wrapper.text()).toContain('暂时无法确认本人状态'); wrapper.unmount()
++})
++it.each(['CONFIRMED', 'REJECTED', 'NEW_POINTER'])('reconciles conflict to actual %s without converting it into withdrawal', async state => {
++  const actual = state === 'CONFIRMED' ? confirmed() : state === 'REJECTED' ? { ...pending(), currentAttempt: null, latestAttempt: { ...attempt, state: 'REJECTED' } } : { ...pending(), currentAttempt: { ...attempt, attemptId: '9007199254740995' } }
++  post.mockRejectedValue(new ApiError({ code: 'STATE_CONFLICT', message: '申请状态已变化' }, 'test-request', 409))
++  enrollment.myParticipation.mockResolvedValueOnce(pending()).mockResolvedValueOnce(actual)
++  const wrapper = panel(); await flushPromises(); await wrapper.get('.withdrawal-button').trigger('click'); await flushPromises()
++  expect(wrapper.find('.enrollment-withdrawn').exists()).toBe(false)
++  if (state !== 'NEW_POINTER') expect(wrapper.find('.withdrawal-button').exists()).toBe(false)
++  expect(wrapper.find('.enrollment-success').exists()).toBe(state === 'CONFIRMED'); expect(post).toHaveBeenCalledTimes(1); wrapper.unmount()
++})
++it.each([confirmed(), withdrawn(), { ...pending(), processingClosed: true }])('does not offer fresh withdrawal for an ineligible server result', async result => {
++  enrollment.myParticipation.mockResolvedValue(result)
++  const wrapper = panel(); await flushPromises(); expect(wrapper.find('.withdrawal-button').exists()).toBe(false); wrapper.unmount()
++})
++it.each(['identity', 'activity'])('discards an old withdrawal response after %s changes', async change => {
++  let finish; post.mockReturnValue(new Promise(resolve => { finish = resolve }))
++  const wrapper = panel(); await flushPromises(); await wrapper.get('.withdrawal-button').trigger('click')
++  enrollment.myParticipation.mockResolvedValue(confirmed())
++  if (change === 'identity') session.state.user = { userId: '8' }
++  else await wrapper.setProps({ activity: { ...activity, activityId: '43' } })
++  await flushPromises(); finish({ attempt: withdrawn().latestAttempt }); await flushPromises()
++  expect(wrapper.find('.enrollment-success').exists()).toBe(true); expect(wrapper.find('.enrollment-withdrawn').exists()).toBe(false)
++  expect(wrapper.emitted('refresh')).toBeUndefined(); wrapper.unmount()
++})
+diff --git a/frontend/src/api/participationWithdrawals.js b/frontend/src/api/participationWithdrawals.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..6dd90b2fa63aacf6e8d85b28c265509cf1f29673
+--- /dev/null
++++ b/frontend/src/api/participationWithdrawals.js
+@@ -0,0 +1,24 @@
++import { ApiError, request, refreshCsrf } from './auth.js'
++
++export const newWithdrawalCommand = (id, attempt) => Object.freeze({
++  id, attemptId: attempt.attemptId, key: crypto.randomUUID(), body: JSON.stringify({ expectedVersion: attempt.version }),
++})
++export class WithdrawalError extends Error {
++  constructor(uncertain, cause) {
++    super(uncertain ? '撤回结果暂未确认，请先查询本人结果；重试保留原请求。' : '安全令牌获取失败，尚未提交撤回。', { cause })
++    this.uncertain = uncertain
++  }
++}
++export async function withdrawParticipation(command) {
++  let csrf
++  try { csrf = await refreshCsrf() } catch (error) { throw new WithdrawalError(false, error) }
++  try {
++    return await request('/api/activities/' + encodeURIComponent(command.id) + '/registrations/' + encodeURIComponent(command.attemptId) + '/withdraw', {
++      method: 'POST', credentials: 'same-origin', cache: 'no-store',
++      headers: { 'Content-Type': 'application/json', [csrf.headerName]: csrf.token, 'Idempotency-Key': command.key }, body: command.body,
++    })
++  } catch (error) {
++    if (error instanceof ApiError) throw error
++    throw new WithdrawalError(true, error)
++  }
++}
+diff --git a/frontend/src/components/ParticipationPanel.vue b/frontend/src/components/ParticipationPanel.vue
+index bd0eac35238bd4fac4aa8cf6a0a8de7dfb82f8a6..662e2689e739f2321880fb656d0cfa9036961d25 100644
+--- a/frontend/src/components/ParticipationPanel.vue
++++ b/frontend/src/components/ParticipationPanel.vue
+@@ -3,12 +3,14 @@ import { computed, onBeforeUnmount, ref, watch } from 'vue'
+ import { RouterLink } from 'vue-router'
+ import { useSession } from '../composables/useSession.js'
+ import * as api from '../api/enrollments.js'
++import * as withdrawalApi from '../api/participationWithdrawals.js'
+ import AppIcon from './AppIcon.vue'
+ import { beijingTime } from '../activityDisplay.js'
+ const props = defineProps({ activity: { type: Object, required: true }, availabilityFresh: { type: Boolean, default: true } })
+ const emit = defineEmits(['refresh'])
+ const session = useSession(), result = ref(null), loaded = ref(false), loading = ref(false), submitting = ref(false)
+ const queryError = ref(''), submitError = ref(''), uncertain = ref(false), command = ref(null)
++const withdrawalCommand = ref(null), withdrawalUncertain = ref(false), withdrawalError = ref('')
+ let generation = 0, queryRevision = 0, actor = null
+ const authenticated = computed(() => session.state.status === 'authenticated' && Boolean(session.state.user))
+ const approval = computed(() => props.activity.enrollmentMode === 'APPROVAL_REQUIRED')
+@@ -17,6 +19,8 @@ const canJoin = computed(() => authenticated.value && loaded.value && result.val
+   && props.availabilityFresh && ['FIRST_COME_FIRST_SERVED', 'APPROVAL_REQUIRED'].includes(props.activity.enrollmentMode) && props.activity.registrationPhase === 'OPEN'
+   && !props.activity.hasStarted && !props.activity.hasEnded && (approval.value || props.activity.availableSeats > 0))
+ const loginTarget = computed(() => ({ path: '/login', query: { returnTo: '/activities/' + props.activity.activityId } }))
++const canWithdraw = computed(() => authenticated.value && loaded.value && result.value?.currentAttempt?.state === 'PENDING'
++  && !result.value.processingClosed && props.availabilityFresh && !props.activity.hasStarted && props.activity.status !== 'CANCELLED')
+ function active(view) { return generation === view && session.state.user?.userId === actor }
+ async function loadOwn() {
+   if (!authenticated.value) return null
+@@ -27,6 +31,10 @@ async function loadOwn() {
+     if (!active(view) || query !== queryRevision) return null
+     result.value = data; loaded.value = true
+     if (data.currentAttempt || data.latestAttempt) { uncertain.value = false; command.value = null; submitError.value = '' }
++    if (withdrawalCommand.value && (data.currentAttempt?.attemptId !== withdrawalCommand.value.attemptId
++      || data.currentAttempt?.state !== 'PENDING' || data.currentAttempt?.version !== JSON.parse(withdrawalCommand.value.body).expectedVersion)) {
++      withdrawalCommand.value = null; withdrawalUncertain.value = false; withdrawalError.value = ''
++    }
+     return data
+   } catch (error) {
+     if (active(view) && query === queryRevision) {
+@@ -59,9 +67,33 @@ async function submit() {
+     await loadOwn(); if (active(view)) emit('refresh')
+   } finally { if (active(view)) submitting.value = false }
+ }
++async function withdraw() {
++  if (!authenticated.value || submitting.value || loading.value || (!withdrawalCommand.value && !canWithdraw.value)) return
++  const view = generation; submitting.value = true; withdrawalError.value = ''
++  try {
++    if (withdrawalCommand.value) {
++      const fresh = await loadOwn()
++      if (!active(view) || !fresh) return
++      if (!withdrawalCommand.value) { emit('refresh'); return }
++    }
++    withdrawalCommand.value ??= withdrawalApi.newWithdrawalCommand(props.activity.activityId, result.value.currentAttempt)
++    await withdrawalApi.withdrawParticipation(withdrawalCommand.value)
++    if (!active(view)) return
++    withdrawalCommand.value = null; withdrawalUncertain.value = false
++    await loadOwn(); if (active(view)) emit('refresh')
++  } catch (error) {
++    if (!active(view)) return
++    const keep = error.status !== 409 && (withdrawalUncertain.value || error.uncertain || error.status >= 500)
++    withdrawalUncertain.value = error.status !== 409 && (withdrawalUncertain.value || Boolean(error.uncertain) || error.status >= 500)
++    if (!keep) withdrawalCommand.value = null
++    withdrawalError.value = error.message || '撤回失败，请重新查询本人结果。'
++    await loadOwn(); if (active(view)) emit('refresh')
++  } finally { if (active(view)) submitting.value = false }
++}
+ watch([() => props.activity.activityId, () => session.state.user?.userId ?? null], ([id, identity]) => {
+   ++generation; ++queryRevision; actor = identity; result.value = null; loaded.value = false; loading.value = false; submitting.value = false
+   queryError.value = ''; submitError.value = ''; uncertain.value = false; command.value = null
++  withdrawalCommand.value = null; withdrawalUncertain.value = false; withdrawalError.value = ''
+   if (identity && authenticated.value) loadOwn()
+ }, { immediate: true })
+ watch(() => session.state.status, status => { if (status === 'authenticated' && !loaded.value && !loading.value && !submitting.value) loadOwn() })
+@@ -82,10 +114,14 @@ onBeforeUnmount(() => { ++generation; ++queryRevision })
+       </div>
+       <p v-else-if="result?.currentAttempt" class="field-help">已有当前报名记录，请以最新查询结果为准。</p>
+       <div v-else-if="result?.latestAttempt?.state === 'REJECTED'" class="enrollment-rejected" role="status"><strong>参加申请未通过</strong><p v-if="result.latestAttempt.participationReviewReason">拒绝理由：{{ result.latestAttempt.participationReviewReason }}</p><p v-else>发起者未填写拒绝理由。</p><small v-if="result.latestAttempt.participationReviewedAt">审核于 {{ beijingTime(result.latestAttempt.participationReviewedAt) }}</small></div>
++      <div v-else-if="result?.latestAttempt?.state === 'WITHDRAWN'" class="enrollment-withdrawn" role="status"><strong>参加申请已撤回</strong><p>当前没有有效申请，原申请记录保留。</p><small v-if="result.latestAttempt.withdrawnAt">撤回于 {{ beijingTime(result.latestAttempt.withdrawnAt) }}</small></div>
+       <p v-else-if="result?.latestAttempt" class="field-help">当前没有有效参加资格，原报名记录仍保留。</p>
+       <p v-else-if="loaded" class="field-help">你尚未报名这场活动。</p>
+       <p v-if="queryError" class="field-error" role="alert">{{ queryError }}</p>
+       <p v-if="submitError" class="field-error" role="alert">{{ submitError }}</p>
++      <p v-if="withdrawalError" class="field-error" role="alert">{{ withdrawalError }}</p>
++      <p v-if="withdrawalUncertain" class="editor-warning">撤回结果尚未确认，保留原请求；重试前先查询本人状态。</p>
++      <button v-if="withdrawalCommand || canWithdraw" class="btn btn-secondary withdrawal-button" type="button" :disabled="submitting || loading" @click="withdraw">{{ submitting ? '正在撤回…' : withdrawalCommand ? '重试原撤回' : '撤回参加申请' }}</button>
+       <p v-if="uncertain" class="editor-warning">结果尚未确认，保留原请求；重试前会先查询本人状态。</p>
+       <button v-if="command || (!result?.currentAttempt && !result?.latestAttempt && ['FIRST_COME_FIRST_SERVED', 'APPROVAL_REQUIRED'].includes(props.activity.enrollmentMode))" class="btn btn-primary enrollment-button" type="button" :disabled="submitting || loading || (!command && !canJoin)" @click="submit">{{ submitting ? (originalApproval ? '正在提交申请…' : '正在确认报名…') : command ? (originalApproval ? '重试原申请' : '重试原报名') : approval ? '提交参加申请' : '报名参加' }}</button>
+       <RouterLink v-if="result?.canManage" class="btn btn-secondary management-entry" :to="'/activities/' + props.activity.activityId + '/participation-management'">管理申请与名单</RouterLink>
+diff --git a/frontend/src/styles.css b/frontend/src/styles.css
+index 18ea9519a2b59b6a5018eee1231e70ca3b6862a7..c01eecb6302453fbac95ad65f86e088affcbfb86 100644
+--- a/frontend/src/styles.css
++++ b/frontend/src/styles.css
+@@ -190,6 +190,10 @@ small, .field-help { display: block; font-size: 11px; color: #65728b; line-heigh
+ .enrollment-pending strong { display: block; font-size: 15px; }
+ .enrollment-pending p { margin: 8px 0; line-height: 1.7; font-size: 13px; }
+ .enrollment-pending small { display: block; color: #596f8b; line-height: 1.6; }
++.enrollment-withdrawn { padding: 16px; margin-top: 13px; border: 1px solid #d8e0ee; border-radius: 12px; background: #f6f8fc; color: #4b5d78; font-size: 13px; }
++.enrollment-withdrawn p { margin: 8px 0; line-height: 1.7; }
++.enrollment-withdrawn small { display: block; color: #65728b; line-height: 1.6; }
++.withdrawal-button { width: 100%; margin-top: 13px; }
+ 
+ .management-heading { display: flex; align-items: center; justify-content: space-between; gap: 28px; margin: 8px 0 24px; }
+ .management-heading h1 { margin: 7px 0 10px; font-size: 28px; overflow-wrap: anywhere; }
+diff --git a/project-context.md b/project-context.md
+index 217dc46d5e8430eea78bacd8ef9dd919bf4e17f1..0044aee9ec6d98546a855d96ab91d5668fb6aff4 100644
+--- a/project-context.md
++++ b/project-context.md
+@@ -10,6 +10,8 @@ scope: 两位成员与各自 Codex 的课程项目实施
+ 
+ # 共同实现规则
+ 
++2026-12-06 planned-x 实验增量：仅实施 Story 2.5 当前 PENDING 撤回，完整八组原 AC 保留。实际范围、失败及自检见 [Story 2.5](docs/verification/story-2-5.md)。按本轮用户要求首个可评审版本只做本地 Git 快照，停止在独立首评之前，不推送/不合入其他目录；此要求优先于下方历史阶段协作说明。2.6/候补/重报等维持未实现边界，不读取其他实验实现。
++
+ 本文件承接课程要求的项目上下文与具体实现规则，面向两位开发者及其 Codex。规则来自已批准的 [故事规划](_bmad-output/planning-artifacts/epics.md) 和 [架构约束](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/ARCHITECTURE-SPINE.md)。前者的业务验收不因本文件改变。本轮已由 D-052 确认定稿；供 Codex 读取的短入口为 [AGENTS.md](AGENTS.md)，原[完整提案](docs/agent-instructions-proposal.md)保留审阅依据。
+ 
+ ## 技术种子与项目现状
+diff --git a/scripts/verify-withdrawal.mjs b/scripts/verify-withdrawal.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..ca9b72351af776f7110ee90d7bd01db54ea5acbf
+--- /dev/null
++++ b/scripts/verify-withdrawal.mjs
+@@ -0,0 +1,145 @@
++import { createRequire } from 'node:module'
++import { mkdir, writeFile, readFile, copyFile } from 'node:fs/promises'
++import { execFileSync } from 'node:child_process'
++import { fileURLToPath } from 'node:url'
++import path from 'node:path'
++import assert from 'node:assert/strict'
++
++const project = fileURLToPath(new URL('../', import.meta.url))
++const require = createRequire(new URL('../frontend/package.json', import.meta.url))
++const { chromium } = require('playwright-core')
++const port = process.env.CAMPUS_VERIFY_PORT ?? '8081', base = 'http://127.0.0.1:' + port
++const run = path.join(project, '.local/run/story-2-5'), stamp = Date.now()
++assert.equal(JSON.parse(await readFile(path.join(project, '.local/run/app-' + port + '.json'), 'utf8')).testDatabase, true)
++await mkdir(run, { recursive: true })
++const profile = path.join(project, '.local/tmp', 'withdrawal-' + stamp)
++const browser = await chromium.launchPersistentContext(profile, {
++  executablePath: process.env.CAMPUS_BROWSER_PATH ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
++  headless: true, viewport: { width: 1440, height: 1000 },
++})
++const contexts = [], pageErrors = [], password = 'withdrawal-browser-password', cases = [], receipts = []
++async function response(page, method, endpoint, action) {
++  const wait = page.waitForResponse(r => r.url() === base + endpoint && r.request().method() === method)
++  await action(); return await wait
++}
++async function login(page, username) {
++  await page.locator('#username').fill(username); await page.locator('#password').fill(password)
++  assert.equal((await response(page, 'POST', '/api/auth/login', () => page.getByRole('button', { name: '登录', exact: true }).click())).status(), 200)
++  await page.locator('[data-session-user]').waitFor()
++}
++async function account(context, prefix) {
++  const page = await context.newPage(), username = prefix + '_' + stamp
++  page.on('pageerror', e => pageErrors.push(e.message))
++  await page.goto(base + '/register'); await page.locator('#username').fill(username)
++  await page.locator('#nickname').fill('撤回浏览器验证同学'); await page.locator('#password').fill(password)
++  assert.equal((await response(page, 'POST', '/api/auth/register', () => page.getByRole('button', { name: '注册账号', exact: true }).click())).status(), 201)
++  await page.goto(base + '/login'); await login(page, username)
++  return { context, page, username }
++}
++async function command(actor, endpoint, body, key = crypto.randomUUID()) {
++  const csrf = (await (await actor.context.request.get(base + '/api/auth/csrf')).json()).data
++  return await actor.context.request.post(base + endpoint, { headers: { [csrf.headerName]: csrf.token, 'Idempotency-Key': key }, data: body })
++}
++async function get(actor, endpoint) {
++  const r = await actor.context.request.get(base + endpoint); assert.equal(r.status(), 200)
++  return (await r.json()).data
++}
++const api = id => '/api/activities/' + id, own = id => api(id) + '/my-participation'
++async function publish(owner, policy) {
++  const t = Date.now()
++  // Real application endpoints create a short registration window. The server alone closes it.
++  const created = await command(owner, '/api/activities/drafts', {
++    title: '截止后撤回验证 ' + policy, description: '真实申请、撤回、管理与重启，仅独立测试库。', location: '校园教室', capacity: 2,
++    enrollmentMode: 'APPROVAL_REQUIRED', exitPolicy: policy,
++    registrationOpensAt: new Date(t - 60000).toISOString(), registrationClosesAt: new Date(t + 12000).toISOString(), startsAt: new Date(t + 3600000).toISOString(),
++  })
++  assert.equal(created.status(), 201); const id = (await created.json()).data.activityId
++  assert.equal((await command(owner, api(id) + '/publish', { expectedConfigVersion: '1' })).status(), 200)
++  return id
++}
++async function management(owner, id) {
++  const d = await get(owner, api(id) + '/participation-management'); delete d.activity.serverTime; return d
++}
++try {
++  const owner = await account(browser, 'wdowner')
++  for (const policy of ['FREE', 'APPROVAL_REQUIRED']) {
++    const context = await browser.browser().newContext({ viewport: { width: 1440, height: 1000 } }); contexts.push(context)
++    const applicant = await account(context, policy === 'FREE' ? 'wdfree' : 'wdreview')
++    const id = await publish(owner, policy), page = applicant.page
++    await page.goto(base + '/activities/' + id)
++    assert.equal((await response(page, 'POST', api(id) + '/registrations', () => page.getByRole('button', { name: '提交参加申请', exact: true }).click())).status(), 201)
++    await page.locator('.enrollment-pending').waitFor()
++    const before = await get(applicant, own(id)), publicBefore = await get(owner, api(id)), attempt = before.currentAttempt
++    const deadline = Date.now() + 20000
++    while ((await get(owner, api(id))).registrationPhase !== 'CLOSED') {
++      assert.ok(Date.now() < deadline, 'Server registration phase never closed')
++      await new Promise(resolve => setTimeout(resolve, 250))
++    }
++    await page.reload(); await page.locator('.enrollment-pending').waitFor()
++    await page.getByRole('button', { name: '撤回参加申请', exact: true }).waitFor()
++    const endpoint = api(id) + '/registrations/' + attempt.attemptId + '/withdraw'
++    let key, body, mutation, posts = 0
++    page.on('request', r => { if (r.method() === 'POST' && r.url() === base + endpoint) { posts++; key = r.headers()['idempotency-key']; body = JSON.parse(r.postData()) } })
++    if (policy === 'FREE') {
++      // Abort only after the real server commits 200; no fabricated response or state.
++      await page.route('**' + endpoint, async route => {
++        const actual = await route.fetch(); assert.equal(actual.status(), 200); mutation = (await actual.json()).data
++        await route.abort('failed')
++      }, { times: 1 })
++      await page.getByRole('button', { name: '撤回参加申请', exact: true }).click()
++    } else {
++      // First request is genuinely not delivered. A retry must retain the original key and body.
++      await page.route('**' + endpoint, route => route.abort('failed'), { times: 1 })
++      await page.getByRole('button', { name: '撤回参加申请', exact: true }).click()
++      await page.getByRole('button', { name: '重试原撤回', exact: true }).waitFor()
++      const originalKey = key, originalBody = body
++      const result = await response(page, 'POST', endpoint, () => page.getByRole('button', { name: '重试原撤回', exact: true }).click())
++      assert.equal(result.status(), 200); mutation = (await result.json()).data
++      assert.equal(key, originalKey); assert.deepEqual(body, originalBody)
++    }
++    await page.locator('.enrollment-withdrawn').waitFor()
++    assert.equal(await page.getByText('撤回结果暂未确认，请先查询本人结果；重试保留原请求。', { exact: true }).count(), 0)
++    assert.equal(posts, policy === 'FREE' ? 1 : 2)
++    assert.equal(await page.locator('.withdrawal-button').count(), 0); assert.equal(await page.locator('.enrollment-button').count(), 0)
++    const after = await get(applicant, own(id)); assert.equal(after.currentAttempt, null); assert.equal(after.latestAttempt.state, 'WITHDRAWN')
++    assert.equal(after.latestAttempt.version, '2'); assert.ok(after.latestAttempt.withdrawnAt)
++    assert.equal(after.latestAttempt.submittedAt, attempt.submittedAt); assert.equal(after.latestAttempt.applicationSeq, attempt.applicationSeq)
++    const publicAfter = await get(owner, api(id)); assert.equal(publicAfter.confirmedCount, publicBefore.confirmedCount); assert.equal(publicAfter.availableSeats, publicBefore.availableSeats)
++    assert.equal(JSON.stringify(publicAfter).includes(applicant.username), false); assert.equal(JSON.stringify(publicAfter).includes('withdrawnAt'), false)
++    await page.screenshot({ path: path.join(run, 'withdrawn-' + policy + '.png'), fullPage: false, animations: 'disabled' })
++    await owner.page.goto(base + '/activities/' + id + '/participation-management')
++    await owner.page.locator('.application-table tbody tr').first().waitFor()
++    const row = owner.page.locator('.application-table tbody tr').filter({ hasText: applicant.username })
++    assert.ok((await row.textContent()).includes('申请已撤回')); assert.ok((await row.textContent()).includes('历史记录'))
++    assert.equal(await row.getByRole('button').count(), 0)
++    const managed = await management(owner, id); assert.equal(managed.summary.pendingCount, 0); assert.equal(managed.roster.length, 0)
++    await owner.page.screenshot({ path: path.join(run, 'management-' + policy + '.png'), fullPage: false, animations: 'disabled' })
++    receipts.push({ applicant, id, endpoint, key, body, mutation, after, managed })
++    cases.push({ policy, activityId: id, afterServerRegistrationClosed: true, withdrawnAt: after.latestAttempt.withdrawnAt, posts, responseLoss: policy === 'FREE' ? 'afterActualServer200' : 'beforeDeliveryThenOriginalRetry', currentPointer: null, pendingCount: 0, confirmedCount: publicAfter.confirmedCount })
++  }
++  for (const stream of ['stdout', 'stderr']) await copyFile(path.join(project, '.local/run/app-' + port + '.' + stream + '.log'), path.join(run, 'app-before-restart.' + stream + '.log'))
++  // Ignore child stdio: on Windows a background Java process can inherit a captured pipe.
++  const child = { cwd: project, stdio: 'ignore', windowsHide: true, timeout: 60000 }
++  execFileSync('pwsh', ['-NoProfile', '-File', path.join(project, 'scripts/app.ps1'), '-Action', 'Stop', '-Port', port], child)
++  for (const stream of ['stdout', 'stderr']) await copyFile(path.join(project, '.local/run/app-' + port + '.' + stream + '.log'), path.join(run, 'app-normal-shutdown.' + stream + '.log'))
++  execFileSync('pwsh', ['-NoProfile', '-File', path.join(project, 'scripts/app.ps1'), '-Action', 'Start', '-Port', port, '-TestDatabase'], child)
++  await writeFile(path.join(run, 'restart.json'), JSON.stringify({ completedAt: new Date().toISOString(), stopExitCode: 0, startExitCode: 0, database: 'campus_event_test' }, null, 2))
++  assert.equal((await owner.context.request.get(base + '/api/auth/me')).status(), 401)
++  await owner.page.goto(base + '/login'); await login(owner.page, owner.username)
++  for (const saved of receipts) {
++    const { applicant, id, endpoint, key, body, mutation, after, managed } = saved
++    assert.equal((await applicant.context.request.get(base + '/api/auth/me')).status(), 401)
++    await applicant.page.goto(base + '/login'); await login(applicant.page, applicant.username)
++    await applicant.page.goto(base + '/activities/' + id); await applicant.page.locator('.enrollment-withdrawn').waitFor()
++    assert.deepEqual(await get(applicant, own(id)), after); assert.deepEqual(await management(owner, id), managed)
++    const replay = await command(applicant, endpoint, body, key)
++    assert.equal(replay.status(), 200); assert.equal(replay.headers()['idempotency-replayed'], 'true'); assert.deepEqual((await replay.json()).data, mutation)
++    assert.equal((await command(applicant, endpoint, { expectedVersion: '2' })).status(), 409)
++  }
++  assert.deepEqual(pageErrors, [])
++  await writeFile(path.join(run, 'browser.json'), JSON.stringify({ verifiedAt: new Date().toISOString(), database: 'campus_event_test', browser: 'installed Microsoft Edge', base, cases, normalRestart: true, oldSessionsRejected: 401, applicantAndOwnerRelogin: true, originalAttemptsAndClearedPointersAndReceiptsPreserved: true, replayAfterRestart: 200, newKeyOnTerminal: 409, pageErrors }, null, 2))
++  console.log('Real Edge withdrawal after server cutoff under both exit policies, lost-response recovery, original retry, management and normal restart passed.')
++} finally {
++  for (const context of contexts) await context.close()
++  await browser.close()
++}

@@ -30,7 +30,8 @@ class EnrollmentIntegrationTests {
         String config=jdbc.queryForObject("SELECT config_version FROM activities WHERE activity_id=?",String.class,id);Instant first=now();var response=owner.join(id,key(),body());assertEquals(201,response.statusCode());var mutation=data(response);var attempt=mutation.get("attempt");
         assertEquals("CONFIRMED",attempt.get("state").asText());assertTrue(attempt.get("attemptId").isTextual());assertEquals("1",attempt.get("version").asText());assertEquals("1",attempt.get("applicationSeq").asText());assertTrue(attempt.get("pendingExitRequestId").isNull());
         assertFalse(Instant.parse(attempt.get("submittedAt").asText()).isBefore(first));assertFalse(Instant.parse(attempt.get("submittedAt").asText()).isAfter(now()));
-        assertEquals(Set.of("attemptId","activityId","state","submittedAt","applicationSeq","version","pendingExitRequestId","isCurrent","participationReviewedAt","participationReviewReason"),attempt.propertyNames());
+        assertEquals(Set.of("attemptId","activityId","state","submittedAt","applicationSeq","version","pendingExitRequestId","isCurrent","participationReviewedAt","participationReviewReason","withdrawnAt","exitedAt"),attempt.propertyNames());
+        assertTrue(attempt.get("withdrawnAt").isNull());assertTrue(attempt.get("exitedAt").isNull());
         var current=data(owner.get(privatePath(id)));assertEquals(attempt,current.get("currentAttempt"));assertTrue(current.get("hasParticipation").asBoolean());assertEquals("FREE",current.get("exitPolicy").asText());
         assertEquals(attempt.get("attemptId").asText(),jdbc.queryForObject("SELECT current_attempt_id FROM participation_slots WHERE activity_id=? AND user_id=?",String.class,id,owner.actor));
         var publicData=data(owner.get(publicPath(id)));assertEquals(1,publicData.get("confirmedCount").asInt());assertEquals(1,publicData.get("availableSeats").asInt());assertEquals(config,publicData.get("configVersion").asText());

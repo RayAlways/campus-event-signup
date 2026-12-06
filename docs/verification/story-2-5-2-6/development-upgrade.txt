@@ -1,0 +1,4 @@
+2026-12-06T14:59:06.257+08:00  INFO 56896 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_dev`: 5
+2026-12-06T14:59:06.272+08:00  INFO 56896 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `campus_event_dev` to version "6 - participation withdrawal"
+2026-12-06T14:59:06.384+08:00  INFO 56896 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `campus_event_dev` to version "7 - participation exits"
+2026-12-06T14:59:06.501+08:00  INFO 56896 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema `campus_event_dev`, now at version v7 (execution time 00:00.186s)

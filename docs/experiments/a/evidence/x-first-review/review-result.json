@@ -1,0 +1,23 @@
+{
+  "condition": "X",
+  "firstReviewAt": "2026-12-06T06:40:39.9872512+00:00",
+  "firstReviewableCommit": "089c033cdce831691a43d9ce1febd7f60d33201e",
+  "firstReviewPassed": true,
+  "firstReviewPassedTasks": 1,
+  "firstReviewTotalTasks": 1,
+  "ruleViolationCount": 0,
+  "adrConflictCount": 0,
+  "reworkStoryCount": 0,
+  "findings": [],
+  "implementationChats": 1,
+  "operator": "用户本人",
+  "date": "2026-12-06",
+  "model": "6.1 Sol",
+  "reasoning": "Extra High",
+  "operatorEvidence": "用户确认：1 个；本人今天完成，模型和档位始终一致",
+  "rawChatLink": null,
+  "evaluator": "Same original orchestration chat, Codex; no subagents",
+  "testEvidence": "Initial full backend 100/1 failure, corrected Enrollment 19/0 and final Withdrawal 12/0; frontend final 118/0; real Edge/restart passed; no claim of final full-100 rerun",
+  "scope": "Story 2.5 existing PENDING independent increment; future WAITLISTED, re-enrollment and notifications remain deferred",
+  "integrated": false
+}

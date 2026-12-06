@@ -5,12 +5,12 @@ approvalDecision: D-052
 approvedOn: 2026-12-04
 created: 2026-12-04
 sourceCommit: 07ea505ecde6c0ee48d739978136b21f7a9540f2
-implementationStatus: partial-story-2-4
+implementationStatus: partial-story-2-5-2-6
 ---
 
 # 前后端共同接口契约
 
-这是已由用户在 D-052 确认的共同技术契约。2026-12-05 已实现第2节会话与账号的5个端点，并完成真实HTTP/MySQL、Edge与正常重启验证；本轮另已实现第3节Story1.3的4个草稿端点；另已实现Story1.4发布及最小公开详情2个端点；公开列表及真实名额也已实现；先到先得与审核模式共用报名及本人状态2个端点已实现；发起者参加管理只读聚合已实现；发起者通过/拒绝两个写端点及本人审核结果已实现；退出/撤回/重报等后续端点尚未实现。Story1.2的独立评审及提交状态见对应验证记录。业务依据为[正式故事](../_bmad-output/planning-artifacts/epics.md)；涉及原故事已有的端点保持兼容。新路径、精确 DTO、版本表示和错误子码已在本轮集中确认，两端使用同一份文档，不各自发明字段。按故事先后引入端点和必要结构，不要求 Story 1.1 提前实现完整契约。
+这是已由用户在 D-052 确认的共同技术契约。2026-12-05 已实现第2节会话与账号的5个端点，并完成真实HTTP/MySQL、Edge与正常重启验证；本轮另已实现第3节Story1.3的4个草稿端点；另已实现Story1.4发布及最小公开详情2个端点；公开列表及真实名额也已实现；先到先得与审核模式共用报名及本人状态2个端点已实现；发起者参加管理只读聚合已实现；发起者通过/拒绝两个写端点及本人审核结果已实现；本实验已接入Story2.5本人当前PENDING撤回及撤回时点/最近终态读取；已接入Story2.6本人FREE直接退出及退出时点读取；候补撤回随Epic3接入，受限退出请求/重报等后续端点尚未实现。Story1.2的独立评审及提交状态见对应验证记录。业务依据为[正式故事](../_bmad-output/planning-artifacts/epics.md)；涉及原故事已有的端点保持兼容。新路径、精确 DTO、版本表示和错误子码已在本轮集中确认，两端使用同一份文档，不各自发明字段。按故事先后引入端点和必要结构，不要求 Story 1.1 提前实现完整契约。
 
 ## 1. 通用约定
 
@@ -95,9 +95,13 @@ PublicActivity：ActivityFields＋`activityId,status,organizer,configVersion,pub
 
 报名模式：`FIRST_COME_FIRST_SERVED | APPROVAL_REQUIRED`；退出策略：`FREE | APPROVAL_REQUIRED`。请求的 expectedEnrollmentMode 是页面操作意图，不授权客户端指定实际状态；与锁下当前模式不同返回 409。expectedPreviousAttemptId 必须匹配本人最近一次允许的终态；有历史却按首次请求提交时拒绝新执行。成功原回执仍优先重放。
 
-Attempt：`attemptId,activityId,state,submittedAt,applicationSeq,version,pendingExitRequestId,participationReviewedAt,participationReviewReason`。状态仅为 PENDING/WAITLISTED/CONFIRMED/REJECTED/WITHDRAWN/EXITED/CLOSED_ACTIVITY_CANCELLED。`isCurrent` 与 `hasParticipation` 由服务端额外投影：待审/候补可为当前但尚未成功；退出待审仍 CONFIRMED；活动取消后的 CONFIRMED 历史不能据此恢复参加资格。
+Attempt：`attemptId,activityId,state,submittedAt,applicationSeq,version,pendingExitRequestId,participationReviewedAt,participationReviewReason,withdrawnAt,exitedAt`。状态仅为 PENDING/WAITLISTED/CONFIRMED/REJECTED/WITHDRAWN/EXITED/CLOSED_ACTIVITY_CANCELLED。`isCurrent` 与 `hasParticipation` 由服务端额外投影：待审/候补可为当前但尚未成功；退出待审仍 CONFIRMED；活动取消后的 CONFIRMED 历史不能据此恢复参加资格。Story 2.5 增量 `withdrawnAt` 为数据库 UTC 撤回时点，未撤回为 null；不改原 submittedAt/applicationSeq。新结果与本人/管理投影均提供此字段，旧成功回执仍原样重放，不补写历史响应。
 
-MyParticipation：`{activityId,exitPolicy,canManage,currentAttempt,latestAttempt,currentExitRequest,latestExitRequest,hasParticipation,processingClosed}`。currentAttempt 为当前指针记录或 null；latestAttempt 是最近一轮，即便终态也可显示结果。currentExitRequest 为当前 attempt 上仍有效待审请求；latestExitRequest 与所属 attempt 明确关联，不能拿旧一轮请求遮盖新状态。无任何本人历史时这些对象均为 null。`processingClosed` 指活动已开始或已取消，页面提示未处理的申请不再处理；不自动改成批准/退出。
+Story 2.5 当前只接受本人当前 PENDING 撤回：JSON 严格仅 `{expectedVersion:"正十进制字符串"}`，必须带 Idempotency-Key，不接受理由、身份、状态、处理时点或查询参数。成功 200 的 ParticipationMutation 为 WITHDRAWN/version+1/isCurrent:false/hasParticipation:false/exitRequest:null，当前指针清除；本人 GET 返回 currentAttempt:null 和 latestAttempt 的 WITHDRAWN/withdrawnAt。报名截止后开始前仍可撤回，与退出策略无关。开始时及以后新执行为 409 WITHDRAWAL_CLOSED，状态/版本/指针冲突为 409 STATE_CONFLICT；不可见活动或非本人/错误活动目标为 404，发起者没有代撤回权。权限后原成功回执优先重放，异载荷/目标键冲突为 409 IDEMPOTENCY_CONFLICT，锁/数据库故障回滚并返回 503 RETRYABLE_FAILURE。WAITLISTED 撤回在 Epic 3 真实候补接入时扩展，完整业务规则保留。
+
+Story 2.6 增量：Attempt/管理历史另含 exitedAt，未实际退出为 null；withdrawnAt 仅表示未入名单申请的撤回，不混用两个时点。本人 canExit 由同一数据库快照的当前 CONFIRMED、FREE 与 read_time<startsAt 派生，不能取代写命令锁下校验。POST exit 仅 expectedVersion/Idempotency-Key，成功 EXITED/version+1/清当前指针，释放一次名额；截止后开始前仍可操作。受限策略返回409 EXIT_REVIEW_REQUIRED，开始后409 EXIT_CLOSED，状态/版本/指针冲突409 STATE_CONFLICT；不创建退出请求。旧成功回执仍在权限后优先重放，随后GET当前结果。
+
+MyParticipation：`{activityId,exitPolicy,canManage,canExit,currentAttempt,latestAttempt,currentExitRequest,latestExitRequest,hasParticipation,processingClosed}`。currentAttempt 为当前指针记录或 null；latestAttempt 是最近一轮，即便终态也可显示结果。currentExitRequest 为当前 attempt 上仍有效待审请求；latestExitRequest 与所属 attempt 明确关联，不能拿旧一轮请求遮盖新状态。无任何本人历史时这些对象均为 null。`processingClosed` 指活动已开始或已取消，页面提示未处理的申请不再处理；不自动改成批准/退出。
 
 ParticipationMutation：`{activityId,attempt,exitRequest,hasParticipation}`；exitRequest 无当次相关请求则 null。这是该命令生效时的结果快照，重放后页面须重新读 MyParticipation，不能把旧响应当成最新状态。
 

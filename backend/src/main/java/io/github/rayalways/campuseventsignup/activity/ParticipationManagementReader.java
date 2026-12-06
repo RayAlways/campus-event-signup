@@ -19,7 +19,7 @@ public class ParticipationManagementReader {
         return jdbc.query("""
             SELECT a.*,o.nickname,UTC_TIMESTAMP(6) AS read_time,
               (SELECT COUNT(*) FROM registration_attempts x WHERE x.activity_id=a.activity_id AND x.state='CONFIRMED') AS confirmed_count,
-              s.current_attempt_id,r.attempt_id,r.state AS attempt_state,r.submitted_at,r.application_seq,r.version AS attempt_version,r.participation_reviewed_at,r.participation_review_reason,
+              s.current_attempt_id,r.attempt_id,r.state AS attempt_state,r.submitted_at,r.application_seq,r.version AS attempt_version,r.participation_reviewed_at,r.participation_review_reason,r.withdrawn_at,r.exited_at,
               u.username,u.nickname AS participant_nickname
             FROM activities a JOIN users o ON o.user_id=a.owner_id
               LEFT JOIN participation_slots s ON s.activity_id=a.activity_id AND a.owner_id=?
@@ -44,7 +44,7 @@ public class ParticipationManagementReader {
                     Map<String,Object> item=new LinkedHashMap<>();
                     item.put("attemptId",attemptId);item.put("activityId",id);item.put("state",state);
                     item.put("submittedAt",r.getObject("submitted_at",LocalDateTime.class).toInstant(ZoneOffset.UTC).toString());item.put("applicationSeq",r.getString("application_seq"));item.put("version",r.getString("attempt_version"));
-                    item.put("pendingExitRequestId",null);item.put("isCurrent",current);item.put("username",r.getString("username"));item.put("nickname",r.getString("participant_nickname"));LocalDateTime reviewed=r.getObject("participation_reviewed_at",LocalDateTime.class);item.put("participationReviewedAt",reviewed==null?null:reviewed.toInstant(ZoneOffset.UTC).toString());item.put("participationReviewReason",r.getString("participation_review_reason"));item.put("exitRequest",null);applications.add(item);
+                    item.put("pendingExitRequestId",null);item.put("isCurrent",current);item.put("username",r.getString("username"));item.put("nickname",r.getString("participant_nickname"));LocalDateTime reviewed=r.getObject("participation_reviewed_at",LocalDateTime.class);item.put("participationReviewedAt",reviewed==null?null:reviewed.toInstant(ZoneOffset.UTC).toString());item.put("participationReviewReason",r.getString("participation_review_reason"));LocalDateTime withdrawn=r.getObject("withdrawn_at",LocalDateTime.class);item.put("withdrawnAt",withdrawn==null?null:withdrawn.toInstant(ZoneOffset.UTC).toString());LocalDateTime exited=r.getObject("exited_at",LocalDateTime.class);item.put("exitedAt",exited==null?null:exited.toInstant(ZoneOffset.UTC).toString());item.put("exitRequest",null);applications.add(item);
                     if(!current)continue;
                     if("PENDING".equals(state))pending++;if("WAITLISTED".equals(state))waiting++;
                     if("CONFIRMED".equals(state)){

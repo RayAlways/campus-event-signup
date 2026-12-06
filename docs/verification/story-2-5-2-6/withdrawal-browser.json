@@ -1,0 +1,37 @@
+{
+  "verifiedAt": "2026-12-06T06:54:30.761Z",
+  "database": "campus_event_test",
+  "browser": "installed Microsoft Edge",
+  "base": "http://127.0.0.1:8081",
+  "cases": [
+    {
+      "policy": "FREE",
+      "activityId": "873",
+      "afterServerRegistrationClosed": true,
+      "withdrawnAt": "2026-12-06T06:53:54.417996Z",
+      "posts": 1,
+      "responseLoss": "afterActualServer200",
+      "currentPointer": null,
+      "pendingCount": 0,
+      "confirmedCount": 0
+    },
+    {
+      "policy": "APPROVAL_REQUIRED",
+      "activityId": "874",
+      "afterServerRegistrationClosed": true,
+      "withdrawnAt": "2026-12-06T06:54:07.393973Z",
+      "posts": 2,
+      "responseLoss": "beforeDeliveryThenOriginalRetry",
+      "currentPointer": null,
+      "pendingCount": 0,
+      "confirmedCount": 0
+    }
+  ],
+  "normalRestart": true,
+  "oldSessionsRejected": 401,
+  "applicantAndOwnerRelogin": true,
+  "originalAttemptsAndClearedPointersAndReceiptsPreserved": true,
+  "replayAfterRestart": 200,
+  "newKeyOnTerminal": 409,
+  "pageErrors": []
+}

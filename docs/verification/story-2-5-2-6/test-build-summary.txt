@@ -1,0 +1,20 @@
+ Test Files  12 passed (12)
+      Tests  129 passed (129)
+2026-12-06T14:50:59.021+08:00  INFO 57408 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 5
+2026-12-06T14:50:59.034+08:00  INFO 57408 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `campus_event_test` to version "6 - participation withdrawal"
+2026-12-06T14:50:59.095+08:00  INFO 57408 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `campus_event_test` to version "7 - participation exits"
+2026-12-06T14:50:59.140+08:00  INFO 57408 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema `campus_event_test`, now at version v7 (execution time 00:00.062s)
+2026-12-06T14:51:01.378+08:00  INFO 57408 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 7
+2026-12-06T14:51:05.094+08:00  INFO 57408 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 7
+2026-12-06T14:51:22.028+08:00  INFO 57408 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 7
+2026-12-06T14:51:22.360+08:00  INFO 57408 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 7
+2026-12-06T14:51:32.467+08:00  INFO 57408 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 7
+2026-12-06T14:51:35.626+08:00  INFO 57408 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 7
+2026-12-06T14:51:45.621+08:00  INFO 57408 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 7
+2026-12-06T14:51:55.670+08:00  INFO 57408 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 7
+2026-12-06T14:51:56.653+08:00  INFO 57408 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 7
+2026-12-06T14:52:03.454+08:00  INFO 57408 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 7
+2026-12-06T14:52:05.018+08:00  INFO 57408 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 7
+2026-12-06T14:52:08.846+08:00  INFO 57408 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 7
+[INFO] Tests run: 112, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

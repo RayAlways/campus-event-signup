@@ -1,0 +1,31 @@
+{
+  "createdAt": "2026-12-06T05:35:10.9085785Z",
+  "directory": "K:\\campus-event-experiments\\a-20261206-f4849cb\\planned-x",
+  "branch": "experiment/story-2-5-first-review",
+  "commit": "089c033cdce831691a43d9ce1febd7f60d33201e",
+  "tree": "2fabb077a10321f18a8e18608e17d2f3cb5fddc6",
+  "tag": "story-2.5-first-review-20261206",
+  "baseline": "b49cdc7",
+  "sourceSha256": "3789FEFD1B065B15599BD716B77AF54836852A22C2EC87711E91BE0BA39ABD56",
+  "jarSha256": "8DD40D25FF5587EC2C4B226163F03F848A73344C3F0BDC4D8F863CC52918DB8B",
+  "verification": {
+    "browserFinal": "passed; real Edge and MySQL, both exit policies, cutoff and normal restart",
+    "backendInitialFull": {
+      "failures": 1,
+      "tests": 100
+    },
+    "correctedEnrollmentTargeted": 19,
+    "withdrawalFinalTargeted": 12,
+    "frontendFinal": 118,
+    "independentReview": "not started"
+  },
+  "failuresPreserved": [
+    "test-first.log",
+    "test-second.log",
+    "second-run-surefire",
+    "browser-first.log",
+    "browser-first-attempt"
+  ],
+  "shutdownEvidence": "final-shutdown-verified.json",
+  "remotePush": false
+}

@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-12-06T05:34:28.8962568Z",
+  "ports": [
+    3307,
+    8080,
+    8081
+  ],
+  "remainingListeners": [],
+  "databaseDataPresent": true,
+  "shutdown": "normal stop; final withdrawal tests also stopped MySQL normally"
+}

@@ -1,5 +1,5 @@
 {
-  "status": "independent-increment-accepted-awaiting-X-and-integration",
+  "status": "independent-increment-accepted-integrated-on-development-branch",
   "operator": "用户本人（用户确认）",
   "date": "2026-12-06",
   "host": "same local Windows host; independent K: Y directory",
@@ -135,5 +135,15 @@
     "jarRepackaged": false,
     "errors": 0,
     "skipped": 0
+  },
+  "integration": {
+    "userTrialFeedback": "已实际试用，两项流程符合预期",
+    "report": "../../../verification/story-2-5-2-6.md",
+    "frontendTests": 129,
+    "completeChecksPassed": true,
+    "branch": "codex/participation-withdrawal-exit",
+    "backendTests": 112,
+    "mainMerged": false,
+    "note": "Subsequent integration only; original first-review metrics unchanged"
   }
 }

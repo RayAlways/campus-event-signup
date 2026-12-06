@@ -1,0 +1,97 @@
+{
+  "status": "independent-increment-accepted-integrated-on-development-branch",
+  "operator": "用户本人",
+  "date": "2026-12-06",
+  "host": "same local Windows host, independent K: X data/config directory",
+  "model": "6.1 Sol",
+  "reasoning": "Extra High",
+  "modelEvidence": "用户确认：1 个；本人今天完成，模型和档位始终一致；工具未自动识别",
+  "condition": "X",
+  "sourceCommit": "f4849cb146c84c44474be2c46144d8dd3cd19699",
+  "preparedHead": "b49cdc741c7baad493358a8910e65386dcf81010",
+  "firstPromptAt": null,
+  "startedAt": null,
+  "firstReviewableCommit": "089c033cdce831691a43d9ce1febd7f60d33201e",
+  "firstReviewAt": "2026-12-06T06:40:39.9872512+00:00",
+  "finishedAt": "2026-12-06T06:40:39.9872512+00:00",
+  "implementationChats": [
+    {
+      "ordinal": 1,
+      "model": "6.1 Sol",
+      "operatorConfirmed": true,
+      "link": null,
+      "reasoning": "Extra High"
+    }
+  ],
+  "chatCount": 1,
+  "withinChatTurns": null,
+  "firstReviewPassed": true,
+  "firstReviewPassedTasks": 1,
+  "firstReviewTotalTasks": 1,
+  "ruleViolationCount": 0,
+  "adrConflictCount": 0,
+  "reworkStoryCount": 0,
+  "findings": [],
+  "actualTests": {
+    "initialFullBackend": {
+      "tests": 100,
+      "failures": 1
+    },
+    "finalWithdrawalTargeted": {
+      "tests": 12,
+      "failures": 0
+    },
+    "evidenceOrigin": "Implementation actual reports inspected by same original-chat evaluator; no duplicate whole-suite run",
+    "frontend": {
+      "failures": 0,
+      "files": 11,
+      "tests": 118
+    },
+    "correctedEnrollmentTargeted": {
+      "tests": 19,
+      "failures": 0
+    },
+    "build": "Vue build and Maven package passed; package explicitly skips tests",
+    "browser": {
+      "normalRestart": true,
+      "realResponseLossAndRetry": true,
+      "pageErrors": 0,
+      "twoExitPolicies": true
+    },
+    "finalFullBackendRerun": false
+  },
+  "rawEvidence": [
+    "../evidence/x-first-review/artifact-manifest.json",
+    "../evidence/x-first-review/initial.patch",
+    "../evidence/x-first-review/initial.bundle",
+    "../evidence/x-first-review/test-runs.json",
+    "../evidence/x-first-review/browser-results.json",
+    "../evidence/x-first-review/implementation-record.md"
+  ],
+  "limitations": [
+    "One task per condition, unequal difficulty, fixed order and cache effects",
+    "Model/chat count user-confirmed; no raw chat link or complete export",
+    "Token/cost/turns/full duration unmeasured",
+    "Self-check failures preserved; not counted as independent-review rework",
+    "No final full-100 rerun claimed",
+    "Root integration and full-course acceptance remain separate"
+  ],
+  "finishedAtMeaning": "Independent increment acceptance time, not inferred implementation-chat end time",
+  "chatCountFinal": true,
+  "finalAcceptance": {
+    "sourceCommit": "089c033cdce831691a43d9ce1febd7f60d33201e",
+    "wholeProjectIntegrated": false,
+    "scope": "Independent Story2.5 existing PENDING withdrawal",
+    "passed": true
+  },
+  "integration": {
+    "userTrialFeedback": "已实际试用，两项流程符合预期",
+    "report": "../../../verification/story-2-5-2-6.md",
+    "frontendTests": 129,
+    "completeChecksPassed": true,
+    "branch": "codex/participation-withdrawal-exit",
+    "backendTests": 112,
+    "mainMerged": false,
+    "note": "Subsequent integration only; original first-review metrics unchanged"
+  }
+}
