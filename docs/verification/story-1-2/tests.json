@@ -1,0 +1,37 @@
+{
+  "collectedAt": "2026-12-05T07:52:23.009Z",
+  "workspace": "K:/campus-event-signup",
+  "frontend": {
+    "files": 4,
+    "tests": 27,
+    "failed": 0
+  },
+  "backend": {
+    "tests": 16,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": {
+      "SessionIntegrationTests": 7,
+      "RegistrationIntegrationTests": 8,
+      "HttpsCookieIntegrationTests": 1
+    }
+  },
+  "commands": {
+    "test": "scripts/app.ps1 -Action Test",
+    "testCompletedLocal": "2026-12-05T15:51:01+08:00",
+    "cleanBuildRegression": "scripts/test-build-output.ps1",
+    "cleanBuildCompletedLocal": "2026-12-05T15:50:19+08:00",
+    "verify": "scripts/app.ps1 -Action Verify -Port 8081"
+  },
+  "obsoleteArtifactsRemoved": true,
+  "app8081NormallyStopped": true,
+  "independentReview": "completed; 13 accepted findings repaired, E2 rejected with evidence",
+  "cleanSourceReproduction": {
+    "status": "passed for initial candidate",
+    "candidateTree": "8eb17e1d8893b361cec466f2ddf1289eebaf2693",
+    "evidence": "clean-source.json"
+  },
+  "scope": "historical initial working-copy counts; latest final complete counts are in final-tests.json",
+  "reviewFixCompleteVerification": "passed; see final-tests.json and final-source.json"
+}

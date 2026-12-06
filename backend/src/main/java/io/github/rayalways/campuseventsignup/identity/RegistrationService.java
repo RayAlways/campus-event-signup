@@ -52,6 +52,17 @@ public class RegistrationService {
         }
     }
 
+    public static String loginUsername(String rawUsername, String password) {
+        String username = trim(rawUsername);
+        Map<String, String> fields = new LinkedHashMap<>();
+        if (username == null || !username.matches("[A-Za-z0-9_]{3,32}"))
+            fields.put("username", "用户名须为3–32位英文字母、数字或下划线");
+        if (password == null || trim(password).isEmpty() || password.getBytes(StandardCharsets.UTF_8).length > 72 || !validUnicode(password))
+            fields.put("password", "密码不能为空白且UTF-8不超过72字节");
+        if (!fields.isEmpty()) throw new ApiFailure(400, "VALIDATION_ERROR", "请检查输入内容", Map.of("fields", fields));
+        return username.toLowerCase(Locale.ROOT);
+    }
+
     private static String text(Object value) { return value instanceof String string ? string : null; }
     private static int points(String value) { return value.codePointCount(0, value.length()); }
     private static boolean blank(int point) { return Character.isWhitespace(point) || Character.isSpaceChar(point); }

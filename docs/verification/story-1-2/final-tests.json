@@ -1,0 +1,114 @@
+{
+  "frontend": {
+    "files": 5,
+    "tests": 37,
+    "failures": 0
+  },
+  "backend": {
+    "tests": 18,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": {
+      "ConfiguredSessionTimeoutIntegrationTests": 1,
+      "HttpsCookieIntegrationTests": 1,
+      "RegistrationIntegrationTests": 8,
+      "SessionIntegrationTests": 7,
+      "SessionTimeoutIntegrationTests": 1
+    },
+    "cases": [
+      {
+        "classname": "io.github.rayalways.campuseventsignup.ConfiguredSessionTimeoutIntegrationTests",
+        "name": "applicationConfigurationSetsTheEffectiveSessionInterval",
+        "result": "passed"
+      },
+      {
+        "classname": "io.github.rayalways.campuseventsignup.HttpsCookieIntegrationTests",
+        "name": "httpsConfigurationAlwaysSetsSecureSessionCookie",
+        "result": "passed"
+      },
+      {
+        "classname": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+        "name": "duplicateAndConcurrentDuplicateNeverOverwriteOriginal",
+        "result": "passed"
+      },
+      {
+        "classname": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+        "name": "methodNotAllowedIncludesSupportedMethods",
+        "result": "passed"
+      },
+      {
+        "classname": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+        "name": "csrfIsSessionBoundCookieIsRestrictedAndApi404RemainsJson",
+        "result": "passed"
+      },
+      {
+        "classname": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+        "name": "everyFieldBoundaryUsesCodePointsAndUtf8BytesWithoutPartialWrites",
+        "result": "passed"
+      },
+      {
+        "classname": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+        "name": "realDatabaseFailureRollsBackAndAllPathsKeepSecretsOutOfResponsesAndLogs(CapturedOutput)",
+        "result": "passed"
+      },
+      {
+        "classname": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+        "name": "successPersistsNormalizedUserWithUnmodifiedBcryptPasswordAndNoAuthentication",
+        "result": "passed"
+      },
+      {
+        "classname": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+        "name": "malformedBodiesAndLoneSurrogatesAreFieldErrorsWithoutWrites",
+        "result": "passed"
+      },
+      {
+        "classname": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+        "name": "onlyUsersAndFlywayMetadataExistAndSchemaIsRealMysql",
+        "result": "passed"
+      },
+      {
+        "classname": "io.github.rayalways.campuseventsignup.SessionIntegrationTests",
+        "name": "logoutInvalidatesOldCookieAndProtectedWriteRejectsAnonymousIdentitySeparately",
+        "result": "passed"
+      },
+      {
+        "classname": "io.github.rayalways.campuseventsignup.SessionIntegrationTests",
+        "name": "realRegistrationLoginRotatesSessionAndRestoresOnlyTheSessionIdentity",
+        "result": "passed"
+      },
+      {
+        "classname": "io.github.rayalways.campuseventsignup.SessionIntegrationTests",
+        "name": "loginAndLogoutRequireCurrentCsrfAndGetNeverLogsOut",
+        "result": "passed"
+      },
+      {
+        "classname": "io.github.rayalways.campuseventsignup.SessionIntegrationTests",
+        "name": "invalidCredentialsHaveIdenticalErrorsAndShortWrongPasswordsAreNotRegistrationValidation",
+        "result": "passed"
+      },
+      {
+        "classname": "io.github.rayalways.campuseventsignup.SessionIntegrationTests",
+        "name": "responsesLogsAndAccountRowsPreserveBoundaries(CapturedOutput)",
+        "result": "passed"
+      },
+      {
+        "classname": "io.github.rayalways.campuseventsignup.SessionIntegrationTests",
+        "name": "realIdleExpiryRejectsSavedCredentialsWithoutChangingTheAccount",
+        "result": "passed"
+      },
+      {
+        "classname": "io.github.rayalways.campuseventsignup.SessionIntegrationTests",
+        "name": "inputBoundariesAreFieldErrorsAndCredentialsMustBeInFormBody",
+        "result": "passed"
+      },
+      {
+        "classname": "io.github.rayalways.campuseventsignup.SessionTimeoutIntegrationTests",
+        "name": "applicationConfigurationSetsTheEffectiveSessionInterval",
+        "result": "passed"
+      }
+    ]
+  },
+  "source": "final independent Chinese/space K-drive source; real HTTP/MySQL and Vitest",
+  "verifiedAt": "2026-12-05T08:26:37.1119366Z"
+}

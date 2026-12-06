@@ -1,0 +1,141 @@
+{
+  "verifiedAt": "2026-12-05T14:40:02.049188+00:00",
+  "baseline": "19f594840c8b7258058e4879e42883cab803f80e",
+  "candidateTree": "7c5b5279b9bbab5600d8f01375d48d86e8eb15ce",
+  "codeTrees": {
+    "backend": "8fe9b9185501f416b11702f6776abe4906a7cab3",
+    "frontend": "a113941d0343d9c5a2ee58685354b98a7f9ed85a",
+    "scripts": "f5811d05db43ae3312e5272acbbf287cc143ac53"
+  },
+  "command": "scripts/app.ps1 -Action Test",
+  "frontendFiles": 8,
+  "frontendPassed": 58,
+  "backendPassed": 50,
+  "backendSuites": [
+    {
+      "name": "io.github.rayalways.campuseventsignup.ConfiguredSessionTimeoutIntegrationTests",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "applicationConfigurationSetsTheEffectiveSessionInterval"
+      ]
+    },
+    {
+      "name": "io.github.rayalways.campuseventsignup.DraftIntegrationTests",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "realLockTimeoutReturnsRetryableFailureWithoutPartialWrite",
+        "receiptsReplayOriginalResultsBeforeVersionChecksAndCanonicalizeTimes",
+        "fullFieldsUnicodeBeijingAndPastTimesRoundTripWithoutClosingDraft",
+        "duplicateKeyAcrossActivityTransactionsRollsBackTheLosingEdit",
+        "anonymousAndCsrfCannotReadOrMutateDrafts",
+        "emptyDraftIsPrivateNullableAndSameTitleDoesNotImposeUniqueness",
+        "invalidFieldsAndTimeCombinationsRejectEntireEditAndKeepVersion",
+        "onlyCurrentTablesExistAndMissingKeyIsRejected",
+        "failureAfterReceiptInsertRollsBackBothBusinessAndReceipt",
+        "concurrentSameKeyCreationAndStaleEditsCommitOnlyOnce"
+      ]
+    },
+    {
+      "name": "io.github.rayalways.campuseventsignup.HttpsCookieIntegrationTests",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "httpsConfigurationAlwaysSetsSecureSessionCookie"
+      ]
+    },
+    {
+      "name": "io.github.rayalways.campuseventsignup.PublicActivityIntegrationTests",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "readsDoNotChangeBusinessRowsVersionsOrClosureFacts",
+        "bothModesReadActualFullCapacityWithoutCreatingApplicationFlows",
+        "exactBoundaryFunctionUsesServerInstantAndPersistentClosureWinsBeforeStart",
+        "anonymousListUsesNumericStableOrderAndNeverExposesDraftsOrAccountFields",
+        "emptyReadModelUsesRealMysqlTemporaryIsolationWithoutClearingStoredData",
+        "allPublishedTimePhasesStayVisibleAndServerTimeIsFromDatabase",
+        "confirmedIsTheOnlySeatTruthAndSlotsEnforceActivityUserOwnership",
+        "capacityAndCountAlwaysShareOneSqlSnapshotDuringAtomicFixtureChanges",
+        "inconsistentOverCapacityDataFailsExplicitlyAndFixtureIsRestored",
+        "publicReadsWorkWithAnExpiredCookieWhilePrivateRoutesRemainProtected"
+      ]
+    },
+    {
+      "name": "io.github.rayalways.campuseventsignup.PublishIntegrationTests",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "finalDeadlineCheckRollsBackAWriteThatCrossedDuringReceiptInsert",
+        "concurrentPublishRetriesAndDifferentKeysCannotPublishTwice",
+        "waitingForTheRootAcrossDeadlineRechecksRealDatabaseTime",
+        "expiredDraftsStayEditableAndOpenOrFutureRegistrationCanPublish",
+        "successfulReceiptReplaysBeforeNewStateAndDeadlineChecks",
+        "crossActivitySameKeyCollisionRollsBackTheLosingPublication",
+        "savedVersionAndCommandKindArePartOfThePublicationIntent",
+        "sqlFailureAndActualLockTimeoutLeaveNoPartialPublicationAndOriginalKeyCanRetry",
+        "publicationRequiresOwnerSessionAndCsrfAndAcceptsOnlyControlFields",
+        "allFourIndependentCombinationsPublishSameIdAndExposeOnlyPublicFields",
+        "savingAndPublishingShareOneRootLockAndCannotOverwriteEachOther",
+        "everyMissingRequiredFieldIsAFieldErrorAndLeavesTheDraftUntouched"
+      ]
+    },
+    {
+      "name": "io.github.rayalways.campuseventsignup.RegistrationIntegrationTests",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "duplicateAndConcurrentDuplicateNeverOverwriteOriginal",
+        "methodNotAllowedIncludesSupportedMethods",
+        "csrfIsSessionBoundCookieIsRestrictedAndApi404RemainsJson",
+        "everyFieldBoundaryUsesCodePointsAndUtf8BytesWithoutPartialWrites",
+        "realDatabaseFailureRollsBackAndAllPathsKeepSecretsOutOfResponsesAndLogs(CapturedOutput)",
+        "successPersistsNormalizedUserWithUnmodifiedBcryptPasswordAndNoAuthentication",
+        "malformedBodiesAndLoneSurrogatesAreFieldErrorsWithoutWrites",
+        "onlyUsersAndFlywayMetadataExistAndSchemaIsRealMysql"
+      ]
+    },
+    {
+      "name": "io.github.rayalways.campuseventsignup.SessionIntegrationTests",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "logoutInvalidatesOldCookieAndProtectedWriteRejectsAnonymousIdentitySeparately",
+        "realRegistrationLoginRotatesSessionAndRestoresOnlyTheSessionIdentity",
+        "loginAndLogoutRequireCurrentCsrfAndGetNeverLogsOut",
+        "invalidCredentialsHaveIdenticalErrorsAndShortWrongPasswordsAreNotRegistrationValidation",
+        "responsesLogsAndAccountRowsPreserveBoundaries(CapturedOutput)",
+        "realIdleExpiryRejectsSavedCredentialsWithoutChangingTheAccount",
+        "inputBoundariesAreFieldErrorsAndCredentialsMustBeInFormBody"
+      ]
+    },
+    {
+      "name": "io.github.rayalways.campuseventsignup.SessionTimeoutIntegrationTests",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "applicationConfigurationSetsTheEffectiveSessionInterval"
+      ]
+    }
+  ],
+  "buildPassed": true,
+  "jarSha256": "38a1ebb8f3ecb5c20233131e444a1859075f09cd2979daa001ba1ed56044d63a",
+  "environment": "Prepared K-drive environment and real independent campus_event_test; no additional clean-export reproduction"
+}

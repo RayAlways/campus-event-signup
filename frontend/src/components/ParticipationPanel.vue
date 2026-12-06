@@ -1,0 +1,85 @@
+<script setup>
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { RouterLink } from 'vue-router'
+import { useSession } from '../composables/useSession.js'
+import * as api from '../api/enrollments.js'
+import AppIcon from './AppIcon.vue'
+const props = defineProps({ activity: { type: Object, required: true }, availabilityFresh: { type: Boolean, default: true } })
+const emit = defineEmits(['refresh'])
+const session = useSession(), result = ref(null), loaded = ref(false), loading = ref(false), submitting = ref(false)
+const queryError = ref(''), submitError = ref(''), uncertain = ref(false), command = ref(null)
+let generation = 0, queryRevision = 0, actor = null
+const authenticated = computed(() => session.state.status === 'authenticated' && Boolean(session.state.user))
+const canJoin = computed(() => authenticated.value && loaded.value && result.value && !result.value.currentAttempt && !result.value.latestAttempt
+  && props.availabilityFresh && props.activity.enrollmentMode === 'FIRST_COME_FIRST_SERVED' && props.activity.registrationPhase === 'OPEN'
+  && !props.activity.hasStarted && !props.activity.hasEnded && props.activity.availableSeats > 0)
+const loginTarget = computed(() => ({ path: '/login', query: { returnTo: '/activities/' + props.activity.activityId } }))
+function active(view) { return generation === view && session.state.user?.userId === actor }
+async function loadOwn() {
+  if (!authenticated.value) return null
+  const view = generation, query = ++queryRevision
+  loading.value = true; loaded.value = false; result.value = null; queryError.value = ''
+  try {
+    const data = await api.myParticipation(props.activity.activityId)
+    if (!active(view) || query !== queryRevision) return null
+    result.value = data; loaded.value = true
+    if (data.hasParticipation) { uncertain.value = false; command.value = null; submitError.value = '' }
+    return data
+  } catch (error) {
+    if (active(view) && query === queryRevision) {
+      queryError.value = error.status === 401 ? '登录已失效，请重新登录后确认本人结果。' : '暂时无法确认本人状态，请重新查询。'
+      if (error.status === 401) session.restore?.()
+    }
+    return null
+  } finally { if (active(view) && query === queryRevision) loading.value = false }
+}
+async function submit() {
+  if (!authenticated.value || submitting.value || loading.value || (!command.value && !canJoin.value)) return
+  const view = generation; submitting.value = true; submitError.value = ''
+  try {
+    if (command.value) {
+      const fresh = await loadOwn()
+      if (!active(view) || !fresh) return
+      if (fresh.hasParticipation) { emit('refresh'); return }
+    }
+    command.value ??= api.newEnrollmentCommand(props.activity.activityId, props.activity.enrollmentMode)
+    await api.enroll(command.value)
+    if (!active(view)) return
+    command.value = null; uncertain.value = false
+    await loadOwn(); if (active(view)) emit('refresh')
+  } catch (error) {
+    if (!active(view)) return
+    const keep = error.status !== 409 && (uncertain.value || error.uncertain || error.status >= 500)
+    uncertain.value = error.status !== 409 && (uncertain.value || Boolean(error.uncertain))
+    if (!keep) command.value = null
+    submitError.value = error.message || '报名失败，请重新查询后重试。'
+    await loadOwn(); if (active(view)) emit('refresh')
+  } finally { if (active(view)) submitting.value = false }
+}
+watch([() => props.activity.activityId, () => session.state.user?.userId ?? null], ([id, identity]) => {
+  ++generation; ++queryRevision; actor = identity; result.value = null; loaded.value = false; loading.value = false; submitting.value = false
+  queryError.value = ''; submitError.value = ''; uncertain.value = false; command.value = null
+  if (identity && authenticated.value) loadOwn()
+}, { immediate: true })
+watch(() => session.state.status, status => { if (status === 'authenticated' && !loaded.value && !loading.value && !submitting.value) loadOwn() })
+onBeforeUnmount(() => { ++generation; ++queryRevision })
+</script>
+
+<template>
+  <section class="participation-panel" aria-label="本人报名">
+    <h3>我的报名</h3>
+    <template v-if="!authenticated"><p class="field-help">登录后可以报名，并查看本人的最新结果。</p><RouterLink class="btn btn-primary enrollment-button" :to="loginTarget">登录后报名 <AppIcon name="arrow" :size="15" /></RouterLink></template>
+    <template v-else>
+      <p v-if="loading" class="field-help" role="status">正在查询本人报名状态…</p>
+      <div v-else-if="result?.hasParticipation" class="enrollment-success" role="status"><span><AppIcon name="check" :size="16" />报名成功</span><p>已进入活动名单，以本次服务器查询为准。</p><small>退出策略：{{ result.exitPolicy === 'FREE' ? '自由退出' : '退出须发起者审核' }}</small></div>
+      <p v-else-if="result?.currentAttempt" class="field-help">已有当前报名记录，请以最新查询结果为准。</p>
+      <p v-else-if="result?.latestAttempt" class="field-help">当前没有有效参加资格，原报名记录仍保留。</p>
+      <p v-else-if="loaded" class="field-help">你尚未报名这场活动。</p>
+      <p v-if="queryError" class="field-error" role="alert">{{ queryError }}</p>
+      <p v-if="submitError" class="field-error" role="alert">{{ submitError }}</p>
+      <p v-if="uncertain" class="editor-warning">结果尚未确认，保留原请求；重试前会先查询本人状态。</p>
+      <button v-if="command || (!result?.currentAttempt && !result?.latestAttempt && props.activity.enrollmentMode === 'FIRST_COME_FIRST_SERVED')" class="btn btn-primary enrollment-button" type="button" :disabled="submitting || loading || (!command && !canJoin)" @click="submit">{{ submitting ? '正在确认报名…' : command ? '重试原报名' : '报名参加' }}</button>
+      <button class="btn btn-quiet btn-small own-state-refresh" type="button" :disabled="submitting || loading" @click="loadOwn"><AppIcon name="refresh" :size="13" />重新查询本人结果</button>
+    </template>
+  </section>
+</template>

@@ -117,6 +117,16 @@ function Read-TestHash([string]$Username) {
     if ($process.ExitCode -ne 0 -or -not $hash) { throw '无法验证持久化密码编码。' }
     return $hash
 }
+function Assert-DeliveryArchive {
+    $archive = [IO.Compression.ZipFile]::OpenRead($jarPath)
+    try {
+        $fixtures = @($archive.Entries | Where-Object { $_.FullName -match 'EnrollmentIntegrationTests|EnrollmentFixture|EnrollmentProbe|PublicActivityIntegrationTests|PublishIntegrationTests|PublicationFixture|DraftIntegrationTests|RollbackFixture|SessionIntegrationTests|SessionTimeoutIntegrationTests|RegistrationIntegrationTests|ProtectedWrite|AuthenticationProbe|FailureFixture|TimeoutProbe|TimeoutFixture' })
+        Assert-Result ($fixtures.Count -eq 0) '测试专用处理器或夹具进入了交付JAR。'
+        Assert-Result (@($archive.Entries | Where-Object { $_.FullName -eq 'BOOT-INF/classes/static/index.html' }).Count -eq 1) '交付JAR缺少前端入口。'
+    } finally { $archive.Dispose() }
+    [ordered]@{ checkedAt=(Get-Date).ToUniversalTime().ToString('o'); testFixturesAbsent=$true; frontendIncluded=$true } |
+        ConvertTo-Json | Set-Content -LiteralPath (Join-Path $runRoot 'story-1-2-jar.json') -Encoding utf8
+}
 function Verify-App {
     $owned = Get-OwnedApp
     if ($owned -and -not $owned.State.testDatabase) { throw 'Verify 只重启独立测试库上的本项目应用；请使用空闲端口。' }
@@ -131,14 +141,32 @@ function Verify-App {
     Assert-Result ($first.StatusCode -eq 201) '重启验证首次注册失败。'
     $savedUser = ($first.Content | ConvertFrom-Json).data
     $originalHash = Read-TestHash $username
+    $login = Invoke-WebRequest -Uri "http://127.0.0.1:$Port/api/auth/login" -Method Post -WebSession $session.Session         -Headers @{ 'X-CSRF-TOKEN'=$session.Token } -ContentType 'application/x-www-form-urlencoded' -Body @{ username=$username; password=$password } -SkipHttpErrorCheck
+    Assert-Result ($login.StatusCode -eq 200) '重启验证登录失败。'
+    Assert-Result ((($login.Content | ConvertFrom-Json).data.userId) -eq $savedUser.userId) '登录未识别原账号。'
+    $beforeRestartMe = Invoke-WebRequest -Uri "http://127.0.0.1:$Port/api/auth/me" -WebSession $session.Session -SkipHttpErrorCheck
+    Assert-Result ($beforeRestartMe.StatusCode -eq 200) '重启前身份读取失败。'
+    $currentCsrf = Invoke-WebRequest -Uri "http://127.0.0.1:$Port/api/auth/csrf" -WebSession $session.Session
+    $oldToken = ($currentCsrf.Content | ConvertFrom-Json).data.token
+    $oldSession = $session.Session
     Stop-App
     Start-App
     Assert-Result ((Read-TestHash $username) -eq $originalHash) '重启后密码编码发生变化。'
+    $oldMe = Invoke-WebRequest -Uri "http://127.0.0.1:$Port/api/auth/me" -WebSession $oldSession -SkipHttpErrorCheck
+    Assert-Result ($oldMe.StatusCode -eq 401) '正常重启后旧Cookie仍被识别为本人。'
+    $oldWrite = Invoke-WebRequest -Uri "http://127.0.0.1:$Port/api/_test/protected-write" -Method Post -WebSession $oldSession         -Headers @{ 'X-CSRF-TOKEN'=$oldToken } -SkipHttpErrorCheck
+    Assert-Result ($oldWrite.StatusCode -eq 403) '重启后旧Cookie和令牌未被拒绝。'
     $session = New-SessionToken
+    $anonymousWrite = Invoke-WebRequest -Uri "http://127.0.0.1:$Port/api/_test/protected-write" -Method Post -WebSession $session.Session         -Headers @{ 'X-CSRF-TOKEN'=$session.Token } -SkipHttpErrorCheck
+    Assert-Result ($anonymousWrite.StatusCode -eq 401) '有效匿名CSRF未触发身份拒绝。'
     $repeat = Invoke-WebRequest -Uri "http://127.0.0.1:$Port/api/auth/register" -Method Post -WebSession $session.Session `
         -Headers @{ 'X-CSRF-TOKEN'=$session.Token } -ContentType 'application/json; charset=utf-8' -Body $payload -SkipHttpErrorCheck
     Assert-Result ($repeat.StatusCode -eq 409) '正常重启后未拒绝同名注册。'
     Assert-Result ((($repeat.Content | ConvertFrom-Json).error.code) -eq 'USERNAME_TAKEN') '重启后冲突错误码不符。'
+    $relogin = Invoke-WebRequest -Uri "http://127.0.0.1:$Port/api/auth/login" -Method Post -WebSession $session.Session         -Headers @{ 'X-CSRF-TOKEN'=$session.Token } -ContentType 'application/x-www-form-urlencoded' -Body @{ username=$username; password=$password } -SkipHttpErrorCheck
+    Assert-Result ($relogin.StatusCode -eq 200) '正常重启后原凭据不能重新登录。'
+    Assert-Result ((($relogin.Content | ConvertFrom-Json).data | ConvertTo-Json -Compress) -eq ($savedUser | ConvertTo-Json -Compress)) '正常重启后账号字段变化。'
+    Assert-Result ((Read-TestHash $username) -eq $originalHash) '重新登录修改了密码编码。'
     $missing = Invoke-WebRequest -Uri "http://127.0.0.1:$Port/api/not-an-endpoint" -SkipHttpErrorCheck
     Assert-Result ($missing.StatusCode -eq 404) 'API 404 被页面回退吞掉。'
     [ordered]@{ verifiedAt=(Get-Date).ToUniversalTime().ToString('o'); port=$Port; database='campus_event_test';
@@ -146,18 +174,27 @@ function Verify-App {
         userId=$savedUser.userId; username=$username; shutdown='normal application context close';
         passwordAndRowPersistence='same password hash before and after normal restart; duplicate rejected' } |
         ConvertTo-Json | Set-Content -LiteralPath (Join-Path $runRoot "story-1-1-restart-$Port.json") -Encoding utf8
+    [ordered]@{ verifiedAt=(Get-Date).ToUniversalTime().ToString('o'); port=$Port; database='campus_event_test';
+        loginBeforeRestart=$login.StatusCode; identityBeforeRestart=$beforeRestartMe.StatusCode; oldCookieMe=$oldMe.StatusCode;
+        oldCookieWrite=$oldWrite.StatusCode; anonymousValidCsrfWrite=$anonymousWrite.StatusCode; reLogin=$relogin.StatusCode;
+        originalAccountAndPasswordHashUnchanged=$true; shutdown='normal application context close' } |
+        ConvertTo-Json | Set-Content -LiteralPath (Join-Path $runRoot "story-1-2-restart-$Port.json") -Encoding utf8
+    Assert-DeliveryArchive
     $env:CAMPUS_VERIFY_PORT = [string]$Port
     & node (Join-Path $PSScriptRoot 'verify-page.mjs')
     if ($LASTEXITCODE -ne 0) { throw '真实浏览器检查失败。' }
+    & node (Join-Path $PSScriptRoot 'verify-session.mjs')
+    if ($LASTEXITCODE -ne 0) { throw '真实浏览器会话检查失败。' }
     Write-Host '真实测试库注册、正常应用重启、持久化密码及重名、API404、真实浏览器检查通过。'
 }
 
 switch ($Action) {
-    Build { Invoke-Frontend @('ci','--no-audit','--no-fund'); Invoke-Frontend @('run','build'); Invoke-Backend @('-DskipTests','clean','package') }
+    Build { Invoke-Frontend @('ci','--no-audit','--no-fund'); Invoke-Frontend @('run','build'); Invoke-Backend @('-DskipTests','clean','package'); Assert-DeliveryArchive }
     Test {
         & (Join-Path $PSScriptRoot 'mysql.ps1') -Action Env
         Invoke-Frontend @('ci','--no-audit','--no-fund'); Invoke-Frontend @('run','test:unit'); Invoke-Frontend @('run','build')
         Invoke-Backend @('clean','package')
+        Assert-DeliveryArchive
     }
     Start { Start-App }
     Stop { Stop-App }

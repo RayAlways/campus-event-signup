@@ -1,0 +1,17 @@
+{
+  "candidateTree": "5727f2351a37911e408c7468cdb1a4a900abaeb7",
+  "codeTrees": {
+    "backend": "d38c6ec30071723277d0033906958158cce00bca",
+    "frontend": "42fec174a3cce24ed51e0f573f4e835d27000460",
+    "scripts": "364db567e8851033ff22896195d6fc5b0843ba50"
+  },
+  "cleanRoot": "K:\\campus-event-signup\\.local\\tmp\\登录 复验-final",
+  "noNodeModulesBefore": true,
+  "noBackendTargetBefore": true,
+  "noFrontendDistBefore": true,
+  "environment": "prepared pinned tools/caches and real isolated test database; private credentials supplied separately",
+  "buildPassed": true,
+  "testsPassed": true,
+  "browserRestartAndSafetyPassed": true,
+  "verifiedAt": "2026-12-05T08:26:37.1119366Z"
+}

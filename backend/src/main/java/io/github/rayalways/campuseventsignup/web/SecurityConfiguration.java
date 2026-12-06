@@ -1,6 +1,7 @@
 package io.github.rayalways.campuseventsignup.web;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.Map;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -12,23 +13,49 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.csrf.CsrfException;
-import org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import org.springframework.security.web.context.SecurityContextRepository;
+import org.springframework.security.web.authentication.session.ChangeSessionIdAuthenticationStrategy;
+import org.springframework.security.web.authentication.session.CompositeSessionAuthenticationStrategy;
+import org.springframework.security.web.authentication.session.SessionAuthenticationStrategy;
+import org.springframework.security.web.authentication.logout.*;
+import org.springframework.security.web.csrf.*;
 import tools.jackson.databind.ObjectMapper;
 
 @Configuration
 public class SecurityConfiguration {
     @Bean PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(); }
-    @Bean UserDetailsService noLoginYet() {
-        return username -> { throw new UsernameNotFoundException("Login is not implemented in Story 1.1"); };
+    // Authentication is performed by the CSRF-protected form endpoint; suppress generated default credentials.
+    @Bean UserDetailsService noDefaultUser() {
+        return username -> { throw new UsernameNotFoundException("Use the account login endpoint"); };
     }
-    @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http, ObjectMapper json) throws Exception {
+    @Bean HttpSessionCsrfTokenRepository csrfRepository() {
         HttpSessionCsrfTokenRepository csrf = new HttpSessionCsrfTokenRepository();
         csrf.setHeaderName("X-CSRF-TOKEN");
+        return csrf;
+    }
+    @Bean SecurityContextRepository securityContexts() { return new HttpSessionSecurityContextRepository(); }
+    @Bean SessionAuthenticationStrategy loginSessionStrategy(HttpSessionCsrfTokenRepository csrf) {
+        return new CompositeSessionAuthenticationStrategy(List.of(
+            new ChangeSessionIdAuthenticationStrategy(), new CsrfAuthenticationStrategy(csrf)));
+    }
+    @Bean LogoutHandler sessionLogout(SecurityContextRepository contexts, HttpSessionCsrfTokenRepository csrf) {
+        SecurityContextLogoutHandler security = new SecurityContextLogoutHandler();
+        security.setSecurityContextRepository(contexts);
+        return new CompositeLogoutHandler(new CsrfLogoutHandler(csrf), security,
+            new CookieClearingLogoutHandler("JSESSIONID"));
+    }
+    @Bean
+    SecurityFilterChain securityFilterChain(HttpSecurity http, ObjectMapper json,
+            HttpSessionCsrfTokenRepository csrf, SecurityContextRepository contexts) throws Exception {
         return http
             .csrf(config -> config.csrfTokenRepository(csrf))
-            .authorizeHttpRequests(config -> config.anyRequest().permitAll())
+            .securityContext(config -> config.securityContextRepository(contexts))
+            .authorizeHttpRequests(config -> config
+                .requestMatchers("/api/activities/*/registrations", "/api/activities/*/my-participation", "/api/activities/*/publish").authenticated()
+                .requestMatchers("/api/activities/drafts", "/api/me/activity-drafts", "/api/activities/*/draft").authenticated()
+                .requestMatchers("/api/auth/me", "/api/auth/logout", "/api/_test/protected-write").authenticated()
+                .anyRequest().permitAll())
             .formLogin(config -> config.disable())
             .httpBasic(config -> config.disable())
             .logout(config -> config.disable())

@@ -9,9 +9,16 @@ import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public class JdbcUserRepository implements UserRepository {
+public class JdbcUserRepository implements UserRepository, io.github.rayalways.campuseventsignup.identity.AccountLookup {
     private final JdbcTemplate jdbc;
     public JdbcUserRepository(JdbcTemplate jdbc) { this.jdbc = jdbc; }
+
+    @Override
+    public java.util.Optional<Account> findByUsername(String username) {
+        return jdbc.query("SELECT user_id, username, nickname, password_hash FROM users WHERE username=?",
+            (row, index) -> new Account(new User(row.getString("user_id"), row.getString("username"), row.getString("nickname")),
+                row.getString("password_hash")), username).stream().findFirst();
+    }
 
     @Override
     public User create(String username, String nickname, String passwordHash) {

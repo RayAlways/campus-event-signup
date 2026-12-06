@@ -1,0 +1,21 @@
+{
+  "verifiedAt": "2026-12-05T15:18:27.287Z",
+  "base": "http://127.0.0.1:8081",
+  "database": "campus_event_test",
+  "browser": "installed Microsoft Edge",
+  "ownerNotAutomaticallyEnrolled": true,
+  "ownerManualEnrollment": 201,
+  "committedResponseIntentionallyWithheld": true,
+  "recoveredThroughPersonalGet": true,
+  "secondUserPostCount": 1,
+  "staleThirdUserRejected": 409,
+  "thirdUserHasParticipation": false,
+  "persistedConfirmed": 2,
+  "persistedRemaining": 0,
+  "configVersionUnchanged": true,
+  "oldSessionAfterRestart": 401,
+  "loginReturnLinkWorked": true,
+  "personalSnapshotPreserved": true,
+  "originalReceiptAfterRestart": 201,
+  "pageErrors": []
+}
