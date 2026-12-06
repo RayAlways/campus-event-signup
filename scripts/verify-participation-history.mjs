@@ -57,6 +57,8 @@ function shell(script, ...args) {
 }
 try {
   const owner = await account('histowner'), applicant = await account('histstudent'), other = await account('histother')
+  await applicant.page.goto(base + '/my/participations'); await applicant.page.locator('.my-participations-empty').waitFor()
+  await applicant.page.reload(); await applicant.page.locator('.my-participations-empty').waitFor()
   for (const kind of ['REJECTED', 'WITHDRAWN', 'FREE_DIRECT', 'FREE_REVIEW', 'EXIT_DIRECT', 'EXIT_REVIEW']) {
     const mode = kind.endsWith('DIRECT') ? 'FIRST_COME_FIRST_SERVED' : 'APPROVAL_REQUIRED'
     const policy = kind.startsWith('EXIT') ? 'APPROVAL_REQUIRED' : 'FREE'
@@ -176,6 +178,8 @@ try {
     assert.equal(ended.status(), 200); assert.equal(ended.headers()['idempotency-replayed'], 'true')
     assert.deepEqual(await get(applicant, own), saved.mine)
   }
+  await applicant.page.goto(base + '/my/participations'); await applicant.page.locator('.participation-record').first().waitFor()
+  await applicant.page.reload(); await applicant.page.locator('.participation-record').first().waitFor()
   const allAfter = await get(applicant, '/api/my/participations')
   const stable = data => data.items.map(r => ({ id: r.activity.activityId, latestSubmittedAt: r.latestSubmittedAt, own: r.myParticipation }))
   assert.deepEqual(stable(allAfter), stable(allBefore)); assert.deepEqual(errors, [])

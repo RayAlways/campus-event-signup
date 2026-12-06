@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-06T11:37:21.2627090Z",
-  "sha256": "fa4cb684732b6a86cd7ea11c322289eb976e0697c10e3b4bb780ff226f518c76",
+  "checkedAt": "2026-12-06T11:46:17.5132196Z",
+  "sha256": "666deb7f871d00fd511875ab3cf04dddbd1cc218ce162365e5f2896130a1c389",
   "testFixturesAbsent": true,
   "frontendBytesMatchFinalDist": true,
   "migrations": 9,
   "backendFinal": "backend-full-final.txt (148 tests, clean package)",
   "frontendFinal": "frontend-final.txt (172 tests)",
-  "finalPackage": "package-final.txt (-DskipTests package after final Vue build; not another backend test run)"
+  "finalPackage": "route-final.txt (1 additional HTTP route test + package after the earlier 148-test full run; unchanged final Vue bytes)"
 }

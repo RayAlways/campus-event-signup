@@ -1,0 +1,7 @@
+PASS: REJECTED real terminal / UI reapply / new record / old page / complete private history
+PASS: WITHDRAWN real terminal / UI reapply / new record / old page / complete private history
+PASS: FREE_DIRECT real terminal / UI reapply / new record / old page / complete private history
+PASS: FREE_REVIEW real terminal / UI reapply / new record / old page / complete private history
+PASS: EXIT_DIRECT real terminal / UI reapply / new record / old page / complete private history
+PASS: EXIT_REVIEW real terminal / UI reapply / new record / old page / complete private history
+PASS: natural cutoff readonly history; app/MySQL restart; old Session 401; relogin; all rounds/reasons/order/current pointers/old and new receipts retained

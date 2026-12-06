@@ -4,3 +4,9 @@ MySQL 已在 127.0.0.1:3307 启动，数据和私密配置均在 K 盘。
 开发库 campus_event_dev / 测试库 campus_event_test 连接正常；持久性标记 f269140d-d752-49a9-8c8d-73d2dbd7be96。
 当前终端已载入项目数据库环境变量，未输出密码。
 应用已启动（数据库：campus_event_test（测试库））：http://127.0.0.1:8081/register
+应用已正常停止，数据库数据保留。
+项目 MySQL 已正常停止，数据保留。
+MySQL 已在 127.0.0.1:3307 启动，数据和私密配置均在 K 盘。
+开发库 campus_event_dev / 测试库 campus_event_test 连接正常；持久性标记 f269140d-d752-49a9-8c8d-73d2dbd7be96。
+当前终端已载入项目数据库环境变量，未输出密码。
+应用已启动（数据库：campus_event_test（测试库））：http://127.0.0.1:8081/register

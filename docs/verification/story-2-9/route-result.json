@@ -1,0 +1,8 @@
+{
+  "scope": "Additional HTTP route test after 148-test full run; not a 149-test full rerun",
+  "test": "historyPageSupportsDirectNavigationAndRefreshWithoutCatchingApi404",
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+}

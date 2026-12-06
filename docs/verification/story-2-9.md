@@ -41,6 +41,12 @@
 
 首次全量前端171项已通过、后端148项中1项失败：原unsupportedHistory测试仍将正确前次ID重报201视为失败。更新为明确前次ID可受理、旧EXITED保持、slot仍1；候补不插队断言保留。此后后端完整148项通过。前端在CSRF修补后独立完整172项通过，未因后端断言修正重复全量前端。见[首次全量](story-2-9/full-validation-first.txt)。冻结实验A目录及其原始指标未改。
 
+## 页面路由补充修复
+
+首次交付提交14e1b3559caa2a193d3ec4f3fe82be3b8a761bb0推送后，主代理检查直接GET /my/participations发现404，页面内Router跳转正常。原因是PageController的已知SPA路径未新增这一页。补上精确页面路径，保留/api/**原有JSON404；新增1项真实HTTP集成测试覆盖直接访问/刷新HTML、匿名私人API401与不存在API404，见[专项及打包](story-2-9/route-final.txt)。此处不改变报名业务或Vue源文件，沿用已通过的148项后端全量与172项前端结果，未声称149项后端再次全量运行。
+
+真实Edge脚本补直接访问和刷新，在空记录时及正常应用/MySQL重启、重新登录后分别检查；修补后重新执行六条真实路径和正常重启。最终浏览器记录更新，首轮记录另保留为[browser-results-before-route-fix.json](story-2-9/browser-results-before-route-fix.json)。最终JAR指纹另更新。下列截图来自首次六路径运行，路由修补未改Vue页面。
+
 ## 截图与边界
 
 ![参加被拒后的新一轮与原拒绝理由](story-2-9/REJECTED-history.png)

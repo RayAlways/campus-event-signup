@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-12-06T11:39:11.9174411Z",
+  "recordedAt": "2026-12-06T11:46:17.6593625Z",
   "files": [
     {
       "path": "backend-full-final.txt",
@@ -22,14 +22,24 @@
       "sha256": "93baca50c264e2c4d0350cbbb30e73d63c2fe6bdec16b19218cc63006dbf5e24"
     },
     {
+      "path": "browser-console-before-route-fix.txt",
+      "bytes": 734,
+      "sha256": "f66d2fd7504d4cb61730f33602bc5c8d9f7b8bea6b9b3f0448652c20bc524749"
+    },
+    {
       "path": "browser-console.txt",
       "bytes": 734,
       "sha256": "f66d2fd7504d4cb61730f33602bc5c8d9f7b8bea6b9b3f0448652c20bc524749"
     },
     {
-      "path": "browser-results.json",
+      "path": "browser-results-before-route-fix.json",
       "bytes": 2392,
       "sha256": "7044349a64bcab077a36f3b846c415c12ce359b1c9ea583e8bf1140e77337742"
+    },
+    {
+      "path": "browser-results.json",
+      "bytes": 2392,
+      "sha256": "aa4aad263c5494a96f1ed9d71af8e36f80b6ce94b5bbbec490fb0200a7949194"
     },
     {
       "path": "EXIT_REVIEW-history.png",
@@ -63,13 +73,13 @@
     },
     {
       "path": "jar.json",
-      "bytes": 465,
-      "sha256": "c6ea42af6170973a113cc3e17528c7d47fb087f51a618a893b3f548c65f69128"
+      "bytes": 493,
+      "sha256": "ea220774d60b27325f44d8c78e40ec6c6a0ed9c9a7a812fddc680a8bfb1c6f60"
     },
     {
       "path": "lifecycle.txt",
-      "bytes": 473,
-      "sha256": "1f827e646477fe54ecd54898eed5306c48a8a4d884983952c397db75c7b125de"
+      "bytes": 946,
+      "sha256": "cac6dd36b5758a5a788e3cbbd184b00fdb4cc4285cf6329da183f2bca9d1a827"
     },
     {
       "path": "package-final.txt",
@@ -85,6 +95,16 @@
       "path": "REJECTED-history.png",
       "bytes": 40617,
       "sha256": "d01e32667804ce5587067b9d838819c101a6755af6f047177a3740ca35c72eb4"
+    },
+    {
+      "path": "route-final.txt",
+      "bytes": 8994,
+      "sha256": "9d39cadd8acf9183f8814cc89c2959651eb476a998f6d67ff005d174ad4ad71a"
+    },
+    {
+      "path": "route-result.json",
+      "bytes": 245,
+      "sha256": "597e25209f085f84b0485d47671c28210719d838e3a469b61be479d7d291f019"
     }
   ]
 }

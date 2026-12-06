@@ -177,6 +177,13 @@ class ParticipationHistoryIntegrationTests {
             error(reapply(a,slow,mode,sp,sk),409,"REGISTRATION_CLOSED");assertEquals(1,attemptCount(slow));assertEquals(0,receipts(a,sk));assertTrue(mine(a,slow).get("currentAttempt").isNull());
         }
     }
+    @Test void historyPageSupportsDirectNavigationAndRefreshWithoutCatchingApi404() throws Exception {
+        Browser anonymous=new Browser();
+        for(int i=0;i<2;i++){var page=anonymous.get("/my/participations");assertEquals(200,page.statusCode());assertTrue(page.headers().firstValue("Content-Type").orElse("").contains("text/html"));assertTrue(page.body().contains("id=\"app\""));}
+        error(anonymous.get("/api/my/participations"),401,"UNAUTHENTICATED");
+        error(anonymous.get("/api/my/participations-missing"),404,"NOT_FOUND");
+    }
+
     JsonNode history(Browser a,String id)throws Exception{return data(a.get(base(id)+"/my-participation/history"));}
     int attemptCount(String id){return jdbc.queryForObject("SELECT COUNT(*) FROM registration_attempts WHERE activity_id=?",Integer.class,id);}
     HttpResponse<String> reapply(Browser a,String id,String mode,String previous,String k)throws Exception{return a.send("POST",base(id)+"/registrations",k,json.writeValueAsString(Map.of("expectedEnrollmentMode",mode,"expectedPreviousAttemptId",previous)));}

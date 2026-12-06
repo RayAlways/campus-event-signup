@@ -30,6 +30,7 @@ context: [project-context.md, docs/api-contract.md]
 ## Code Map
 - EnrollmentService：只扩展历史资格校验，原canonical摘要/根锁/事务/回执/时间流程保留；抽取单行本人投影供新Reader同SQL复用。
 - ParticipationHistoryReader、ParticipationHistoryController：两条GET，一个SQL快照组装列表/完整历史；复用PublicActivityReader及ExitRequestReader投影。
+- PageController：加入精确/my/participations SPA路径，保持API404；追加直接访问/刷新专项。
 - enrollments.js、ParticipationPanel.vue：支持冻结的前次ID、新一轮按钮与旧页预读；未知结果不因已有旧历史丢原键。
 - MyParticipationsView.vue、App.vue、router/index.js、styles.css：导航入口、独立当前资格、按需展开历史、详情重报入口；账户/查询生命周期隔离。
 ## Tasks & Acceptance
@@ -47,3 +48,5 @@ medium：已有未知重报遇403 CSRF_INVALID会丢原键；已保留该分支�
 专项真实HTTP/MySQL及Vue；最终全量Test、真实Edge多轮/原因关联/重报未知恢复及正常应用/MySQL重启。真实班级使用者和完整NFR仍单独待补。
 
 结果：新增12项真实HTTP/MySQL与16项Vue验证，最终后端16类148/前端16文件172通过；构建、真实Edge六路径和正常应用/MySQL重启通过。完整证据见[验证报告](../../docs/verification/story-2-9.md)。故事review待PR7合入，无新用户试用记录，未进入Epic3。
+
+主代理收尾发现新页面直接GET404（客户端跳转正常），已补PageController精确路由及1项HTTP专项；Vue源不变。真实Edge脚本补直接访问/刷新，并重新执行六路径和重启。原148后端全量/172前端结果保留，不将单项路由验证写为149项全量。

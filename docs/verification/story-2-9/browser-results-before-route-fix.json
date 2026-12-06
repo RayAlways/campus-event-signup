@@ -1,0 +1,89 @@
+{
+  "verifiedAt": "2026-12-06T11:36:35.049Z",
+  "database": "campus_event_test",
+  "browser": "installed Microsoft Edge",
+  "base": "http://127.0.0.1:8081",
+  "cases": [
+    {
+      "kind": "REJECTED",
+      "mode": "APPROVAL_REQUIRED",
+      "activityId": "2171",
+      "attempts": 2,
+      "newAttemptId": "1875",
+      "initialReapplyPosts": 1,
+      "sameKeyOnRetry": true,
+      "stalePagePosts": 0,
+      "originalHistoryPreserved": true,
+      "privateReasonPureText": true,
+      "linkedExitRequests": true
+    },
+    {
+      "kind": "WITHDRAWN",
+      "mode": "APPROVAL_REQUIRED",
+      "activityId": "2172",
+      "attempts": 3,
+      "newAttemptId": "1878",
+      "initialReapplyPosts": 1,
+      "sameKeyOnRetry": true,
+      "stalePagePosts": 0,
+      "originalHistoryPreserved": true,
+      "privateReasonPureText": true,
+      "linkedExitRequests": true
+    },
+    {
+      "kind": "FREE_DIRECT",
+      "mode": "FIRST_COME_FIRST_SERVED",
+      "activityId": "2173",
+      "attempts": 2,
+      "newAttemptId": "1880",
+      "initialReapplyPosts": 2,
+      "sameKeyOnRetry": true,
+      "stalePagePosts": 0,
+      "originalHistoryPreserved": true,
+      "privateReasonPureText": true,
+      "linkedExitRequests": true
+    },
+    {
+      "kind": "FREE_REVIEW",
+      "mode": "APPROVAL_REQUIRED",
+      "activityId": "2174",
+      "attempts": 2,
+      "newAttemptId": "1882",
+      "initialReapplyPosts": 1,
+      "sameKeyOnRetry": true,
+      "stalePagePosts": 0,
+      "originalHistoryPreserved": true,
+      "privateReasonPureText": true,
+      "linkedExitRequests": true
+    },
+    {
+      "kind": "EXIT_DIRECT",
+      "mode": "FIRST_COME_FIRST_SERVED",
+      "activityId": "2175",
+      "attempts": 2,
+      "newAttemptId": "1884",
+      "initialReapplyPosts": 1,
+      "sameKeyOnRetry": true,
+      "stalePagePosts": 0,
+      "originalHistoryPreserved": true,
+      "privateReasonPureText": true,
+      "linkedExitRequests": true
+    },
+    {
+      "kind": "EXIT_REVIEW",
+      "mode": "APPROVAL_REQUIRED",
+      "activityId": "2176",
+      "attempts": 2,
+      "newAttemptId": "1886",
+      "initialReapplyPosts": 1,
+      "sameKeyOnRetry": true,
+      "stalePagePosts": 0,
+      "originalHistoryPreserved": true,
+      "privateReasonPureText": true,
+      "linkedExitRequests": true
+    }
+  ],
+  "naturalClosedReadonlyHistory": true,
+  "normalRestart": true,
+  "errors": []
+}
