@@ -1,0 +1,13 @@
+
+> campus-event-signup-frontend@0.0.0 test:unit
+> vitest run src/__tests__/ExitRequestReviews.spec.js src/__tests__/ExitRequests.spec.js
+
+
+ RUN  v4.1.11 K:/campus-event-signup/frontend
+
+
+ Test Files  2 passed (2)
+      Tests  26 passed (26)
+   Start at  18:32:04
+   Duration  17.04s (transform 354ms, setup 0ms, import 863ms, tests 276ms, environment 31.52s)
+

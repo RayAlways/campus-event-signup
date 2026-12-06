@@ -13,20 +13,21 @@ public class ExitRequestReader {
     public ExitRequestReader(JdbcTemplate jdbc) { this.jdbc=jdbc; }
     static String columns(String alias,String prefix) {
         StringJoiner fields=new StringJoiner(",");
-        for(String name:List.of("exit_request_id","attempt_id","state","reason","version","submitted_at","resolved_at"))
+        for(String name:List.of("exit_request_id","attempt_id","state","reason","version","submitted_at","resolved_at","reviewed_at"))
             fields.add(alias+"."+name+" AS "+prefix+"_"+name);
         return fields.toString();
     }
     static Map<String,Object> read(ResultSet r,String prefix) throws SQLException {
         String id=r.getString(prefix+"_exit_request_id");
         if(id==null)return null;
-        return dto(id,r.getString(prefix+"_attempt_id"),r.getString(prefix+"_state"),r.getString(prefix+"_reason"),
+        Map<String,Object> data=dto(id,r.getString(prefix+"_attempt_id"),r.getString(prefix+"_state"),r.getString(prefix+"_reason"),
             r.getString(prefix+"_version"),time(r,prefix+"_submitted_at"),time(r,prefix+"_resolved_at"));
+        Instant reviewed=time(r,prefix+"_reviewed_at");data.put("reviewedAt",reviewed==null?null:reviewed.toString());return data;
     }
     static Map<String,Object> dto(String id,String attempt,String state,String reason,String version,Instant submitted,Instant resolved) {
         Map<String,Object> data=new LinkedHashMap<>();
         data.put("exitRequestId",id);data.put("attemptId",attempt);data.put("state",state);data.put("reason",reason);
-        data.put("version",version);data.put("submittedAt",submitted.toString());data.put("resolvedAt",resolved==null?null:resolved.toString());
+        data.put("reviewedAt",null);data.put("version",version);data.put("submittedAt",submitted.toString());data.put("resolvedAt",resolved==null?null:resolved.toString());
         return data;
     }
     public Map<String,Object> owned(String actor,String rawId) {

@@ -72,7 +72,7 @@ Vite只将 `/api` 代理到本机后端。页面保留可修正的用户名/昵�
 
 [正式故事/164组AC](_bmad-output/planning-artifacts/epics.md)、[API契约](docs/api-contract.md)、[17条规则](project-context.md)、[架构与ADR](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/ARCHITECTURE-SPINE.md)、[冲刺计划](docs/sprint-plan.md)、[实施状态](_bmad-output/implementation-artifacts/sprint-status.yaml)、[课程核对](docs/assignment-checklist.md)、[决策日志](decision-log.md)、[历史交接](docs/handoff.md)。历史文档的“尚无源码”仅指原时点。
 
-main已通过PR #6合入1.1–1.5及2.1–2.6，共11条故事done。新开发分支 `codex/story-2-7-exit-requests` 已实现受限退出申请的提交、本人撤回及发起者私人查看；前端142/后端125、真实Edge与正常重启验证通过，见[Story2.7验证](docs/verification/story-2-7.md)。本批review待PR合入，另9条backlog。团队2人，当前用户与Codex顺序推进；12月9日提交，具体时刻未知。原始聊天归档、真实班级/社团使用者及完整NFR仍待补齐。
+main已通过PR #6合入1.1–1.5及2.1–2.6，共11条故事done。开发分支 `codex/story-2-7-exit-requests` 已完成2.7提交/撤回退出申请及2.8发起者通过/拒绝，两故事在[PR #7](https://github.com/RayAlways/campus-event-signup/pull/7)中review待合入，另8条backlog。最终前端156/真实HTTP与MySQL后端136、构建、真实Edge及正常重启通过，见[2.8证据](docs/verification/story-2-8.md)。团队2人，按顺序接力；12月9日提交，具体时刻未知。原始聊天、真实使用者及完整NFR仍待补。
 
 ## AI 使用声明
 
@@ -126,6 +126,6 @@ node scripts/verify-review.mjs
 ./scripts/app.ps1 -Action Stop -Port 8081
 ```
 
-当前开发分支新增受限退出申请：新建活动时选择需审核退出，报名成功后可在详情填写理由申请退出或撤回未处理请求；发起者管理页新增“退出申请”私人视图。本故事不提供审批按钮，待审仍占名额。验证见[2.7证据](docs/verification/story-2-7.md)，[8080预览](http://127.0.0.1:8080/activities)已更新。本批源码待PR合入main。
+当前开发分支支持受限退出完整审核：参与者提交理由或撤回未处理请求；发起者在管理页“退出申请”确认通过/拒绝。通过移出名单释放一个名额，拒绝保留成功资格并可提交新请求；本人查询显示真实结果和审核时间。见[2.7证据](docs/verification/story-2-7.md)及[2.8证据](docs/verification/story-2-8.md)，[8080预览](http://127.0.0.1:8080/activities)已更新。本批2.7/2.8待PR #7合入main。
 
-实验A：[X首评通过](docs/experiments/a/x-first-review.md)，[Y首评后一次返工通过](docs/experiments/a/y-rework-review.md)，实现聊天数各1，详见[五项指标与局限](docs/experiments/a/comparison.md)。2.7已完成开发与机器验证，下一条推进2.8发起者审核退出申请；原始聊天链接/导出及课程其余缺项继续补齐。
+实验A：[X首评通过](docs/experiments/a/x-first-review.md)，[Y首评后一次返工通过](docs/experiments/a/y-rework-review.md)，实现聊天数各1，详见[五项指标与局限](docs/experiments/a/comparison.md)。2.7/2.8已完成开发与机器验证，下一条推进2.9本人报名历史与允许时重新报名；原始聊天链接/导出及课程其余缺项继续补齐。

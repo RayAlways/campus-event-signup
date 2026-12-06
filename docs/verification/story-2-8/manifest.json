@@ -1,0 +1,85 @@
+{
+  "recordedAt": "2026-12-06T10:41:05.5157234Z",
+  "files": [
+    {
+      "path": "APPROVAL_REQUIRED-approved.png",
+      "bytes": 80416,
+      "sha256": "6ae397e9ee0c2742fbf5899b1889ccc06b35c138e0d9749fde1ee3903b5b5128"
+    },
+    {
+      "path": "APPROVAL_REQUIRED-confirm.png",
+      "bytes": 83480,
+      "sha256": "078e16fa995628918f19b0ae6a9faaa1d158394c03c4eb9c1a30a1c6569a4258"
+    },
+    {
+      "path": "audit-after-restart.json",
+      "bytes": 1746,
+      "sha256": "1358bc0cd1cd718d651b97e7575e2467e8e65ce35f98cfc6340c076eb860a8b9"
+    },
+    {
+      "path": "backend-results.json",
+      "bytes": 2877,
+      "sha256": "5e51ab20d04f8e592b8b5402bf650985b7a8f7690b171ba5bbd175ea7d0ddbcb"
+    },
+    {
+      "path": "backend-targeted-first.txt",
+      "bytes": 12741,
+      "sha256": "668e318992afd92c243df7895c5819abed98ad0322a8cc6c02371dab164f4fbc"
+    },
+    {
+      "path": "browser-console.txt",
+      "bytes": 347,
+      "sha256": "0d2156e872698800717cdc1c1626412013b4667f0188a4b1d719829882cc69cc"
+    },
+    {
+      "path": "browser-results.json",
+      "bytes": 1020,
+      "sha256": "58010db5db686e12047209f2475e6c7db37bfa1c7cb0311337efe77ea6e736ef"
+    },
+    {
+      "path": "FIRST_COME_FIRST_SERVED-rejected.png",
+      "bytes": 93311,
+      "sha256": "364d0c839a88fec0d87cd9b1b69334d9d549b2e378c90b56cf7978f503d3dea9"
+    },
+    {
+      "path": "frontend-build-final.txt",
+      "bytes": 420,
+      "sha256": "1d3d296312db2a925113913b32f30eb375cfe3c0285d33ce2e1bf860c05c5fe9"
+    },
+    {
+      "path": "frontend-final.txt",
+      "bytes": 300,
+      "sha256": "aa4ad6bcbc92373b5f277e5c9db68ce6b730bd77a8dbdee49ec673becbe058bd"
+    },
+    {
+      "path": "frontend-targeted.txt",
+      "bytes": 373,
+      "sha256": "a761c4c7b5af547b4cf0797f8e0385202ec881e567f3cc7b2d80a0b349eb1a33"
+    },
+    {
+      "path": "full-validation-before-ui-review.txt",
+      "bytes": 76887,
+      "sha256": "8ddc4105941d49c0e8ea3d69760f194d34720ff6f0d7d367d26dae7515926856"
+    },
+    {
+      "path": "jar.json",
+      "bytes": 426,
+      "sha256": "e221f089066e69e27eedc36712ecd3b1315eef2b653630e0745e2e0c306bafe3"
+    },
+    {
+      "path": "lifecycle.txt",
+      "bytes": 473,
+      "sha256": "1f827e646477fe54ecd54898eed5306c48a8a4d884983952c397db75c7b125de"
+    },
+    {
+      "path": "package-final.txt",
+      "bytes": 2784,
+      "sha256": "45d6f96c5eef908b49082061b24757980918501904249f42d3759a296e0d87c0"
+    },
+    {
+      "path": "races.json",
+      "bytes": 490,
+      "sha256": "8afa0b3f70242876d26e5ab6cc84d13e2e15e90f0f4f481fccb0b1a9a1e64b78"
+    }
+  ]
+}

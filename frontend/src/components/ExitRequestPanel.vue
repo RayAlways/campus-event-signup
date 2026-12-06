@@ -75,9 +75,9 @@ async function act(withdraw) {
         <small>提交于 {{ beijingTime(pending.submittedAt) }}</small>
       </div>
       <div v-else-if="latest" class="exit-request-last" role="status">
-        <strong>{{ latest.state === 'WITHDRAWN' ? '退出申请已撤回，报名仍然有效' : '退出申请记录' }}</strong>
+        <strong>{{ ({ WITHDRAWN: '退出申请已撤回，报名仍然有效', APPROVED: '退出申请已通过，已退出活动', REJECTED: '退出申请已拒绝，报名仍然有效' })[latest.state] || '退出申请记录' }}</strong>
         <p class="exit-request-reason">{{ latest.reason }}</p>
-        <small v-if="latest.resolvedAt">处理于 {{ beijingTime(latest.resolvedAt) }}</small>
+        <small v-if="latest.reviewedAt">审核于 {{ beijingTime(latest.reviewedAt) }}</small><small v-else-if="latest.resolvedAt">处理于 {{ beijingTime(latest.resolvedAt) }}</small>
       </div>
       <p v-if="props.participation.processingClosed" class="field-help">活动已开始，退出申请处理已截止，原记录保留。</p>
     </template>

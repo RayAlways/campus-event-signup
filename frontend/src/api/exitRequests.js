@@ -30,3 +30,21 @@ export async function changeExitRequest(command) {
 export const readExitRequests = id => request('/api/activities/' + encodeURIComponent(id) + '/exit-requests', {
   credentials: 'same-origin', cache: 'no-store',
 })
+
+export const newExitReviewCommand = (id, target) => Object.freeze({
+  id, exitRequestId: target.exitRequestId, version: target.version, action: target.action,
+  key: crypto.randomUUID(), body: JSON.stringify({ expectedVersion: target.version }),
+})
+export async function reviewExitRequest(command) {
+  let csrf
+  try { csrf = await refreshCsrf() } catch (error) { throw new ExitRequestError(false, error) }
+  try {
+    return await request('/api/activities/' + encodeURIComponent(command.id) + '/exit-requests/' + encodeURIComponent(command.exitRequestId) + '/' + command.action, {
+      method: 'POST', credentials: 'same-origin', cache: 'no-store',
+      headers: { 'Content-Type': 'application/json', [csrf.headerName]: csrf.token, 'Idempotency-Key': command.key }, body: command.body,
+    })
+  } catch (error) {
+    if (error instanceof ApiError) throw error
+    throw new ExitRequestError(true, error)
+  }
+}

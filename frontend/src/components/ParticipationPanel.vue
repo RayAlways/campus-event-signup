@@ -174,7 +174,7 @@ onBeforeUnmount(() => { ++generation; ++queryRevision })
         <button class="btn btn-quiet exit-cancel" type="button" :disabled="submitting || Boolean(exitCommand)" @click="resetExit">取消</button>
       </div>
       <button v-else-if="canExit" class="btn btn-secondary exit-button" type="button" :disabled="submitting || loading" @click="chooseExit">退出活动</button>
-      <p v-else-if="result?.hasParticipation" class="field-help">{{ result.processingClosed ? '活动已开始，不能退出。' : result.exitPolicy !== 'FREE' ? '此活动退出须审核，不能直接退出；可在下方填写退出理由。' : '请重新查询本人结果以确认可用操作。' }}</p>
+      <p v-else-if="result?.hasParticipation" class="field-help">{{ result.processingClosed ? '活动已开始，不能退出。' : result.currentExitRequest ? '退出申请待审核，当前仍保留参加资格。' : result.exitPolicy !== 'FREE' ? '此活动退出须审核，不能直接退出；可在下方填写退出理由。' : '请重新查询本人结果以确认可用操作。' }}</p>
       <button v-if="command || (!result?.currentAttempt && !result?.latestAttempt && ['FIRST_COME_FIRST_SERVED', 'APPROVAL_REQUIRED'].includes(props.activity.enrollmentMode))" class="btn btn-primary enrollment-button" type="button" :disabled="submitting || loading || (!command && !canJoin)" @click="submit">{{ submitting ? (originalApproval ? '正在提交申请…' : '正在确认报名…') : command ? (originalApproval ? '重试原申请' : '重试原报名') : approval ? '提交参加申请' : '报名参加' }}</button>
       <ExitRequestPanel :activity-id="props.activity.activityId" :participation="result" :ready="loaded" :busy="loading || submitting" :reload="loadOwn" @changed="emit('refresh')" />
       <RouterLink v-if="result?.canManage" class="btn btn-secondary management-entry" :to="'/activities/' + props.activity.activityId + '/participation-management'">管理申请与名单</RouterLink>

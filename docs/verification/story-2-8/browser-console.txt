@@ -1,0 +1,3 @@
+PASS: FIRST_COME_FIRST_SERVED reject / retain seat / resubmit / stale owner / approve / release seat / privacy
+PASS: APPROVAL_REQUIRED reject / retain seat / resubmit / stale owner / approve / release seat / privacy
+PASS: normal app/MySQL restart, old Session 401, relogin, review results/times/pointers/parent audit/history/receipts preserved
