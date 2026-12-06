@@ -1,5 +1,5 @@
 {
-  "status": "independent-increment-accepted-integrated-on-development-branch",
+  "status": "independent-increment-accepted-integrated-on-main",
   "operator": "用户本人",
   "date": "2026-12-06",
   "host": "same local Windows host, independent K: X data/config directory",
@@ -91,7 +91,9 @@
     "completeChecksPassed": true,
     "branch": "codex/participation-withdrawal-exit",
     "backendTests": 112,
-    "mainMerged": false,
-    "note": "Subsequent integration only; original first-review metrics unchanged"
+    "mainMerged": true,
+    "note": "Subsequent integration only; original first-review metrics unchanged",
+    "mergeCommit": "35ed6da546b578e7c52b02b0c4d8f6d95618530a",
+    "pullRequest": 6
   }
 }

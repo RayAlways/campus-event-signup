@@ -1,6 +1,6 @@
 # Story 2.5 / 2.6 整合验证
 
-日期：2026-12-06（Asia/Shanghai）。分支：`codex/participation-withdrawal-exit`，共同起点 `475cb186c989bcf86f13c3bda27fbbc2a85e9e8b`。实现及验证完成，等待PR合入main；故事状态review。
+日期：2026-12-06（Asia/Shanghai）。分支：`codex/participation-withdrawal-exit`，共同起点 `475cb186c989bcf86f13c3bda27fbbc2a85e9e8b`。实现、验证及用户试用完成，已通过[PR #6](https://github.com/RayAlways/campus-event-signup/pull/6)合入main；两故事done。
 
 ## 行为及整合
 
