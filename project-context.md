@@ -16,7 +16,7 @@ scope: 两位成员与各自 Codex 的课程项目实施
 
 后端 Java 21、Spring Boot 4.2.0；前端 Vue 3.5.46、Router 5.5.1、Vite 8.3.8；数据库 MySQL 8.4.13.1。其余固定依赖以架构 Stack 及 [12 月 4 日复核](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/reviews/review-versions-2026-12-04.md)为准。前端使用 Vue 3，组件脚本采用 JavaScript（D-052）；框架选择未改变，不增加 TypeScript、Pinia 或 UI 框架作为前置。
 
-2026-12-06：Story1.1–1.5及2.1已实现、评审、验证并合并main，故事done，Epic1全部故事完成，见[PR #4](https://github.com/RayAlways/campus-event-signup/pull/4)。本轮从main建立feature/2-2-approval-applications，完成Story2.2审核申请与本人PENDING/处理截止展示，评审未发现确定缺陷，实施卡done、故事review待合并。最新完整Test前端78/真实HTTP与MySQL后端69、真实Edge普通/满额申请与正常重启通过，见docs/verification/story-2-2.md。满额3申请均PENDING且不占位，原直接报名末席10请求×3轮回归；不是完整50×20/NFR验收。无新依赖/迁移，发起者查看/审核、撤回/退出、重报及通知等其他14故事、CI、实验A、冲刺评审/复盘未完成。下一项Story2.3；D-060轻量流程和D-061仅电脑端继续适用。
+2026-12-06：Story1.1–1.5及2.1已实现、评审、验证并合并main，故事done、Epic1全部故事完成，见[PR #4](https://github.com/RayAlways/campus-event-signup/pull/4)。当前feature/2-3-participation-management承接未合并的2.2并完成2.3发起者只读参加管理；两条故事review，实施卡done，尚未合并main。最新完整Test前端92/真实HTTP与MySQL后端77、真实Edge入口/申请/名单/403及正常重启通过，见docs/verification/story-2-3.md；首轮1项测试路由错误修正后复跑，记录保留。管理聚合单SQL快照，30次并发读取与原子SQL夹具写一致；原直接报名末席10×3及审核满额3申请回归通过，不是完整NFR验收。无新依赖/迁移；后续审核/撤回/退出/重报/通知等13故事、CI、实验A、真实使用者、冲刺评审/复盘未完成。下一项Story2.4；D-060轻量流程和D-061仅电脑端继续适用。
 
 ## 必须共同遵守的实现规则
 

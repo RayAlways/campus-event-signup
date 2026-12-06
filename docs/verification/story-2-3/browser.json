@@ -1,0 +1,30 @@
+{
+  "verifiedAt": "2026-12-06T01:05:18.396Z",
+  "base": "http://127.0.0.1:8081",
+  "database": "campus_event_test",
+  "browser": "installed Microsoft Edge",
+  "ownerEntryWorked": true,
+  "nonOwnerEntryHidden": true,
+  "emptyApplications": true,
+  "emptyRoster": true,
+  "tabSwitchUsesOneAggregateGet": true,
+  "initialAggregateGets": 1,
+  "getsAfterExplicitRefresh": 2,
+  "rosterVisibleColumns": [
+    "用户名",
+    "昵称",
+    "报名状态"
+  ],
+  "directConfirmed": 1,
+  "directRemaining": 1,
+  "approvalPending": 1,
+  "approvalConfirmed": 0,
+  "approvalRemaining": 2,
+  "nonOwnerDirectAccess": 403,
+  "oldSessionAfterRestart": 401,
+  "anonymousViewCleared": true,
+  "managementLoginReturnWorked": true,
+  "persistedDirectSnapshot": true,
+  "persistedPendingSnapshot": true,
+  "pageErrors": []
+}

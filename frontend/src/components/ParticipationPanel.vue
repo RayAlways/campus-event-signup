@@ -87,6 +87,7 @@ onBeforeUnmount(() => { ++generation; ++queryRevision })
       <p v-if="submitError" class="field-error" role="alert">{{ submitError }}</p>
       <p v-if="uncertain" class="editor-warning">结果尚未确认，保留原请求；重试前会先查询本人状态。</p>
       <button v-if="command || (!result?.currentAttempt && !result?.latestAttempt && ['FIRST_COME_FIRST_SERVED', 'APPROVAL_REQUIRED'].includes(props.activity.enrollmentMode))" class="btn btn-primary enrollment-button" type="button" :disabled="submitting || loading || (!command && !canJoin)" @click="submit">{{ submitting ? (originalApproval ? '正在提交申请…' : '正在确认报名…') : command ? (originalApproval ? '重试原申请' : '重试原报名') : approval ? '提交参加申请' : '报名参加' }}</button>
+      <RouterLink v-if="result?.canManage" class="btn btn-secondary management-entry" :to="'/activities/' + props.activity.activityId + '/participation-management'">管理申请与名单</RouterLink>
       <button class="btn btn-quiet btn-small own-state-refresh" type="button" :disabled="submitting || loading" @click="loadOwn"><AppIcon name="refresh" :size="13" />重新查询本人结果</button>
     </template>
   </section>

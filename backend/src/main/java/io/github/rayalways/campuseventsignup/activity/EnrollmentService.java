@@ -61,7 +61,7 @@ public class EnrollmentService {
     public Map<String,Object> mine(String actor,String rawId){
         String id=DraftFields.positiveId(rawId,"activityId");
         return jdbc.query("""
-            SELECT a.activity_id,a.exit_policy,a.starts_at,UTC_TIMESTAMP(6) AS read_time,
+            SELECT a.activity_id,a.owner_id,a.exit_policy,a.starts_at,UTC_TIMESTAMP(6) AS read_time,
               c.attempt_id AS current_id,c.state AS current_state,c.submitted_at AS current_submitted,c.application_seq AS current_seq,c.version AS current_version,
               l.attempt_id AS latest_id,l.state AS latest_state,l.submitted_at AS latest_submitted,l.application_seq AS latest_seq,l.version AS latest_version
             FROM activities a LEFT JOIN participation_slots s ON s.activity_id=a.activity_id AND s.user_id=?
@@ -70,7 +70,7 @@ public class EnrollmentService {
             WHERE a.activity_id=? AND a.status='PUBLISHED' AND a.published_at IS NOT NULL
             """,(r,n)->{
                 Map<String,Object> current=readAttempt(r,"current",id,true),latest=readAttempt(r,"latest",id,Objects.equals(r.getString("current_id"),r.getString("latest_id")));
-                Map<String,Object> result=new LinkedHashMap<>();result.put("activityId",id);result.put("exitPolicy",r.getString("exit_policy"));result.put("currentAttempt",current);result.put("latestAttempt",latest);result.put("currentExitRequest",null);result.put("latestExitRequest",null);
+                Map<String,Object> result=new LinkedHashMap<>();result.put("activityId",id);result.put("canManage",actor.equals(r.getString("owner_id")));result.put("exitPolicy",r.getString("exit_policy"));result.put("currentAttempt",current);result.put("latestAttempt",latest);result.put("currentExitRequest",null);result.put("latestExitRequest",null);
                 result.put("hasParticipation",current!=null && "CONFIRMED".equals(current.get("state")));result.put("processingClosed",!time(r,"read_time").isBefore(time(r,"starts_at")));return result;
             },actor,id).stream().findFirst().orElseThrow(EnrollmentService::missing);
     }

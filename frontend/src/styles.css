@@ -190,3 +190,24 @@ small, .field-help { display: block; font-size: 11px; color: #65728b; line-heigh
 .enrollment-pending strong { display: block; font-size: 15px; }
 .enrollment-pending p { margin: 8px 0; line-height: 1.7; font-size: 13px; }
 .enrollment-pending small { display: block; color: #596f8b; line-height: 1.6; }
+
+.management-heading { display: flex; align-items: center; justify-content: space-between; gap: 28px; margin: 8px 0 24px; }
+.management-heading h1 { margin: 7px 0 10px; font-size: 28px; overflow-wrap: anywhere; }
+.management-heading .field-help { margin: 0; }
+.management-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 24px; }
+.management-summary .panel { padding: 22px 26px; }
+.management-summary span { display: block; color: #71819a; font-size: 13px; }
+.management-summary strong { display: block; margin-top: 10px; font-size: 30px; color: #23456c; }
+.management-records { padding: 0 26px 20px; }
+.management-tabs { display: flex; gap: 26px; border-bottom: 1px solid #e5ebf4; }
+.management-tabs button { padding: 22px 4px 18px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: #6c7d96; font-weight: 600; cursor: pointer; }
+.management-tabs button[aria-pressed="true"] { color: #485de0; border-bottom-color: #485de0; }
+.management-note { margin: 20px 0; }
+.management-table { border-collapse: collapse; width: 100%; table-layout: fixed; font-size: 13px; }
+.management-table th { background: #f6f8fc; color: #677b98; text-align: left; font-weight: 500; }
+.management-table th, .management-table td { padding: 17px 14px; border-bottom: 1px solid #e8edf5; overflow-wrap: anywhere; line-height: 1.65; }
+.application-table th:nth-child(4) { width: 24%; }
+.management-state { color: #2e725f; }.management-state.is-pending { color: #846017; }
+.management-empty { padding: 55px 20px; text-align: center; color: #7c8ba1; }
+.management-read-time { color: #8c9ab0; font-size: 12px; margin: 22px 0 0; }
+.management-entry { margin: 14px 0 0; width: 100%; justify-content: center; }

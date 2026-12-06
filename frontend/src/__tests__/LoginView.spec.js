@@ -45,3 +45,10 @@ it('preserves a validated activity return link after login and rejects external 
  const valid=render('/activities/9007199254740993');expect(valid.find('a[href="/activities/9007199254740993"]').exists()).toBe(true);valid.unmount()
  const unsafe=render('https://untrusted.example');expect(unsafe.text()).not.toContain('返回活动继续报名');unsafe.unmount()
 })
+
+it('allows a management return link while rejecting other paths and encoded external jumps',()=>{
+ state.status='authenticated';state.user={username:'alice',nickname:'Alice'}
+ const render=returnTo=>mount(LoginView,{props:{returnTo},global:{stubs:{RouterLink:{props:['to'],template:'<a :href="to"><slot /></a>'}}}})
+ const target='/activities/9007199254740993/participation-management',valid=render(target);expect(valid.text()).toContain('返回参加管理');expect(valid.get('a').attributes('href')).toBe(target);valid.unmount()
+ for(const path of ['/activities/42/admin','//untrusted.example','/activities/42/participation-management/extra','/activities/42%2f%2funtrusted.example']){const wrapper=render(path);expect(wrapper.text()).not.toContain('返回参加管理');wrapper.unmount()}
+})

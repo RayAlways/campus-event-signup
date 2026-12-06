@@ -26,7 +26,7 @@ public class PublicActivityReader {
         return jdbc.query(SELECT+" AND a.activity_id=?",this::project,id).stream().findFirst()
             .orElseThrow(()->new ApiFailure(404,"NOT_FOUND","未找到已发布活动",Map.of()));
     }
-    private Map<String,Object> project(ResultSet row,int index)throws SQLException{
+    Map<String,Object> project(ResultSet row,int index)throws SQLException{
         Map<String,Object> data=new LinkedHashMap<>();
         data.put("activityId",row.getString("activity_id"));data.put("status",row.getString("status"));
         data.put("title",row.getString("title"));data.put("description",row.getString("description"));data.put("location",row.getString("location"));

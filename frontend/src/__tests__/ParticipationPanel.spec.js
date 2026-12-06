@@ -87,3 +87,7 @@ it('reads current confirmed facts after replaying an old pending receipt',async(
 it.each([{registrationPhase:'CLOSED'},{registrationPhase:'NOT_OPEN'},{hasStarted:true}])('blocks new approval commands outside the eligible server phase %o',async change=>{
  const call=vi.spyOn(api,'enroll');const wrapper=mountPanel();await wrapper.setProps({activity:{...activity,enrollmentMode:'APPROVAL_REQUIRED',availableSeats:0,...change}});await flushPromises();expect(wrapper.get('.enrollment-button').element.disabled).toBe(true);expect(call).not.toHaveBeenCalled();wrapper.unmount()
 })
+
+it.each([true,false])('only offers the management link when the private capability is %s',async canManage=>{
+ api.myParticipation.mockResolvedValue({...empty(),canManage});const wrapper=mountPanel();await flushPromises();expect(wrapper.find('.management-entry').exists()).toBe(canManage);if(canManage)expect(wrapper.findAllComponents({name:'RouterLink'}).find(l=>l.props('to')==='/activities/42/participation-management')).toBeTruthy();wrapper.unmount()
+})
