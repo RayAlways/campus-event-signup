@@ -8,13 +8,13 @@ actualSprintStart: 2026-12-05
 
 # 两次冲刺计划
 
-当前由用户与Codex顺序推进，组员尚未认领实现。Sprint1于2026-12-05实际开始：Story1.1–1.5及2.1已完成实现、评审、真实验证并合并main，故事done；Epic1全部故事完成，Epic2继续进行。2026-12-06阶段合并见[PR #4](https://github.com/RayAlways/campus-event-signup/pull/4)。当前基线为main；最新完整Test前端70/后端61，真实Edge报名/恢复/正常重启通过。其余15条故事backlog，Sprint2及冲刺评审复盘尚未发生。实际状态以[sprint-status](../_bmad-output/implementation-artifacts/sprint-status.yaml)及验证记录为准。
+当前由用户与Codex顺序推进，组员尚未认领实现。Sprint1于2026-12-05实际开始：Story1.1–1.5及2.1已完成实现、评审、验证并合并main，故事done；Epic1全部故事完成，Epic2继续进行。阶段合并见[PR #4](https://github.com/RayAlways/campus-event-signup/pull/4)。当前feature/2-2-approval-applications完成Story2.2审核申请，review待合并；最新完整Test前端78/后端69，真实Edge普通/满额待审与重启通过。其余14条故事backlog，Sprint2及冲刺评审复盘尚未发生。实际状态以[sprint-status](../_bmad-output/implementation-artifacts/sprint-status.yaml)及验证记录为准。
 
 12 月 9 日是提交日期，具体截止时刻未知。本表为按当前日期提出的两次短迭代安排，不是已经发生的过程，也不是所有故事能按时完成的保证；第一次实际运行后据耗时、额度及反馈调整范围，保留调整依据。
 
 | 迭代 | 建议窗口 | 目标与候选范围 | 实际证据 |
 |---|---|---|---|
-| Sprint 1 | 12 月 4 日至 6 日 | 真实账号、草稿/发布/发现，以及两种报名与参加审核；候选 Story 1.1–1.5、2.1–2.4。先只拉取 1.1，前条 done 后逐条推进 | 2026-12-05实际开始；截至12月6日，1.1–1.5及2.1已验证、合并main并标done；2.2–2.4未开始，尚无冲刺评审/复盘 |
+| Sprint 1 | 12 月 4 日至 6 日 | 真实账号、草稿/发布/发现，以及两种报名与参加审核；候选 Story 1.1–1.5、2.1–2.4。先只拉取 1.1，前条 done 后逐条推进 | 2026-12-05实际开始；截至12月6日，1.1–1.5及2.1已验证、合并main并标done；2.2已实现、评审与验证并处于review，2.3–2.4未开始；尚无冲刺评审/复盘 |
 | Sprint 2 | 12 月 7 日至 8 日 | 根据 Sprint 1 评审完成撤回/退出/重报与活动变更/公平补录/通知；候选 Story 2.5–2.9、3.1–3.7，补齐 NFR 与实验 A | 尚无开始、实现、评审或复盘记录 |
 | 提交核对 | 12 月 9 日 | 干净检出运行、实际测试、追溯、真实使用者/课程缺项、AI 声明和复盘，提交 GitHub 链接 | 待执行，不替老师假设额外宽限时间 |
 
@@ -65,3 +65,7 @@ Story2.1已接通先到先得报名与本人结果，review。最终最后一席
 用户明确授权将已验证阶段合入main。[PR #4](https://github.com/RayAlways/campus-event-signup/pull/4)已采用merge commit合并，提交48a8ec07c30f5016d8f0f369a1ceae19d0f57066，保留原7条阶段提交及功能分支。Story1.2–1.5及2.1由review转done，Epic1全部故事完成；复盘保持optional，Epic2继续in-progress。上面的12月5日记录保留当时状态。
 
 合并后Git树与已验证功能提交71523d41125dc8d513427a75061b35818353f20d完全相同，后端/前端/脚本指纹及JAR与最新测试记录一致，因此沿用已有70/61和浏览器/重启证据；本次未重复运行完整测试，未将它记作新的测试轮次。后续文档同步不改业务源码。下一项为Story2.2审核报名申请；冲刺评审/复盘、真实使用者、实验A及完整NFR仍待执行。
+
+## 2026-12-06 Story2.2实际记录
+
+审核申请复用原报名和本人GET，PENDING不占位、满额可提交，两种退出策略不改变审核规则；无新迁移/依赖。一次集中静态评审、完整78/69及真实Edge普通/满额、响应丢失与重启通过，实施卡done、故事review待合并，见[验证记录](verification/story-2-2.md)。保留首次误用npm test导致未运行及随后正确入口19项通过的记录；不将模拟后续审核状态的SQL夹具写成审核功能。当前尚无新人工验收、组员贡献、冲刺评审/复盘或实验A。下一项为Story2.3申请与成功名单读取。

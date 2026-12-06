@@ -5,12 +5,12 @@ approvalDecision: D-052
 approvedOn: 2026-12-04
 created: 2026-12-04
 sourceCommit: 07ea505ecde6c0ee48d739978136b21f7a9540f2
-implementationStatus: partial-story-2-1
+implementationStatus: partial-story-2-2
 ---
 
 # 前后端共同接口契约
 
-这是已由用户在 D-052 确认的共同技术契约。2026-12-05 已实现第2节会话与账号的5个端点，并完成真实HTTP/MySQL、Edge与正常重启验证；本轮另已实现第3节Story1.3的4个草稿端点；另已实现Story1.4发布及最小公开详情2个端点；公开列表及真实名额也已实现；先到先得报名及本人状态2个端点已实现；审批、退出等后续写端点尚未实现。Story1.2的独立评审及提交状态见对应验证记录。业务依据为[正式故事](../_bmad-output/planning-artifacts/epics.md)；涉及原故事已有的端点保持兼容。新路径、精确 DTO、版本表示和错误子码已在本轮集中确认，两端使用同一份文档，不各自发明字段。按故事先后引入端点和必要结构，不要求 Story 1.1 提前实现完整契约。
+这是已由用户在 D-052 确认的共同技术契约。2026-12-05 已实现第2节会话与账号的5个端点，并完成真实HTTP/MySQL、Edge与正常重启验证；本轮另已实现第3节Story1.3的4个草稿端点；另已实现Story1.4发布及最小公开详情2个端点；公开列表及真实名额也已实现；先到先得与审核模式共用报名及本人状态2个端点已实现；发起者审核、退出等后续写端点尚未实现。Story1.2的独立评审及提交状态见对应验证记录。业务依据为[正式故事](../_bmad-output/planning-artifacts/epics.md)；涉及原故事已有的端点保持兼容。新路径、精确 DTO、版本表示和错误子码已在本轮集中确认，两端使用同一份文档，不各自发明字段。按故事先后引入端点和必要结构，不要求 Story 1.1 提前实现完整契约。
 
 ## 1. 通用约定
 
@@ -219,4 +219,6 @@ Story1.4阶段投影（历史边界，Story1.5已扩展）：发布成功与公�
 
 Story1.5阶段：列表data为{items:[PublicActivity]}，每项及详情增加serverTime（本次SQL的UTC时点）、confirmedCount、availableSeats。列表各项时间来自同一SQL；空列表只返回items:[]。阶段显示优先hasEnded、hasStarted，再registrationPhase；不依赖客户端时钟。尚未开放的公告/取消字段继续省略。registration_closed_at仅由未来写命令维护，本轮读取不写。若存量数据已超容量则明确500 INTERNAL_ERROR，不伪装正常名额或截断成0。
 
-Story2.1阶段：POST报名只接受expectedEnrollmentMode及expectedPreviousAttemptId，首次历史为空时后者可缺省/null；本阶段只创建CONFIRMED，不开放重报/候补/审核。MyParticipation增加activityId、exitPolicy；已有6个状态字段保留，退出引用及attempt.pendingExitRequestId本阶段为null。GET不接受身份查询参数。新增409 REGISTRATION_NOT_OPEN、ALREADY_PARTICIPATING分别用于未开放及已有当前申请；已有当前记录先返回重复提示，原成功回执仍优先于新模式/时间检查。
+Story2.1阶段（历史边界，Story2.2已扩展）：POST报名只接受expectedEnrollmentMode及expectedPreviousAttemptId，首次历史为空时后者可缺省/null；本阶段只创建CONFIRMED，不开放重报/候补/审核。MyParticipation增加activityId、exitPolicy；已有6个状态字段保留，退出引用及attempt.pendingExitRequestId本阶段为null。GET不接受身份查询参数。新增409 REGISTRATION_NOT_OPEN、ALREADY_PARTICIPATING分别用于未开放及已有当前申请；已有当前记录先返回重复提示，原成功回执仍优先于新模式/时间检查。
+
+Story2.2增量：相同POST按锁下模式创建CONFIRMED或PENDING；审核模式即使满额也受理PENDING，退出策略不影响分支。PENDING不占位、不自动通过；hasParticipation=false。本人GET保留PENDING，开始后processingClosed=true，仅派生处理截止提示。原key/body回执优先当前模式/时限，客户端随后重新GET，不以回执覆盖当前结果。无新增字段、迁移或审核写入口。

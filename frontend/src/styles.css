@@ -185,3 +185,8 @@ small, .field-help { display: block; font-size: 11px; color: #65728b; line-heigh
 .participation-panel { margin: 20px 0; padding: 19px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .participation-panel h3 { font-size: 13px; }.enrollment-button { width: 100%; margin-top: 13px; }.own-state-refresh { margin: 9px auto 0; width: 100%; }
 .enrollment-success { margin-top: 13px; color: #3f8b70; }.enrollment-success > span { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; }.enrollment-success p { color: #69788e; font-size: 11px; line-height: 1.9; margin-top: 9px; }.enrollment-success small { color: #69788e; }
+
+.enrollment-pending { padding: 16px; border: 1px solid #c9d9f4; border-radius: 12px; background: #f1f6ff; color: #244872; margin-bottom: 16px; }
+.enrollment-pending strong { display: block; font-size: 15px; }
+.enrollment-pending p { margin: 8px 0; line-height: 1.7; font-size: 13px; }
+.enrollment-pending small { display: block; color: #596f8b; line-height: 1.6; }

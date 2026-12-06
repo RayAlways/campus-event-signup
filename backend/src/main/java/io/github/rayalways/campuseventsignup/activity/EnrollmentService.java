@@ -40,17 +40,21 @@ public class EnrollmentService {
         if(slot!=null && jdbc.queryForObject("SELECT COUNT(*) FROM registration_attempts WHERE slot_id=?",Long.class,slot)>0)throw failure("STATE_CONFLICT","已有报名历史，请查询本人结果；当前不接受重报");
         if(previous!=null)throw failure("STATE_CONFLICT","先前报名记录不匹配，请重新查询");
         validate(a,expectedMode,first);
-        long confirmed=jdbc.queryForObject("SELECT COUNT(*) FROM registration_attempts WHERE activity_id=? AND state='CONFIRMED'",Long.class,id);
-        if(confirmed>=a.capacity)throw failure("CAPACITY_FULL","活动名额已满，请刷新查看最新信息");
-        if(jdbc.queryForObject("SELECT COUNT(*) FROM registration_attempts WHERE activity_id=? AND state='WAITLISTED'",Long.class,id)>0)throw failure("STATE_CONFLICT","已有候补记录待处理，请刷新后重试");
+        boolean direct="FIRST_COME_FIRST_SERVED".equals(a.mode);
+        String state=direct?"CONFIRMED":"PENDING";
+        if(direct){
+            long confirmed=jdbc.queryForObject("SELECT COUNT(*) FROM registration_attempts WHERE activity_id=? AND state='CONFIRMED'",Long.class,id);
+            if(confirmed>=a.capacity)throw failure("CAPACITY_FULL","活动名额已满，请刷新查看最新信息");
+            if(jdbc.queryForObject("SELECT COUNT(*) FROM registration_attempts WHERE activity_id=? AND state='WAITLISTED'",Long.class,id)>0)throw failure("STATE_CONFLICT","已有候补记录待处理，请刷新后重试");
+        }
         Instant submitted=now();validate(a,expectedMode,submitted);
         long max=jdbc.queryForObject("SELECT COALESCE(MAX(application_seq),0) FROM registration_attempts WHERE activity_id=?",Long.class,id);
         if(max==Long.MAX_VALUE)throw failure("STATE_CONFLICT","受理序号已达上限");String seq=Long.toString(max+1);
         if(slot==null){GeneratedKeyHolder keys=new GeneratedKeyHolder();jdbc.update(c->{var s=c.prepareStatement("INSERT INTO participation_slots(activity_id,user_id) VALUES (?,?)",Statement.RETURN_GENERATED_KEYS);s.setString(1,id);s.setString(2,actor);return s;},keys);slot=Objects.requireNonNull(keys.getKey()).toString();}
         String actualSlot=slot;GeneratedKeyHolder keys=new GeneratedKeyHolder();
-        jdbc.update(c->{var s=c.prepareStatement("INSERT INTO registration_attempts(activity_id,slot_id,state,submitted_at,application_seq) VALUES (?,?,'CONFIRMED',?,?)",Statement.RETURN_GENERATED_KEYS);s.setString(1,id);s.setString(2,actualSlot);s.setObject(3,LocalDateTime.ofInstant(submitted,ZoneOffset.UTC));s.setString(4,seq);return s;},keys);
+        jdbc.update(c->{var s=c.prepareStatement("INSERT INTO registration_attempts(activity_id,slot_id,state,submitted_at,application_seq) VALUES (?,?,?,?,?)",Statement.RETURN_GENERATED_KEYS);s.setString(1,id);s.setString(2,actualSlot);s.setString(3,state);s.setObject(4,LocalDateTime.ofInstant(submitted,ZoneOffset.UTC));s.setString(5,seq);return s;},keys);
         String attempt=Objects.requireNonNull(keys.getKey()).toString();jdbc.update("UPDATE participation_slots SET current_attempt_id=? WHERE slot_id=?",attempt,actualSlot);
-        Map<String,Object> data=new LinkedHashMap<>();data.put("activityId",id);data.put("attempt",attempt(attempt,id,"CONFIRMED",submitted.toString(),seq,"1",true));data.put("exitRequest",null);data.put("hasParticipation",true);
+        Map<String,Object> data=new LinkedHashMap<>();data.put("activityId",id);data.put("attempt",attempt(attempt,id,state,submitted.toString(),seq,"1",true));data.put("exitRequest",null);data.put("hasParticipation",direct);
         receipts.insert(actor,key,digest,id,201,data);validate(a,expectedMode,now());
         return new DraftService.Result(201,data,false);
     }
@@ -73,7 +77,7 @@ public class EnrollmentService {
     private Activity activity(String id,boolean lock){return jdbc.query("SELECT activity_id,capacity,enrollment_mode,exit_policy,registration_opens_at,registration_closes_at,starts_at,registration_closed_at FROM activities WHERE activity_id=? AND status='PUBLISHED' AND published_at IS NOT NULL"+(lock?" FOR UPDATE":""),
         (r,n)->new Activity(r.getString(1),r.getInt(2),r.getString(3),r.getString(4),time(r,"registration_opens_at"),time(r,"registration_closes_at"),time(r,"starts_at"),time(r,"registration_closed_at")),id).stream().findFirst().orElseThrow(EnrollmentService::missing);}
     private static void validate(Activity a,String expected,Instant now){
-        if(!a.mode.equals(expected)||!a.mode.equals("FIRST_COME_FIRST_SERVED"))throw failure("STATE_CONFLICT","报名方式已变化或不支持直接加入，请刷新活动");
+        if(!a.mode.equals(expected))throw failure("STATE_CONFLICT","报名方式已变化，请刷新活动后重新确认操作");
         validateTime(now,a.opens,a.closes,a.starts,a.closedAt);
     }
     public static void validateTime(Instant now,Instant opens,Instant closes,Instant starts,Instant closedAt){
