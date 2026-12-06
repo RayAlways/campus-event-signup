@@ -1,6 +1,6 @@
 ---
 title: K盘本地开发环境
-updated: 2026-12-05
+updated: 2026-12-06
 scope: Windows x64、K盘项目专用环境
 ---
 
@@ -55,7 +55,7 @@ Stop 可重复执行，不删除数据库数据。不要通过删除 `.local/dat
 - 地址为 `127.0.0.1:3307`，只允许本机连接；不占用默认 3306，不启用额外 MySQL X 监听端口。
 - 开发库 `campus_event_dev` 与账号 `campus_dev`、测试库 `campus_event_test` 与账号 `campus_test` 分离；两账号均已验证不能进入对方数据库。
 - `.local/secrets/database.json` 及 client ini 保存本机随机密码；整个 `.local`（含数据库、配置、运行及工具目录）仅限当前 Windows 用户与 SYSTEM 访问。不得截图、粘贴或提交私密文件。
-- `.local/data/mysql` 为数据库数据，`.local/run` 为进程/日志与检查结果。`campus_env_check.persistence_probe` 仅作环境重启检查，不是应用业务表；开发/测试库目前未创建业务表。
+- `.local/data/mysql` 为数据库数据，`.local/run` 为进程/日志与检查结果。`campus_env_check.persistence_probe` 仅作环境重启检查，不是应用业务表；业务表由应用启动时的Flyway迁移创建；当前应用已有V1–V9，首次环境Start本身不创建应用业务表。
 - 需要为未来 Spring Boot 进程载入凭据时，执行 `./scripts/mysql.ps1 -Action Env`。它只设置当前终端的 `SPRING_DATASOURCE_*` 与 `CAMPUS_TEST_DB_*`，不会打印密码；不要输出完整环境变量列表。
 - 新数据库使用 `--initialize` 生成受保护的一次性 root 口令，不会以空 root 口令开放 TCP。账户设置完成后私密初始化日志中的临时值脱敏；失败时尝试正常停机，不重置或删除数据。
 - 客户端只读本项目的指定配置，并禁用 login-path 文件，避免其他 MySQL 配置混入；相对配置文件名配合私密工作目录处理中文路径。
@@ -78,4 +78,4 @@ npm config get cache
 
 临时目录为 `.local/tmp`；Java user.home 为 `.local/user`；Maven 仓库 `.local/cache/maven-repository`，Wrapper 用户目录 `.local/cache/maven-user`；npm 缓存 `.local/cache/npm`、用户配置 `.local/config/npmrc`；uv/Python 缓存也在 `.local/cache`。项目版本控制仍使用原有 Git 配置，未重写用户 HOME。
 
-当前未生成应用源码或启动 Web 服务。下一项为 Story 1.1 的官方 Vue/Spring Boot 脚手架及真实注册闭环；本环境任务完成不能直接把该故事标 done。
+当前Epic1/2共14条应用故事已实现并合入main；下一项为Story3.1。前任机器已启动开发预览，组员机器仍需按上述入口独立初始化和验证；最新接续见[交接报告](handoff.md)和[启动提示词](codex-startup-prompt.md)。
