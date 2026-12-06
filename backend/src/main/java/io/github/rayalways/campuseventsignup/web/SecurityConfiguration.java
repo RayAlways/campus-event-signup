@@ -55,6 +55,7 @@ public class SecurityConfiguration {
                 .requestMatchers("/api/activities/*/exit-requests/*/approve", "/api/activities/*/exit-requests/*/reject").authenticated()
                 .requestMatchers("/api/activities/*/registrations/*/exit-requests", "/api/activities/*/exit-requests", "/api/activities/*/exit-requests/*/withdraw").authenticated()
                 .requestMatchers("/api/activities/*/registrations/*/approve", "/api/activities/*/registrations/*/reject", "/api/activities/*/registrations/*/withdraw", "/api/activities/*/registrations/*/exit").authenticated()
+                .requestMatchers("/api/my/participations", "/api/activities/*/my-participation/history").authenticated()
                 .requestMatchers("/api/activities/*/registrations", "/api/activities/*/my-participation", "/api/activities/*/participation-management", "/api/activities/*/publish").authenticated()
                 .requestMatchers("/api/activities/drafts", "/api/me/activity-drafts", "/api/activities/*/draft").authenticated()
                 .requestMatchers("/api/auth/me", "/api/auth/logout", "/api/_test/protected-write").authenticated()

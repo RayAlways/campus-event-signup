@@ -18,7 +18,7 @@ let generation = 0, queryRevision = 0, actor = null
 const authenticated = computed(() => session.state.status === 'authenticated' && Boolean(session.state.user))
 const approval = computed(() => props.activity.enrollmentMode === 'APPROVAL_REQUIRED')
 const originalApproval = computed(() => command.value ? JSON.parse(command.value.body).expectedEnrollmentMode === 'APPROVAL_REQUIRED' : approval.value)
-const canJoin = computed(() => authenticated.value && loaded.value && result.value && !result.value.currentAttempt && !result.value.latestAttempt
+const canJoin = computed(() => authenticated.value && loaded.value && result.value && !result.value.currentAttempt && (!result.value.latestAttempt || ['REJECTED', 'WITHDRAWN', 'EXITED'].includes(result.value.latestAttempt.state))
   && props.availabilityFresh && ['FIRST_COME_FIRST_SERVED', 'APPROVAL_REQUIRED'].includes(props.activity.enrollmentMode) && props.activity.registrationPhase === 'OPEN'
   && !props.activity.hasStarted && !props.activity.hasEnded && (approval.value || props.activity.availableSeats > 0))
 const loginTarget = computed(() => ({ path: '/login', query: { returnTo: '/activities/' + props.activity.activityId } }))
@@ -45,7 +45,8 @@ async function loadOwn() {
     if (!active(view) || query !== queryRevision) return null
     result.value = data; loaded.value = true
     if (exitTarget.value && (!matchesExit(data) || !data.canExit)) resetExit()
-    if (data.currentAttempt || data.latestAttempt) { uncertain.value = false; command.value = null; submitError.value = '' }
+    if (data.currentAttempt) submitError.value = ''
+    if (command.value && (data.currentAttempt || (data.latestAttempt?.attemptId ?? null) !== JSON.parse(command.value.body).expectedPreviousAttemptId)) { uncertain.value = false; command.value = null; submitError.value = '' }
     if (withdrawalCommand.value && (data.currentAttempt?.attemptId !== withdrawalCommand.value.attemptId
       || data.currentAttempt?.state !== 'PENDING' || data.currentAttempt?.version !== JSON.parse(withdrawalCommand.value.body).expectedVersion)) {
       withdrawalCommand.value = null; withdrawalUncertain.value = false; withdrawalError.value = ''
@@ -89,20 +90,22 @@ async function submit() {
   if (!authenticated.value || submitting.value || loading.value || (!command.value && !canJoin.value)) return
   const view = generation; submitting.value = true; submitError.value = ''
   try {
-    if (command.value) {
+    if (command.value || result.value?.latestAttempt) {
+      command.value ??= api.newEnrollmentCommand(props.activity.activityId, props.activity.enrollmentMode, result.value?.latestAttempt?.attemptId ?? null)
       const fresh = await loadOwn()
       if (!active(view) || !fresh) return
-      if (fresh.currentAttempt || fresh.latestAttempt) { emit('refresh'); return }
+      if (!command.value) { emit('refresh'); return }
     }
-    command.value ??= api.newEnrollmentCommand(props.activity.activityId, props.activity.enrollmentMode)
+    command.value ??= api.newEnrollmentCommand(props.activity.activityId, props.activity.enrollmentMode, result.value?.latestAttempt?.attemptId ?? null)
     await api.enroll(command.value)
     if (!active(view)) return
     command.value = null; uncertain.value = false
     await loadOwn(); if (active(view)) emit('refresh')
   } catch (error) {
     if (!active(view)) return
-    const keep = error.status !== 409 && (uncertain.value || error.uncertain || error.status >= 500)
-    uncertain.value = error.status !== 409 && (uncertain.value || Boolean(error.uncertain))
+    const keep = (uncertain.value && error.status === 403 && error.code === 'CSRF_INVALID')
+      || (![400, 401, 403, 404, 409].includes(error.status) && (uncertain.value || error.uncertain || error.status >= 500))
+    uncertain.value = Boolean(keep)
     if (!keep) command.value = null
     submitError.value = error.message || '提交失败，请重新查询后重试。'
     await loadOwn(); if (active(view)) emit('refresh')
@@ -169,13 +172,14 @@ onBeforeUnmount(() => { ++generation; ++queryRevision })
       <p v-if="exitFailure" class="field-error" role="alert">{{ exitFailure }}</p>
       <p v-if="exitUncertain" class="editor-warning">退出结果尚未确认，保留原请求；请重新查询本人结果。</p>
       <div v-if="exitTarget" class="exit-confirmation">
-        <p>确认退出这次活动？退出后本次参加结束，当前不支持重报。</p>
+        <p>确认退出这次活动？退出后本次参加结束；报名仍开放时可重新申请，按新顺序受理。</p>
         <button class="btn btn-secondary exit-submit" type="button" :disabled="submitting || loading" @click="submitExit">{{ submitting ? '正在核对退出结果…' : exitCommand ? '重试原退出' : '确认退出活动' }}</button>
         <button class="btn btn-quiet exit-cancel" type="button" :disabled="submitting || Boolean(exitCommand)" @click="resetExit">取消</button>
       </div>
       <button v-else-if="canExit" class="btn btn-secondary exit-button" type="button" :disabled="submitting || loading" @click="chooseExit">退出活动</button>
       <p v-else-if="result?.hasParticipation" class="field-help">{{ result.processingClosed ? '活动已开始，不能退出。' : result.currentExitRequest ? '退出申请待审核，当前仍保留参加资格。' : result.exitPolicy !== 'FREE' ? '此活动退出须审核，不能直接退出；可在下方填写退出理由。' : '请重新查询本人结果以确认可用操作。' }}</p>
-      <button v-if="command || (!result?.currentAttempt && !result?.latestAttempt && ['FIRST_COME_FIRST_SERVED', 'APPROVAL_REQUIRED'].includes(props.activity.enrollmentMode))" class="btn btn-primary enrollment-button" type="button" :disabled="submitting || loading || (!command && !canJoin)" @click="submit">{{ submitting ? (originalApproval ? '正在提交申请…' : '正在确认报名…') : command ? (originalApproval ? '重试原申请' : '重试原报名') : approval ? '提交参加申请' : '报名参加' }}</button>
+      <button v-if="command || (!result?.currentAttempt && (!result?.latestAttempt || ['REJECTED', 'WITHDRAWN', 'EXITED'].includes(result.latestAttempt.state) && props.activity.registrationPhase === 'OPEN') && ['FIRST_COME_FIRST_SERVED', 'APPROVAL_REQUIRED'].includes(props.activity.enrollmentMode))" class="btn btn-primary enrollment-button" type="button" :disabled="submitting || loading || (!command && !canJoin)" @click="submit">{{ submitting ? (originalApproval ? '正在提交申请…' : '正在确认报名…') : command ? (originalApproval ? '重试原申请' : '重试原报名') : result?.latestAttempt ? (approval ? '重新提交参加申请' : '重新报名') : approval ? '提交参加申请' : '报名参加' }}</button>
+      <p v-if="loaded && result?.latestAttempt && !result.currentAttempt && !canJoin && !command" class="field-help">{{ props.activity.hasStarted ? '活动已开始，不能重新申请。' : props.activity.registrationPhase === 'CLOSED' ? '报名已截止，历史记录仍可查看。' : props.activity.registrationPhase === 'NOT_OPEN' ? '报名尚未开始。' : props.activity.enrollmentMode === 'FIRST_COME_FIRST_SERVED' && props.activity.availableSeats < 1 ? '当前名额已满，暂时无法重新报名。' : '请刷新活动和本人结果后确认是否可以重新申请。' }}</p>
       <ExitRequestPanel :activity-id="props.activity.activityId" :participation="result" :ready="loaded" :busy="loading || submitting" :reload="loadOwn" @changed="emit('refresh')" />
       <RouterLink v-if="result?.canManage" class="btn btn-secondary management-entry" :to="'/activities/' + props.activity.activityId + '/participation-management'">管理申请与名单</RouterLink>
       <button class="btn btn-quiet btn-small own-state-refresh" type="button" :disabled="submitting || loading" @click="refreshOwn"><AppIcon name="refresh" :size="13" />重新查询本人结果</button>

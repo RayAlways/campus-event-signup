@@ -112,10 +112,10 @@ class EnrollmentIntegrationTests {
         String token=b.token;for(String invalid:Arrays.asList(null,"forged")){b.token=invalid;error(b.join(id,key(),body()),403,"CSRF_INVALID");}b.token=token;
         assertEquals(1,count(id));assertEquals(200,anon.get(publicPath(id)).statusCode());assertFalse(a.get(privatePath(id)).body().contains(owner.username));
     }
-    @Test void unsupportedHistoryAndOldQueueCannotBeOverwrittenOrBypassed()throws Exception{
+    @Test void historyNeedsExplicitPreviousAndOldQueueCannotBeBypassed()throws Exception{
         Browser owner=account(),actor=account();String id=publish(owner,"历史保护",3);long attempt=fixtureAttempt(id,actor.actor,"EXITED",false);
         var state=data(actor.get(privatePath(id)));assertTrue(state.get("currentAttempt").isNull());assertEquals("EXITED",state.get("latestAttempt").get("state").asText());
-        error(actor.join(id,key(),body()),409,"STATE_CONFLICT");error(actor.join(id,key(),Map.of("expectedEnrollmentMode","FIRST_COME_FIRST_SERVED","expectedPreviousAttemptId",Long.toString(attempt))),409,"STATE_CONFLICT");
+        error(actor.join(id,key(),body()),409,"STATE_CONFLICT");var reapplication=actor.join(id,key(),Map.of("expectedEnrollmentMode","FIRST_COME_FIRST_SERVED","expectedPreviousAttemptId",Long.toString(attempt)));assertEquals(201,reapplication.statusCode());assertNotEquals(Long.toString(attempt),data(reapplication).get("attempt").get("attemptId").asText());assertEquals("EXITED",jdbc.queryForObject("SELECT state FROM registration_attempts WHERE attempt_id=?",String.class,attempt));assertEquals(1,slots(id));
         String queue=publish(owner,"不插队",3);fixtureAttempt(queue,owner.actor,"WAITLISTED",true);error(actor.join(queue,key(),body()),409,"STATE_CONFLICT");assertEquals(0,count(queue));assertEquals(1,slots(queue));
     }
     @Test void bothExitPoliciesKeepApplicationsPendingAndDirectEnrollmentConfirmed()throws Exception{

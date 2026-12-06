@@ -16,7 +16,7 @@ scope: 两位成员与各自 Codex 的课程项目实施
 
 后端 Java 21、Spring Boot 4.2.0；前端 Vue 3.5.46、Router 5.5.1、Vite 8.3.8；数据库 MySQL 8.4.13.1。其余固定依赖以架构 Stack 及 [12 月 4 日复核](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/reviews/review-versions-2026-12-04.md)为准。前端使用 Vue 3，组件脚本采用 JavaScript（D-052）；框架选择未改变，不增加 TypeScript、Pinia 或 UI 框架作为前置。
 
-2026-12-06：PR #6已合入main，1.1–1.5及2.1–2.6共11故事done，main文档基线327617027956e00f184a837da7ac1793ee0295d4。开发分支codex/story-2-7-exit-requests已实现2.7退出申请提交/撤回/私人读取及2.8发起者通过/拒绝、参与者真实结果；两故事review待PR #7合入，另8条backlog。最终前端156/后端136、构建、真实Edge及正常应用/MySQL重启通过，见docs/verification/story-2-8.md；一次集中评审发现并闭环1处UI未知命令丢键。新增V8请求表/父指针及V9审核人/时点；2.8未改V1–V8。待审和拒绝仍CONFIRMED占位，通过才EXITED/清两个指针/释放一次名额；拒绝可同次参加新ID申请退出，真实重报待2.9。理由限本人/owner私人视图，无新用户试用反馈。Epic3模式/策略变更、取消、候补及通知仍待办。实验A冻结结果不变；原始聊天、完整NFR及真实使用者待补。D-060轻量、D-061仅电脑端适用。
+2026-12-06：PR #6已合入main，1.1–1.5及2.1–2.6共11故事done，main基线327617027956e00f184a837da7ac1793ee0295d4。开发分支codex/story-2-7-exit-requests已完成2.7–2.9，在PR #7中review待合入，Epic3七条backlog。2.9新增我的报名/完整历史两GET、单SQL当前/最近/历史关联，统一POST按expectedPreviousAttemptId接入真实重报：无当前且最近REJECTED/WITHDRAWN/EXITED，窗口/模式/名额允许才201，新attempt/时间/seq、同slot；原null摘要和回执重放兼容，旧请求不改新轮。无新迁移，V1–V9不改。最终前端172/后端148、Vue/Boot构建、真实Edge六条重报来源与正常应用/MySQL重启通过，见docs/verification/story-2-9.md和docs/epic-2-implementation-check.md；一次集中评审修补未知重报遇CSRF403丢原键，原评审者复核闭环。十四条固定设置故事均已实现，三条待合并，不将Epic2标done或提前进入Epic3。无2.7–2.9用户实际试用反馈；实验A冻结结果不变，原始聊天、完整NFR及真实使用者仍待补。D-060轻量、D-061仅电脑端继续适用。
 
 ## 必须共同遵守的实现规则
 

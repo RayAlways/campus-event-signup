@@ -1,0 +1,121 @@
+
+> campus-event-signup-frontend@0.0.0 test:unit
+> vitest run src/__tests__/ParticipationReapply.spec.js src/__tests__/MyParticipations.spec.js src/__tests__/ParticipationPanel.spec.js src/__tests__/ParticipationExit.spec.js src/__tests__/ParticipationWithdrawal.spec.js
+
+
+ RUN  v4.1.11 K:/campus-event-signup/frontend
+
+ ❯ src/__tests__/MyParticipations.spec.js (7 tests | 1 failed) 101ms
+   × does not read private endpoints while anonymous and supplies a login return route 8ms
+ ❯ src/__tests__/ParticipationExit.spec.js (10 tests | 2 failed) 124ms
+   × exits FIRST_COME_FIRST_SERVED after cutoff using the exact original record and fresh server reads 58ms
+   × exits APPROVAL_REQUIRED after cutoff using the exact original record and fresh server reads 10ms
+ ❯ src/__tests__/ParticipationWithdrawal.spec.js (15 tests | 2 failed) 150ms
+   × withdraws after registration closes with exit policy FREE and prevents double submission 57ms
+   × withdraws after registration closes with exit policy APPROVAL_REQUIRED and prevents double submission 9ms
+ ❯ src/__tests__/ParticipationPanel.spec.js (24 tests | 3 failed) 161ms
+   × reconciles already-participating rejection with the actual current state 10ms
+   × shows the latest rejection with a private plain-text reason instead of pretending no application exists 6ms
+   × resolves a lost enrollment response even when its new application has already been rejected 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/MyParticipations.spec.js > does not read private endpoints while anonymous and supplies a login return route
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/__tests__/MyParticipations.spec.js:35:128
+     33|   session.state.user = null; session.state.status = 'anonymous'; await…
+     34|   expect(read).not.toHaveBeenCalled(); expect(wrapper.text()).toContai…
+     35|   expect(wrapper.findAllComponents({ name: 'RouterLink' }).some(w => w…
+       |                                                                                                                                ^
+     36| })
+     37| it('uses the explicit current pointer even when the first historical r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/__tests__/ParticipationExit.spec.js > exits FIRST_COME_FIRST_SERVED after cutoff using the exact original record and fresh server reads
+ FAIL  src/__tests__/ParticipationExit.spec.js > exits APPROVAL_REQUIRED after cutoff using the exact original record and fresh server reads
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/__tests__/ParticipationExit.spec.js:34:49
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/__tests__/ParticipationPanel.spec.js > reconciles already-participating rejection with the actual current state
+AssertionError: expected '我的报名报名成功已进入活动名单，以本次服务器查询为准。退出策略：自由退出已…' not to contain '已有当前报名'
+
+Expected: "已有当前报名"
+Received: "我的报名报名成功已进入活动名单，以本次服务器查询为准。退出策略：自由退出已有当前报名请重新查询本人结果以确认可用操作。重新查询本人结果"
+
+ ❯ src/__tests__/ParticipationPanel.spec.js:44:198
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/__tests__/ParticipationPanel.spec.js > shows the latest rejection with a private plain-text reason instead of pretending no application exists
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/__tests__/ParticipationPanel.spec.js:97:327
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  src/__tests__/ParticipationPanel.spec.js > resolves a lost enrollment response even when its new application has already been rejected
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/__tests__/ParticipationPanel.spec.js:103:433
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  src/__tests__/ParticipationWithdrawal.spec.js > withdraws after registration closes with exit policy FREE and prevents double submission
+ FAIL  src/__tests__/ParticipationWithdrawal.spec.js > withdraws after registration closes with exit policy APPROVAL_REQUIRED and prevents double submission
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/__tests__/ParticipationWithdrawal.spec.js:34:120
+     32|   finish({ attempt: withdrawn().latestAttempt }); await flushPromises()
+     33|   expect(wrapper.get('.enrollment-withdrawn').text()).toContain('参加申请已…
+     34|   expect(wrapper.find('.withdrawal-button').exists()).toBe(false); exp…
+       |                                                                                                                        ^
+     35|   expect(wrapper.emitted('refresh')).toHaveLength(1); wrapper.unmount()
+     36| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+
+ Test Files  4 failed | 1 passed (5)
+      Tests  8 failed | 56 passed (64)
+   Start at  19:26:54
+   Duration  2.65s (transform 688ms, setup 0ms, import 1.86s, tests 626ms, environment 9.37s)
+

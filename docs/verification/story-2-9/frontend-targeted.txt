@@ -1,0 +1,13 @@
+
+> campus-event-signup-frontend@0.0.0 test:unit
+> vitest run src/__tests__/ParticipationReapply.spec.js src/__tests__/MyParticipations.spec.js src/__tests__/ParticipationPanel.spec.js src/__tests__/ParticipationExit.spec.js src/__tests__/ParticipationWithdrawal.spec.js
+
+
+ RUN  v4.1.11 K:/campus-event-signup/frontend
+
+
+ Test Files  5 passed (5)
+      Tests  64 passed (64)
+   Start at  19:27:54
+   Duration  2.91s (transform 632ms, setup 0ms, import 2.04s, tests 623ms, environment 10.43s)
+

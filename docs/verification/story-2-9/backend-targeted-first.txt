@@ -1,0 +1,204 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir="K:\campus-event-signup\.local\tmp" -Duser.home="K:\campus-event-signup\.local\user" -Djansi.tmpdir="K:\campus-event-signup\.local\tmp"
+[INFO] Scanning for projects...
+[INFO] Loaded 24766 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --------------< io.github.rayalways:campus-event-signup >---------------
+[INFO] Building campus-event-signup 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 24766 auto-discovered prefixes for remote repository maven-central (prefixes-maven-central.txt)
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to flyway-community-db-support (https://maven.pkg.github.com/flyway/flyway-community-db-support): HTTP Status: 401
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to MavenFeed (https://red-gate.pkgs.visualstudio.com/MavenFeed/_packaging/MavenFeed/maven/v1/): HTTP Status: 401
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ campus-event-signup ---
+[INFO] Copying 11 resources from src\main\resources to target\classes
+[INFO] Copying 4 resources from ..\frontend\dist to target\classes\static
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ campus-event-signup ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 38 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ campus-event-signup ---
+[INFO] skip non existing resourceDirectory K:\campus-event-signup\backend\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ campus-event-signup ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 15 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] /K:/campus-event-signup/backend/src/test/java/io/github/rayalways/campuseventsignup/DraftIntegrationTests.java: ĳЩ�����ļ�ʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /K:/campus-event-signup/backend/src/test/java/io/github/rayalways/campuseventsignup/DraftIntegrationTests.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ campus-event-signup ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir="K:\campus-event-signup\.local\tmp" -Duser.home="K:\campus-event-signup\.local\user" -Djansi.tmpdir="K:\campus-event-signup\.local\tmp"
+[INFO] Running io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests
+19:24:40.510 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration io.github.rayalways.campuseventsignup.CampusEventSignupApplication for test class io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-06T19:24:40.868+08:00  INFO 39100 --- [campus-event-signup] [           main] r.c.ParticipationHistoryIntegrationTests : Starting ParticipationHistoryIntegrationTests using Java 21.0.13.1 with PID 39100 (started by Ray in K:\campus-event-signup\backend)
+2026-12-06T19:24:40.870+08:00  INFO 39100 --- [campus-event-signup] [           main] r.c.ParticipationHistoryIntegrationTests : No active profile set, falling back to 1 default profile: "default"
+2026-12-06T19:24:42.205+08:00  INFO 39100 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-06T19:24:42.216+08:00  INFO 39100 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-06T19:24:42.217+08:00  INFO 39100 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-06T19:24:42.253+08:00  INFO 39100 --- [campus-event-signup] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1361 ms
+2026-12-06T19:24:42.886+08:00  INFO 39100 --- [campus-event-signup] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:3307/campus_event_test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-06T19:24:43.023+08:00  INFO 39100 --- [campus-event-signup] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 9 migrations (execution time 00:00.024s)
+2026-12-06T19:24:43.032+08:00  INFO 39100 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 9
+2026-12-06T19:24:43.036+08:00  INFO 39100 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Schema `campus_event_test` is up to date. No migration necessary.
+2026-12-06T19:24:43.279+08:00  INFO 39100 --- [campus-event-signup] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name noDefaultUser
+2026-12-06T19:24:43.449+08:00  INFO 39100 --- [campus-event-signup] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-06T19:24:43.900+08:00  INFO 39100 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 51849 (http) with context path '/'
+2026-12-06T19:24:43.907+08:00  INFO 39100 --- [campus-event-signup] [           main] r.c.ParticipationHistoryIntegrationTests : Started ParticipationHistoryIntegrationTests in 3.296 seconds (process running for 4.831)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (K:\campus-event-signup\.local\cache\maven-repository\net\bytebuddy\byte-buddy-agent\1.18.17\byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-06T19:24:44.546+08:00  INFO 39100 --- [campus-event-signup] [1-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-06T19:24:44.547+08:00  INFO 39100 --- [campus-event-signup] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-06T19:24:44.548+08:00  INFO 39100 --- [campus-event-signup] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-06T19:24:44.712+08:00  WARN 39100 --- [campus-event-signup] [1-auto-1-exec-2] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=4b946055-5649-4fe7-8265-5a434013888b
+2026-12-06T19:24:44.808+08:00  WARN 39100 --- [campus-event-signup] [1-auto-1-exec-4] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=12df8206-9104-47d9-88c5-8f9674594910
+2026-12-06T19:24:44.887+08:00  WARN 39100 --- [campus-event-signup] [1-auto-1-exec-6] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=c4a763f3-d455-4506-94b7-d6ce78d68d7d
+2026-12-06T19:24:44.966+08:00  WARN 39100 --- [campus-event-signup] [1-auto-1-exec-8] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=a3d84c6f-7daf-4aba-aa63-8d3c2465df2a
+2026-12-06T19:24:45.044+08:00  WARN 39100 --- [campus-event-signup] [-auto-1-exec-10] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=deb3fec8-16c5-4c03-b54a-874f05e1a561
+2026-12-06T19:24:45.122+08:00  WARN 39100 --- [campus-event-signup] [1-auto-1-exec-2] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=b3f3d444-d367-4b7b-ae46-7d9abf92de72
+2026-12-06T19:24:45.200+08:00  WARN 39100 --- [campus-event-signup] [1-auto-1-exec-4] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=575e0ca3-88ab-4ddb-9b4f-61626fce10ff
+2026-12-06T19:24:45.277+08:00  WARN 39100 --- [campus-event-signup] [1-auto-1-exec-6] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=ce6039dd-3792-4b69-9ca3-a05dbef84d34
+2026-12-06T19:24:45.356+08:00  WARN 39100 --- [campus-event-signup] [1-auto-1-exec-8] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=dd8c9600-79ec-4247-a7d9-21c4a0ff2401
+2026-12-06T19:24:45.434+08:00  WARN 39100 --- [campus-event-signup] [-auto-1-exec-10] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=f76abd7a-02d2-4538-b78b-32680e21e4d6
+2026-12-06T19:24:45.511+08:00  WARN 39100 --- [campus-event-signup] [1-auto-1-exec-2] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=32fb3e51-f84e-4a9d-b22f-a51e4b345545
+2026-12-06T19:24:45.587+08:00  WARN 39100 --- [campus-event-signup] [1-auto-1-exec-4] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=a34a755b-3146-4e8e-ab76-b7f7f69c2025
+[ERROR] Tests run: 12, Failures: 12, Errors: 0, Skipped: 0, Time elapsed: 5.939 s <<< FAILURE! -- in io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests
+[ERROR] io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.historyAndActivityGroupsUseStableNumericOrderAndExplicitCurrentPointer -- Time elapsed: 0.807 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: {"error":{"message":"������ʱ�����ã����Ժ�����","code":"RETRYABLE_FAILURE","details":{}},"requestId":"4b946055-5649-4fe7-8265-5a434013888b"} ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.data(ParticipationHistoryIntegrationTests.java:208)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.account(ParticipationHistoryIntegrationTests.java:213)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.historyAndActivityGroupsUseStableNumericOrderAndExplicitCurrentPointer(ParticipationHistoryIntegrationTests.java:74)
+
+[ERROR] io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.realReapplicationsAfterRejectionWithdrawalFreeAndApprovedExitUseNewAttemptAndSameSlot -- Time elapsed: 0.079 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: {"error":{"message":"������ʱ�����ã����Ժ�����","code":"RETRYABLE_FAILURE","details":{}},"requestId":"12df8206-9104-47d9-88c5-8f9674594910"} ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.data(ParticipationHistoryIntegrationTests.java:208)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.account(ParticipationHistoryIntegrationTests.java:213)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.realReapplicationsAfterRejectionWithdrawalFreeAndApprovedExitUseNewAttemptAndSameSlot(ParticipationHistoryIntegrationTests.java:33)
+
+[ERROR] io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.allOldExitRequestsAndParticipationApprovalCannotTouchARealNewAttempt -- Time elapsed: 0.077 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: {"error":{"message":"������ʱ�����ã����Ժ�����","code":"RETRYABLE_FAILURE","details":{}},"requestId":"c4a763f3-d455-4506-94b7-d6ce78d68d7d"} ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.data(ParticipationHistoryIntegrationTests.java:208)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.account(ParticipationHistoryIntegrationTests.java:213)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.allOldExitRequestsAndParticipationApprovalCannotTouchARealNewAttempt(ParticipationHistoryIntegrationTests.java:135)
+
+[ERROR] io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.crossActivityKeyCollisionRollsBackLosingReapplication -- Time elapsed: 0.077 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: {"error":{"message":"������ʱ�����ã����Ժ�����","code":"RETRYABLE_FAILURE","details":{}},"requestId":"a3d84c6f-7daf-4aba-aa63-8d3c2465df2a"} ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.data(ParticipationHistoryIntegrationTests.java:208)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.account(ParticipationHistoryIntegrationTests.java:213)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.crossActivityKeyCollisionRollsBackLosingReapplication(ParticipationHistoryIntegrationTests.java:157)
+
+[ERROR] io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.lockTimeoutWaitAndSlowReceiptRecheckReapplicationDeadline -- Time elapsed: 0.077 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: {"error":{"message":"������ʱ�����ã����Ժ�����","code":"RETRYABLE_FAILURE","details":{}},"requestId":"deb3fec8-16c5-4c03-b54a-874f05e1a561"} ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.data(ParticipationHistoryIntegrationTests.java:208)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.account(ParticipationHistoryIntegrationTests.java:213)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.lockTimeoutWaitAndSlowReceiptRecheckReapplicationDeadline(ParticipationHistoryIntegrationTests.java:164)
+
+[ERROR] io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.reapplicationCompetesForLastSeatAndStillObeysModeCapacityAndDeadline -- Time elapsed: 0.076 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: {"error":{"message":"������ʱ�����ã����Ժ�����","code":"RETRYABLE_FAILURE","details":{}},"requestId":"b3f3d444-d367-4b7b-ae46-7d9abf92de72"} ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.data(ParticipationHistoryIntegrationTests.java:208)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.account(ParticipationHistoryIntegrationTests.java:213)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.reapplicationCompetesForLastSeatAndStillObeysModeCapacityAndDeadline(ParticipationHistoryIntegrationTests.java:115)
+
+[ERROR] io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.currentPendingConfirmedAndExitRequestTerminalStatesCannotReapply -- Time elapsed: 0.076 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: {"error":{"message":"������ʱ�����ã����Ժ�����","code":"RETRYABLE_FAILURE","details":{}},"requestId":"575e0ca3-88ab-4ddb-9b4f-61626fce10ff"} ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.data(ParticipationHistoryIntegrationTests.java:208)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.account(ParticipationHistoryIntegrationTests.java:213)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.currentPendingConfirmedAndExitRequestTerminalStatesCannotReapply(ParticipationHistoryIntegrationTests.java:63)
+
+[ERROR] io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.failuresAtNewAttemptPointerAndReceiptRollBackAndRetryWithoutSkippingSequence -- Time elapsed: 0.076 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: {"error":{"message":"������ʱ�����ã����Ժ�����","code":"RETRYABLE_FAILURE","details":{}},"requestId":"ce6039dd-3792-4b69-9ca3-a05dbef84d34"} ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.data(ParticipationHistoryIntegrationTests.java:208)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.account(ParticipationHistoryIntegrationTests.java:213)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.failuresAtNewAttemptPointerAndReceiptRollBackAndRetryWithoutSkippingSequence(ParticipationHistoryIntegrationTests.java:148)
+
+[ERROR] io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.allOldParticipationCommandsAndReceiptsStayOnTheirOriginalAttempt -- Time elapsed: 0.078 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: {"error":{"message":"������ʱ�����ã����Ժ�����","code":"RETRYABLE_FAILURE","details":{}},"requestId":"dd8c9600-79ec-4247-a7d9-21c4a0ff2401"} ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.data(ParticipationHistoryIntegrationTests.java:208)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.account(ParticipationHistoryIntegrationTests.java:213)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.allOldParticipationCommandsAndReceiptsStayOnTheirOriginalAttempt(ParticipationHistoryIntegrationTests.java:124)
+
+[ERROR] io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.stalePreviousIdAndOldFirstCommandsCannotCreateAThirdRoundButOriginalReceiptsReplay -- Time elapsed: 0.076 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: {"error":{"message":"������ʱ�����ã����Ժ�����","code":"RETRYABLE_FAILURE","details":{}},"requestId":"f76abd7a-02d2-4538-b78b-32680e21e4d6"} ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.data(ParticipationHistoryIntegrationTests.java:208)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.account(ParticipationHistoryIntegrationTests.java:213)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.stalePreviousIdAndOldFirstCommandsCannotCreateAThirdRoundButOriginalReceiptsReplay(ParticipationHistoryIntegrationTests.java:50)
+
+[ERROR] io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.concurrentReapplicationsShareOneNewAttemptForSameOrDifferentKeys -- Time elapsed: 0.076 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: {"error":{"message":"������ʱ�����ã����Ժ�����","code":"RETRYABLE_FAILURE","details":{}},"requestId":"32fb3e51-f84e-4a9d-b22f-a51e4b345545"} ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.data(ParticipationHistoryIntegrationTests.java:208)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.account(ParticipationHistoryIntegrationTests.java:213)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.concurrentReapplicationsShareOneNewAttemptForSameOrDifferentKeys(ParticipationHistoryIntegrationTests.java:104)
+
+[ERROR] io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.emptyPrivateReadsAndReasonsAreSessionOnlyReadonlyAndRemainAvailableAfterStart -- Time elapsed: 0.074 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: {"error":{"message":"������ʱ�����ã����Ժ�����","code":"RETRYABLE_FAILURE","details":{}},"requestId":"a34a755b-3146-4e8e-ab76-b7f7f69c2025"} ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.data(ParticipationHistoryIntegrationTests.java:208)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.account(ParticipationHistoryIntegrationTests.java:213)
+	at io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests.emptyPrivateReadsAndReasonsAreSessionOnlyReadonlyAndRemainAvailableAfterStart(ParticipationHistoryIntegrationTests.java:85)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   ParticipationHistoryIntegrationTests.allOldExitRequestsAndParticipationApprovalCannotTouchARealNewAttempt:135->account:213->data:208 {"error":{"message":"������ʱ�����ã����Ժ�����","code":"RETRYABLE_FAILURE","details":{}},"requestId":"c4a763f3-d455-4506-94b7-d6ce78d68d7d"} ==> expected: <true> but was: <false>
+[ERROR]   ParticipationHistoryIntegrationTests.allOldParticipationCommandsAndReceiptsStayOnTheirOriginalAttempt:124->account:213->data:208 {"error":{"message":"������ʱ�����ã����Ժ�����","code":"RETRYABLE_FAILURE","details":{}},"requestId":"dd8c9600-79ec-4247-a7d9-21c4a0ff2401"} ==> expected: <true> but was: <false>
+[ERROR]   ParticipationHistoryIntegrationTests.concurrentReapplicationsShareOneNewAttemptForSameOrDifferentKeys:104->account:213->data:208 {"error":{"message":"������ʱ�����ã����Ժ�����","code":"RETRYABLE_FAILURE","details":{}},"requestId":"32fb3e51-f84e-4a9d-b22f-a51e4b345545"} ==> expected: <true> but was: <false>
+[ERROR]   ParticipationHistoryIntegrationTests.crossActivityKeyCollisionRollsBackLosingReapplication:157->account:213->data:208 {"error":{"message":"������ʱ�����ã����Ժ�����","code":"RETRYABLE_FAILURE","details":{}},"requestId":"a3d84c6f-7daf-4aba-aa63-8d3c2465df2a"} ==> expected: <true> but was: <false>
+[ERROR]   ParticipationHistoryIntegrationTests.currentPendingConfirmedAndExitRequestTerminalStatesCannotReapply:63->account:213->data:208 {"error":{"message":"������ʱ�����ã����Ժ�����","code":"RETRYABLE_FAILURE","details":{}},"requestId":"575e0ca3-88ab-4ddb-9b4f-61626fce10ff"} ==> expected: <true> but was: <false>
+[ERROR]   ParticipationHistoryIntegrationTests.emptyPrivateReadsAndReasonsAreSessionOnlyReadonlyAndRemainAvailableAfterStart:85->account:213->data:208 {"error":{"message":"������ʱ�����ã����Ժ�����","code":"RETRYABLE_FAILURE","details":{}},"requestId":"a34a755b-3146-4e8e-ab76-b7f7f69c2025"} ==> expected: <true> but was: <false>
+[ERROR]   ParticipationHistoryIntegrationTests.failuresAtNewAttemptPointerAndReceiptRollBackAndRetryWithoutSkippingSequence:148->account:213->data:208 {"error":{"message":"������ʱ�����ã����Ժ�����","code":"RETRYABLE_FAILURE","details":{}},"requestId":"ce6039dd-3792-4b69-9ca3-a05dbef84d34"} ==> expected: <true> but was: <false>
+[ERROR]   ParticipationHistoryIntegrationTests.historyAndActivityGroupsUseStableNumericOrderAndExplicitCurrentPointer:74->account:213->data:208 {"error":{"message":"������ʱ�����ã����Ժ�����","code":"RETRYABLE_FAILURE","details":{}},"requestId":"4b946055-5649-4fe7-8265-5a434013888b"} ==> expected: <true> but was: <false>
+[ERROR]   ParticipationHistoryIntegrationTests.lockTimeoutWaitAndSlowReceiptRecheckReapplicationDeadline:164->account:213->data:208 {"error":{"message":"������ʱ�����ã����Ժ�����","code":"RETRYABLE_FAILURE","details":{}},"requestId":"deb3fec8-16c5-4c03-b54a-874f05e1a561"} ==> expected: <true> but was: <false>
+[ERROR]   ParticipationHistoryIntegrationTests.realReapplicationsAfterRejectionWithdrawalFreeAndApprovedExitUseNewAttemptAndSameSlot:33->account:213->data:208 {"error":{"message":"������ʱ�����ã����Ժ�����","code":"RETRYABLE_FAILURE","details":{}},"requestId":"12df8206-9104-47d9-88c5-8f9674594910"} ==> expected: <true> but was: <false>
+[ERROR]   ParticipationHistoryIntegrationTests.reapplicationCompetesForLastSeatAndStillObeysModeCapacityAndDeadline:115->account:213->data:208 {"error":{"message":"������ʱ�����ã����Ժ�����","code":"RETRYABLE_FAILURE","details":{}},"requestId":"b3f3d444-d367-4b7b-ae46-7d9abf92de72"} ==> expected: <true> but was: <false>
+[ERROR]   ParticipationHistoryIntegrationTests.stalePreviousIdAndOldFirstCommandsCannotCreateAThirdRoundButOriginalReceiptsReplay:50->account:213->data:208 {"error":{"message":"������ʱ�����ã����Ժ�����","code":"RETRYABLE_FAILURE","details":{}},"requestId":"f76abd7a-02d2-4538-b78b-32680e21e4d6"} ==> expected: <true> but was: <false>
+[INFO] 
+[ERROR] Tests run: 12, Failures: 12, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  14.316 s
+[INFO] Finished at: 2026-12-06T19:24:46+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project campus-event-signup: There are test failures.
+[ERROR] 
+[ERROR] See K:\campus-event-signup\backend\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

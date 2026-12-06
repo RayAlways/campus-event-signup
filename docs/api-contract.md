@@ -5,12 +5,12 @@ approvalDecision: D-052
 approvedOn: 2026-12-04
 created: 2026-12-04
 sourceCommit: 07ea505ecde6c0ee48d739978136b21f7a9540f2
-implementationStatus: partial-story-2-8
+implementationStatus: partial-story-2-9
 ---
 
 # 前后端共同接口契约
 
-这是已由用户在 D-052 确认的共同技术契约。2026-12-05 已实现第2节会话与账号的5个端点，并完成真实HTTP/MySQL、Edge与正常重启验证；本轮另已实现第3节Story1.3的4个草稿端点；另已实现Story1.4发布及最小公开详情2个端点；公开列表及真实名额也已实现；先到先得与审核模式共用报名及本人状态2个端点已实现；发起者参加管理只读聚合已实现；发起者通过/拒绝两个写端点及本人审核结果已实现；本实验已接入Story2.5本人当前PENDING撤回及撤回时点/最近终态读取；已接入Story2.6本人FREE直接退出及退出时点读取；候补撤回随Epic3接入，本轮另接入受限退出申请提交/撤回及私人读取；已接入发起者通过/拒绝退出审核；重报等后续端点尚未实现。Story1.2的独立评审及提交状态见对应验证记录。业务依据为[正式故事](../_bmad-output/planning-artifacts/epics.md)；涉及原故事已有的端点保持兼容。新路径、精确 DTO、版本表示和错误子码已在本轮集中确认，两端使用同一份文档，不各自发明字段。按故事先后引入端点和必要结构，不要求 Story 1.1 提前实现完整契约。
+这是已由用户在 D-052 确认的共同技术契约。2026-12-05 已实现第2节会话与账号的5个端点，并完成真实HTTP/MySQL、Edge与正常重启验证；本轮另已实现第3节Story1.3的4个草稿端点；另已实现Story1.4发布及最小公开详情2个端点；公开列表及真实名额也已实现；先到先得与审核模式共用报名及本人状态2个端点已实现；发起者参加管理只读聚合已实现；发起者通过/拒绝两个写端点及本人审核结果已实现；本实验已接入Story2.5本人当前PENDING撤回及撤回时点/最近终态读取；已接入Story2.6本人FREE直接退出及退出时点读取；候补撤回随Epic3接入，本轮另接入受限退出申请提交/撤回及私人读取；已接入发起者通过/拒绝退出审核；本人历史与重报在本轮接入。Story1.2的独立评审及提交状态见对应验证记录。业务依据为[正式故事](../_bmad-output/planning-artifacts/epics.md)；涉及原故事已有的端点保持兼容。新路径、精确 DTO、版本表示和错误子码已在本轮集中确认，两端使用同一份文档，不各自发明字段。按故事先后引入端点和必要结构，不要求 Story 1.1 提前实现完整契约。
 
 ## 1. 通用约定
 
@@ -116,6 +116,9 @@ MyActivityParticipation：`{activity,myParticipation,latestSubmittedAt}`。activ
 AttemptHistory：`{attempt,isCurrent,participationReviewedAt,participationReviewReason,endedAt,exitRequests}`。attempt 为本轮 Attempt；参加被拒理由和审核处理时间仅本人/owner 可读，无理由或未人工审核时为 null。endedAt 为本轮撤回、实际退出或因取消关闭时点，未终结为 null，不将成功历史上的整场取消改写成主动退出。exitRequests 为明确属于本轮 attemptId 的完整退出请求历史，包含理由、状态、提交及 resolvedAt；不能把不同轮次合并成一条“最近退出”。各对象的时间、结果及当前标记由服务端投影，当前资格不得由历史第一行猜测。
 
 参加拒绝 reason 选填、去首尾空白后至多 500 码点，空白按未提供；不能用拒绝参加移除 CONFIRMED。本人撤回待审/候补无需理由和审批，可在截止后开始前执行；自由退出实际按锁下策略判断。普通先到先得满额失败不会自动建立 WAITLISTED。
+
+Story2.9增量：两条本人GET均仅取会话，拒绝全部查询参数，private/no-store；列表为{items:[MyActivityParticipation]}，history为{activityId,currentAttemptId,items:[AttemptHistory]}。集合、当前/最近资格与理由关联在同一SQL快照读取；列表按最近报名原submittedAt DESC、活动数值ID DESC，历史按submittedAt DESC/applicationSeq数值DESC，退出请求按submittedAt DESC/数值ID DESC。没有记录200空集合，不可见活动404。历史endedAt在WITHDRAWN取withdrawnAt、EXITED取exitedAt，其余当前阶段null；REJECTED的处理时点另显participationReviewedAt。
+重报复用POST：current为空、最近为REJECTED/WITHDRAWN/EXITED且expectedPreviousAttemptId匹配才创建新attempt；无历史必须缺省/null，有历史却缺省/null或旧前次ID为409 STATE_CONFLICT。当前有效申请仍409 ALREADY_PARTICIPATING，退出请求被拒/撤回不改变参加资格。重新使用唯一slot、新ID/原始时间/新递增seq/版本1；原摘要canonical中的null保持兼容，原成功回执优先于新前次/时限检查。当前模式、名额、开放/截止/开始及持久关闭沿用原裁决。旧操作仍按目标/版本/当前指针校验，不能修改后来的参加。当前不新增表或迁移，V1–V9不变，未来取消读取和终结语义在Epic3与取消入口同批验证。
 
 ## 5. 退出请求
 

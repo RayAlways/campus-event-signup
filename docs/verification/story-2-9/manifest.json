@@ -1,0 +1,90 @@
+{
+  "recordedAt": "2026-12-06T11:39:11.9174411Z",
+  "files": [
+    {
+      "path": "backend-full-final.txt",
+      "bytes": 81303,
+      "sha256": "1dc75bda94a8e43d7a98731acd1fe0f5ddf63b0014e9eb08ff6793a84d5d61fe"
+    },
+    {
+      "path": "backend-results.json",
+      "bytes": 3067,
+      "sha256": "153fd150709113e3f3da0ce0a486f4e4a75b0804ce6803563b7546c3af6865bc"
+    },
+    {
+      "path": "backend-targeted-first.txt",
+      "bytes": 27885,
+      "sha256": "2d5a01b4c28a67388c904a6bd3d07e5447e2c9550fbdd96609aaa631859901be"
+    },
+    {
+      "path": "backend-targeted.txt",
+      "bytes": 9347,
+      "sha256": "93baca50c264e2c4d0350cbbb30e73d63c2fe6bdec16b19218cc63006dbf5e24"
+    },
+    {
+      "path": "browser-console.txt",
+      "bytes": 734,
+      "sha256": "f66d2fd7504d4cb61730f33602bc5c8d9f7b8bea6b9b3f0448652c20bc524749"
+    },
+    {
+      "path": "browser-results.json",
+      "bytes": 2392,
+      "sha256": "7044349a64bcab077a36f3b846c415c12ce359b1c9ea583e8bf1140e77337742"
+    },
+    {
+      "path": "EXIT_REVIEW-history.png",
+      "bytes": 46068,
+      "sha256": "b899bcd1f8a5fdf5f96ccfa28de0b9bc0434aa7213e40dbfd765c3ad002d73ce"
+    },
+    {
+      "path": "frontend-build-final.txt",
+      "bytes": 420,
+      "sha256": "8a3e509c8c735ca0b8cd1217ea903ed20dd24cbf3f9c43ed6fd3a8e7ca1e58ec"
+    },
+    {
+      "path": "frontend-final.txt",
+      "bytes": 300,
+      "sha256": "530099a0af98977a3f1372dda85775b6487ea3b1a2c3ff11f96e223679acc574"
+    },
+    {
+      "path": "frontend-targeted-first.txt",
+      "bytes": 5675,
+      "sha256": "b97e492289e8426e84937269a07a8922782f3446a19f1d6c0be001bdf70e25ac"
+    },
+    {
+      "path": "frontend-targeted.txt",
+      "bytes": 505,
+      "sha256": "1b3b592532496082a4e0ac0944804e4f76599cc28c3bf914ec2bdfd17d51093e"
+    },
+    {
+      "path": "full-validation-first.txt",
+      "bytes": 82744,
+      "sha256": "9ecf084f5f4532c22e6ff67c9ffb28a92ae4125bc9508a07985439abfb29957f"
+    },
+    {
+      "path": "jar.json",
+      "bytes": 465,
+      "sha256": "c6ea42af6170973a113cc3e17528c7d47fb087f51a618a893b3f548c65f69128"
+    },
+    {
+      "path": "lifecycle.txt",
+      "bytes": 473,
+      "sha256": "1f827e646477fe54ecd54898eed5306c48a8a4d884983952c397db75c7b125de"
+    },
+    {
+      "path": "package-final.txt",
+      "bytes": 2784,
+      "sha256": "816fb67399c673e7c7b69492a5e60e491af4fefbaf60bc2716269cd324337f20"
+    },
+    {
+      "path": "races.json",
+      "bytes": 399,
+      "sha256": "f89d53b17490a79df45e179a1b04d061a4c51e3abb5a399bde69c18b55c96c53"
+    },
+    {
+      "path": "REJECTED-history.png",
+      "bytes": 40617,
+      "sha256": "d01e32667804ce5587067b9d838819c101a6755af6f047177a3740ca35c72eb4"
+    }
+  ]
+}
