@@ -256,6 +256,190 @@ class ActivityInformationIntegrationTests {
     }
 
     @Test
+    void announcementPublishesAndUpdatesAfterStartWithoutRecipientsAndKeepsImmutableVersions() throws Exception {
+        Browser owner = account(), anonymous = new Browser();
+        String id = activity(owner, DIRECT, "FREE");
+        jdbc.update("""
+            UPDATE activities SET registration_closes_at=UTC_TIMESTAMP(6)-INTERVAL 2 SECOND,
+              starts_at=UTC_TIMESTAMP(6)-INTERVAL 1 SECOND WHERE activity_id=?
+            """, id);
+        JsonNode original = data(anonymous.get(base(id)));
+        assertTrue(original.get("announcement").isNull());
+
+        String firstKey = key();
+        var firstRequest = announcement("2", null, "　第一版\n<em>纯文本</em>  ", "  首次告知  ");
+        JsonNode first = data(announce(owner, id, firstKey, firstRequest));
+        JsonNode versionOne = first.at("/activity/announcement");
+        assertEquals("第一版\n<em>纯文本</em>", versionOne.get("body").asText());
+        assertEquals("1", versionOne.get("announcementVersion").asText());
+        assertEquals("3", first.at("/activity/configVersion").asText());
+        assertTrue(first.at("/activity/hasStarted").asBoolean());
+        assertTrue(first.get("changed").asBoolean());
+        assertTrue(first.get("changeId").isTextual());
+        assertEquals(3, versionOne.size());
+
+        var unchangedRequest = announcement("3", "1", "  第一版\n<em>纯文本</em> ", "核对");
+        String unchangedKey = key();
+        JsonNode unchanged = data(announce(owner, id, unchangedKey, unchangedRequest));
+        assertFalse(unchanged.get("changed").asBoolean());
+        assertTrue(unchanged.get("changeId").isNull());
+        assertEquals("3", unchanged.at("/activity/configVersion").asText());
+        assertEquals(versionOne, unchanged.at("/activity/announcement"));
+
+        JsonNode second = data(announce(owner, id, key(), announcement("3", "1", "最新公告", "更新安排")));
+        JsonNode versionTwo = second.at("/activity/announcement");
+        assertEquals("4", second.at("/activity/configVersion").asText());
+        assertEquals("2", versionTwo.get("announcementVersion").asText());
+        assertTrue(Instant.parse(versionTwo.get("publishedAt").asText()).isAfter(Instant.parse(versionOne.get("publishedAt").asText())));
+        JsonNode publicData = data(anonymous.get(base(id)));
+        assertEquals(versionTwo, publicData.get("announcement"));
+        for (String field : List.of("title", "location", "description", "capacity", "confirmedCount", "availableSeats",
+                "enrollmentMode", "exitPolicy", "registrationOpensAt", "registrationClosesAt", "startsAt", "publishedAt")) {
+            assertEquals(original.get(field), publicData.get(field), field);
+        }
+
+        JsonNode history = data(owner.get(base(id) + "/changes")).get("items");
+        assertEquals(2, history.size());
+        JsonNode newer = history.get(0), older = history.get(1);
+        assertEquals("ANNOUNCEMENT_UPDATED", newer.get("type").asText());
+        assertEquals(versionOne, newer.at("/before/announcement"));
+        assertEquals(versionTwo, newer.at("/after/announcement"));
+        assertEquals(versionTwo.get("publishedAt"), newer.get("occurredAt"));
+        assertEquals("更新安排", newer.get("reason").asText());
+        assertEquals("ANNOUNCEMENT_PUBLISHED", older.get("type").asText());
+        assertEquals(1, older.get("before").size());
+        assertTrue(older.at("/before/announcement").isNull());
+        assertEquals(versionOne, older.at("/after/announcement"));
+        assertEquals("首次告知", older.get("reason").asText());
+        assertEquals(0, countNotices(id));
+        var replay = announce(owner, id, firstKey, announcement("2", null, "第一版\n<em>纯文本</em>", "首次告知"));
+        assertEquals("true", replay.headers().firstValue("Idempotency-Replayed").orElse(""));
+        assertEquals(first, data(replay));
+        assertEquals(unchanged, data(announce(owner, id, unchangedKey, unchangedRequest)));
+        error(announce(owner, id, firstKey, announcement("2", null, "异载荷", "首次告知")), 409, "IDEMPOTENCY_CONFLICT");
+        String other = activity(owner, DIRECT, "FREE");
+        error(announce(owner, other, firstKey, firstRequest), 409, "IDEMPOTENCY_CONFLICT");
+    }
+
+    @Test
+    void announcementAuthorizationTextAndBothVersionsAreChecked() throws Exception {
+        Browser owner = account(), other = account(), anonymous = new Browser();
+        anonymous.refreshCsrf();
+        String id = activity(owner, DIRECT, "FREE");
+        var first = announcement("2", null, "首次公告", "有效说明");
+        error(announce(anonymous, id, key(), first), 401, "UNAUTHENTICATED");
+        error(announce(other, id, key(), first), 403, "FORBIDDEN");
+        String token = owner.csrf;
+        owner.csrf = null;
+        error(announce(owner, id, key(), first), 403, "CSRF_INVALID");
+        owner.csrf = token;
+        String draft = data(owner.send("POST", "/api/activities/drafts", key(), Map.of())).get("activityId").asText();
+        error(announce(owner, draft, key(), announcement("1", null, "公告", "说明")), 409, "STATE_CONFLICT");
+        error(announce(other, draft, key(), first), 404, "NOT_FOUND");
+        error(announce(owner, "9223372036854775807", key(), first), 404, "NOT_FOUND");
+        error(announce(owner, id, key(), announcement("2", null, "　 ", "有效说明")), 400, "VALIDATION_ERROR");
+        error(announce(owner, id, key(), announcement("2", null, "公告", "　 ")), 400, "VALIDATION_ERROR");
+        error(announce(owner, id, key(), announcement("2", null, "🙂".repeat(5001), "说明")), 400, "VALIDATION_ERROR");
+        error(announce(owner, id, key(), announcement("2", null, "公告", "字".repeat(501))), 400, "VALIDATION_ERROR");
+        var malformed = new java.util.HashMap<>(first);
+        malformed.put("expectedAnnouncementVersion", 1);
+        error(announce(owner, id, key(), malformed), 400, "VALIDATION_ERROR");
+        malformed.remove("expectedAnnouncementVersion");
+        error(announce(owner, id, key(), malformed), 400, "VALIDATION_ERROR");
+        malformed.put("expectedAnnouncementVersion", null);
+        malformed.put("capacity", 6);
+        error(announce(owner, id, key(), malformed), 400, "VALIDATION_ERROR");
+        assertTrue(data(anonymous.get(base(id))).get("announcement").isNull());
+
+        String boundary = "🙂".repeat(5000);
+        assertEquals(boundary, data(announce(owner, id, key(), announcement("2", null, "　" + boundary + " ", "说明")))
+            .at("/activity/announcement/body").asText());
+        data(update(owner, id, key(), Map.of("expectedConfigVersion", "3", "location", "新地点", "reason", "信息修改")));
+        error(announce(owner, id, key(), announcement("3", "1", "配置已过期", "说明")), 409, "STATE_CONFLICT");
+        error(announce(owner, id, key(), announcement("4", "2", "公告已过期", "说明")), 409, "STATE_CONFLICT");
+        error(announce(owner, id, key(), announcement("4", null, "再次首发", "说明")), 409, "STATE_CONFLICT");
+        assertEquals(boundary, data(anonymous.get(base(id))).at("/announcement/body").asText());
+        assertEquals(2, data(owner.get(base(id) + "/changes")).get("items").size());
+        assertEquals(0, countNotices(id));
+    }
+
+    @Test
+    void publicationAndUpdateBothUseOriginalRosterAndRecipientReadPermissions() throws Exception {
+        Browser owner = account(), exiting = account(), pending = account();
+        String id = activity(owner, REVIEW, REVIEW);
+        approve(owner, id, join(owner, id, REVIEW));
+        String leaving = join(exiting, id, REVIEW);
+        approve(owner, id, leaving);
+        data(exiting.send("POST", base(id) + "/registrations/" + leaving + "/exit-requests", key(),
+            Map.of("expectedVersion", "2", "reason", "仅本人和发起者可见的退出理由")));
+        join(pending, id, REVIEW);
+        JsonNode exitBefore = data(exiting.get(base(id) + "/my-participation"));
+        data(announce(owner, id, key(), announcement("2", null, "公告一", "说明一")));
+        JsonNode result = data(announce(owner, id, key(), announcement("3", "1", "公告二", "说明二")));
+        var inbox = data(exiting.get(INBOX));
+        assertEquals(2, inbox.get("unreadCount").asInt());
+        assertEquals("ANNOUNCEMENT_UPDATED", inbox.at("/items/0/type").asText());
+        assertEquals("ANNOUNCEMENT_PUBLISHED", inbox.at("/items/1/type").asText());
+        assertEquals("说明二", inbox.at("/items/0/reason").asText());
+        assertEquals("说明一", inbox.at("/items/1/reason").asText());
+        assertEquals(result.get("changeId"), inbox.at("/items/0/changeId"));
+        assertEquals("/activities/" + id, inbox.at("/items/0/activityPath").asText());
+        assertEquals(2, data(owner.get(INBOX)).get("unreadCount").asInt());
+        assertEquals(0, data(pending.get(INBOX)).get("unreadCount").asInt());
+        assertFalse(inbox.toString().contains("退出理由"));
+        String read = INBOX + "/" + inbox.at("/items/0/notificationId").asText() + "/read";
+        error(pending.send("POST", read, null, null), 403, "FORBIDDEN");
+        data(exiting.send("POST", read, null, null));
+        assertEquals(1, data(exiting.get(INBOX)).get("unreadCount").asInt());
+        assertEquals(exitBefore, data(exiting.get(base(id) + "/my-participation")));
+        assertEquals(4, countNotices(id));
+    }
+
+    @Test
+    void failedAnnouncementHistoryNotificationOrReceiptRollsBackBothVersions() throws Exception {
+        Browser owner = account(), member = account();
+        for (String stage : List.of("CHANGE", "NOTICE", "RECEIPT")) {
+            String id = activity(owner, DIRECT, "FREE");
+            join(member, id, DIRECT);
+            var initial = announcement("2", null, "第一版", "初版");
+            JsonNode first = data(announce(owner, id, key(), initial));
+            String command = key();
+            error(announce(owner, id, command, announcement("3", "1", "未提交", "INFO_TEST_FAIL_" + stage)),
+                503, "RETRYABLE_FAILURE");
+            JsonNode activity = data(owner.get(base(id)));
+            assertEquals(first.at("/activity/announcement"), activity.get("announcement"));
+            assertEquals("3", activity.get("configVersion").asText());
+            assertEquals(1, countNotices(id));
+            assertEquals(1, data(owner.get(base(id) + "/changes")).get("items").size());
+            assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM command_receipts WHERE command_key=?", Integer.class, command));
+            data(announce(owner, id, command, announcement("3", "1", "重试成功", "重试")));
+            assertEquals(2, countNotices(id));
+        }
+    }
+
+    @Test
+    void parallelFirstPublicationsOnlyCreateOneVersionAndSameKeyCanReplayConcurrently() throws Exception {
+        Browser owner = account(), member = account();
+        String id = activity(owner, DIRECT, "FREE");
+        join(member, id, DIRECT);
+        var one = announcement("2", null, "公告甲", "说明");
+        var two = announcement("2", null, "公告乙", "说明");
+        var responses = parallel(List.of(() -> announce(owner, id, key(), one), () -> announce(owner, id, key(), two)));
+        assertEquals(List.of(200, 409), responses.stream().map(HttpResponse::statusCode).sorted().toList());
+        assertEquals("1", data(owner.get(base(id))).at("/announcement/announcementVersion").asText());
+        assertEquals(1, data(owner.get(base(id) + "/changes")).get("items").size());
+        assertEquals(1, countNotices(id));
+
+        String repeated = activity(owner, DIRECT, "FREE"), sameKey = key();
+        join(member, repeated, DIRECT);
+        responses = parallel(List.of(() -> announce(owner, repeated, sameKey, one), () -> announce(owner, repeated, sameKey, one)));
+        assertEquals(List.of(200, 200), responses.stream().map(HttpResponse::statusCode).toList());
+        assertEquals(1, responses.stream().filter(r -> r.headers().firstValue("Idempotency-Replayed").isPresent()).count());
+        assertEquals(data(responses.get(0)), data(responses.get(1)));
+        assertEquals(1, countNotices(repeated));
+    }
+
+    @Test
     void supportsDirectInboxPageAndKeepsUnknownApiJson404() throws Exception {
         Browser anonymous = new Browser();
         for (int i = 0; i < 2; i++) {
@@ -265,6 +449,19 @@ class ActivityInformationIntegrationTests {
         }
         error(anonymous.get("/api/my/notifications/unknown"), 404, "NOT_FOUND");
         error(anonymous.get(INBOX), 401, "UNAUTHENTICATED");
+    }
+
+    private static Map<String,Object> announcement(String cfg, String version, String body, String reason) {
+        var input = new java.util.HashMap<String,Object>();
+        input.put("expectedConfigVersion", cfg);
+        input.put("expectedAnnouncementVersion", version);
+        input.put("body", body);
+        input.put("reason", reason);
+        return input;
+    }
+
+    private HttpResponse<String> announce(Browser owner, String id, String key, Map<String,Object> body) throws Exception {
+        return owner.send("PUT", base(id) + "/announcement", key, body);
     }
 
     private int countNotices(String id) {
@@ -370,8 +567,7 @@ class ActivityInformationIntegrationTests {
                     if (sql.startsWith("INSERT INTO notifications")) {
                         String failedChange = query("""
                             SELECT c.change_id FROM activity_changes c JOIN notifications n ON n.change_id=c.change_id
-                            WHERE c.reason='INFO_TEST_FAIL_NOTICE' AND c.activity_id IN
-                                (SELECT a.activity_id FROM activities a WHERE a.title='修改')
+                            WHERE c.reason='INFO_TEST_FAIL_NOTICE'
                             """, (row, index) -> row.getString(1)).stream().findFirst().orElse(null);
                         if (failedChange != null) failIf(failedChange, "NOTICE");
                     }

@@ -5,7 +5,7 @@ approvalDecision: D-052
 approvedOn: 2026-12-04
 created: 2026-12-04
 sourceCommit: 07ea505ecde6c0ee48d739978136b21f7a9540f2
-implementationStatus: partial-story-3-1
+implementationStatus: partial-story-3-2
 ---
 
 # 前后端共同接口契约
@@ -141,6 +141,8 @@ Story2.8增量：owner通过/拒绝仅接受退出请求的expectedVersion字符
 ## 6. 通知与变更历史
 
 Story 3.1 已实现本节三个端点及第 7 节普通信息编辑端点。实现和验收证据见[验证记录](verification/story-3-1.md)。两节保留后续故事已确认的契约。
+
+Story 3.2 已实现并通过人工复验，包含 `ANNOUNCEMENT_PUBLISHED` 和 `ANNOUNCEMENT_UPDATED`、第 7 节公告写入端点及公开活动的可空 `announcement` 字段。公告历史和通知沿用本节结构。D-063 的界面调整沿用已确认的公告契约。参见[验证记录](verification/story-3-2.md)。
 
 | 方法与路径 | 请求 | data / 故事 |
 |---|---|---|

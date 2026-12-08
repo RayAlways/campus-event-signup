@@ -41,6 +41,7 @@ public class PublicActivityReader {
         Instant now=time(row,"read_time"),opens=time(row,"registration_opens_at"),closes=time(row,"registration_closes_at");
         Instant starts=time(row,"starts_at"),ends=time(row,"ends_at");
         data.put("organizer",Map.of("displayName",row.getString("nickname")));data.put("configVersion",row.getString("config_version"));
+        data.put("announcement", Announcement.read(row));
         data.putAll(temporalState(now,opens,closes,starts,ends,time(row,"registration_closed_at")));
         data.put("serverTime",now.toString());data.put("detailUrl","/activities/"+row.getString("activity_id"));return data;
     }

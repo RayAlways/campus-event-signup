@@ -1,7 +1,7 @@
 <script setup>
 import { inject } from 'vue'
 import { RouterLink } from 'vue-router'
-import { beijingTime } from '../activityDisplay.js'
+import { activityChangeLabels, beijingTime } from '../activityDisplay.js'
 import AppIcon from '../components/AppIcon.vue'
 import { notificationsKey } from '../composables/useNotifications.js'
 
@@ -29,7 +29,7 @@ const { actor, inbox, loading, failure, marking, refresh, markRead } = inject(no
         <header class="participation-record-header">
           <div>
             <span class="status-badge" :class="{ 'is-published': !item.readAt }">{{ item.readAt ? '已读' : '未读' }}</span>
-            <h2>{{ item.type === 'INFO_UPDATED' ? '活动信息已更新' : '活动有变更' }}</h2>
+            <h2>{{ activityChangeLabels[item.type] || '活动有变更' }}</h2>
             <p class="field-help">{{ beijingTime(item.createdAt) }} · 北京时间</p>
           </div>
           <RouterLink class="btn btn-secondary" :to="item.activityPath">查看活动 #{{ item.activityId }}</RouterLink>

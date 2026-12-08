@@ -6,6 +6,7 @@ import java.sql.Statement;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.*;
+import java.util.function.Function;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
@@ -18,8 +19,9 @@ import tools.jackson.databind.ObjectMapper;
 
 @Service
 public class ActivityInformationService {
-    private static final String TYPE = "INFO_UPDATED";
     private static final List<String> INFO_FIELDS = List.of("title", "description", "location");
+    private static final Set<String> ANNOUNCEMENT_FIELDS = Set.of(
+        "body", "reason", "expectedConfigVersion", "expectedAnnouncementVersion");
     private final JdbcTemplate jdbc;
     private final ObjectMapper json;
     private final CommandReceipts receipts;
@@ -27,7 +29,7 @@ public class ActivityInformationService {
     private final Notifications notifications;
     private final TransactionTemplate tx;
 
-    private record Activity(String owner, String status, String version, Map<String,String> info) { }
+    private record Activity(String owner, String status, String version, Map<String,String> info, Announcement announcement) { }
 
     public ActivityInformationService(JdbcTemplate jdbc, ObjectMapper json, CommandReceipts receipts,
             PublicActivityReader reader, Notifications notifications, PlatformTransactionManager manager) {
@@ -42,9 +44,7 @@ public class ActivityInformationService {
 
     public DraftService.Result update(String actor, String rawId, String key, Map<String,Object> input) {
         String id = DraftFields.positiveId(rawId, "activityId");
-        if (key == null || !key.matches("[A-Za-z0-9._:-]{1,128}")) {
-            throw invalid(Map.of("idempotencyKey", "缺少或非法的Idempotency-Key"));
-        }
+        requireKey(key);
         String version = DraftFields.positiveId(input.get("expectedConfigVersion"), "expectedConfigVersion");
         var errors = new LinkedHashMap<String,String>();
         var fields = new LinkedHashMap<String,String>();
@@ -65,10 +65,40 @@ public class ActivityInformationService {
         canonical.put("target", id + "/info");
         canonical.put("reason", reason);
         canonical.put("expectedConfigVersion", version);
+        return mutate(actor, id, key, version, canonical, current -> updateInfo(id, current, fields, reason));
+    }
+
+    public DraftService.Result announce(String actor, String rawId, String key, Map<String,Object> input) {
+        String id = DraftFields.positiveId(rawId, "activityId");
+        requireKey(key);
+        if (!input.keySet().equals(ANNOUNCEMENT_FIELDS)) {
+            throw invalid(Map.of("request", "请完整提交公告正文、变更说明、配置版本和公告版本"));
+        }
+        String version = DraftFields.positiveId(input.get("expectedConfigVersion"), "expectedConfigVersion");
+        Object expected = input.get("expectedAnnouncementVersion");
+        String announcementVersion = expected == null ? null : DraftFields.positiveId(expected, "expectedAnnouncementVersion");
+        var errors = new LinkedHashMap<String,String>();
+        String body = requiredText(input, "body", 5000, true, errors);
+        String reason = requiredText(input, "reason", 500, true, errors);
+        if (!errors.isEmpty()) throw invalid(errors);
+
+        var canonical = new TreeMap<String,Object>();
+        canonical.put("method", "PUT");
+        canonical.put("target", id + "/announcement");
+        canonical.put("body", body);
+        canonical.put("reason", reason);
+        canonical.put("expectedConfigVersion", version);
+        canonical.put("expectedAnnouncementVersion", announcementVersion);
+        return mutate(actor, id, key, version, canonical,
+            current -> updateAnnouncement(id, current, announcementVersion, body, reason));
+    }
+
+    private DraftService.Result mutate(String actor, String id, String key, String version, Map<String,Object> canonical,
+            Function<Activity,String> change) {
         String digest = DraftService.digest(json.writeValueAsString(canonical));
 
         try {
-            return tx.execute(status -> execute(actor, id, key, digest, version, fields, reason));
+            return tx.execute(status -> execute(actor, id, key, digest, version, change));
         } catch (DuplicateKeyException race) {
             // 回执唯一键冲突后，业务事务已回滚，再核对赢家的回执。
             return tx.execute(status -> {
@@ -79,47 +109,78 @@ public class ActivityInformationService {
     }
 
     private DraftService.Result execute(String actor, String id, String key, String digest, String version,
-            Map<String,String> fields, String reason) {
+            Function<Activity,String> change) {
         Activity activity = owned(actor, id, true);
         var prior = receipts.find(actor, key);
         if (prior.isPresent()) return replay(prior.get(), digest);
         if (!"PUBLISHED".equals(activity.status())) throw notPublished();
         if (!version.equals(activity.version())) throw conflict();
 
-        var after = new LinkedHashMap<>(activity.info());
-        after.putAll(fields);
-        boolean changed = !after.equals(activity.info());
-        String changeId = null;
-        if (changed) {
-            long currentVersion = Long.parseLong(version);
-            if (currentVersion == Long.MAX_VALUE) throw conflict();
-            List<String> recipients = jdbc.queryForList("""
-                SELECT DISTINCT s.user_id FROM registration_attempts r
-                JOIN participation_slots s ON s.activity_id=r.activity_id AND s.slot_id=r.slot_id
-                WHERE r.activity_id=? AND r.state='CONFIRMED'
-                ORDER BY s.user_id
-                """, String.class, id);
-            // 活动锁内、名单快照后取数据库 UTC。普通信息没有开始或截止门槛。
-            LocalDateTime occurredAt = jdbc.queryForObject("SELECT UTC_TIMESTAMP(6)",
-                (row, index) -> row.getObject(1, LocalDateTime.class));
-            jdbc.update("""
-                UPDATE activities SET title=?,description=?,location=?,config_version=config_version+1,updated_at=?
-                WHERE activity_id=?
-                """, after.get("title"), after.get("description"), after.get("location"), occurredAt, id);
-            changeId = insertChange(id, currentVersion + 1, reason, occurredAt, activity.info(), after);
-            notifications.deliver(changeId, recipients);
-        }
-
+        String changeId = change.apply(activity);
         var data = new LinkedHashMap<String,Object>();
         data.put("activity", reader.detail(id));
-        data.put("changed", changed);
+        data.put("changed", changeId != null);
         data.put("changeId", changeId);
         receipts.insert(actor, key, digest, id, 200, data);
         return new DraftService.Result(200, data, false);
     }
 
-    private String insertChange(String id, long version, String reason, LocalDateTime occurredAt,
-            Map<String,String> before, Map<String,String> after) {
+    private String updateInfo(String id, Activity current, Map<String,String> fields, String reason) {
+        var after = new LinkedHashMap<>(current.info());
+        after.putAll(fields);
+        if (after.equals(current.info())) return null;
+        return applyChange(id, current, "INFO_UPDATED", reason, current.info(), occurredAt -> {
+            jdbc.update("""
+                UPDATE activities SET title=?,description=?,location=?,config_version=config_version+1,updated_at=?
+                WHERE activity_id=?
+                """, after.get("title"), after.get("description"), after.get("location"), occurredAt, id);
+            return after;
+        });
+    }
+
+    private String updateAnnouncement(String id, Activity current, String expected, String body, String reason) {
+        Announcement before = current.announcement();
+        String previousVersion = before == null ? null : before.announcementVersion();
+        if (!Objects.equals(expected, previousVersion)) throw conflict();
+        if (before != null && body.equals(before.body())) return null;
+
+        long next = before == null ? 1 : nextVersion(previousVersion);
+        String type = before == null ? "ANNOUNCEMENT_PUBLISHED" : "ANNOUNCEMENT_UPDATED";
+        return applyChange(id, current, type, reason, Collections.singletonMap("announcement", before), occurredAt -> {
+            jdbc.update("""
+                UPDATE activities SET announcement_body=?,announcement_version=?,announcement_published_at=?,
+                    config_version=config_version+1,updated_at=? WHERE activity_id=?
+                """, body, next, occurredAt, occurredAt, id);
+            return Map.of("announcement", Announcement.at(body, Long.toString(next), occurredAt));
+        });
+    }
+
+    private String applyChange(String id, Activity current, String type, String reason, Map<String,?> before,
+            Function<LocalDateTime,Map<String,?>> update) {
+        long version = nextVersion(current.version());
+        List<String> recipients = jdbc.queryForList("""
+            SELECT DISTINCT s.user_id FROM registration_attempts r
+            JOIN participation_slots s ON s.activity_id=r.activity_id AND s.slot_id=r.slot_id
+            WHERE r.activity_id=? AND r.state='CONFIRMED'
+            ORDER BY s.user_id
+            """, String.class, id);
+        // 在活动锁和名单快照之后取数据库 UTC，普通信息与公告均可在开始后编辑。
+        LocalDateTime occurredAt = jdbc.queryForObject("SELECT UTC_TIMESTAMP(6)",
+            (row, index) -> row.getObject(1, LocalDateTime.class));
+        var after = update.apply(occurredAt);
+        String changeId = insertChange(id, version, type, reason, occurredAt, before, after);
+        notifications.deliver(changeId, recipients);
+        return changeId;
+    }
+
+    private static long nextVersion(String version) {
+        long previous = Long.parseLong(version);
+        if (previous == Long.MAX_VALUE) throw conflict();
+        return previous + 1;
+    }
+
+    private String insertChange(String id, long version, String type, String reason, LocalDateTime occurredAt,
+            Map<String,?> before, Map<String,?> after) {
         String beforeJson = json.writeValueAsString(before);
         String afterJson = json.writeValueAsString(after);
         var keys = new GeneratedKeyHolder();
@@ -130,7 +191,7 @@ public class ActivityInformationService {
                 """, Statement.RETURN_GENERATED_KEYS);
             statement.setString(1, id);
             statement.setLong(2, version);
-            statement.setString(3, TYPE);
+            statement.setString(3, type);
             statement.setString(4, reason);
             statement.setObject(5, occurredAt);
             statement.setString(6, beforeJson);
@@ -157,17 +218,26 @@ public class ActivityInformationService {
 
     private Activity owned(String actor, String id, boolean lock) {
         Activity activity = jdbc.query("""
-            SELECT owner_id,status,config_version,title,description,location FROM activities WHERE activity_id=?
+            SELECT owner_id,status,config_version,title,description,location,
+                announcement_body,announcement_version,announcement_published_at
+            FROM activities WHERE activity_id=?
             """ + (lock ? " FOR UPDATE" : ""), (row, index) -> {
                 var info = new LinkedHashMap<String,String>();
                 for (String field : INFO_FIELDS) info.put(field, row.getString(field));
-                return new Activity(row.getString("owner_id"), row.getString("status"), row.getString("config_version"), info);
+                return new Activity(row.getString("owner_id"), row.getString("status"), row.getString("config_version"),
+                    info, Announcement.read(row));
             }, id).stream().findFirst().orElseThrow(ActivityInformationService::missing);
         if (!actor.equals(activity.owner())) {
             if ("DRAFT".equals(activity.status())) throw missing();
             throw new ApiFailure(403, "FORBIDDEN", "仅活动发起者可管理活动信息", Map.of());
         }
         return activity;
+    }
+
+    private static void requireKey(String key) {
+        if (key == null || !key.matches("[A-Za-z0-9._:-]{1,128}")) {
+            throw invalid(Map.of("idempotencyKey", "缺少或非法的Idempotency-Key"));
+        }
     }
 
     private static String requiredText(Map<String,Object> input, String field, int limit, boolean strip,

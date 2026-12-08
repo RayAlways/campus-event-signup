@@ -5,10 +5,10 @@ const options = { credentials: 'same-origin', cache: 'no-store' }
 
 export const readActivityChanges = id => request(activityPath(id) + '/changes', options)
 
-export function updateActivityInformation(id, command, csrf) {
-  return request(activityPath(id) + '/info', {
+function writeActivityChange(id, path, method, command, csrf) {
+  return request(activityPath(id) + path, {
     ...options,
-    method: 'PATCH',
+    method,
     headers: {
       'Content-Type': 'application/json',
       [csrf.headerName]: csrf.token,
@@ -17,6 +17,9 @@ export function updateActivityInformation(id, command, csrf) {
     body: command.body,
   })
 }
+
+export const updateActivityInformation = (id, command, csrf) => writeActivityChange(id, '/info', 'PATCH', command, csrf)
+export const updateAnnouncement = (id, command, csrf) => writeActivityChange(id, '/announcement', 'PUT', command, csrf)
 
 export const readNotifications = () => request('/api/my/notifications', options)
 

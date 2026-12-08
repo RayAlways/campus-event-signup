@@ -45,3 +45,18 @@ it('ignores a previous recipient’s delayed inbox after an account change', asy
   await previous
   expect(store.inbox.value).toEqual({ items: [], unreadCount: 0 })
 })
+
+it('distinguishes publication and update of announcements in the existing inbox', async () => {
+  const store = createNotifications(createSession())
+  vi.spyOn(api, 'readNotifications').mockResolvedValue({
+    items: [{ ...item, type: 'ANNOUNCEMENT_PUBLISHED' },
+      { ...item, notificationId: '20', type: 'ANNOUNCEMENT_UPDATED', reason: '新地点' }],
+    unreadCount: 2,
+  })
+  const wrapper = mount(Notifications, { global: { provide: { [notificationsKey]: store }, stubs: { RouterLink: true } } })
+  await store.refresh()
+  await flushPromises()
+  expect(wrapper.findAll('h2').map(h => h.text())).toEqual(['活动公告已发布', '活动公告已更新'])
+  expect(wrapper.text()).toContain('2 条未读')
+  wrapper.unmount()
+})

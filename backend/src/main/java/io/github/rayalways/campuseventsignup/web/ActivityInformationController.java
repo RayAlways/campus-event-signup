@@ -2,6 +2,7 @@ package io.github.rayalways.campuseventsignup.web;
 
 import io.github.rayalways.campuseventsignup.activity.ActivityInformationService;
 import io.github.rayalways.campuseventsignup.activity.DraftFields;
+import io.github.rayalways.campuseventsignup.activity.DraftService;
 import io.github.rayalways.campuseventsignup.identity.User;
 import io.github.rayalways.campuseventsignup.notification.Notifications;
 import jakarta.servlet.http.HttpServletRequest;
@@ -25,7 +26,18 @@ public class ActivityInformationController {
             @RequestHeader(value = "Idempotency-Key", required = false) String key,
             Authentication auth, HttpServletRequest request) {
         check(request);
-        var result = activities.update(actor(auth), id, key, input);
+        return mutation(activities.update(actor(auth), id, key, input), request);
+    }
+
+    @PutMapping("/api/activities/{id}/announcement")
+    ResponseEntity<?> announce(@PathVariable String id, @RequestBody Map<String,Object> input,
+            @RequestHeader(value = "Idempotency-Key", required = false) String key,
+            Authentication auth, HttpServletRequest request) {
+        check(request);
+        return mutation(activities.announce(actor(auth), id, key, input), request);
+    }
+
+    private static ResponseEntity<?> mutation(DraftService.Result result, HttpServletRequest request) {
         var response = ResponseEntity.status(result.status()).header("Cache-Control", "no-store");
         if (result.replayed()) response.header("Idempotency-Replayed", "true");
         return response.body(Responses.success(result.data(), request));

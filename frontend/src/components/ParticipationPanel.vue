@@ -181,7 +181,10 @@ onBeforeUnmount(() => { ++generation; ++queryRevision })
       <button v-if="command || (!result?.currentAttempt && (!result?.latestAttempt || ['REJECTED', 'WITHDRAWN', 'EXITED'].includes(result.latestAttempt.state) && props.activity.registrationPhase === 'OPEN') && ['FIRST_COME_FIRST_SERVED', 'APPROVAL_REQUIRED'].includes(props.activity.enrollmentMode))" class="btn btn-primary enrollment-button" type="button" :disabled="submitting || loading || (!command && !canJoin)" @click="submit">{{ submitting ? (originalApproval ? '正在提交申请…' : '正在确认报名…') : command ? (originalApproval ? '重试原申请' : '重试原报名') : result?.latestAttempt ? (approval ? '重新提交参加申请' : '重新报名') : approval ? '提交参加申请' : '报名参加' }}</button>
       <p v-if="loaded && result?.latestAttempt && !result.currentAttempt && !canJoin && !command" class="field-help">{{ props.activity.hasStarted ? '活动已开始，不能重新申请。' : props.activity.registrationPhase === 'CLOSED' ? '报名已截止，历史记录仍可查看。' : props.activity.registrationPhase === 'NOT_OPEN' ? '报名尚未开始。' : props.activity.enrollmentMode === 'FIRST_COME_FIRST_SERVED' && props.activity.availableSeats < 1 ? '当前名额已满，暂时无法重新报名。' : '请刷新活动和本人结果后确认是否可以重新申请。' }}</p>
       <ExitRequestPanel :activity-id="props.activity.activityId" :participation="result" :ready="loaded" :busy="loading || submitting" :reload="loadOwn" @changed="emit('refresh')" />
-      <RouterLink v-if="result?.canManage" class="btn btn-secondary management-entry" :to="'/activities/' + props.activity.activityId + '/participation-management'">管理申请与名单</RouterLink>
+      <template v-if="result?.canManage">
+        <RouterLink class="btn btn-secondary management-entry" :to="'/activities/' + props.activity.activityId + '/participation-management'">管理申请与名单</RouterLink>
+        <slot name="management" />
+      </template>
       <button class="btn btn-quiet btn-small own-state-refresh" type="button" :disabled="submitting || loading" @click="refreshOwn"><AppIcon name="refresh" :size="13" />重新查询本人结果</button>
     </template>
   </section>

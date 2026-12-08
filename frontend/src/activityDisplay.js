@@ -19,3 +19,8 @@ export function participationHint(activity) {
     ? '名额已满，仍可提交待审核申请；待审核不代表报名成功。' : '名额已满。'
   return activity.enrollmentMode === 'APPROVAL_REQUIRED' ? '参加需要发起者审核，审核通过后才算报名成功。' : '先到先得，请留意当前剩余名额。'
 }
+export const activityChangeLabels = {
+  INFO_UPDATED: '活动信息已更新',
+  ANNOUNCEMENT_PUBLISHED: '活动公告已发布',
+  ANNOUNCEMENT_UPDATED: '活动公告已更新',
+}

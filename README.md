@@ -1,6 +1,6 @@
 # 班级与社团活动报名管理
 
-面向班级与社团的课程项目，完整产品规划包括活动发布、两种报名模式、名单、退出审批、历史和活动变更通知。Epic 1 与 Epic 2 共 14 条故事已合入 `main`。Story 3.1 已在 `codex/story-3-1-activity-information` 上通过机器验证和人工验收，功能分支待授权提交与推送。交接基线见[交接报告](docs/handoff.md)和[组员 Codex 启动提示词](docs/codex-startup-prompt.md)。注册成功后可单独登录。
+面向班级与社团的课程项目，完整产品规划包括活动发布、两种报名模式、名单、退出审批、历史和活动变更通知。Epic 1 与 Epic 2 共 14 条故事已合入 `main`。Story 3.1 已通过人工验收并推送功能分支。Story 3.2 继承该提交，在 `codex/story-3-2-announcements` 上完成修改后复验，状态为 `done`。交接基线见[交接报告](docs/handoff.md)和[组员 Codex 启动提示词](docs/codex-startup-prompt.md)。注册成功后可单独登录。
 
 仓库：[RayAlways/campus-event-signup](https://github.com/RayAlways/campus-event-signup)。Story1.1已通过[PR #3](https://github.com/RayAlways/campus-event-signup/pull/3)合并main。Story1.2–1.5、2.1及电脑端界面已于2026-12-06通过[PR #4](https://github.com/RayAlways/campus-event-signup/pull/4)合并main，保留全部阶段提交；这些故事经实现、评审和验证后标为done。Story2.2–2.4已通过[PR #5](https://github.com/RayAlways/campus-event-signup/pull/5)合并main并标done，保留原阶段提交和验证记录。证据见[注册](docs/verification/story-1-1.md)、[登录退出](docs/verification/story-1-2.md)、[活动草稿](docs/verification/story-1-3.md)、[发布活动](docs/verification/story-1-4.md)、[公开发现](docs/verification/story-1-5.md)、[先到先得报名](docs/verification/story-2-1.md)、[审核申请](docs/verification/story-2-2.md)、[申请与名单管理](docs/verification/story-2-3.md)、[通过与拒绝审核](docs/verification/story-2-4.md)。
 
@@ -25,9 +25,11 @@ Set-Location K:/campus-event-signup
 ./scripts/app.ps1 -Action Start
 ```
 
-打开[活动广场](http://127.0.0.1:8080/activities)、[我的报名](http://127.0.0.1:8080/my/participations)、[站内通知](http://127.0.0.1:8080/my/notifications)、[本人草稿](http://127.0.0.1:8080/drafts)、[登录页面](http://127.0.0.1:8080/login)或[注册页面](http://127.0.0.1:8080/register)。登录后显示本人信息，刷新通过服务端确认身份，退出会注销当前会话。Build 执行 npm ci、Vue 构建和 Maven Wrapper clean/package。Boot 同源提供页面与 `/api`。Flyway 在已有库上追加 V10 的 `activity_changes` 和 `notifications` 两张表，现有数据保留。演示账号可通过注册页面自行创建。
+打开[活动广场](http://127.0.0.1:8080/activities)、[我的报名](http://127.0.0.1:8080/my/participations)、[站内通知](http://127.0.0.1:8080/my/notifications)、[本人草稿](http://127.0.0.1:8080/drafts)、[登录页面](http://127.0.0.1:8080/login)或[注册页面](http://127.0.0.1:8080/register)。登录后显示本人信息，刷新通过服务端确认身份，退出会注销当前会话。Build 执行 npm ci、Vue 构建和 Maven Wrapper clean/package。Boot 同源提供页面与 `/api`。Flyway 由 V10 建立变更及通知表，V11 为活动追加当前公告字段。现有数据保留。演示账号可通过注册页面自行创建。
 
 Story 3.1 的发起者入口位于活动详情的「管理申请与名单 → 编辑活动信息」。修改标题、活动说明或地点时须填写变更说明，操作记录可在编辑区查看。成功报名者登录后可从顶栏进入「站内通知」并显式标记已读。参见[验证记录](docs/verification/story-3-1.md)。
+
+Story 3.2 在活动详情右侧提供「发布公告」和「更新公告」。公开详情展示当前正文、版本和发布时间。编辑区保存成功后自动收起，详情保留成功提示。重开时预填最新正文，发起者可查阅各版正文及其变更说明。原成功名单继续使用「站内通知」。参见[验证和验收记录](docs/verification/story-3-2.md)。
 
 ```powershell
 ./scripts/app.ps1 -Action Stop
