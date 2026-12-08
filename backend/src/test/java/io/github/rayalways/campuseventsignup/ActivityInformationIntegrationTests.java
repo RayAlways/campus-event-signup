@@ -12,6 +12,7 @@ import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CountDownLatch;
@@ -440,6 +441,240 @@ class ActivityInformationIntegrationTests {
     }
 
     @Test
+    void rescheduleNormalizesActuallyChangedFieldsAndDistinguishesOmittedAndClearedEnd() throws Exception {
+        Browser owner = account(), member = account(), anonymous = new Browser();
+        String id = activity(owner, DIRECT, "FREE");
+        join(member, id, DIRECT);
+        JsonNode before = data(anonymous.get(base(id)));
+        Instant start = Instant.parse(before.get("startsAt").asText());
+        String end = start.plusSeconds(600).toString();
+        String openOffset = Instant.parse(before.get("registrationOpensAt").asText()).atOffset(ZoneOffset.ofHours(8)).toString();
+        String command = key();
+        var first = Map.of("expectedConfigVersion", "2", "registrationOpensAt", openOffset, "endsAt", end, "reason", " 比赛延期 ");
+        JsonNode changed = data(reschedule(owner, id, command, first));
+        assertEquals("3", changed.at("/activity/configVersion").asText());
+        assertEquals(end, changed.at("/activity/endsAt").asText());
+        assertEquals(1, countNotices(id));
+
+        var same = Map.of("expectedConfigVersion", "3", "endsAt", Instant.parse(end).atOffset(ZoneOffset.ofHours(8)).toString(), "reason", "核对");
+        String noChangeKey = key();
+        JsonNode unchanged = data(reschedule(owner, id, noChangeKey, same));
+        assertFalse(unchanged.get("changed").asBoolean());
+        assertTrue(unchanged.get("changeId").isNull());
+        assertEquals("3", unchanged.at("/activity/configVersion").asText());
+
+        var moving = Map.of("expectedConfigVersion", "3", "startsAt", start.plusSeconds(60).toString(), "reason", "延后开始");
+        assertEquals(end, data(reschedule(owner, id, key(), moving)).at("/activity/endsAt").asText());
+        error(reschedule(owner, id, key(), Map.of("expectedConfigVersion", "4", "startsAt", end, "reason", "超出结束")),
+            400, "VALIDATION_ERROR");
+        var clear = new java.util.HashMap<String,Object>();
+        clear.put("expectedConfigVersion", "4"); clear.put("reason", "不设结束"); clear.put("endsAt", null);
+        JsonNode cleared = data(reschedule(owner, id, key(), clear));
+        assertTrue(cleared.at("/activity/endsAt").isNull());
+        JsonNode history = data(owner.get(base(id) + "/changes")).get("items");
+        assertEquals(3, history.size());
+        assertEquals("TIME_UPDATED", history.at("/0/type").asText());
+        assertEquals(end, history.at("/0/before/endsAt").asText());
+        assertTrue(history.at("/0/after/endsAt").isNull());
+        assertEquals(5, history.at("/0/after").size());
+        assertEquals(3, countNotices(id));
+        assertEquals("TIME_UPDATED", data(member.get(INBOX)).at("/items/0/type").asText());
+        assertEquals(unchanged, data(reschedule(owner, id, noChangeKey, same)));
+        var equivalent = Map.of("expectedConfigVersion", "2", "registrationOpensAt", before.get("registrationOpensAt").asText(),
+            "endsAt", end, "reason", "比赛延期");
+        assertEquals(changed, data(reschedule(owner, id, command, equivalent)));
+        error(reschedule(owner, id, noChangeKey, Map.of("expectedConfigVersion", "3", "reason", "核对")), 409, "IDEMPOTENCY_CONFLICT");
+        assertEquals(start.plusSeconds(60).toString(), data(anonymous.get(base(id))).get("startsAt").asText());
+        JsonNode listed = null;
+        for (JsonNode item : data(anonymous.get("/api/activities")).get("items")) {
+            if (id.equals(item.get("activityId").asText())) listed = item;
+        }
+        assertNotNull(listed);
+        assertEquals(cleared.at("/activity/startsAt"), listed.get("startsAt"));
+    }
+
+    @Test
+    void reschedulePersistsNaturalClosureAndPreservesOriginalParticipantsAndOrder() throws Exception {
+        Browser owner = account(), confirmed = account(), pending = account(), newcomer = account(), withdrawn = account();
+        String id = activity(owner, REVIEW, REVIEW);
+        approve(owner, id, join(owner, id, REVIEW));
+        String memberAttempt = join(confirmed, id, REVIEW);
+        approve(owner, id, memberAttempt);
+        data(confirmed.send("POST", base(id) + "/registrations/" + memberAttempt + "/exit-requests", key(),
+            Map.of("expectedVersion", "2", "reason", "测试退出待审")));
+        String pendingAttempt = join(pending, id, REVIEW);
+        String prior = join(withdrawn, id, REVIEW);
+        data(withdrawn.send("POST", base(id) + "/registrations/" + prior + "/withdraw", key(), Map.of("expectedVersion", "1")));
+        JsonNode pendingBefore = data(pending.get(base(id) + "/my-participation"));
+        JsonNode confirmedBefore = data(confirmed.get(base(id) + "/my-participation"));
+        jdbc.update("UPDATE activities SET registration_closes_at=UTC_TIMESTAMP(6)-INTERVAL 1 SECOND WHERE activity_id=?", id);
+        JsonNode before = data(owner.get(base(id)));
+        String close = before.get("registrationClosesAt").asText();
+        String start = Instant.parse(before.get("startsAt").asText()).plusSeconds(90).toString();
+        error(reschedule(owner, id, key(), Map.of("expectedConfigVersion", "2", "registrationClosesAt", start, "reason", "尝试重开")),
+            409, "REGISTRATION_CLOSED");
+        JsonNode changed = data(reschedule(owner, id, key(), Map.of("expectedConfigVersion", "2",
+            "registrationClosesAt", close, "startsAt", start, "reason", "延期开始")));
+        assertEquals("CLOSED", changed.at("/activity/registrationPhase").asText());
+        assertEquals(2, changed.at("/activity/confirmedCount").asInt());
+        JsonNode history = data(owner.get(base(id) + "/changes"));
+        assertTrue(history.at("/items/0/before/admissionClosedAt").isNull());
+        assertEquals(close, history.at("/items/0/after/admissionClosedAt").asText());
+        assertEquals(pendingBefore, data(pending.get(base(id) + "/my-participation")));
+        assertEquals(confirmedBefore, data(confirmed.get(base(id) + "/my-participation")));
+        assertEquals(2, countNotices(id));
+        assertEquals(1, data(owner.get(INBOX)).get("unreadCount").asInt());
+        assertEquals(1, data(confirmed.get(INBOX)).get("unreadCount").asInt());
+        assertEquals(0, data(pending.get(INBOX)).get("unreadCount").asInt());
+        error(newcomer.send("POST", base(id) + "/registrations", key(), Map.of("expectedEnrollmentMode", REVIEW)),
+            409, "REGISTRATION_CLOSED");
+        error(withdrawn.send("POST", base(id) + "/registrations", key(),
+            Map.of("expectedEnrollmentMode", REVIEW, "expectedPreviousAttemptId", prior)), 409, "REGISTRATION_CLOSED");
+        approve(owner, id, pendingAttempt);
+        assertEquals(3, data(owner.get(base(id))).get("confirmedCount").asInt());
+        assertEquals(2, countNotices(id));
+    }
+
+    @Test
+    void rescheduleRejectsUnauthorizedInvalidAndLockedTimes() throws Exception {
+        Browser owner = account(), other = account(), anonymous = new Browser();
+        anonymous.refreshCsrf();
+        String id = activity(owner, DIRECT, "FREE");
+        String future = Instant.now().plusSeconds(1500).toString();
+        var valid = Map.of("expectedConfigVersion", "2", "startsAt", future, "reason", "延期");
+        error(reschedule(anonymous, id, key(), valid), 401, "UNAUTHENTICATED");
+        error(reschedule(other, id, key(), valid), 403, "FORBIDDEN");
+        String token = owner.csrf;
+        owner.csrf = null;
+        error(reschedule(owner, id, key(), valid), 403, "CSRF_INVALID");
+        owner.csrf = token;
+        error(reschedule(owner, id, key(), Map.of("expectedConfigVersion", "1", "reason", "旧版")), 409, "STATE_CONFLICT");
+        error(reschedule(owner, id, key(), Map.of("expectedConfigVersion", "2", "registrationOpensAt", future, "reason", "重开")),
+            409, "STATE_CONFLICT");
+        error(reschedule(owner, id, key(), Map.of("expectedConfigVersion", "2", "reason", "　", "startsAt", future)), 400, "VALIDATION_ERROR");
+        error(reschedule(owner, id, key(), Map.of("expectedConfigVersion", "2", "reason", "无时区", "startsAt", "2026-12-09T12:00:00")),
+            400, "VALIDATION_ERROR");
+        error(reschedule(owner, id, key(), Map.of("expectedConfigVersion", "2", "reason", "越范围", "capacity", "7")), 400, "VALIDATION_ERROR");
+        var nulled = new java.util.HashMap<String,Object>(valid);
+        nulled.put("startsAt", null);
+        error(reschedule(owner, id, key(), nulled), 400, "VALIDATION_ERROR");
+        jdbc.update("""
+            UPDATE activities SET registration_closes_at=UTC_TIMESTAMP(6)-INTERVAL 2 SECOND,
+                starts_at=UTC_TIMESTAMP(6)-INTERVAL 1 SECOND WHERE activity_id=?
+            """, id);
+        error(reschedule(owner, id, key(), valid), 409, "PROCESSING_CLOSED");
+        assertEquals("2", data(owner.get(base(id))).get("configVersion").asText());
+        assertTrue(data(owner.get(base(id) + "/changes")).get("items").isEmpty());
+    }
+
+    @Test
+    void rescheduleRollsBackTimeClosureHistoryNoticesAndReceiptOnFailures() throws Exception {
+        Browser owner = account(), member = account();
+        for (String stage : List.of("CHANGE", "NOTICE", "RECEIPT")) {
+            String id = activity(owner, DIRECT, "FREE");
+            join(member, id, DIRECT);
+            jdbc.update("UPDATE activities SET registration_closes_at=UTC_TIMESTAMP(6)-INTERVAL 1 SECOND WHERE activity_id=?", id);
+            String command = key();
+            String initial = data(owner.get(base(id))).get("startsAt").asText();
+            error(reschedule(owner, id, command, Map.of("expectedConfigVersion", "2",
+                "startsAt", Instant.parse(initial).plusSeconds(45).toString(), "reason", "INFO_TEST_FAIL_" + stage)),
+                503, "RETRYABLE_FAILURE");
+            assertEquals(initial, data(owner.get(base(id))).get("startsAt").asText());
+            assertEquals("2", data(owner.get(base(id))).get("configVersion").asText());
+            assertNull(jdbc.queryForObject("SELECT registration_closed_at FROM activities WHERE activity_id=?", LocalDateTime.class, id));
+            assertEquals(0, countNotices(id));
+            assertTrue(data(owner.get(base(id) + "/changes")).get("items").isEmpty());
+            assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM command_receipts WHERE command_key=?", Integer.class, command));
+        }
+    }
+
+    @Test
+    void rescheduleCanMoveAllFourTimesBeforeOpeningAndCannotIntroduceAnElapsedTime() throws Exception {
+        Browser owner = account();
+        String id = activity(owner, DIRECT, "FREE");
+        Instant now = jdbc.queryForObject("SELECT UTC_TIMESTAMP(6)",
+            (row, index) -> row.getObject(1, LocalDateTime.class).toInstant(ZoneOffset.UTC));
+        jdbc.update("UPDATE activities SET registration_opens_at=? WHERE activity_id=?",
+            LocalDateTime.ofInstant(now.plusSeconds(45), ZoneOffset.UTC), id);
+        error(reschedule(owner, id, key(), Map.of("expectedConfigVersion", "2",
+            "registrationOpensAt", now.minusSeconds(2).toString(), "reason", "不能提前到过去")), 400, "VALIDATION_ERROR");
+        var changed = data(reschedule(owner, id, key(), Map.of("expectedConfigVersion", "2",
+            "registrationOpensAt", now.plusSeconds(60).toString(),
+            "registrationClosesAt", now.plusSeconds(300).toString(),
+            "startsAt", now.plusSeconds(300).toString(),
+            "endsAt", now.plusSeconds(500).toString(), "reason", "调整全部时段")));
+        assertEquals("3", changed.at("/activity/configVersion").asText());
+        assertEquals("NOT_OPEN", changed.at("/activity/registrationPhase").asText());
+        assertEquals(now.plusSeconds(300).toString(), changed.at("/activity/startsAt").asText());
+        assertEquals(now.plusSeconds(500).toString(), changed.at("/activity/endsAt").asText());
+        assertEquals(1, data(owner.get(base(id) + "/changes")).get("items").size());
+        assertEquals(0, countNotices(id));
+    }
+
+    @Test
+    void rescheduleUsesTheRosterAtItsActualPositionAmongEnrollmentAndExit() throws Exception {
+        Browser owner = account(), leaving = account(), joining = account();
+        String id = activity(owner, DIRECT, "FREE");
+        String attempt = join(leaving, id, DIRECT);
+        String start = Instant.now().plusSeconds(900).toString();
+        var responses = parallel(List.of(
+            () -> reschedule(owner, id, key(), Map.of("expectedConfigVersion", "2", "startsAt", start, "reason", "交错改期")),
+            () -> joining.send("POST", base(id) + "/registrations", key(), Map.of("expectedEnrollmentMode", DIRECT)),
+            () -> leaving.send("POST", base(id) + "/registrations/" + attempt + "/exit", key(), Map.of("expectedVersion", "1"))));
+        assertTrue(data(responses.get(0)).get("changed").asBoolean());
+        Instant changed = Instant.parse(data(owner.get(base(id) + "/changes")).at("/items/0/occurredAt").asText());
+        Instant joined = Instant.parse(data(responses.get(1)).at("/attempt/submittedAt").asText());
+        Instant exited = Instant.parse(data(responses.get(2)).at("/attempt/exitedAt").asText());
+        assertEquals(joined.isBefore(changed) ? 1 : 0, data(joining.get(INBOX)).get("unreadCount").asInt());
+        assertEquals(exited.isAfter(changed) ? 1 : 0, data(leaving.get(INBOX)).get("unreadCount").asInt());
+        assertEquals(1, data(owner.get(base(id))).get("confirmedCount").asInt());
+    }
+
+    @Test
+    void rescheduleRejectsCrossingOriginalStartWhileWaitingForRootLock() throws Exception {
+        Browser owner = account();
+        String id = activity(owner, DIRECT, "FREE");
+        try (var connection = Objects.requireNonNull(jdbc.getDataSource()).getConnection();
+                var pool = Executors.newSingleThreadExecutor()) {
+            connection.setAutoCommit(false);
+            try (var statement = connection.prepareStatement("""
+                UPDATE activities SET registration_closes_at=UTC_TIMESTAMP(6)-INTERVAL 1 SECOND,
+                    starts_at=UTC_TIMESTAMP(6)+INTERVAL 1 SECOND WHERE activity_id=?
+                """)) {
+                statement.setString(1, id);
+                statement.executeUpdate();
+            }
+            try {
+                var response = pool.submit(() -> reschedule(owner, id, key(), Map.of("expectedConfigVersion", "2",
+                    "startsAt", Instant.now().plusSeconds(800).toString(), "reason", "等待活动锁")));
+                Thread.sleep(1300);
+                assertFalse(response.isDone());
+                connection.commit();
+                error(response.get(5, TimeUnit.SECONDS), 409, "PROCESSING_CLOSED");
+            } finally {
+                connection.rollback();
+            }
+        }
+        assertTrue(data(owner.get(base(id) + "/changes")).get("items").isEmpty());
+    }
+
+    @Test
+    void rescheduleChecksOriginalStartAgainAfterWritingReceipt() throws Exception {
+        Browser owner = account(), member = account();
+        String id = activity(owner, DIRECT, "FREE");
+        join(member, id, DIRECT);
+        jdbc.update("UPDATE activities SET registration_closes_at=UTC_TIMESTAMP(6)-INTERVAL 1 SECOND, starts_at=UTC_TIMESTAMP(6)+INTERVAL 2 SECOND WHERE activity_id=?", id);
+        String original = data(owner.get(base(id))).get("startsAt").asText(), command = key();
+        error(reschedule(owner, id, command, Map.of("expectedConfigVersion", "2",
+            "startsAt", Instant.now().plusSeconds(800).toString(), "reason", "TIME_TEST_CROSS_START")), 409, "PROCESSING_CLOSED");
+        assertEquals(original, data(owner.get(base(id))).get("startsAt").asText());
+        assertNull(jdbc.queryForObject("SELECT registration_closed_at FROM activities WHERE activity_id=?", LocalDateTime.class, id));
+        assertTrue(data(owner.get(base(id) + "/changes")).get("items").isEmpty());
+        assertEquals(0, countNotices(id));
+        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM command_receipts WHERE command_key=?", Integer.class, command));
+    }
+
+    @Test
     void supportsDirectInboxPageAndKeepsUnknownApiJson404() throws Exception {
         Browser anonymous = new Browser();
         for (int i = 0; i < 2; i++) {
@@ -462,6 +697,10 @@ class ActivityInformationIntegrationTests {
 
     private HttpResponse<String> announce(Browser owner, String id, String key, Map<String,Object> body) throws Exception {
         return owner.send("PUT", base(id) + "/announcement", key, body);
+    }
+
+    private HttpResponse<String> reschedule(Browser owner, String id, String key, Map<String,?> body) throws Exception {
+        return owner.send("PATCH", base(id) + "/schedule", key, body);
     }
 
     private int countNotices(String id) {
@@ -580,6 +819,10 @@ class ActivityInformationIntegrationTests {
                         var failed = query("SELECT change_id FROM activity_changes WHERE activity_id=? AND reason='INFO_TEST_FAIL_RECEIPT'",
                             (row, index) -> row.getString(1), args[3]);
                         if (!failed.isEmpty()) failIf(failed.getFirst(), "RECEIPT");
+                        int delayed = queryForObject("""
+                            SELECT COUNT(*) FROM activity_changes WHERE activity_id=? AND reason='TIME_TEST_CROSS_START'
+                            """, Integer.class, args[3]);
+                        if (delayed > 0) queryForObject("SELECT SLEEP(2.2)", Integer.class);
                     }
                     return written;
                 }

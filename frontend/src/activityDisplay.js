@@ -23,4 +23,5 @@ export const activityChangeLabels = {
   INFO_UPDATED: '活动信息已更新',
   ANNOUNCEMENT_PUBLISHED: '活动公告已发布',
   ANNOUNCEMENT_UPDATED: '活动公告已更新',
+  TIME_UPDATED: '活动时间已调整',
 }

@@ -20,6 +20,7 @@ beforeEach(() => {
   vi.spyOn(info, 'readActivityChanges').mockResolvedValue({ items: [] })
   vi.spyOn(info, 'updateActivityInformation').mockResolvedValue({ changed: true })
   vi.spyOn(info, 'updateAnnouncement').mockResolvedValue({ changed: true })
+  vi.spyOn(info, 'updateSchedule').mockResolvedValue({ changed: true })
   vi.spyOn(auth, 'refreshCsrf').mockResolvedValue({ headerName: 'X-CSRF-TOKEN', token: 'test' })
 })
 
@@ -193,6 +194,84 @@ it('retains both submitted versions and the original key during announcement rec
   await retry(wrapper).trigger('click')
   await flushPromises()
   expect(info.updateAnnouncement.mock.calls.map(call => call[1])).toEqual([original, original, original])
+  expect(sessionStorage.length).toBe(0)
+  wrapper.unmount()
+})
+it('locks elapsed time controls, omits unchanged microseconds, and clears only an explicitly emptied end', async () => {
+  activities.readPublicActivity.mockResolvedValue({ ...activity, registrationPhase: 'CLOSED', hasStarted: false,
+    registrationOpensAt: '2026-12-09T00:00:00.123456Z', registrationClosesAt: '2026-12-09T02:00:00.345678Z',
+    startsAt: '2026-12-09T03:00:00.456789Z', endsAt: '2026-12-09T05:00:00.678901Z' })
+  const wrapper = mount(Editor, { props: { activityId: '75', kind: 'schedule' } })
+  await flushPromises()
+  expect(wrapper.get('#activity-schedule-registrationOpensAt').element.disabled).toBe(true)
+  expect(wrapper.get('#activity-schedule-registrationClosesAt').element.disabled).toBe(true)
+  expect(wrapper.get('#activity-schedule-startsAt').element.value).toBe('2026-12-09T11:00:00.456')
+  expect(wrapper.get('label[for="activity-schedule-endsAt"]').text()).toBe('活动结束')
+  await wrapper.get('#activity-schedule-endsAt').setValue('')
+  await wrapper.get('#activity-schedule-reason').setValue('移除活动结束')
+  await submit(wrapper)
+  await flushPromises()
+  expect(JSON.parse(info.updateSchedule.mock.calls[0][1].body)).toEqual({
+    endsAt: null, reason: '移除活动结束', expectedConfigVersion: '2',
+  })
+  expect(wrapper.emitted('schedule-saved')).toEqual([[true]])
+  wrapper.unmount()
+})
+
+const scheduleActivity = { ...activity, registrationPhase: 'CLOSED', hasStarted: false,
+  registrationOpensAt: '2026-12-09T00:00:00Z', registrationClosesAt: '2026-12-09T02:00:00Z',
+  startsAt: '2026-12-09T03:00:00Z', endsAt: '2026-12-09T05:00:00Z' }
+const scheduleEditor = () => mount(Editor, { props: { activityId: '75', kind: 'schedule' } })
+
+it('preserves changed times and reason after an unsuccessful save, refreshing only untouched times', async () => {
+  activities.readPublicActivity.mockResolvedValue(scheduleActivity)
+  const wrapper = scheduleEditor()
+  await flushPromises()
+  const start = wrapper.get('#activity-schedule-startsAt'), reason = wrapper.get('#activity-schedule-reason')
+  await start.setValue('2026-12-09T11:30')
+  await reason.setValue('原改期说明')
+  info.updateSchedule.mockRejectedValueOnce(new auth.ApiError({ code: 'STATE_CONFLICT', message: '活动版本已变化' }, 'id', 409))
+  activities.readPublicActivity.mockResolvedValue({ ...scheduleActivity, configVersion: '3', endsAt: null })
+  await submit(wrapper)
+  await flushPromises()
+  expect(wrapper.emitted('schedule-saved')).toBeUndefined()
+  expect(start.element.value).toBe('2026-12-09T11:30')
+  expect(reason.element.value).toBe('原改期说明')
+  expect(wrapper.get('#activity-schedule-endsAt').element.value).toBe('')
+  await submit(wrapper)
+  await flushPromises()
+  expect(JSON.parse(info.updateSchedule.mock.calls[1][1].body)).toEqual({
+    startsAt: '2026-12-09T03:30:00.000Z', expectedConfigVersion: '3', reason: '原改期说明',
+  })
+  wrapper.unmount()
+})
+
+it('keeps pending schedule input and the original command visible through unknown results and failed prereads', async () => {
+  activities.readPublicActivity.mockResolvedValue(scheduleActivity)
+  let wrapper = scheduleEditor()
+  await flushPromises()
+  await wrapper.get('#activity-schedule-endsAt').setValue('')
+  await wrapper.get('#activity-schedule-reason').setValue('保留清空说明')
+  info.updateSchedule.mockRejectedValueOnce(new Error('connection lost'))
+  await submit(wrapper)
+  await flushPromises()
+  const original = info.updateSchedule.mock.calls[0][1]
+  expect(wrapper.emitted('schedule-saved')).toBeUndefined()
+  expect(wrapper.get('#activity-schedule-reason').element.value).toBe('保留清空说明')
+  wrapper.unmount()
+  wrapper = scheduleEditor()
+  await flushPromises()
+  expect(wrapper.get('#activity-schedule-endsAt').element.value).toBe('')
+  expect(wrapper.get('#activity-schedule-reason').element.value).toBe('保留清空说明')
+  info.readActivityChanges.mockRejectedValueOnce(new Error('GET failed'))
+  await retry(wrapper).trigger('click')
+  await flushPromises()
+  expect(info.updateSchedule).toHaveBeenCalledTimes(1)
+  expect(wrapper.get('#activity-schedule-reason').element.value).toBe('保留清空说明')
+  await retry(wrapper).trigger('click')
+  await flushPromises()
+  expect(info.updateSchedule.mock.calls[1][1]).toEqual(original)
+  expect(wrapper.emitted('schedule-saved')).toEqual([[true]])
   expect(sessionStorage.length).toBe(0)
   wrapper.unmount()
 })

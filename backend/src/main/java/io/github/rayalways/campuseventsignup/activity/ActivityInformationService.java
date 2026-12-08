@@ -3,9 +3,11 @@ package io.github.rayalways.campuseventsignup.activity;
 import io.github.rayalways.campuseventsignup.notification.Notifications;
 import io.github.rayalways.campuseventsignup.web.ApiFailure;
 import java.sql.Statement;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.*;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -29,7 +31,8 @@ public class ActivityInformationService {
     private final Notifications notifications;
     private final TransactionTemplate tx;
 
-    private record Activity(String owner, String status, String version, Map<String,String> info, Announcement announcement) { }
+    private record Activity(String owner, String status, String version, Map<String,String> info,
+            Announcement announcement, ActivitySchedule schedule) { }
 
     public ActivityInformationService(JdbcTemplate jdbc, ObjectMapper json, CommandReceipts receipts,
             PublicActivityReader reader, Notifications notifications, PlatformTransactionManager manager) {
@@ -93,12 +96,46 @@ public class ActivityInformationService {
             current -> updateAnnouncement(id, current, announcementVersion, body, reason));
     }
 
+    public DraftService.Result reschedule(String actor, String rawId, String key, Map<String,Object> input) {
+        String id = DraftFields.positiveId(rawId, "activityId");
+        requireKey(key);
+        String version = DraftFields.positiveId(input.get("expectedConfigVersion"), "expectedConfigVersion");
+        var errors = new LinkedHashMap<String,String>();
+        var fields = new LinkedHashMap<String,Instant>();
+        for (String field : input.keySet()) {
+            if (ActivitySchedule.FIELDS.contains(field)) {
+                Instant value = DraftFields.time(input, field, errors);
+                if (value == null && !"endsAt".equals(field)) errors.putIfAbsent(field, "请填写时间");
+                fields.put(field, value);
+            } else if (!Set.of("reason", "expectedConfigVersion").contains(field)) {
+                errors.put(field, "此字段不可写");
+            }
+        }
+        String reason = requiredText(input, "reason", 500, true, errors);
+        if (!errors.isEmpty()) throw invalid(errors);
+
+        var canonical = new TreeMap<String,Object>();
+        fields.forEach((field, time) -> canonical.put(field, time == null ? null : time.toString()));
+        canonical.put("method", "PATCH");
+        canonical.put("target", id + "/schedule");
+        canonical.put("reason", reason);
+        canonical.put("expectedConfigVersion", version);
+        return mutate(actor, id, key, version, canonical,
+            current -> updateSchedule(id, current, fields, reason),
+            current -> current.schedule().validateChange(current.schedule().merge(fields), databaseTime().toInstant(ZoneOffset.UTC)));
+    }
+
     private DraftService.Result mutate(String actor, String id, String key, String version, Map<String,Object> canonical,
             Function<Activity,String> change) {
+        return mutate(actor, id, key, version, canonical, change, current -> { });
+    }
+
+    private DraftService.Result mutate(String actor, String id, String key, String version, Map<String,Object> canonical,
+            Function<Activity,String> change, Consumer<Activity> beforeCommit) {
         String digest = DraftService.digest(json.writeValueAsString(canonical));
 
         try {
-            return tx.execute(status -> execute(actor, id, key, digest, version, change));
+            return tx.execute(status -> execute(actor, id, key, digest, version, change, beforeCommit));
         } catch (DuplicateKeyException race) {
             // 回执唯一键冲突后，业务事务已回滚，再核对赢家的回执。
             return tx.execute(status -> {
@@ -109,7 +146,7 @@ public class ActivityInformationService {
     }
 
     private DraftService.Result execute(String actor, String id, String key, String digest, String version,
-            Function<Activity,String> change) {
+            Function<Activity,String> change, Consumer<Activity> beforeCommit) {
         Activity activity = owned(actor, id, true);
         var prior = receipts.find(actor, key);
         if (prior.isPresent()) return replay(prior.get(), digest);
@@ -122,6 +159,7 @@ public class ActivityInformationService {
         data.put("changed", changeId != null);
         data.put("changeId", changeId);
         receipts.insert(actor, key, digest, id, 200, data);
+        beforeCommit.accept(activity);
         return new DraftService.Result(200, data, false);
     }
 
@@ -155,6 +193,25 @@ public class ActivityInformationService {
         });
     }
 
+    private String updateSchedule(String id, Activity activity, Map<String,Instant> fields, String reason) {
+        ActivitySchedule before = activity.schedule();
+        ActivitySchedule next = before.merge(fields);
+        before.validateChange(next, databaseTime().toInstant(ZoneOffset.UTC));
+        if (before.equals(next)) return null;
+        return applyChange(id, activity, "TIME_UPDATED", reason, before.snapshot(), occurredAt -> {
+            Instant now = occurredAt.toInstant(ZoneOffset.UTC);
+            before.validateChange(next, now);
+            // 若原截止已到，校验已保证截止值未变，记录原截止的生效时点。
+            ActivitySchedule saved = next.captureClosure(now);
+            jdbc.update("""
+                UPDATE activities SET registration_opens_at=?,registration_closes_at=?,starts_at=?,ends_at=?,
+                    registration_closed_at=?,config_version=config_version+1,updated_at=? WHERE activity_id=?
+                """, ActivitySchedule.utc(saved.opens()), ActivitySchedule.utc(saved.closes()), ActivitySchedule.utc(saved.starts()),
+                ActivitySchedule.utc(saved.ends()), ActivitySchedule.utc(saved.closedAt()), occurredAt, id);
+            return saved.snapshot();
+        });
+    }
+
     private String applyChange(String id, Activity current, String type, String reason, Map<String,?> before,
             Function<LocalDateTime,Map<String,?>> update) {
         long version = nextVersion(current.version());
@@ -164,13 +221,15 @@ public class ActivityInformationService {
             WHERE r.activity_id=? AND r.state='CONFIRMED'
             ORDER BY s.user_id
             """, String.class, id);
-        // 在活动锁和名单快照之后取数据库 UTC，普通信息与公告均可在开始后编辑。
-        LocalDateTime occurredAt = jdbc.queryForObject("SELECT UTC_TIMESTAMP(6)",
-            (row, index) -> row.getObject(1, LocalDateTime.class));
+        LocalDateTime occurredAt = databaseTime();
         var after = update.apply(occurredAt);
         String changeId = insertChange(id, version, type, reason, occurredAt, before, after);
         notifications.deliver(changeId, recipients);
         return changeId;
+    }
+
+    private LocalDateTime databaseTime() {
+        return jdbc.queryForObject("SELECT UTC_TIMESTAMP(6)", (row, index) -> row.getObject(1, LocalDateTime.class));
     }
 
     private static long nextVersion(String version) {
@@ -219,13 +278,14 @@ public class ActivityInformationService {
     private Activity owned(String actor, String id, boolean lock) {
         Activity activity = jdbc.query("""
             SELECT owner_id,status,config_version,title,description,location,
-                announcement_body,announcement_version,announcement_published_at
+                announcement_body,announcement_version,announcement_published_at,
+                registration_opens_at,registration_closes_at,starts_at,ends_at,registration_closed_at
             FROM activities WHERE activity_id=?
             """ + (lock ? " FOR UPDATE" : ""), (row, index) -> {
                 var info = new LinkedHashMap<String,String>();
                 for (String field : INFO_FIELDS) info.put(field, row.getString(field));
                 return new Activity(row.getString("owner_id"), row.getString("status"), row.getString("config_version"),
-                    info, Announcement.read(row));
+                    info, Announcement.read(row), ActivitySchedule.read(row));
             }, id).stream().findFirst().orElseThrow(ActivityInformationService::missing);
         if (!actor.equals(activity.owner())) {
             if ("DRAFT".equals(activity.status())) throw missing();

@@ -10,6 +10,28 @@ let session,read
 const options={props:{id:'42'},global:{stubs:{RouterLink:{name:'RouterLink',props:['to'],template:'<a><slot /></a>'}}}}
 beforeEach(()=>{session={state:reactive({status:'authenticated',user:{userId:'7'}}),restore:vi.fn()};vi.spyOn(sessions,'useSession').mockReturnValue(session);read=vi.spyOn(api,'readParticipationManagement').mockResolvedValue(payload())})
 afterEach(()=>vi.restoreAllMocks())
+it('collapses a saved schedule and keeps its feedback visible even while the aggregate reloads', async () => {
+  let finish
+  read.mockResolvedValueOnce(payload()).mockImplementationOnce(() => new Promise(resolve => { finish = resolve }))
+  const wrapper = mount(ParticipationManagementView, { ...options, attachTo: document.body, global: { stubs: {
+    ...options.global.stubs,
+    ActivityInformationEditor: { template: '<button @click="$emit(\'schedule-saved\', true)">完成改期</button>' },
+  } } })
+  await flushPromises()
+  await wrapper.findAll('button').find(button => button.text() === '调整活动时间').trigger('click')
+  await wrapper.findAll('button').find(button => button.text() === '完成改期').trigger('click')
+  await flushPromises()
+  const message = wrapper.get('.review-notice')
+  expect(message.text()).toContain('活动时间已调整')
+  expect(document.activeElement).toBe(message.element)
+  expect(wrapper.findAll('button').some(button => button.text() === '完成改期')).toBe(false)
+  finish(payload())
+  await flushPromises()
+  expect(wrapper.get('.review-notice').text()).toContain('活动时间已调整')
+  await wrapper.findAll('button').find(button => button.text() === '调整活动时间').trigger('click')
+  expect(wrapper.find('.review-notice').exists()).toBe(false)
+  wrapper.unmount()
+})
 it('keeps server order and switches views without another request, limiting roster to three visible fields',async()=>{
  const wrapper=mount(ParticipationManagementView,options);await flushPromises();const rows=wrapper.findAll('.application-table tbody tr');expect(rows[0].text()).toContain('earlier');expect(rows[1].text()).toContain('pending_user');expect(rows[0].text()).toContain('历史记录');expect(wrapper.text()).toContain('待审核，尚未报名成功');expect(wrapper.find('img').exists()).toBe(false)
  await wrapper.findAll('.management-tabs button')[1].trigger('click');expect(read).toHaveBeenCalledTimes(1);expect(wrapper.findAll('.roster-table th').map(x=>x.text())).toEqual(['用户名','昵称','报名状态']);expect(wrapper.text()).toContain('confirmed_user');expect(wrapper.text()).not.toContain('私人测试字段');expect(wrapper.text()).not.toContain('9007199254740995');wrapper.unmount()

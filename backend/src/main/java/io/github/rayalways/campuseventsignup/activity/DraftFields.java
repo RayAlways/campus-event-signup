@@ -70,7 +70,7 @@ public record DraftFields(String title, String description, String location, Int
         if (raw instanceof String value && choices.contains(value)) return value;
         errors.put(name, "请选择有效选项，未设置时传null"); return null;
     }
-    private static Instant time(Map<String,Object> input, String name, Map<String,String> errors) {
+    static Instant time(Map<String,Object> input, String name, Map<String,String> errors) {
         Object raw = input.get(name);
         if (raw == null) return null;
         try {

@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 12-04-2026 19:07
-last_updated: 2026-12-08
+last_updated: 2026-12-09
 project: campus-event-signup
 project_key: NOKEY
 tracking_system: file-system
@@ -59,7 +59,7 @@ development_status:
   epic-3: in-progress
   3-1-修改已发布活动的普通信息并通知原名单: done
   3-2-发布和更新活动公告并通知原名单: done
-  3-3-修改活动时间并通知原名单: backlog
+  3-3-修改活动时间并通知原名单: done
   3-4-修改退出策略并保障旧退出请求只处理一次: backlog
   3-5-切换报名模式并按原申请顺序补录: backlog
   3-6-调整活动容量并优先补录旧候补: backlog

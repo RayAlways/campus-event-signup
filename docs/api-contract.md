@@ -5,7 +5,7 @@ approvalDecision: D-052
 approvedOn: 2026-12-04
 created: 2026-12-04
 sourceCommit: 07ea505ecde6c0ee48d739978136b21f7a9540f2
-implementationStatus: partial-story-3-2
+implementationStatus: partial-story-3-3
 ---
 
 # 前后端共同接口契约
@@ -191,6 +191,8 @@ before/after 必须按 type 使用下列同形对象，不能由两个开发者�
 | POST `/activities/{activityId}/cancel` | `{reason}` | 开始前；不同键重复取消 409；3.7 |
 
 PATCH 省略字段为保留当前值；只有 endsAt 可显式 null 清空；其他已发布必填字段不能设 null。时间实际变化按解析后的 Instant 比较，等价时区表示归为同一时刻。到达原 open/close 后不能再改变对应边界；未变化的旧字段不妨碍其他合法修改。所有实际新设时间须在锁后与最终复核时严格为未来，合并后满足 open＜close≤start，end 未填或＞start；跨原 start 则不允许改期。
+
+Story 3.3 已实现并通过人工复验，包含改期命令、`TIME_UPDATED` 变更记录与原名单通知。使用已有 `registration_closed_at` 保存截止事实，历史快照中的对应字段为 `admissionClosedAt`。有效改期按原边界复核，结束时间缺省与显式 null 的语义保持不同。D-064 的界面调整沿用该契约。参见[验证记录](verification/story-3-3.md)。
 
 公告当前对象 Announcement：`{body,announcementVersion,publishedAt}`，无公告为 null。初次为 "1"、每次有效更新加一；publishedAt 为当前版本发布时间。公告命令同时核对 expectedConfigVersion 和 expectedAnnouncementVersion，首次在锁内验证不存在；有旧公告或配置已变而版本不匹配则 409，不覆盖。公告历史保留各版正文、时间和说明；开始后允许首次发布/更新，取消后禁止。正文去首尾空白后 1–5000 Unicode 码点纯文本，沿用 PRD FR-20/D-035 和 Story 3.2，不扩大富文本能力。
 

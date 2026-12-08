@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useSession } from '../composables/useSession.js'
 import { readParticipationManagement } from '../api/participationManagement.js'
@@ -14,7 +14,8 @@ const authenticated = computed(() => session.state.status === 'authenticated' &&
 const loginTarget = computed(() => ({ path: '/login', query: { returnTo: '/activities/' + props.id + '/participation-management' } }))
 const states = { PENDING: '待审核，尚未报名成功', CONFIRMED: '报名成功', WAITLISTED: '候补中', REJECTED: '申请已拒绝', WITHDRAWN: '申请已撤回', EXITED: '已退出', CLOSED_ACTIVITY_CANCELLED: '活动已取消' }
 const exitReviewBusy = ref(false)
-const editingInfo = ref(false)
+const editorKind = ref('')
+const scheduleNotice = ref(''), scheduleFeedback = ref(null)
 const selected = ref(null), reason = ref(''), command = ref(null), uncertain = ref(false), submitting = ref(false), reviewFailure = ref(''), notice = ref('')
 const reasonLength = computed(() => [...reason.value.trim()].length)
 let revision = 0, generation = 0
@@ -67,7 +68,18 @@ async function load() {
   } finally { if (ticket === revision) loading.value = false }
   return null
 }
-watch([() => props.id, () => session.state.user?.userId ?? null, () => session.state.status], () => { ++generation; resetReview(); submitting.value = false; notice.value = ''; view.value = 'applications'; exitReviewBusy.value = false; editingInfo.value = false; load() }, { immediate: true })
+function openScheduleEditor() {
+  scheduleNotice.value = ''
+  editorKind.value = 'schedule'
+}
+async function scheduleSaved(changed) {
+  editorKind.value = ''
+  scheduleNotice.value = changed ? '活动时间已调整，通知已发给变更前的成功名单。' : '没有变更。'
+  if (changed) load()
+  await nextTick()
+  scheduleFeedback.value?.focus()
+}
+watch([() => props.id, () => session.state.user?.userId ?? null, () => session.state.status], () => { ++generation; resetReview(); submitting.value = false; notice.value = ''; scheduleNotice.value = ''; view.value = 'applications'; exitReviewBusy.value = false; editorKind.value = ''; load() }, { immediate: true })
 onBeforeUnmount(() => { ++revision; ++generation })
 </script>
 
@@ -78,10 +90,20 @@ onBeforeUnmount(() => { ++revision; ++generation })
     <section v-else-if="loading" class="panel empty-state" role="status"><p>正在读取申请与名单…</p></section>
     <section v-else-if="failure" class="panel empty-state" role="alert"><h1>暂时无法查看参加管理</h1><p>{{ failure }}</p><button class="btn btn-secondary" type="button" @click="load">重新读取</button><button v-if="command" class="btn btn-primary" type="button" :disabled="submitting" @click="submitReview">重试原审核</button></section>
     <template v-else-if="data">
-      <header class="management-heading"><div><p class="eyebrow">活动参加管理</p><h1>{{ data.activity.title }}</h1><p class="field-help">{{ modeLabels[data.activity.enrollmentMode] }} · {{ activityStage(data.activity) }}</p></div><div class="review-row-actions"><button v-if="!editingInfo" class="btn btn-secondary" type="button" @click="editingInfo = true">编辑活动信息</button><button class="btn btn-secondary management-refresh" type="button" :disabled="submitting || exitReviewBusy" @click="load"><AppIcon name="refresh" :size="15" />刷新申请与名单</button></div></header>
+      <header class="management-heading">
+        <div><p class="eyebrow">活动参加管理</p><h1>{{ data.activity.title }}</h1><p class="field-help">{{ modeLabels[data.activity.enrollmentMode] }} · {{ activityStage(data.activity) }}</p></div>
+        <div class="review-row-actions">
+          <button v-if="!editorKind" class="btn btn-secondary" type="button" @click="editorKind = 'info'">编辑活动信息</button>
+          <button v-if="!editorKind" class="btn btn-secondary" type="button" @click="openScheduleEditor">
+            {{ data.activity.hasStarted ? '查看时间变更' : '调整活动时间' }}
+          </button>
+          <button class="btn btn-secondary management-refresh" type="button" :disabled="submitting || exitReviewBusy" @click="load"><AppIcon name="refresh" :size="15" />刷新申请与名单</button>
+        </div>
+      </header>
     </template>
-    <ActivityInformationEditor v-if="editingInfo && authenticated" :activity-id="props.id"
-      @close="editingInfo = false" @updated="load" />
+    <p v-if="scheduleNotice" ref="scheduleFeedback" class="review-notice" role="status" tabindex="-1">{{ scheduleNotice }}</p>
+    <ActivityInformationEditor v-if="editorKind && authenticated" :activity-id="props.id" :kind="editorKind"
+      @close="editorKind = ''" @updated="load" @schedule-saved="scheduleSaved" />
     <template v-if="authenticated && data">
       <section class="management-summary" aria-label="活动人数汇总">
         <div class="panel"><span>活动容量</span><strong data-summary="capacity">{{ data.summary.capacity }}</strong></div>
