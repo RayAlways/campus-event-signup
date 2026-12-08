@@ -1,11 +1,13 @@
-import { it, expect, vi, afterEach } from 'vitest'
+import { it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import App from '../App.vue'
 import { createSession } from '../composables/useSession.js'
 import * as sessions from '../composables/useSession.js'
 import * as auth from '../api/auth.js'
+import * as notificationApi from '../api/activityInformation.js'
 const alice = { userId: '1', username: 'alice', nickname: 'Alice' }
 const options = { global: { stubs: { RouterLink: true, RouterView: true } } }
+beforeEach(() => vi.spyOn(notificationApi, 'readNotifications').mockResolvedValue({ items: [], unreadCount: 0 }))
 afterEach(() => vi.restoreAllMocks())
 it('offers an enabled server confirmation action after an uncertain login', async () => {
   vi.spyOn(auth, 'currentUser').mockRejectedValueOnce(new auth.ApiError({ code: 'UNAUTHENTICATED', message: '请先登录' }, 'id', 401)).mockResolvedValueOnce(alice)

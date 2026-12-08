@@ -1,6 +1,6 @@
 # 班级与社团活动报名管理
 
-面向班级与社团的课程项目，完整产品规划包括活动发布、两种报名模式、名单、退出审批、历史和活动变更通知。**2026-12-06：Epic1与Epic2共14条故事已完成并合入main；Epic3七条尚未实现，下一项3.1。**最新[交接报告](docs/handoff.md)和[组员Codex启动提示词](docs/codex-startup-prompt.md)可直接用于接力。注册成功保存账号并显示结果，不自动登录。
+面向班级与社团的课程项目，完整产品规划包括活动发布、两种报名模式、名单、退出审批、历史和活动变更通知。Epic 1 与 Epic 2 共 14 条故事已合入 `main`。Story 3.1 已在 `codex/story-3-1-activity-information` 上通过机器验证和人工验收，功能分支待授权提交与推送。交接基线见[交接报告](docs/handoff.md)和[组员 Codex 启动提示词](docs/codex-startup-prompt.md)。注册成功后可单独登录。
 
 仓库：[RayAlways/campus-event-signup](https://github.com/RayAlways/campus-event-signup)。Story1.1已通过[PR #3](https://github.com/RayAlways/campus-event-signup/pull/3)合并main。Story1.2–1.5、2.1及电脑端界面已于2026-12-06通过[PR #4](https://github.com/RayAlways/campus-event-signup/pull/4)合并main，保留全部阶段提交；这些故事经实现、评审和验证后标为done。Story2.2–2.4已通过[PR #5](https://github.com/RayAlways/campus-event-signup/pull/5)合并main并标done，保留原阶段提交和验证记录。证据见[注册](docs/verification/story-1-1.md)、[登录退出](docs/verification/story-1-2.md)、[活动草稿](docs/verification/story-1-3.md)、[发布活动](docs/verification/story-1-4.md)、[公开发现](docs/verification/story-1-5.md)、[先到先得报名](docs/verification/story-2-1.md)、[审核申请](docs/verification/story-2-2.md)、[申请与名单管理](docs/verification/story-2-3.md)、[通过与拒绝审核](docs/verification/story-2-4.md)。
 
@@ -25,7 +25,9 @@ Set-Location K:/campus-event-signup
 ./scripts/app.ps1 -Action Start
 ```
 
-打开[活动广场](http://127.0.0.1:8080/activities)、[我的报名](http://127.0.0.1:8080/my/participations)、[本人草稿](http://127.0.0.1:8080/drafts)、[登录页面](http://127.0.0.1:8080/login)或[注册页面](http://127.0.0.1:8080/register)。登录后显示本人信息，刷新通过服务端确认身份，退出会注销当前会话。Build实际执行npm ci、Vue构建和Maven Wrapper clean/package；Test同样先clean后编译；Boot同源提供页面与 `/api`。应用启动由Flyway执行V1–V9迁移，业务表包含 `users`、`activities`、`command_receipts`、`participation_slots`、`registration_attempts`、`exit_requests`，不清库。活动变更/通知及候补增量随Epic3按故事追加。没有预置演示用户，通过页面注册账号。
+打开[活动广场](http://127.0.0.1:8080/activities)、[我的报名](http://127.0.0.1:8080/my/participations)、[站内通知](http://127.0.0.1:8080/my/notifications)、[本人草稿](http://127.0.0.1:8080/drafts)、[登录页面](http://127.0.0.1:8080/login)或[注册页面](http://127.0.0.1:8080/register)。登录后显示本人信息，刷新通过服务端确认身份，退出会注销当前会话。Build 执行 npm ci、Vue 构建和 Maven Wrapper clean/package。Boot 同源提供页面与 `/api`。Flyway 在已有库上追加 V10 的 `activity_changes` 和 `notifications` 两张表，现有数据保留。演示账号可通过注册页面自行创建。
+
+Story 3.1 的发起者入口位于活动详情的「管理申请与名单 → 编辑活动信息」。修改标题、活动说明或地点时须填写变更说明，操作记录可在编辑区查看。成功报名者登录后可从顶栏进入「站内通知」并显式标记已读。参见[验证记录](docs/verification/story-3-1.md)。
 
 ```powershell
 ./scripts/app.ps1 -Action Stop
@@ -74,7 +76,7 @@ Vite只将 `/api` 代理到本机后端。页面保留可修正的用户名/昵�
 
 [正式故事/164组AC](_bmad-output/planning-artifacts/epics.md)、[API契约](docs/api-contract.md)、[17条规则](project-context.md)、[架构与ADR](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/ARCHITECTURE-SPINE.md)、[冲刺计划](docs/sprint-plan.md)、[实施状态](_bmad-output/implementation-artifacts/sprint-status.yaml)、[课程核对](docs/assignment-checklist.md)、[决策日志](decision-log.md)、[最新交接](docs/handoff.md)、[启动提示词](docs/codex-startup-prompt.md)、[原规划交接](docs/handoff-2026-11-27.md)。历史文档的“尚无源码”仅指原时点。
 
-main已通过[PR #7](https://github.com/RayAlways/campus-event-signup/pull/7)合入2.7–2.9（合并提交120af69fafafb0ad8871c6cd0a07c88358cd5ec3），Epic1/2共14条故事done，另7条Epic3 backlog。固定设置下报名、审核、退出、完整本人历史和重新报名均已实现；完整前端172/真实HTTP与MySQL后端148及补充路由专项、构建、真实Edge和正常重启通过。见[2.9证据](docs/verification/story-2-9.md)、[Epic2核对](docs/epic-2-implementation-check.md)和[合并记录](docs/verification/pr-7-merge.md)。团队2人顺序接力，12月9日提交，具体时刻未知；原始聊天、真实使用者及完整NFR仍待补。
+main已通过[PR #7](https://github.com/RayAlways/campus-event-signup/pull/7)合入2.7–2.9（合并提交120af69fafafb0ad8871c6cd0a07c88358cd5ec3），Epic1/2共14条故事done，交接时 Epic 3 的 7 条故事均为 backlog。固定设置下报名、审核、退出、完整本人历史和重新报名均已实现；完整前端172/真实HTTP与MySQL后端148及补充路由专项、构建、真实Edge和正常重启通过。见[2.9证据](docs/verification/story-2-9.md)、[Epic2核对](docs/epic-2-implementation-check.md)和[合并记录](docs/verification/pr-7-merge.md)。团队2人顺序接力，12月9日提交，具体时刻未知；原始聊天、真实使用者及完整NFR仍待补。
 
 ## AI 使用声明
 
@@ -91,13 +93,13 @@ node ./scripts/verify-drafts.mjs
 ./scripts/app.ps1 -Action Stop -Port 8081
 ```
 
-发布活动：在本人草稿中补齐必填字段，先保存，再点击“发布活动”。发布后通过实际公开链接访问 `/activities/{id}`；草稿不再可编辑。公开列表及两种报名现已实现，详情展示CONFIRMED真实计数；后续已发布变更仍待Epic3。发布浏览器与正常重启检查使用相同8081独立测试应用，执行 `node ./scripts/verify-publish.mjs`，完成后正常Stop。
+发布活动：在本人草稿中补齐必填字段，先保存，再点击“发布活动”。发布后通过实际公开链接访问 `/activities/{id}`；草稿不再可编辑。公开列表及两种报名现已实现，详情展示CONFIRMED真实计数；已发布活动的普通信息可从参加管理页编辑。发布浏览器与正常重启检查使用相同8081独立测试应用，执行 `node ./scripts/verify-publish.mjs`，完成后正常Stop。
 
 电脑端界面已统一优化，见[界面验证与截图](docs/verification/ui-refresh.md)。草稿采用分组编辑与集中操作；用户明确不需要手机适配。本轮前端51项及真实桌面流程通过，未重跑不变的后端套件。
 
 公开活动广场：`/`默认进入`/activities`，无需登录。人数来自同一SQL中的CONFIRMED真实计数，阶段使用服务器返回的标记；刷新重新读取。登录后可在详情按当前模式报名或提交参加申请。完整Test后，8081独立测试应用可执行 `node ./scripts/verify-activities.mjs` 验证发现/详情与正常重启。
 
-先到先得报名：在开放且有名额的活动详情中登录后点击“报名参加”；结果从服务器查询，发起者也可手动占正常名额。网络结果未知时先查询本人结果，再用原请求重试。审核模式申请、参加审核、两种退出及重报现均已实现；变更与通知待Epic3。完整Test后，8081独立测试应用可执行 `node ./scripts/verify-enrollment.mjs` 验证实际报名与重启。
+先到先得报名：在开放且有名额的活动详情中登录后点击“报名参加”；结果从服务器查询，发起者也可手动占正常名额。网络结果未知时先查询本人结果，再用原请求重试。审核模式申请、参加审核、两种退出及重报现均已实现；普通信息变更通知可从站内通知查看。完整Test后，8081独立测试应用可执行 `node ./scripts/verify-enrollment.mjs` 验证实际报名与重启。
 
 审核申请浏览器/重启检查（先运行Test，保留其独立测试库中的满额夹具）：
 
@@ -130,4 +132,4 @@ node scripts/verify-review.mjs
 
 main支持固定设置下完整参与流程：两种报名、参加审核/撤回、自由退出及受限退出审核。导航“我的报名”新增本人活动和逐次历史；参加被拒、撤回或退出后，只要仍开放且符合资格，可在详情明确重新申请，获得新记录和新顺序。见[2.9证据](docs/verification/story-2-9.md)，[我的报名预览](http://127.0.0.1:8080/my/participations)已更新；本批2.7–2.9已通过PR #7合入main。
 
-实验A：[X首评通过](docs/experiments/a/x-first-review.md)，[Y首评后一次返工通过](docs/experiments/a/y-rework-review.md)，实现聊天数各1，详见[五项指标与局限](docs/experiments/a/comparison.md)。2.7–2.9已完成开发与机器验证，下一条为3.1修改已发布活动普通信息并通知原名单；原始聊天链接/导出及课程其余缺项继续补齐。
+实验A：[X首评通过](docs/experiments/a/x-first-review.md)，[Y首评后一次返工通过](docs/experiments/a/y-rework-review.md)，实现聊天数各1，详见[五项指标与局限](docs/experiments/a/comparison.md)。2.7–2.9 的历史开发与机器验证记录已保留。实验 A 的原始聊天链接或导出和课程其余缺项仍待补齐。

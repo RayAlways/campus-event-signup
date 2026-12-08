@@ -23,3 +23,7 @@
 ## PR #7合并与Epic2完成
 
 2026-12-06，用户要求先合并main；PR #7成功合并，commit120af69fafafb0ad8871c6cd0a07c88358cd5ec3。2.7–2.9及Epic2标done，main共14条done，保留7条Epic3 backlog。本轮只有合并/状态同步，合并tree与已验证head完全相同，未虚构新测试或试用。见[合并核对](verification/pr-7-merge.md)。
+
+## 12 月 8 日 Story 3.1 增量
+
+用户在本机 Web Preview 完成人工验收，确认通过且未报告阻止交付的问题。冲刺状态中 Story 3.1 标为 `done`，Epic 3 保持进行中。已验证范围包括发起者修改普通信息、不可变变更历史、通知原成功名单、本人收件箱和显式已读。功能分支待授权提交及推送。本条记录对应会话中的验收反馈。见[评审、测试及人工验收原话](verification/story-3-1.md)。

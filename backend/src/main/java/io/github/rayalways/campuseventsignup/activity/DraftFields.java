@@ -54,7 +54,7 @@ public record DraftFields(String title, String description, String location, Int
         return text.substring(start, end);
     }
     private static boolean blank(int point) { return Character.isWhitespace(point) || Character.isSpaceChar(point); }
-    private static String text(Map<String,Object> input, String name, int limit, boolean strip, Map<String,String> errors) {
+    static String text(Map<String,Object> input, String name, int limit, boolean strip, Map<String,String> errors) {
         Object raw = input.get(name);
         if (raw == null) return null;
         if (!(raw instanceof String value)) { errors.put(name, "请填写文本"); return null; }

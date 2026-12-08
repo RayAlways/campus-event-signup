@@ -55,6 +55,8 @@ class RegistrationIntegrationTests {
         properties.add("spring.datasource.url", () -> url);
         properties.add("spring.datasource.username", () -> System.getenv("CAMPUS_TEST_DB_USERNAME"));
         properties.add("spring.datasource.password", () -> System.getenv("CAMPUS_TEST_DB_PASSWORD"));
+        // 缓存的测试上下文按需连接，避免所有连接池同时预占独立 MySQL 的连接额度。
+        properties.add("spring.datasource.hikari.minimum-idle", () -> 0);
     }
 
     @Test
@@ -197,9 +199,10 @@ class RegistrationIntegrationTests {
     }
 
     @Test
-    void onlyUsersAndFlywayMetadataExistAndSchemaIsRealMysql() {
+    void onlyExpectedTablesExistAndSchemaIsRealMysql() {
         assertTrue(jdbc.queryForObject("SELECT VERSION()", String.class).startsWith("8.4.13"));
-        assertEquals(Set.of("users", "activities", "command_receipts", "participation_slots", "registration_attempts", "flyway_schema_history","exit_requests"), new HashSet<>(jdbc.queryForList("SHOW TABLES", String.class)));
+        assertEquals(Set.of("users", "activities", "command_receipts", "participation_slots", "registration_attempts",
+            "flyway_schema_history", "exit_requests", "activity_changes", "notifications"), new HashSet<>(jdbc.queryForList("SHOW TABLES", String.class)));
     }
 
     @Test

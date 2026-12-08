@@ -5,7 +5,7 @@ approvalDecision: D-052
 approvedOn: 2026-12-04
 created: 2026-12-04
 sourceCommit: 07ea505ecde6c0ee48d739978136b21f7a9540f2
-implementationStatus: partial-story-2-9
+implementationStatus: partial-story-3-1
 ---
 
 # 前后端共同接口契约
@@ -139,6 +139,8 @@ Story2.7增量：提交退出请求只接受expectedVersion（父attempt版本�
 Story2.8增量：owner通过/拒绝仅接受退出请求的expectedVersion字符串，不接受reason、reviewerId、reviewedAt或任何状态字段。200时请求APPROVED/REJECTED、version+1、resolvedAt/reviewedAt取服务端数据库UTC处理时间，reviewer_id仅作数据库审计，不向公开或名单DTO暴露。父attempt同步version+1并清pendingExitRequestId；通过还写EXITED/exitedAt并清当前槽位，恰释放一个CONFIRMED名额；拒绝保持CONFIRMED/当前槽位，允许2.7用父新版本新建请求。已有请求在报名截止后、活动开始前仍能审核，不要求当前策略仍受限。开始后新执行409 EXIT_REVIEW_CLOSED；目标状态、指针或版本过期409 STATE_CONFLICT。身份及owner权限先于目标解析，原成功回执先于新执行时限校验；同键异命令409 IDEMPOTENCY_CONFLICT。通过后的本人结果currentAttempt/currentExitRequest为null，latestAttempt/latestExitRequest保留真实终态；拒绝退出明确区别于参加被拒。V9追加审核人/审核时间字段，V1–V8不改写。候补补录随Epic3、真实重新报名随2.9接入。
 
 ## 6. 通知与变更历史
+
+Story 3.1 已实现本节三个端点及第 7 节普通信息编辑端点。实现和验收证据见[验证记录](verification/story-3-1.md)。两节保留后续故事已确认的契约。
 
 | 方法与路径 | 请求 | data / 故事 |
 |---|---|---|
