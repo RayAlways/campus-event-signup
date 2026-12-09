@@ -32,7 +32,7 @@ public class ActivityInformationService {
     private final TransactionTemplate tx;
 
     private record Activity(String owner, String status, String version, Map<String,String> info,
-            Announcement announcement, ActivitySchedule schedule) { }
+            Announcement announcement, ActivitySchedule schedule, String exitPolicy) { }
 
     public ActivityInformationService(JdbcTemplate jdbc, ObjectMapper json, CommandReceipts receipts,
             PublicActivityReader reader, Notifications notifications, PlatformTransactionManager manager) {
@@ -125,6 +125,27 @@ public class ActivityInformationService {
             current -> current.schedule().validateChange(current.schedule().merge(fields), databaseTime().toInstant(ZoneOffset.UTC)));
     }
 
+    public DraftService.Result changeExitPolicy(String actor, String rawId, String key, Map<String,Object> input) {
+        String id = DraftFields.positiveId(rawId, "activityId");
+        requireKey(key);
+        if (!input.keySet().equals(Set.of("exitPolicy", "reason", "expectedConfigVersion"))) {
+            throw invalid(Map.of("request", "请完整提交退出策略、变更说明和配置版本"));
+        }
+        String version = DraftFields.positiveId(input.get("expectedConfigVersion"), "expectedConfigVersion");
+        if (!(input.get("exitPolicy") instanceof String policy)
+                || !Set.of("FREE", "APPROVAL_REQUIRED").contains(policy)) {
+            throw invalid(Map.of("exitPolicy", "请选择有效的退出策略"));
+        }
+        var errors = new LinkedHashMap<String,String>();
+        String reason = requiredText(input, "reason", 500, true, errors);
+        if (!errors.isEmpty()) throw invalid(errors);
+        var canonical = new TreeMap<String,Object>(Map.of("method", "POST", "target", id + "/exit-policy",
+            "exitPolicy", policy, "reason", reason, "expectedConfigVersion", version));
+        return mutate(actor, id, key, version, canonical,
+            current -> updateExitPolicy(id, current, policy, reason),
+            current -> requireExitPolicyOpen(current, databaseTime()));
+    }
+
     private DraftService.Result mutate(String actor, String id, String key, String version, Map<String,Object> canonical,
             Function<Activity,String> change) {
         return mutate(actor, id, key, version, canonical, change, current -> { });
@@ -212,6 +233,24 @@ public class ActivityInformationService {
         });
     }
 
+    private String updateExitPolicy(String id, Activity activity, String policy, String reason) {
+        requireExitPolicyOpen(activity, databaseTime());
+        if (policy.equals(activity.exitPolicy())) return null;
+        return applyChange(id, activity, "EXIT_POLICY_UPDATED", reason, Map.of("exitPolicy", activity.exitPolicy()), occurredAt -> {
+            requireExitPolicyOpen(activity, occurredAt);
+            jdbc.update("""
+                UPDATE activities SET exit_policy=?,config_version=config_version+1,updated_at=? WHERE activity_id=?
+                """, policy, occurredAt, id);
+            return Map.of("exitPolicy", policy);
+        });
+    }
+
+    private static void requireExitPolicyOpen(Activity activity, LocalDateTime now) {
+        if (!now.toInstant(ZoneOffset.UTC).isBefore(activity.schedule().starts())) {
+            throw new ApiFailure(409, "PROCESSING_CLOSED", "活动已开始，不能修改退出策略", Map.of());
+        }
+    }
+
     private String applyChange(String id, Activity current, String type, String reason, Map<String,?> before,
             Function<LocalDateTime,Map<String,?>> update) {
         long version = nextVersion(current.version());
@@ -277,7 +316,7 @@ public class ActivityInformationService {
 
     private Activity owned(String actor, String id, boolean lock) {
         Activity activity = jdbc.query("""
-            SELECT owner_id,status,config_version,title,description,location,
+            SELECT owner_id,status,config_version,title,description,location,exit_policy,
                 announcement_body,announcement_version,announcement_published_at,
                 registration_opens_at,registration_closes_at,starts_at,ends_at,registration_closed_at
             FROM activities WHERE activity_id=?
@@ -285,7 +324,7 @@ public class ActivityInformationService {
                 var info = new LinkedHashMap<String,String>();
                 for (String field : INFO_FIELDS) info.put(field, row.getString(field));
                 return new Activity(row.getString("owner_id"), row.getString("status"), row.getString("config_version"),
-                    info, Announcement.read(row), ActivitySchedule.read(row));
+                    info, Announcement.read(row), ActivitySchedule.read(row), row.getString("exit_policy"));
             }, id).stream().findFirst().orElseThrow(ActivityInformationService::missing);
         if (!actor.equals(activity.owner())) {
             if ("DRAFT".equals(activity.status())) throw missing();

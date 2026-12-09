@@ -2,12 +2,12 @@
 import { onBeforeUnmount, ref, watch } from 'vue'
 import { useSession } from '../composables/useSession.js'
 import * as api from '../api/exitRequests.js'
-import { beijingTime } from '../activityDisplay.js'
-const props = defineProps({ activityId: { type: String, required: true } })
+import { beijingTime, exitClosedByDirectExit } from '../activityDisplay.js'
+const props = defineProps({ activityId: { type: String, required: true }, exitPolicy: String })
 const emit = defineEmits(['changed', 'busy'])
 const session = useSession(), result = ref(null), loading = ref(false), failure = ref('')
 const selected = ref(null), command = ref(null), submitting = ref(false), uncertain = ref(false), reviewFailure = ref('')
-const labels = { PENDING: '退出待审核，仍报名成功', WITHDRAWN: '退出申请已撤回', APPROVED: '退出已通过，已退出活动', REJECTED: '退出申请已拒绝，继续参加活动' }
+const labels = { PENDING: '退出待审核，仍报名成功', WITHDRAWN: '退出申请已撤回', APPROVED: '退出已通过，已退出活动', REJECTED: '退出申请已拒绝，继续参加活动', CLOSED_PARTICIPATION_ENDED: exitClosedByDirectExit }
 let revision = 0, generation = 0
 const active = (ticket, actor) => ticket === generation && session.state.status === 'authenticated' && actor === session.state.user?.userId
 function clear() { selected.value = null; command.value = null; uncertain.value = false; reviewFailure.value = '' }
@@ -76,7 +76,7 @@ onBeforeUnmount(() => { ++revision; ++generation; emit('busy', false) })
     <p v-if="reviewFailure" class="field-error" role="alert">{{ reviewFailure }}</p>
     <section v-if="selected" class="review-editor" aria-label="确认审核退出申请">
       <h3>{{ selected.action === 'approve' ? '确认通过退出申请' : '确认拒绝退出申请' }}</h3>
-      <p>申请人：{{ selected.nickname }}。{{ selected.action === 'approve' ? '通过后将移出活动名单，并释放一个名额。' : '拒绝后继续占用原名额，参加资格保留；对方仍可重新申请退出。' }}</p>
+      <p>申请人：{{ selected.nickname }}。{{ selected.action === 'approve' ? '通过后将移出活动名单，并释放一个名额。' : props.exitPolicy === 'FREE' ? '拒绝后保留参加资格，对方仍可直接退出。' : '拒绝后继续占用原名额，参加资格保留；对方仍可重新申请退出。' }}</p>
       <p v-if="uncertain" class="editor-warning">结果尚未确认，保留原审核请求；重试前先重新读取。</p>
       <div class="review-editor-actions"><button class="btn btn-primary exit-review-submit" type="button" :disabled="submitting || loading" @click="act">{{ submitting ? '正在核对…' : command ? '重试原退出审核' : selected.action === 'approve' ? '确认通过退出' : '确认拒绝退出' }}</button><button class="btn btn-quiet" type="button" :disabled="submitting || Boolean(command)" @click="clear">取消</button></div>
     </section>

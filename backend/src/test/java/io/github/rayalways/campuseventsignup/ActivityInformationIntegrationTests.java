@@ -686,6 +686,275 @@ class ActivityInformationIntegrationTests {
         error(anonymous.get(INBOX), 401, "UNAUTHENTICATED");
     }
 
+    @Test
+    void exitPolicySwitchesAfterRegistrationClosesAndKeepsOldRequestAndOriginalRoster() throws Exception {
+        Browser owner = account(), member = account(), pending = account();
+        String id = activity(owner, REVIEW, REVIEW);
+        approve(owner, id, join(owner, id, REVIEW));
+        String attempt = join(member, id, REVIEW);
+        approve(owner, id, attempt);
+        String request = exitRequest(member, id, attempt, "2");
+        join(pending, id, REVIEW);
+        jdbc.update("UPDATE activities SET registration_closes_at=UTC_TIMESTAMP(6)-INTERVAL 1 SECOND WHERE activity_id=?", id);
+        var original = data(owner.get(base(id) + "/exit-requests")).get("items");
+        String switchKey = key();
+        var free = policy("2", "FREE", "  <b>自由退出</b>  ");
+        var changed = data(exitPolicy(owner, id, switchKey, free));
+        assertEquals("3", changed.at("/activity/configVersion").asText());
+        assertEquals("FREE", changed.at("/activity/exitPolicy").asText());
+        assertEquals("CLOSED", changed.at("/activity/registrationPhase").asText());
+        assertEquals(REVIEW, changed.at("/activity/enrollmentMode").asText());
+        assertEquals(2, changed.at("/activity/confirmedCount").asInt());
+        assertEquals(3, changed.at("/activity/availableSeats").asInt());
+        assertEquals("FREE", data(member.get(base(id))).get("exitPolicy").asText());
+        assertEquals("FREE", data(owner.get(base(id) + "/participation-management")).at("/activity/exitPolicy").asText());
+        assertTrue(data(member.get(base(id) + "/my-participation")).get("canExit").asBoolean());
+        assertEquals(original, data(owner.get(base(id) + "/exit-requests")).get("items"));
+        var history = data(owner.get(base(id) + "/changes")).at("/items/0");
+        assertEquals("EXIT_POLICY_UPDATED", history.get("type").asText());
+        assertEquals(json.valueToTree(Map.of("exitPolicy", REVIEW)), history.get("before"));
+        assertEquals(json.valueToTree(Map.of("exitPolicy", "FREE")), history.get("after"));
+        assertEquals("<b>自由退出</b>", history.get("reason").asText());
+        assertEquals(1, data(owner.get(INBOX)).get("unreadCount").asInt());
+        var notice = data(member.get(INBOX)).at("/items/0");
+        assertEquals(history.get("changeId"), notice.get("changeId"));
+        assertTrue(notice.get("readAt").isNull());
+        assertEquals(0, data(pending.get(INBOX)).get("unreadCount").asInt());
+
+        String noChangeKey = key();
+        var noChange = policy("3", "FREE", "同一策略");
+        var unchanged = data(exitPolicy(owner, id, noChangeKey, noChange));
+        assertFalse(unchanged.get("changed").asBoolean());
+        assertTrue(unchanged.get("changeId").isNull());
+        assertEquals("3", unchanged.at("/activity/configVersion").asText());
+        assertEquals(2, countNotices(id));
+        data(exitPolicy(owner, id, key(), policy("3", REVIEW, "恢复审核")));
+        assertEquals(original, data(owner.get(base(id) + "/exit-requests")).get("items"));
+        assertEquals(request, data(member.get(base(id) + "/my-participation")).at("/currentExitRequest/exitRequestId").asText());
+        error(member.send("POST", base(id) + "/registrations/" + attempt + "/exit-requests", key(),
+            Map.of("expectedVersion", "3", "reason", "重复申请")), 409, "EXIT_REQUEST_PENDING");
+        error(directExit(member, id, attempt, key(), "3"), 409, "EXIT_REVIEW_REQUIRED");
+
+        var replay = exitPolicy(owner, id, switchKey, free);
+        assertEquals("true", replay.headers().firstValue("Idempotency-Replayed").orElseThrow());
+        assertEquals(changed, data(replay));
+        assertEquals(unchanged, data(exitPolicy(owner, id, noChangeKey, noChange)));
+        error(exitPolicy(owner, id, switchKey, policy("4", "FREE", "另一个命令")), 409, "IDEMPOTENCY_CONFLICT");
+        assertEquals(4, countNotices(id));
+    }
+
+    @Test
+    void directlyExitingClosesOnlyTheOldRequestAndPreservesItsHistoryAcrossRealReapplication() throws Exception {
+        Browser owner = account(), member = account();
+        String id = activity(owner, DIRECT, REVIEW), attempt = join(member, id, DIRECT);
+        String request = exitRequest(member, id, attempt, "1"), exitKey = key();
+        data(exitPolicy(owner, id, key(), policy("2", "FREE", "切换退出策略")));
+        var before = data(member.get(base(id) + "/my-participation")).get("currentExitRequest");
+        var exited = data(directExit(member, id, attempt, exitKey, "2"));
+        assertEquals("EXITED", exited.at("/attempt/state").asText());
+        assertEquals("3", exited.at("/attempt/version").asText());
+        assertTrue(exited.at("/attempt/pendingExitRequestId").isNull());
+        assertEquals("CLOSED_PARTICIPATION_ENDED", exited.at("/exitRequest/state").asText());
+        assertEquals("2", exited.at("/exitRequest/version").asText());
+        assertEquals(before.get("reason"), exited.at("/exitRequest/reason"));
+        assertEquals(before.get("submittedAt"), exited.at("/exitRequest/submittedAt"));
+        assertEquals(exited.at("/attempt/exitedAt"), exited.at("/exitRequest/resolvedAt"));
+        assertTrue(exited.at("/exitRequest/reviewedAt").isNull());
+        assertTrue(data(member.get(base(id) + "/my-participation")).get("currentAttempt").isNull());
+        assertEquals(5, data(member.get(base(id))).get("availableSeats").asInt());
+        var managed = data(owner.get(base(id) + "/exit-requests")).at("/items/0");
+        assertEquals(request, managed.get("exitRequestId").asText());
+        assertFalse(managed.get("isCurrent").asBoolean());
+        assertFalse(managed.get("hasParticipation").asBoolean());
+        String fresh = data(member.send("POST", base(id) + "/registrations", key(),
+            Map.of("expectedEnrollmentMode", DIRECT, "expectedPreviousAttemptId", attempt))).at("/attempt/attemptId").asText();
+        assertNotEquals(attempt, fresh);
+        for (String action : List.of("approve", "reject", "withdraw")) {
+            error(resolveExit("withdraw".equals(action) ? member : owner, id, request, action), 409, "STATE_CONFLICT");
+        }
+        error(directExit(member, id, attempt, key(), "2"), 409, "STATE_CONFLICT");
+        assertEquals(exited, data(directExit(member, id, attempt, exitKey, "2")));
+        assertEquals(fresh, data(member.get(base(id) + "/my-participation")).at("/currentAttempt/attemptId").asText());
+        assertEquals(4, data(member.get(base(id))).get("availableSeats").asInt());
+        assertEquals("CLOSED_PARTICIPATION_ENDED", jdbc.queryForObject(
+            "SELECT state FROM exit_requests WHERE exit_request_id=?", String.class, request));
+    }
+
+    @Test
+    void directExitAndReviewOrWithdrawalSerializeAndReleaseExactlyOnce() throws Exception {
+        Browser owner = account(), member = account();
+        for (String action : List.of("approve", "reject", "withdraw")) {
+            String id = activity(owner, DIRECT, REVIEW), attempt = join(member, id, DIRECT);
+            String request = exitRequest(member, id, attempt, "1");
+            data(exitPolicy(owner, id, key(), policy("2", "FREE", "切换退出策略")));
+            var results = parallel(List.of(() -> directExit(member, id, attempt, key(), "2"),
+                () -> resolveExit("withdraw".equals(action) ? member : owner, id, request, action)));
+            assertEquals(List.of(200, 409), results.stream().map(HttpResponse::statusCode).sorted().toList());
+            if (results.getFirst().statusCode() == 200) {
+                assertEquals("CLOSED_PARTICIPATION_ENDED", data(results.getFirst()).at("/exitRequest/state").asText());
+            } else if (!"approve".equals(action)) {
+                assertEquals(1, data(member.get(base(id))).get("confirmedCount").asInt());
+                assertTrue(data(directExit(member, id, attempt, key(), "3")).get("exitRequest").isNull());
+            }
+            assertEquals(5, data(member.get(base(id))).get("availableSeats").asInt());
+        }
+    }
+
+    @Test
+    void resolvingTheOldRequestFirstLeavesOnlyTheCorrectDirectExitAvailable() throws Exception {
+        Browser owner = account(), member = account();
+        for (String action : List.of("approve", "reject", "withdraw")) {
+            String id = activity(owner, DIRECT, REVIEW), attempt = join(member, id, DIRECT);
+            String request = exitRequest(member, id, attempt, "1");
+            data(exitPolicy(owner, id, key(), policy("2", "FREE", "切换退出策略")));
+            var resolved = data(resolveExit("withdraw".equals(action) ? member : owner, id, request, action));
+            error(directExit(member, id, attempt, key(), "2"), 409, "STATE_CONFLICT");
+            if ("approve".equals(action)) {
+                assertFalse(resolved.get("hasParticipation").asBoolean());
+                error(directExit(member, id, attempt, key(), "3"), 409, "STATE_CONFLICT");
+            } else {
+                assertTrue(resolved.get("hasParticipation").asBoolean());
+                assertEquals(4, data(member.get(base(id))).get("availableSeats").asInt());
+                assertTrue(data(directExit(member, id, attempt, key(), "3")).get("exitRequest").isNull());
+            }
+            assertEquals(5, data(member.get(base(id))).get("availableSeats").asInt());
+        }
+    }
+
+    @Test
+    void exitPolicyAndExitCommandsUseTheStrategyThatWinsTheRootLock() throws Exception {
+        Browser owner = account(), member = account();
+        String free = activity(owner, DIRECT, "FREE"), first = join(member, free, DIRECT);
+        var direct = parallel(List.of(() -> exitPolicy(owner, free, key(), policy("2", REVIEW, "切换须审核")),
+            () -> directExit(member, free, first, key(), "1")));
+        assertEquals(REVIEW, data(direct.getFirst()).at("/activity/exitPolicy").asText());
+        if (direct.get(1).statusCode() != 200) error(direct.get(1), 409, "EXIT_REVIEW_REQUIRED");
+        assertEquals(direct.get(1).statusCode() == 200 ? 0 : 1, data(member.get(base(free))).get("confirmedCount").asInt());
+        assertEquals(direct.get(1).statusCode() == 200 ? 0 : 1, countNotices(free));
+        String restricted = activity(owner, DIRECT, REVIEW), second = join(member, restricted, DIRECT);
+        var request = parallel(List.of(() -> exitPolicy(owner, restricted, key(), policy("2", "FREE", "切换自由退出")),
+            () -> member.send("POST", base(restricted) + "/registrations/" + second + "/exit-requests",
+                key(), Map.of("expectedVersion", "1", "reason", "测试退出原因"))));
+        assertEquals("FREE", data(request.getFirst()).at("/activity/exitPolicy").asText());
+        if (request.get(1).statusCode() != 201) error(request.get(1), 409, "STATE_CONFLICT");
+        var mine = data(member.get(base(restricted) + "/my-participation"));
+        assertEquals(request.get(1).statusCode() != 201, mine.get("currentExitRequest").isNull());
+        assertTrue(mine.get("hasParticipation").asBoolean());
+    }
+
+    @Test
+    void exitPolicyValidationAndWriteFailuresHaveNoSideEffects() throws Exception {
+        Browser owner = account(), member = account(), anonymous = new Browser();
+        anonymous.refreshCsrf();
+        String id = activity(owner, DIRECT, REVIEW);
+        join(member, id, DIRECT);
+        var valid = policy("2", "FREE", "变更策略");
+        error(exitPolicy(anonymous, id, key(), valid), 401, "UNAUTHENTICATED");
+        error(exitPolicy(member, id, key(), valid), 403, "FORBIDDEN");
+        String csrf = owner.csrf;
+        owner.csrf = null;
+        error(exitPolicy(owner, id, key(), valid), 403, "CSRF_INVALID");
+        owner.csrf = csrf;
+        error(exitPolicy(owner, id, key(), policy("1", "FREE", "旧版本")), 409, "STATE_CONFLICT");
+        error(exitPolicy(owner, id, key(), policy("2", "UNKNOWN", "说明")), 400, "VALIDATION_ERROR");
+        error(exitPolicy(owner, id, key(), policy("2", "FREE", "　 ")), 400, "VALIDATION_ERROR");
+        error(exitPolicy(owner, id, key(), policy("2", "FREE", "🙂".repeat(501))), 400, "VALIDATION_ERROR");
+        for (String write : List.of("CHANGE", "NOTICE", "RECEIPT")) {
+            String commandKey = key();
+            error(exitPolicy(owner, id, commandKey, policy("2", "FREE", "INFO_TEST_FAIL_" + write)), 503, "RETRYABLE_FAILURE");
+            assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM command_receipts WHERE command_key=?", Integer.class, commandKey));
+            assertEquals(REVIEW, data(member.get(base(id))).get("exitPolicy").asText());
+            assertEquals(0, countNotices(id));
+            assertEquals(0, data(owner.get(base(id) + "/changes")).get("items").size());
+        }
+        String allowed = key();
+        var body = policy("2", "FREE", "🙂".repeat(500));
+        var applied = data(exitPolicy(owner, id, allowed, body));
+        jdbc.update("UPDATE activities SET registration_closes_at=UTC_TIMESTAMP(6)-INTERVAL 3 SECOND,starts_at=UTC_TIMESTAMP(6)-INTERVAL 1 SECOND WHERE activity_id=?", id);
+        error(exitPolicy(owner, id, key(), policy("3", REVIEW, "已开始")), 409, "PROCESSING_CLOSED");
+        assertEquals(applied, data(exitPolicy(owner, id, allowed, body)));
+        assertEquals(1, countNotices(id));
+    }
+
+    @Test
+    void exitPolicyRejectsCrossingStartDuringLockWaitOrBeforeCommit() throws Exception {
+        Browser owner = account(), member = account();
+        String waiting = activity(owner, DIRECT, REVIEW), delayed = activity(owner, DIRECT, REVIEW);
+        join(member, delayed, DIRECT);
+        try (var connection = Objects.requireNonNull(jdbc.getDataSource()).getConnection();
+                var pool = Executors.newSingleThreadExecutor()) {
+            connection.setAutoCommit(false);
+            try (var statement = connection.prepareStatement("""
+                UPDATE activities SET registration_closes_at=UTC_TIMESTAMP(6)-INTERVAL 1 SECOND,
+                    starts_at=UTC_TIMESTAMP(6)+INTERVAL 1 SECOND WHERE activity_id=?
+                """)) {
+                statement.setString(1, waiting);
+                statement.executeUpdate();
+                var response = pool.submit(() -> exitPolicy(owner, waiting, key(), policy("2", "FREE", "等待活动锁")));
+                Thread.sleep(1300);
+                assertFalse(response.isDone());
+                connection.commit();
+                error(response.get(5, TimeUnit.SECONDS), 409, "PROCESSING_CLOSED");
+            } finally {
+                connection.rollback();
+            }
+        }
+        jdbc.update("""
+            UPDATE activities SET registration_closes_at=UTC_TIMESTAMP(6)-INTERVAL 1 SECOND,
+                starts_at=UTC_TIMESTAMP(6)+INTERVAL 2 SECOND WHERE activity_id=?
+            """, delayed);
+        String commandKey = key();
+        error(exitPolicy(owner, delayed, commandKey, policy("2", "FREE", "TIME_TEST_CROSS_START")), 409, "PROCESSING_CLOSED");
+        for (String id : List.of(waiting, delayed)) {
+            var snapshot = data(owner.get(base(id)));
+            assertEquals(REVIEW, snapshot.get("exitPolicy").asText());
+            assertEquals("2", snapshot.get("configVersion").asText());
+            assertTrue(data(owner.get(base(id) + "/changes")).get("items").isEmpty());
+            assertEquals(0, countNotices(id));
+        }
+        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM command_receipts WHERE command_key=?", Integer.class, commandKey));
+    }
+
+    @Test
+    void directExitRollsBackClosedRequestAndBothPointersOnWriteFailure() throws Exception {
+        Browser owner = account(), member = account();
+        String id = activity(owner, DIRECT, REVIEW), attempt = join(member, id, DIRECT);
+        exitRequest(member, id, attempt, "1");
+        data(exitPolicy(owner, id, key(), policy("2", "FREE", "切换退出策略")));
+        var before = data(member.get(base(id) + "/my-participation"));
+        for (String stage : List.of("CLOSE", "POINTER")) {
+            jdbc.update("UPDATE activities SET title=? WHERE activity_id=?", "DIRECT_EXIT_FAIL_" + stage, id);
+            String commandKey = key();
+            error(directExit(member, id, attempt, commandKey, "2"), 503, "RETRYABLE_FAILURE");
+            assertEquals(before, data(member.get(base(id) + "/my-participation")));
+            assertEquals(1, data(member.get(base(id))).get("confirmedCount").asInt());
+            assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM command_receipts WHERE command_key=?", Integer.class, commandKey));
+        }
+        jdbc.update("UPDATE activities SET title='退出恢复' WHERE activity_id=?", id);
+        assertEquals("CLOSED_PARTICIPATION_ENDED", data(directExit(member, id, attempt, key(), "2")).at("/exitRequest/state").asText());
+    }
+
+    private static Map<String,String> policy(String config, String policy, String reason) {
+        return Map.of("expectedConfigVersion", config, "exitPolicy", policy, "reason", reason);
+    }
+
+    private HttpResponse<String> exitPolicy(Browser owner, String id, String key, Map<String,String> body) throws Exception {
+        return owner.send("POST", base(id) + "/exit-policy", key, body);
+    }
+
+    private String exitRequest(Browser member, String id, String attempt, String version) throws Exception {
+        return data(member.send("POST", base(id) + "/registrations/" + attempt + "/exit-requests", key(),
+            Map.of("expectedVersion", version, "reason", "测试专用退出理由"))).at("/exitRequest/exitRequestId").asText();
+    }
+
+    private HttpResponse<String> directExit(Browser member, String id, String attempt, String key, String version) throws Exception {
+        return member.send("POST", base(id) + "/registrations/" + attempt + "/exit", key, Map.of("expectedVersion", version));
+    }
+
+    private HttpResponse<String> resolveExit(Browser actor, String id, String request, String action) throws Exception {
+        return actor.send("POST", base(id) + "/exit-requests/" + request + "/" + action, key(), Map.of("expectedVersion", "1"));
+    }
+
     private static Map<String,Object> announcement(String cfg, String version, String body, String reason) {
         var input = new java.util.HashMap<String,Object>();
         input.put("expectedConfigVersion", cfg);
@@ -815,6 +1084,15 @@ class ActivityInformationIntegrationTests {
 
                 @Override public int update(String sql, Object... args) {
                     int written = super.update(sql, args);
+                    if (sql.startsWith("UPDATE exit_requests SET state='CLOSED_PARTICIPATION_ENDED'")) {
+                        failDirectExit("CLOSE", "SELECT title FROM activities WHERE activity_id=?", args[1]);
+                    }
+                    if (sql.startsWith("UPDATE participation_slots SET current_attempt_id=NULL")) {
+                        failDirectExit("POINTER", """
+                            SELECT a.title FROM activities a JOIN participation_slots s ON a.activity_id=s.activity_id
+                            WHERE s.slot_id=?
+                            """, args[0]);
+                    }
                     if (sql.startsWith("INSERT INTO command_receipts")) {
                         var failed = query("SELECT change_id FROM activity_changes WHERE activity_id=? AND reason='INFO_TEST_FAIL_RECEIPT'",
                             (row, index) -> row.getString(1), args[3]);
@@ -825,6 +1103,13 @@ class ActivityInformationIntegrationTests {
                         if (delayed > 0) queryForObject("SELECT SLEEP(2.2)", Integer.class);
                     }
                     return written;
+                }
+
+                private void failDirectExit(String stage, String sql, Object id) {
+                    var title = queryForObject(sql, String.class, id);
+                    if (("DIRECT_EXIT_FAIL_" + stage).equals(title)) {
+                        execute("INSERT INTO missing_direct_exit_failure VALUES (1)");
+                    }
                 }
 
                 private void failIf(String changeId, String stage) {

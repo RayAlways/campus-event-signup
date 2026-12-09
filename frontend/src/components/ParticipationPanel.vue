@@ -173,6 +173,7 @@ onBeforeUnmount(() => { ++generation; ++queryRevision })
       <p v-if="exitUncertain" class="editor-warning">退出结果尚未确认，保留原请求；请重新查询本人结果。</p>
       <div v-if="exitTarget" class="exit-confirmation">
         <p>确认退出这次活动？退出后本次参加结束；报名仍开放时可重新申请，按新顺序受理。</p>
+        <p v-if="exitTarget.pendingExitRequestId" class="field-help">直接退出会同时关闭本次待审核的退出申请。</p>
         <button class="btn btn-secondary exit-submit" type="button" :disabled="submitting || loading" @click="submitExit">{{ submitting ? '正在核对退出结果…' : exitCommand ? '重试原退出' : '确认退出活动' }}</button>
         <button class="btn btn-quiet exit-cancel" type="button" :disabled="submitting || Boolean(exitCommand)" @click="resetExit">取消</button>
       </div>

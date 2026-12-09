@@ -21,10 +21,72 @@ beforeEach(() => {
   vi.spyOn(info, 'updateActivityInformation').mockResolvedValue({ changed: true })
   vi.spyOn(info, 'updateAnnouncement').mockResolvedValue({ changed: true })
   vi.spyOn(info, 'updateSchedule').mockResolvedValue({ changed: true })
+  vi.spyOn(info, 'updateExitPolicy').mockResolvedValue({ changed: true })
   vi.spyOn(auth, 'refreshCsrf').mockResolvedValue({ headerName: 'X-CSRF-TOKEN', token: 'test' })
 })
 
 afterEach(() => { sessionStorage.clear(); vi.restoreAllMocks() })
+
+it('sends the selected policy even for a no-change request and keeps the current version', async () => {
+  activities.readPublicActivity.mockResolvedValue({ ...activity, exitPolicy: 'FREE', registrationPhase: 'CLOSED' })
+  const wrapper = mount(Editor, { props: { activityId: '75', kind: 'exitPolicy' } })
+  await flushPromises()
+  await submit(wrapper)
+  expect(info.updateExitPolicy).not.toHaveBeenCalled()
+  expect(wrapper.text()).toContain('请填写变更说明')
+  await wrapper.get('#activity-exitPolicy-reason').setValue('核对当前策略')
+  info.updateExitPolicy.mockResolvedValueOnce({ changed: false })
+  await submit(wrapper)
+  await flushPromises()
+  expect(JSON.parse(info.updateExitPolicy.mock.calls[0][1].body)).toEqual({
+    exitPolicy: 'FREE', reason: '核对当前策略', expectedConfigVersion: '2',
+  })
+  expect(wrapper.emitted('exit-policy-saved')).toEqual([[false]])
+  wrapper.unmount()
+})
+
+it('restores an unknown policy command and sends the original key and body after a successful reread', async () => {
+  const props = { activityId: '75', kind: 'exitPolicy' }
+  activities.readPublicActivity.mockResolvedValue({ ...activity, exitPolicy: 'FREE' })
+  let wrapper = mount(Editor, { props })
+  await flushPromises()
+  await wrapper.get('#activity-exitPolicy-exitPolicy').setValue('APPROVAL_REQUIRED')
+  await wrapper.get('#activity-exitPolicy-reason').setValue('需要先审核')
+  info.updateExitPolicy.mockRejectedValueOnce(new Error('lost response'))
+  await submit(wrapper)
+  await flushPromises()
+  const original = info.updateExitPolicy.mock.calls[0][1]
+  wrapper.unmount()
+  activities.readPublicActivity.mockResolvedValue({ ...activity, configVersion: '3', exitPolicy: 'APPROVAL_REQUIRED', hasStarted: true })
+  wrapper = mount(Editor, { props })
+  await flushPromises()
+  expect(wrapper.get('#activity-exitPolicy-exitPolicy').element.value).toBe('APPROVAL_REQUIRED')
+  expect(wrapper.get('#activity-exitPolicy-reason').element.value).toBe('需要先审核')
+  info.readActivityChanges.mockRejectedValueOnce(new Error('GET failed'))
+  await retry(wrapper).trigger('click')
+  await flushPromises()
+  expect(info.updateExitPolicy).toHaveBeenCalledTimes(1)
+  await retry(wrapper).trigger('click')
+  await flushPromises()
+  expect(info.updateExitPolicy.mock.calls[1][1]).toEqual(original)
+  expect(wrapper.emitted('exit-policy-saved')).toEqual([[true]])
+  wrapper.unmount()
+})
+
+it('uses the latest policy baseline after a version conflict without preserving a stale default', async () => {
+  activities.readPublicActivity.mockResolvedValue({ ...activity, exitPolicy: 'FREE' })
+  const wrapper = mount(Editor, { props: { activityId: '75', kind: 'exitPolicy' } })
+  await flushPromises()
+  await wrapper.get('#activity-exitPolicy-reason').setValue('原说明保留')
+  info.updateExitPolicy.mockRejectedValueOnce(new auth.ApiError({ code: 'STATE_CONFLICT', message: '版本已变化' }, 'sample', 409))
+  activities.readPublicActivity.mockResolvedValue({ ...activity, configVersion: '3', exitPolicy: 'APPROVAL_REQUIRED' })
+  await submit(wrapper)
+  await flushPromises()
+  expect(wrapper.get('#activity-exitPolicy-exitPolicy').element.value).toBe('APPROVAL_REQUIRED')
+  expect(wrapper.get('#activity-exitPolicy-reason').element.value).toBe('原说明保留')
+  expect(wrapper.text()).toContain('版本已变化')
+  wrapper.unmount()
+})
 
 it('sends only edited fields, requires reason, and renders immutable history as text', async () => {
   const wrapper = mountEditor()

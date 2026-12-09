@@ -20,7 +20,8 @@ public class ParticipationExitService {
 
     private record Activity(String policy, Instant starts) {}
     private record Target(String slot, String current, String state, String version,
-                          Instant submitted, String seq, Instant reviewed, String reason) {}
+                          Instant submitted, String seq, Instant reviewed, String reason,
+                          String pendingExitRequestId, Map<String,Object> pendingExitRequest) {}
 
     public ParticipationExitService(JdbcTemplate jdbc, CommandReceipts receipts, ObjectMapper json,
                                     PlatformTransactionManager manager) {
@@ -62,10 +63,13 @@ public class ParticipationExitService {
         validate(activity, now());
         Instant exited = now();
         validate(activity, exited);
+        var time = LocalDateTime.ofInstant(exited, ZoneOffset.UTC);
+        Map<String,Object> closedRequest = target.pendingExitRequestId == null ? null
+            : closePendingRequest(id, attempt, target, exited, time);
         int changed = jdbc.update("""
-            UPDATE registration_attempts SET state='EXITED', version=version+1, exited_at=?
-            WHERE activity_id=? AND attempt_id=? AND version=? AND state='CONFIRMED'
-            """, LocalDateTime.ofInstant(exited, ZoneOffset.UTC), id, attempt, version);
+            UPDATE registration_attempts SET state='EXITED', version=version+1, exited_at=?, pending_exit_request_id=NULL
+            WHERE activity_id=? AND attempt_id=? AND version=? AND state='CONFIRMED' AND pending_exit_request_id <=> ?
+            """, time, id, attempt, version, target.pendingExitRequestId);
         if (changed != 1) throw conflict("参加记录已变化，请重新查询本人结果");
         if (jdbc.update("UPDATE participation_slots SET current_attempt_id=NULL WHERE slot_id=? AND current_attempt_id=?",
                 target.slot, attempt) != 1) throw conflict("当前参加记录已变化，请重新查询本人结果");
@@ -76,10 +80,29 @@ public class ParticipationExitService {
         result.put("participationReviewReason", target.reason);
         result.put("exitedAt", exited.toString());
         Map<String,Object> data = new LinkedHashMap<>();
-        data.put("activityId", id); data.put("attempt", result); data.put("exitRequest", null); data.put("hasParticipation", false);
+        data.put("activityId", id); data.put("attempt", result); data.put("exitRequest", closedRequest); data.put("hasParticipation", false);
         receipts.insert(actor, key, digest, id, 200, data);
         validate(activity, now());
         return new DraftService.Result(200, data, false);
+    }
+
+    private Map<String,Object> closePendingRequest(String id, String attempt, Target target, Instant exited, LocalDateTime time) {
+        var pending = target.pendingExitRequest;
+        if (pending == null || !"PENDING".equals(pending.get("state"))) {
+            throw conflict("退出申请状态已变化，请重新查询本人结果");
+        }
+        String version = (String) pending.get("version");
+        long previous = Long.parseLong(version);
+        if (previous == Long.MAX_VALUE) throw conflict("退出申请版本已变化");
+        if (jdbc.update("""
+            UPDATE exit_requests SET state='CLOSED_PARTICIPATION_ENDED', version=version+1, resolved_at=?
+            WHERE activity_id=? AND attempt_id=? AND exit_request_id=? AND state='PENDING' AND version=?
+            """, time, id, attempt, target.pendingExitRequestId, version) != 1) {
+            throw conflict("退出申请状态已变化，请重新查询本人结果");
+        }
+        return ExitRequestReader.dto(target.pendingExitRequestId, attempt, "CLOSED_PARTICIPATION_ENDED",
+            (String) pending.get("reason"), Long.toString(previous + 1),
+            Instant.parse((String) pending.get("submittedAt")), exited);
     }
 
     private Activity activity(String id, boolean lock) {
@@ -91,12 +114,17 @@ public class ParticipationExitService {
     private Target target(String actor, String id, String attempt) {
         // The organizer has no override, and foreign attempt IDs reveal no participant information.
         return jdbc.query("""
-            SELECT r.*,s.current_attempt_id FROM registration_attempts r
+            SELECT r.*,s.current_attempt_id,
+            """ + ExitRequestReader.columns("e", "pending") + """
+              FROM registration_attempts r
               JOIN participation_slots s ON s.slot_id=r.slot_id AND s.activity_id=r.activity_id
+              LEFT JOIN exit_requests e ON e.exit_request_id=r.pending_exit_request_id
+                AND e.activity_id=r.activity_id AND e.attempt_id=r.attempt_id
             WHERE r.activity_id=? AND r.attempt_id=? AND s.user_id=?
             """, (r,n) -> new Target(r.getString("slot_id"), r.getString("current_attempt_id"), r.getString("state"),
                 r.getString("version"), time(r,"submitted_at"), r.getString("application_seq"),
-                time(r,"participation_reviewed_at"), r.getString("participation_review_reason")), id, attempt, actor)
+                time(r,"participation_reviewed_at"), r.getString("participation_review_reason"),
+                r.getString("pending_exit_request_id"), ExitRequestReader.read(r, "pending")), id, attempt, actor)
             .stream().findFirst().orElseThrow(ParticipationExitService::missing);
     }
 

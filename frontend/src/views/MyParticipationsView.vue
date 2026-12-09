@@ -3,11 +3,11 @@ import { onBeforeUnmount, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useSession } from '../composables/useSession.js'
 import { readMyParticipations, readParticipationHistory } from '../api/participationHistory.js'
-import { beijingTime, modeLabels, activityStage } from '../activityDisplay.js'
+import { beijingTime, modeLabels, activityStage, exitLabels, exitClosedByDirectExit } from '../activityDisplay.js'
 import AppIcon from '../components/AppIcon.vue'
 const session = useSession(), items = ref(null), loading = ref(false), failure = ref(''), histories = ref({})
 const names = { PENDING: '待审核，尚未报名成功', CONFIRMED: '报名成功', REJECTED: '参加申请已拒绝', WITHDRAWN: '参加申请已撤回', EXITED: '已退出活动', WAITLISTED: '候补中', CLOSED_ACTIVITY_CANCELLED: '活动已取消' }
-const exitNames = { PENDING: '退出待审核，仍参加活动', APPROVED: '退出已获批', REJECTED: '退出申请已拒绝，参加资格保留', WITHDRAWN: '退出申请已撤回，参加资格保留', CLOSED_ACTIVITY_CANCELLED: '活动已取消', CLOSED_PARTICIPATION_ENDED: '本次参加已结束' }
+const exitNames = { PENDING: '退出待审核，仍参加活动', APPROVED: '退出已获批', REJECTED: '退出申请已拒绝，参加资格保留', WITHDRAWN: '退出申请已撤回，参加资格保留', CLOSED_ACTIVITY_CANCELLED: '活动已取消', CLOSED_PARTICIPATION_ENDED: exitClosedByDirectExit }
 let generation = 0, revision = 0
 const valid = (ticket, actor) => ticket === generation && session.state.status === 'authenticated' && actor === session.state.user?.userId
 async function load() {
@@ -79,6 +79,7 @@ onBeforeUnmount(() => { ++generation; ++revision })
       <article v-for="item in items" :key="item.activity.activityId" class="panel participation-record" :data-activity-id="item.activity.activityId">
         <header class="participation-record-header"><div><span class="status-badge">{{ modeLabels[item.activity.enrollmentMode] }} · {{ activityStage(item.activity) }}</span><h2><RouterLink :to="'/activities/' + item.activity.activityId">{{ item.activity.title }}</RouterLink></h2><p class="field-help">活动开始 {{ beijingTime(item.activity.startsAt) }} · {{ item.activity.location }}</p></div><RouterLink class="btn btn-secondary history-detail-link" :to="'/activities/' + item.activity.activityId">{{ reapplyLink(item) ? '查看活动并重新申请' : '查看活动与操作' }}</RouterLink></header>
         <div class="participation-record-summary"><div><small>当前资格</small><strong class="history-current-status">{{ currentLabel(item) }}</strong></div><div><small>最近一次结果</small><strong>{{ names[overview(item).latestAttempt?.state] || '暂无记录' }}</strong></div><div><small>最近一次报名提交</small><span>{{ beijingTime(overview(item).latestAttempt?.submittedAt || item.latestSubmittedAt) }}</span></div></div>
+        <p v-if="exitLabels[item.activity.exitPolicy]" class="field-help">当前退出策略：{{ exitLabels[item.activity.exitPolicy] }}</p>
         <button type="button" class="btn btn-quiet history-toggle" :disabled="histories[item.activity.activityId]?.loading" :aria-expanded="Boolean(histories[item.activity.activityId]?.open)" @click="expand(item.activity.activityId)">{{ histories[item.activity.activityId]?.loading ? '正在读取历史…' : histories[item.activity.activityId]?.open ? '收起报名历史' : '查看报名历史' }}</button>
         <section v-if="histories[item.activity.activityId]?.open" class="attempt-history" aria-label="本活动报名历史">
           <p v-if="histories[item.activity.activityId].failure" class="field-error" role="alert">{{ histories[item.activity.activityId].failure }}<button class="btn btn-quiet history-retry" @click="expand(item.activity.activityId)">重试历史查询</button></p>

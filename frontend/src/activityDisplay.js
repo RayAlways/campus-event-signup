@@ -1,5 +1,6 @@
 export const modeLabels = { FIRST_COME_FIRST_SERVED: '先到先得', APPROVAL_REQUIRED: '发起者审核' }
 export const exitLabels = { FREE: '自由退出', APPROVAL_REQUIRED: '退出须发起者审核' }
+export const exitClosedByDirectExit = '已直接退出，原退出申请关闭'
 export function beijingTime(value) {
   return value ? new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(value)) : '未设置'
 }
@@ -24,4 +25,5 @@ export const activityChangeLabels = {
   ANNOUNCEMENT_PUBLISHED: '活动公告已发布',
   ANNOUNCEMENT_UPDATED: '活动公告已更新',
   TIME_UPDATED: '活动时间已调整',
+  EXIT_POLICY_UPDATED: '退出策略已修改',
 }

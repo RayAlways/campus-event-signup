@@ -21,6 +21,7 @@ function writeActivityChange(id, path, method, command, csrf) {
 export const updateActivityInformation = (id, command, csrf) => writeActivityChange(id, '/info', 'PATCH', command, csrf)
 export const updateAnnouncement = (id, command, csrf) => writeActivityChange(id, '/announcement', 'PUT', command, csrf)
 export const updateSchedule = (id, command, csrf) => writeActivityChange(id, '/schedule', 'PATCH', command, csrf)
+export const updateExitPolicy = (id, command, csrf) => writeActivityChange(id, '/exit-policy', 'POST', command, csrf)
 
 export const readNotifications = () => request('/api/my/notifications', options)
 
