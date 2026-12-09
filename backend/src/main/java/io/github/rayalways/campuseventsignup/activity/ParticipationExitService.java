@@ -17,15 +17,16 @@ public class ParticipationExitService {
     private final CommandReceipts receipts;
     private final ObjectMapper json;
     private final TransactionTemplate tx;
+    private final RegistrationQueue queue;
 
-    private record Activity(String policy, Instant starts) {}
+    private record Activity(String policy, String mode, int capacity, Instant starts) {}
     private record Target(String slot, String current, String state, String version,
                           Instant submitted, String seq, Instant reviewed, String reason,
                           String pendingExitRequestId, Map<String,Object> pendingExitRequest) {}
 
     public ParticipationExitService(JdbcTemplate jdbc, CommandReceipts receipts, ObjectMapper json,
-                                    PlatformTransactionManager manager) {
-        this.jdbc = jdbc; this.receipts = receipts; this.json = json;
+                                    PlatformTransactionManager manager, RegistrationQueue queue) {
+        this.jdbc = jdbc; this.receipts = receipts; this.json = json; this.queue = queue;
         tx = new TransactionTemplate(manager);
         tx.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
     }
@@ -73,7 +74,7 @@ public class ParticipationExitService {
         if (changed != 1) throw conflict("参加记录已变化，请重新查询本人结果");
         if (jdbc.update("UPDATE participation_slots SET current_attempt_id=NULL WHERE slot_id=? AND current_attempt_id=?",
                 target.slot, attempt) != 1) throw conflict("当前参加记录已变化，请重新查询本人结果");
-        // Seats are derived from CONFIRMED records; no counter increment can release a second seat.
+        queue.fillAfterRelease(id, activity.mode, activity.capacity, activity.starts);
         Map<String,Object> result = EnrollmentService.attempt(attempt, id, "EXITED", target.submitted.toString(),
             target.seq, Long.toString(Long.parseLong(version) + 1), false);
         result.put("participationReviewedAt", target.reviewed == null ? null : target.reviewed.toString());
@@ -106,8 +107,9 @@ public class ParticipationExitService {
     }
 
     private Activity activity(String id, boolean lock) {
-        return jdbc.query("SELECT exit_policy,starts_at FROM activities WHERE activity_id=? AND status='PUBLISHED' AND published_at IS NOT NULL"
-            + (lock ? " FOR UPDATE" : ""), (r,n) -> new Activity(r.getString("exit_policy"), time(r, "starts_at")), id)
+        return jdbc.query("SELECT exit_policy,enrollment_mode,capacity,starts_at FROM activities WHERE activity_id=? AND status='PUBLISHED' AND published_at IS NOT NULL"
+            + (lock ? " FOR UPDATE" : ""), (r,n) -> new Activity(r.getString("exit_policy"), r.getString("enrollment_mode"),
+                r.getInt("capacity"), time(r, "starts_at")), id)
             .stream().findFirst().orElseThrow(ParticipationExitService::missing);
     }
 

@@ -10,6 +10,24 @@ let session,read
 const options={props:{id:'42'},global:{stubs:{RouterLink:{name:'RouterLink',props:['to'],template:'<a><slot /></a>'}}}}
 beforeEach(()=>{session={state:reactive({status:'authenticated',user:{userId:'7'}}),restore:vi.fn()};vi.spyOn(sessions,'useSession').mockReturnValue(session);read=vi.spyOn(api,'readParticipationManagement').mockResolvedValue(payload())})
 afterEach(()=>vi.restoreAllMocks())
+it('renders only current candidates in server order in the owner waitlist tab', async () => {
+  const snapshot = payload()
+  snapshot.summary.waitlistedCount = 2
+  snapshot.applications.push(
+    { ...snapshot.applications[1], attemptId: '9', state: 'WAITLISTED', username: 'wait_2', isCurrent: true },
+    { ...snapshot.applications[1], attemptId: '10', state: 'WAITLISTED', username: 'old', isCurrent: false },
+    { ...snapshot.applications[1], attemptId: '11', state: 'WAITLISTED', username: 'wait_10', isCurrent: true },
+  )
+  read.mockResolvedValue(snapshot)
+  const wrapper = mount(ParticipationManagementView, options)
+  await flushPromises()
+  await wrapper.findAll('.management-tabs button').find(button => button.text() === '候补名单（2）').trigger('click')
+  expect(wrapper.findAll('tbody tr').map(row => row.get('td').text())).toEqual(['wait_2', 'wait_10'])
+  expect(wrapper.text()).toContain('候补中，尚未报名成功')
+  expect(wrapper.find('.review-approve').exists()).toBe(false)
+  expect(read).toHaveBeenCalledOnce()
+  wrapper.unmount()
+})
 it('collapses a saved schedule and keeps its feedback visible even while the aggregate reloads', async () => {
   let finish
   read.mockResolvedValueOnce(payload()).mockImplementationOnce(() => new Promise(resolve => { finish = resolve }))

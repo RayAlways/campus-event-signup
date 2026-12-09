@@ -7,7 +7,7 @@ import * as withdrawalApi from '../api/participationWithdrawals.js'
 import * as exits from '../api/participationExits.js'
 import AppIcon from './AppIcon.vue'
 import ExitRequestPanel from './ExitRequestPanel.vue'
-import { beijingTime } from '../activityDisplay.js'
+import { beijingTime, waitingLabel } from '../activityDisplay.js'
 const props = defineProps({ activity: { type: Object, required: true }, availabilityFresh: { type: Boolean, default: true } })
 const emit = defineEmits(['refresh'])
 const session = useSession(), result = ref(null), loaded = ref(false), loading = ref(false), submitting = ref(false)
@@ -22,7 +22,8 @@ const canJoin = computed(() => authenticated.value && loaded.value && result.val
   && props.availabilityFresh && ['FIRST_COME_FIRST_SERVED', 'APPROVAL_REQUIRED'].includes(props.activity.enrollmentMode) && props.activity.registrationPhase === 'OPEN'
   && !props.activity.hasStarted && !props.activity.hasEnded && (approval.value || props.activity.availableSeats > 0))
 const loginTarget = computed(() => ({ path: '/login', query: { returnTo: '/activities/' + props.activity.activityId } }))
-const canWithdraw = computed(() => authenticated.value && loaded.value && result.value?.currentAttempt?.state === 'PENDING'
+const isWithdrawable = attempt => ['PENDING', 'WAITLISTED'].includes(attempt?.state)
+const canWithdraw = computed(() => authenticated.value && loaded.value && isWithdrawable(result.value?.currentAttempt)
   && !result.value.processingClosed && props.availabilityFresh && !props.activity.hasStarted && props.activity.status !== 'CANCELLED')
 const canExit = computed(() => authenticated.value && loaded.value && result.value?.canExit === true
   && result.value?.hasParticipation && result.value?.currentAttempt?.state === 'CONFIRMED')
@@ -48,7 +49,7 @@ async function loadOwn() {
     if (data.currentAttempt) submitError.value = ''
     if (command.value && (data.currentAttempt || (data.latestAttempt?.attemptId ?? null) !== JSON.parse(command.value.body).expectedPreviousAttemptId)) { uncertain.value = false; command.value = null; submitError.value = '' }
     if (withdrawalCommand.value && (data.currentAttempt?.attemptId !== withdrawalCommand.value.attemptId
-      || data.currentAttempt?.state !== 'PENDING' || data.currentAttempt?.version !== JSON.parse(withdrawalCommand.value.body).expectedVersion)) {
+      || !isWithdrawable(data.currentAttempt) || data.currentAttempt?.version !== JSON.parse(withdrawalCommand.value.body).expectedVersion)) {
       withdrawalCommand.value = null; withdrawalUncertain.value = false; withdrawalError.value = ''
     }
     return data
@@ -156,6 +157,11 @@ onBeforeUnmount(() => { ++generation; ++queryRevision })
         <strong>{{ result.processingClosed ? '待审核，处理已截止' : '待审核，尚未报名成功' }}</strong>
         <p>{{ result.processingClosed ? '活动已开始，原申请记录保留。' : '申请已受理，审核通过后才会进入活动名单；待审核不占用名额。' }}</p>
         <small v-if="result.currentAttempt.submittedAt">提交于 {{ beijingTime(result.currentAttempt.submittedAt) }} · 受理序号 {{ result.currentAttempt.applicationSeq }}</small>
+      </div>
+      <div v-else-if="result?.currentAttempt?.state === 'WAITLISTED'" class="enrollment-pending" role="status">
+        <strong>{{ waitingLabel }}</strong>
+        <p>{{ result.processingClosed ? '活动已开始，候补处理已截止，原申请记录保留。' : '出现空位时按原申请顺序补录，候补期间不占名额。' }}</p>
+        <small>提交于 {{ beijingTime(result.currentAttempt.submittedAt) }} · 受理序号 {{ result.currentAttempt.applicationSeq }}</small>
       </div>
       <p v-else-if="result?.currentAttempt" class="field-help">已有当前报名记录，请以最新查询结果为准。</p>
       <div v-else-if="result?.latestAttempt?.state === 'REJECTED'" class="enrollment-rejected" role="status"><strong>参加申请未通过</strong><p v-if="result.latestAttempt.participationReviewReason">拒绝理由：{{ result.latestAttempt.participationReviewReason }}</p><p v-else>发起者未填写拒绝理由。</p><small v-if="result.latestAttempt.participationReviewedAt">审核于 {{ beijingTime(result.latestAttempt.participationReviewedAt) }}</small></div>

@@ -22,10 +22,38 @@ beforeEach(() => {
   vi.spyOn(info, 'updateAnnouncement').mockResolvedValue({ changed: true })
   vi.spyOn(info, 'updateSchedule').mockResolvedValue({ changed: true })
   vi.spyOn(info, 'updateExitPolicy').mockResolvedValue({ changed: true })
+  vi.spyOn(info, 'updateEnrollmentMode').mockResolvedValue({ changed: true })
   vi.spyOn(auth, 'refreshCsrf').mockResolvedValue({ headerName: 'X-CSRF-TOKEN', token: 'test' })
 })
 
 afterEach(() => { sessionStorage.clear(); vi.restoreAllMocks() })
+
+it('preserves the selected mode and reason when a rejected write refreshes the version', async () => {
+  const modeActivity = { ...activity, enrollmentMode: 'APPROVAL_REQUIRED', registrationPhase: 'CLOSED' }
+  activities.readPublicActivity.mockResolvedValue(modeActivity)
+  const wrapper = mount(Editor, { props: { activityId: '75', kind: 'enrollmentMode' } })
+  await flushPromises()
+  const mode = wrapper.get('#activity-enrollmentMode-enrollmentMode')
+  const reason = wrapper.get('#activity-enrollmentMode-reason')
+  await mode.setValue('FIRST_COME_FIRST_SERVED')
+  await reason.setValue('保留原申请顺序')
+  info.updateEnrollmentMode.mockRejectedValueOnce(new auth.ApiError({ code: 'STATE_CONFLICT', message: '版本已变化' }, 'sample', 409))
+  activities.readPublicActivity.mockResolvedValue({ ...modeActivity, configVersion: '3' })
+  await submit(wrapper)
+  await flushPromises()
+  expect(mode.element.value).toBe('FIRST_COME_FIRST_SERVED')
+  expect(reason.element.value).toBe('保留原申请顺序')
+  expect(wrapper.text()).toContain('版本已变化')
+  await submit(wrapper)
+  await flushPromises()
+  const [first, second] = info.updateEnrollmentMode.mock.calls.map(call => call[1])
+  expect(first.key).not.toBe(second.key)
+  expect(JSON.parse(second.body)).toEqual({
+    enrollmentMode: 'FIRST_COME_FIRST_SERVED', reason: '保留原申请顺序', expectedConfigVersion: '3',
+  })
+  expect(wrapper.emitted('enrollment-mode-saved')).toEqual([[true]])
+  wrapper.unmount()
+})
 
 it('sends the selected policy even for a no-change request and keeps the current version', async () => {
   activities.readPublicActivity.mockResolvedValue({ ...activity, exitPolicy: 'FREE', registrationPhase: 'CLOSED' })

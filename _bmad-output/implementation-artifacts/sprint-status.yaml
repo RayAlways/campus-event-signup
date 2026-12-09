@@ -61,7 +61,7 @@ development_status:
   3-2-发布和更新活动公告并通知原名单: done
   3-3-修改活动时间并通知原名单: done
   3-4-修改退出策略并保障旧退出请求只处理一次: done
-  3-5-切换报名模式并按原申请顺序补录: backlog
+  3-5-切换报名模式并按原申请顺序补录: done
   3-6-调整活动容量并优先补录旧候补: backlog
   3-7-取消整场活动并保留历史: backlog
   epic-3-retrospective: optional

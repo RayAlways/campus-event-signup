@@ -4,7 +4,7 @@ import { RouterLink } from 'vue-router'
 import { useSession } from '../composables/useSession.js'
 import { readParticipationManagement } from '../api/participationManagement.js'
 import * as reviews from '../api/participationReviews.js'
-import { beijingTime, activityStage, modeLabels, exitLabels } from '../activityDisplay.js'
+import { beijingTime, activityStage, modeLabels, exitLabels, waitingLabel } from '../activityDisplay.js'
 import AppIcon from '../components/AppIcon.vue'
 import ExitRequestManagement from '../components/ExitRequestManagement.vue'
 import ActivityInformationEditor from '../components/ActivityInformationEditor.vue'
@@ -12,12 +12,18 @@ const props = defineProps({ id: { type: String, required: true } })
 const session = useSession(), data = ref(null), loading = ref(false), failure = ref(''), view = ref('applications')
 const authenticated = computed(() => session.state.status === 'authenticated' && Boolean(session.state.user))
 const loginTarget = computed(() => ({ path: '/login', query: { returnTo: '/activities/' + props.id + '/participation-management' } }))
-const states = { PENDING: '待审核，尚未报名成功', CONFIRMED: '报名成功', WAITLISTED: '候补中', REJECTED: '申请已拒绝', WITHDRAWN: '申请已撤回', EXITED: '已退出', CLOSED_ACTIVITY_CANCELLED: '活动已取消' }
+const states = { PENDING: '待审核，尚未报名成功', CONFIRMED: '报名成功', WAITLISTED: waitingLabel, REJECTED: '申请已拒绝', WITHDRAWN: '申请已撤回', EXITED: '已退出', CLOSED_ACTIVITY_CANCELLED: '活动已取消' }
 const exitReviewBusy = ref(false)
 const editorKind = ref('')
 const settingsNotice = ref(''), settingsFeedback = ref(null)
 const selected = ref(null), reason = ref(''), command = ref(null), uncertain = ref(false), submitting = ref(false), reviewFailure = ref(''), notice = ref('')
 const reasonLength = computed(() => [...reason.value.trim()].length)
+const listedApplications = computed(() => {
+  const applications = data.value?.applications ?? []
+  return view.value === 'waitlist'
+    ? applications.filter(item => item.isCurrent && item.state === 'WAITLISTED')
+    : applications
+})
 let revision = 0, generation = 0
 function active(ticket, actor, id) { return ticket === generation && authenticated.value && actor === session.state.user?.userId && id === props.id }
 function resetReview() { selected.value = null; reason.value = ''; command.value = null; uncertain.value = false; reviewFailure.value = '' }
@@ -94,13 +100,16 @@ onBeforeUnmount(() => { ++revision; ++generation })
     <template v-else-if="data">
       <header class="management-heading">
         <div><p class="eyebrow">活动参加管理</p><h1>{{ data.activity.title }}</h1><p class="field-help">{{ modeLabels[data.activity.enrollmentMode] }} · {{ activityStage(data.activity) }}</p><p class="field-help">当前退出策略：{{ exitLabels[data.activity.exitPolicy] }}</p></div>
-        <div class="review-row-actions">
+        <div class="review-row-actions management-toolbar">
           <button v-if="!editorKind" class="btn btn-secondary" type="button" @click="editorKind = 'info'">编辑活动信息</button>
           <button v-if="!editorKind" class="btn btn-secondary" type="button" @click="openSettingsEditor('schedule')">
             {{ data.activity.hasStarted ? '查看时间变更' : '调整活动时间' }}
           </button>
           <button v-if="!editorKind" class="btn btn-secondary" type="button" :disabled="exitReviewBusy" @click="openSettingsEditor('exitPolicy')">
             {{ data.activity.hasStarted || data.activity.status === 'CANCELLED' ? '查看退出策略变更' : '修改退出策略' }}
+          </button>
+          <button v-if="!editorKind" class="btn btn-secondary" type="button" :disabled="exitReviewBusy" @click="openSettingsEditor('enrollmentMode')">
+            {{ data.activity.hasStarted || data.activity.status === 'CANCELLED' ? '查看报名模式变更' : '切换报名模式' }}
           </button>
           <button class="btn btn-secondary management-refresh" type="button" :disabled="submitting || exitReviewBusy" @click="load"><AppIcon name="refresh" :size="15" />刷新申请与名单</button>
         </div>
@@ -109,7 +118,8 @@ onBeforeUnmount(() => { ++revision; ++generation })
     <p v-if="settingsNotice" ref="settingsFeedback" class="review-notice" role="status" tabindex="-1">{{ settingsNotice }}</p>
     <ActivityInformationEditor v-if="editorKind && authenticated" :activity-id="props.id" :kind="editorKind"
       @close="editorKind = ''" @updated="load" @schedule-saved="settingsSaved($event, '活动时间已调整')"
-      @exit-policy-saved="settingsSaved($event, '退出策略已修改')" />
+      @exit-policy-saved="settingsSaved($event, '退出策略已修改')"
+      @enrollment-mode-saved="settingsSaved($event, '报名模式已切换')" />
     <template v-if="authenticated && data">
       <section class="management-summary" aria-label="活动人数汇总">
         <div class="panel"><span>活动容量</span><strong data-summary="capacity">{{ data.summary.capacity }}</strong></div>
@@ -129,11 +139,17 @@ onBeforeUnmount(() => { ++revision; ++generation })
         <div class="review-editor-actions"><button class="btn btn-primary review-submit" type="button" :disabled="submitting || loading || (!command && selected.action === 'reject' && reasonLength > 500)" @click="submitReview">{{ submitting ? '正在核对审核结果…' : command ? '重试原审核' : selected.action === 'approve' ? '确认通过' : '确认拒绝' }}</button><button class="btn btn-quiet" type="button" :disabled="submitting || Boolean(command)" @click="resetReview">取消</button></div>
       </section>
       <section class="panel management-records">
-        <div class="management-tabs" aria-label="参加管理视图"><button type="button" :aria-pressed="view === 'applications'" :disabled="exitReviewBusy" @click="view = 'applications'">申请记录（{{ data.applications.length }}）</button><button type="button" :aria-pressed="view === 'roster'" :disabled="exitReviewBusy" @click="view = 'roster'">当前成功名单（{{ data.roster.length }}）</button><button type="button" :aria-pressed="view === 'exitRequests'" :disabled="submitting || Boolean(command) || exitReviewBusy" @click="resetReview(); view = 'exitRequests'">退出申请</button></div>
-        <template v-if="view === 'applications'">
-          <p class="field-help management-note">按原提交时间和受理序号排列。待审核不代表报名成功；历史记录不会计入当前人数。</p>
-          <p v-if="!data.applications.length" class="management-empty">暂时没有参加申请。</p>
-          <table v-else class="management-table application-table"><thead><tr><th scope="col">用户名</th><th scope="col">昵称</th><th scope="col">报名状态</th><th scope="col">原提交时间（北京时间）</th><th scope="col">记录类型</th><th scope="col">操作</th></tr></thead><tbody><tr v-for="item in data.applications" :key="item.attemptId"><td>{{ item.username }}</td><td>{{ item.nickname }}</td><td><span class="management-state" :class="{ 'is-pending': item.state === 'PENDING' }">{{ states[item.state] || '状态待确认' }}</span><small v-if="item.exitedAt" class="review-metadata">退出于 {{ beijingTime(item.exitedAt) }}</small><small v-if="item.participationReviewedAt" class="review-metadata">审核于 {{ beijingTime(item.participationReviewedAt) }}</small><small v-if="item.participationReviewReason" class="review-reason-copy">拒绝理由：{{ item.participationReviewReason }}</small></td><td>{{ beijingTime(item.submittedAt) }}</td><td>{{ item.isCurrent ? '当前记录' : '历史记录' }}</td><td><div v-if="canReview(item)" class="review-row-actions"><button class="btn btn-small btn-secondary review-approve" type="button" :disabled="submitting || Boolean(command) || data.summary.availableSeats < 1" @click="chooseReview(item, 'approve')">通过</button><button class="btn btn-small btn-quiet review-reject" type="button" :disabled="submitting || Boolean(command)" @click="chooseReview(item, 'reject')">拒绝</button></div><span v-else class="field-help">—</span></td></tr></tbody></table>
+        <div class="management-tabs" aria-label="参加管理视图">
+          <button type="button" :aria-pressed="view === 'applications'" :disabled="exitReviewBusy" @click="view = 'applications'">申请记录（{{ data.applications.length }}）</button>
+          <button type="button" :aria-pressed="view === 'roster'" :disabled="exitReviewBusy" @click="view = 'roster'">当前成功名单（{{ data.roster.length }}）</button>
+          <button type="button" :aria-pressed="view === 'exitRequests'" :disabled="submitting || Boolean(command) || exitReviewBusy" @click="resetReview(); view = 'exitRequests'">退出申请</button>
+          <button type="button" :aria-pressed="view === 'waitlist'" :disabled="exitReviewBusy" @click="view = 'waitlist'">候补名单（{{ data.summary.waitlistedCount }}）</button>
+        </div>
+        <template v-if="view === 'applications' || view === 'waitlist'">
+          <p class="field-help management-note" v-if="view === 'waitlist'">按原提交时间和受理序号排列，补录成功后才占用名额。</p>
+          <p class="field-help management-note" v-else>按原提交时间和受理序号排列。待审核不代表报名成功；历史记录不会计入当前人数。</p>
+          <p v-if="!listedApplications.length" class="management-empty">{{ view === 'waitlist' ? '当前没有候补申请。' : '暂时没有参加申请。' }}</p>
+          <table v-else class="management-table application-table"><thead><tr><th scope="col">用户名</th><th scope="col">昵称</th><th scope="col">报名状态</th><th scope="col">原提交时间（北京时间）</th><th scope="col">记录类型</th><th scope="col">操作</th></tr></thead><tbody><tr v-for="item in listedApplications" :key="item.attemptId"><td>{{ item.username }}</td><td>{{ item.nickname }}</td><td><span class="management-state" :class="{ 'is-pending': item.state === 'PENDING' }">{{ states[item.state] || '状态待确认' }}</span><small v-if="item.exitedAt" class="review-metadata">退出于 {{ beijingTime(item.exitedAt) }}</small><small v-if="item.participationReviewedAt" class="review-metadata">审核于 {{ beijingTime(item.participationReviewedAt) }}</small><small v-if="item.participationReviewReason" class="review-reason-copy">拒绝理由：{{ item.participationReviewReason }}</small></td><td>{{ beijingTime(item.submittedAt) }}</td><td>{{ item.isCurrent ? '当前记录' : '历史记录' }}</td><td><div v-if="canReview(item)" class="review-row-actions"><button class="btn btn-small btn-secondary review-approve" type="button" :disabled="submitting || Boolean(command) || data.summary.availableSeats < 1" @click="chooseReview(item, 'approve')">通过</button><button class="btn btn-small btn-quiet review-reject" type="button" :disabled="submitting || Boolean(command)" @click="chooseReview(item, 'reject')">拒绝</button></div><span v-else class="field-help">—</span></td></tr></tbody></table>
         </template>
         <template v-else-if="view === 'roster'"><p class="field-help management-note">只列出当前报名成功、实际占用名额的参加者。</p><p v-if="!data.roster.length" class="management-empty">当前没有报名成功的参加者。</p><table v-else class="management-table roster-table"><thead><tr><th scope="col">用户名</th><th scope="col">昵称</th><th scope="col">报名状态</th></tr></thead><tbody><tr v-for="item in data.roster" :key="item.attemptId"><td>{{ item.username }}</td><td>{{ item.nickname }}</td><td>{{ states[item.state] || '状态待确认' }}</td></tr></tbody></table></template>
         <ExitRequestManagement v-else :activity-id="props.id" :exit-policy="data.activity.exitPolicy" @changed="load" @busy="exitReviewBusy = $event" />
@@ -142,3 +158,8 @@ onBeforeUnmount(() => { ++revision; ++generation })
     </template>
   </main>
 </template>
+
+<style scoped>
+.management-toolbar { justify-content: flex-end; }
+.management-toolbar .btn { width: 140px; min-height: 42px; justify-content: center; }
+</style>

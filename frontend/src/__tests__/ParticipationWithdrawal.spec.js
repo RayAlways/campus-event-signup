@@ -22,6 +22,23 @@ beforeEach(() => {
 })
 afterEach(() => vi.restoreAllMocks())
 
+it('shows the current waitlist entry and allows withdrawal after registration closes', async () => {
+  const candidate = { ...attempt, state: 'WAITLISTED', version: '2' }
+  enrollment.myParticipation.mockResolvedValueOnce({ ...pending(), currentAttempt: candidate, latestAttempt: candidate })
+    .mockResolvedValueOnce(withdrawn())
+  post.mockResolvedValue({})
+  const wrapper = panel()
+  await flushPromises()
+  expect(wrapper.text()).toContain('候补中，尚未报名成功')
+  expect(wrapper.find('.exit-button').exists()).toBe(false)
+  await wrapper.get('.withdrawal-button').trigger('click')
+  await flushPromises()
+  expect(JSON.parse(post.mock.calls[0][0].body)).toEqual({ expectedVersion: '2' })
+  expect(post.mock.calls[0][0].attemptId).toBe(candidate.attemptId)
+  expect(wrapper.get('.enrollment-withdrawn').text()).toContain('参加申请已撤回')
+  wrapper.unmount()
+})
+
 it.each(['FREE', 'APPROVAL_REQUIRED'])('withdraws after registration closes with exit policy %s and prevents double submission', async policy => {
   enrollment.myParticipation.mockResolvedValueOnce({ ...pending(), exitPolicy: policy }).mockResolvedValueOnce(withdrawn())
   let finish; post.mockReturnValue(new Promise(resolve => { finish = resolve }))

@@ -5,7 +5,7 @@ approvalDecision: D-052
 approvedOn: 2026-12-04
 created: 2026-12-04
 sourceCommit: 07ea505ecde6c0ee48d739978136b21f7a9540f2
-implementationStatus: partial-story-3-4
+implementationStatus: partial-story-3-5
 ---
 
 # 前后端共同接口契约
@@ -117,6 +117,8 @@ AttemptHistory：`{attempt,isCurrent,participationReviewedAt,participationReview
 
 参加拒绝 reason 选填、去首尾空白后至多 500 码点，空白按未提供；不能用拒绝参加移除 CONFIRMED。本人撤回待审/候补无需理由和审批，可在截止后开始前执行；自由退出实际按锁下策略判断。普通先到先得满额失败不会自动建立 WAITLISTED。
 
+Story 3.5 接入 `WAITLISTED` 迁移及撤回。本人撤回端点沿用同一载荷、撤回历史与版本规则。管理聚合按原提交时间及数值受理序号提供有效候补行和 `waitlistedCount`，完整队列在发起者私人视图展示。自由退出及退出获批释放名额时，先到先得模式在同事务按序补录，含关闭旧待审退出请求的直退路径。报名截止后仍可处理旧候补。
+
 Story2.9增量：两条本人GET均仅取会话，拒绝全部查询参数，private/no-store；列表为{items:[MyActivityParticipation]}，history为{activityId,currentAttemptId,items:[AttemptHistory]}。集合、当前/最近资格与理由关联在同一SQL快照读取；列表按最近报名原submittedAt DESC、活动数值ID DESC，历史按submittedAt DESC/applicationSeq数值DESC，退出请求按submittedAt DESC/数值ID DESC。没有记录200空集合，不可见活动404。历史endedAt在WITHDRAWN取withdrawnAt、EXITED取exitedAt，其余当前阶段null；REJECTED的处理时点另显participationReviewedAt。
 重报复用POST：current为空、最近为REJECTED/WITHDRAWN/EXITED且expectedPreviousAttemptId匹配才创建新attempt；无历史必须缺省/null，有历史却缺省/null或旧前次ID为409 STATE_CONFLICT。当前有效申请仍409 ALREADY_PARTICIPATING，退出请求被拒/撤回不改变参加资格。重新使用唯一slot、新ID/原始时间/新递增seq/版本1；原摘要canonical中的null保持兼容，原成功回执优先于新前次/时限检查。当前模式、名额、开放/截止/开始及持久关闭沿用原裁决。旧操作仍按目标/版本/当前指针校验，不能修改后来的参加。当前不新增表或迁移，V1–V9不变，未来取消读取和终结语义在Epic3与取消入口同批验证。
 
@@ -197,6 +199,8 @@ PATCH 省略字段为保留当前值；只有 endsAt 可显式 null 清空；其
 Story 3.3 已实现并通过人工复验，包含改期命令、`TIME_UPDATED` 变更记录与原名单通知。使用已有 `registration_closed_at` 保存截止事实，历史快照中的对应字段为 `admissionClosedAt`。有效改期按原边界复核，结束时间缺省与显式 null 的语义保持不同。D-064 的界面调整沿用该契约。参见[验证记录](verification/story-3-3.md)。
 
 Story 3.4 已实现并通过人工验收，包含退出策略命令、`EXIT_POLICY_UPDATED` 变更及原名单通知。允许 `FREE` 和 `APPROVAL_REQUIRED` 双向切换。新执行到达活动开始时返回 409 `PROCESSING_CLOSED`，报名截止后仍可切换。切换本身保留参加资格、名额及已有请求。参见[验证和人工验收记录](verification/story-3-4.md)。
+
+Story 3.5 已实现并通过人工验收，包含报名模式命令及 `ENROLLMENT_MODE_UPDATED`。待审和候补按锁下实际模式迁移，保留原次序，每次迁移推进对象版本。通知收件人取变更前的成功名单。开始时及以后拒绝新执行并返回 409 `PROCESSING_CLOSED`。同值仍保存无变化回执。参见[验证和人工验收记录](verification/story-3-5.md)。
 
 公告当前对象 Announcement：`{body,announcementVersion,publishedAt}`，无公告为 null。初次为 "1"、每次有效更新加一；publishedAt 为当前版本发布时间。公告命令同时核对 expectedConfigVersion 和 expectedAnnouncementVersion，首次在锁内验证不存在；有旧公告或配置已变而版本不匹配则 409，不覆盖。公告历史保留各版正文、时间和说明；开始后允许首次发布/更新，取消后禁止。正文去首尾空白后 1–5000 Unicode 码点纯文本，沿用 PRD FR-20/D-035 和 Story 3.2，不扩大富文本能力。
 

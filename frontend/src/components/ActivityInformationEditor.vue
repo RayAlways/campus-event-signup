@@ -1,10 +1,10 @@
 <script setup>
 import { computed, inject, onBeforeUnmount, ref, watch } from 'vue'
-import { readActivityChanges, updateActivityInformation, updateAnnouncement, updateSchedule, updateExitPolicy } from '../api/activityInformation.js'
+import { readActivityChanges, updateActivityInformation, updateAnnouncement, updateSchedule, updateExitPolicy, updateEnrollmentMode } from '../api/activityInformation.js'
 import { readPublicActivity } from '../api/activities.js'
 import { refreshCsrf } from '../api/auth.js'
 import { beijingInput, utcInput } from '../api/drafts.js'
-import { activityChangeLabels, beijingTime, exitLabels } from '../activityDisplay.js'
+import { activityChangeLabels, beijingTime, exitLabels, modeLabels } from '../activityDisplay.js'
 import { useSession } from '../composables/useSession.js'
 import { notificationsKey } from '../composables/useNotifications.js'
 
@@ -12,7 +12,7 @@ const props = defineProps({
   activityId: { type: String, required: true },
   kind: { type: String, default: 'info' },
 })
-const emit = defineEmits(['updated', 'close', 'announcement-saved', 'schedule-saved', 'exit-policy-saved'])
+const emit = defineEmits(['updated', 'close', 'announcement-saved', 'schedule-saved', 'exit-policy-saved', 'enrollment-mode-saved'])
 const session = useSession()
 const notifications = inject(notificationsKey, null)
 const informationFields = [
@@ -28,27 +28,30 @@ const scheduleFields = [
 ]
 const isAnnouncement = computed(() => props.kind === 'announcement')
 const isSchedule = computed(() => props.kind === 'schedule')
-const isExitPolicy = computed(() => props.kind === 'exitPolicy')
-const preserveDraft = computed(() => isAnnouncement.value || isSchedule.value || isExitPolicy.value)
-const fields = computed(() => ({
+const setting = computed(() => ({
+  exitPolicy: { label: '退出策略', options: exitLabels },
+  enrollmentMode: { label: '报名模式', options: modeLabels },
+})[props.kind])
+const preserveDraft = computed(() => isAnnouncement.value || isSchedule.value || Boolean(setting.value))
+const fields = computed(() => setting.value ? [{ name: props.kind, label: setting.value.label }] : ({
   info: informationFields,
   announcement: [{ name: 'body', label: '公告正文', limit: 5000, multiline: true }],
   schedule: scheduleFields,
-  exitPolicy: [{ name: 'exitPolicy', label: '退出策略' }],
 })[props.kind])
 const fieldPrefix = computed(() => 'activity-' + props.kind + '-')
-const title = computed(() => ({ info: '编辑活动信息', announcement: '编辑活动公告', schedule: '调整活动时间', exitPolicy: '修改退出策略' })[props.kind])
-const saveLabel = computed(() => ({ info: '保存活动信息', announcement: '保存公告', schedule: '保存活动时间', exitPolicy: '保存退出策略' })[props.kind])
+const title = computed(() => ({ info: '编辑活动信息', announcement: '编辑活动公告', schedule: '调整活动时间', exitPolicy: '修改退出策略', enrollmentMode: '切换报名模式' })[props.kind])
+const saveLabel = computed(() => setting.value ? '保存' + setting.value.label
+  : ({ info: '保存活动信息', announcement: '保存公告', schedule: '保存活动时间' })[props.kind])
 const activity = ref(null), changes = ref(null), form = ref({}), reason = ref('')
 const editingClosed = computed(() => (isSchedule.value && activity.value?.hasStarted)
-  || (isExitPolicy.value && (activity.value?.hasStarted || activity.value?.status === 'CANCELLED')))
+  || (setting.value && (activity.value?.hasStarted || activity.value?.status === 'CANCELLED')))
 const loading = ref(false), submitting = ref(false), failure = ref(''), notice = ref(''), errors = ref({})
 const actor = computed(() => session.state.status === 'authenticated' ? session.state.user?.userId : null)
 const storageKey = computed(() => 'campus:activity-' + props.kind + ':' + actor.value + ':' + props.activityId)
 const command = ref(null)
 let generation = 0, revision = 0
 let scheduleBaseline = {}
-let policyBaseline
+let settingBaseline
 
 function readCommand(key) {
   try { return JSON.parse(sessionStorage.getItem(key)) } catch { return null }
@@ -88,7 +91,7 @@ async function load(resetForm = true) {
     if (!active(ticket, key) || request !== revision) return false
     const types = {
       info: ['INFO_UPDATED'], announcement: ['ANNOUNCEMENT_PUBLISHED', 'ANNOUNCEMENT_UPDATED'],
-      schedule: ['TIME_UPDATED'], exitPolicy: ['EXIT_POLICY_UPDATED'],
+      schedule: ['TIME_UPDATED'], exitPolicy: ['EXIT_POLICY_UPDATED'], enrollmentMode: ['ENROLLMENT_MODE_UPDATED'],
     }
     changes.value = history.items.filter(change => types[props.kind].includes(change.type))
     activity.value = latest
@@ -96,11 +99,12 @@ async function load(resetForm = true) {
       const draft = command.value ? scheduleInputs(JSON.parse(command.value.body)) : resetForm ? {} : scheduleDraft()
       syncForm(latest)
       Object.assign(form.value, draft)
-    } else if (isExitPolicy.value) {
-      const draft = form.value.exitPolicy
-      const keep = command.value || (!resetForm && draft !== policyBaseline)
-      form.value = { exitPolicy: keep && draft ? draft : latest.exitPolicy }
-      policyBaseline = latest.exitPolicy
+    } else if (setting.value) {
+      const field = props.kind
+      const draft = form.value[field]
+      const keep = command.value || (!resetForm && draft !== settingBaseline)
+      form.value = { [field]: keep && draft ? draft : latest[field] }
+      settingBaseline = latest[field]
     } else if (resetForm && !command.value) syncForm(latest)
     return true
   } catch (error) {
@@ -143,7 +147,7 @@ function newCommand() {
   const current = activity.value
   const fieldsToSend = isAnnouncement.value
     ? { body: form.value.body, expectedAnnouncementVersion: current.announcement?.announcementVersion ?? null }
-    : isSchedule.value ? changedTimes() : isExitPolicy.value ? { exitPolicy: form.value.exitPolicy }
+    : isSchedule.value ? changedTimes() : setting.value ? { [props.kind]: form.value[props.kind] }
       : Object.fromEntries(fields.value.filter(({ name }) => form.value[name] !== current[name])
       .map(({ name }) => [name, form.value[name]]))
   return { key: crypto.randomUUID(), body: JSON.stringify({
@@ -165,7 +169,7 @@ async function submit() {
     if (!original) storeCommand(key, newCommand())
     sent = true
     const write = { info: updateActivityInformation, announcement: updateAnnouncement,
-      schedule: updateSchedule, exitPolicy: updateExitPolicy }[props.kind]
+      schedule: updateSchedule, exitPolicy: updateExitPolicy, enrollmentMode: updateEnrollmentMode }[props.kind]
     const result = await write(props.activityId, command.value, csrf)
     if (!active(ticket, key)) return
     storeCommand(key, null)
@@ -179,8 +183,8 @@ async function submit() {
       emit('schedule-saved', result.changed)
       return
     }
-    if (isExitPolicy.value) {
-      emit('exit-policy-saved', result.changed)
+    if (setting.value) {
+      emit(props.kind === 'exitPolicy' ? 'exit-policy-saved' : 'enrollment-mode-saved', result.changed)
       return
     }
     notice.value = result.changed ? '活动信息已更新，通知已发给变更前的成功名单。' : '没有变更。'
@@ -206,9 +210,9 @@ function reload() {
   return load(!preserveDraft.value || Object.keys(form.value).length === 0)
 }
 
-function displayChange(field, value) {
+function displayChange(value) {
   if (isSchedule.value) return beijingTime(value)
-  return field === 'exitPolicy' ? exitLabels[value] : value
+  return setting.value ? setting.value.options[value] : value
 }
 
 watch([actor, () => props.activityId, () => props.kind], () => {
@@ -218,12 +222,12 @@ watch([actor, () => props.activityId, () => props.kind], () => {
   activity.value = null; changes.value = null; submitting.value = false
   loading.value = false; failure.value = ''; notice.value = ''; errors.value = {}; reason.value = ''; form.value = {}
   scheduleBaseline = {}
-  policyBaseline = undefined
+  settingBaseline = undefined
   if (preserveDraft.value && command.value) {
     try {
       const pending = JSON.parse(command.value.body)
       form.value = isSchedule.value ? scheduleInputs(pending)
-        : isExitPolicy.value ? { exitPolicy: pending.exitPolicy } : { body: pending.body }
+        : setting.value ? { [props.kind]: pending[props.kind] } : { body: pending.body }
       reason.value = pending.reason
     } catch {
       storeCommand(storageKey.value, null)
@@ -251,14 +255,17 @@ onBeforeUnmount(() => { ++generation; ++revision })
     <form v-if="preserveDraft ? (activity || command || Object.keys(form).length) : (activity && !command)" novalidate @submit.prevent="submit">
       <p v-if="isSchedule" class="field-help">全部时间使用北京时间。到达原报名开始或截止后，对应时间锁定。清空活动结束时间可移除结束安排。</p>
       <p v-if="isSchedule && activity?.hasStarted" class="editor-warning">活动已开始，时间变更记录仍可查看。</p>
-      <p v-if="isExitPolicy && editingClosed" class="editor-warning">当前只能查看退出策略变更记录。</p>
+      <p v-if="setting && editingClosed" class="editor-warning">当前只能查看{{ setting.label }}变更记录。</p>
+      <p v-if="kind === 'enrollmentMode' && !editingClosed" class="field-help">
+        切到先到先得时，原待审申请按提交顺序录入，满额后转候补。切回审核时，候补转为待审。已报名成功者保留名额。
+      </p>
       <div v-for="field in fields" :key="field.name" class="activity-info-field">
         <label :for="fieldPrefix + field.name">{{ field.label }}</label>
         <input v-if="isSchedule" :id="fieldPrefix + field.name" v-model="form[field.name]" type="datetime-local" step="0.001"
           :required="field.name !== 'endsAt'" :disabled="submitting || Boolean(command) || timeLocked(field.name)" :aria-invalid="Boolean(errors[field.name])" />
-        <select v-else-if="isExitPolicy" :id="fieldPrefix + field.name" v-model="form[field.name]"
+        <select v-else-if="setting" :id="fieldPrefix + field.name" v-model="form[field.name]"
           required :disabled="submitting || Boolean(command) || editingClosed" :aria-invalid="Boolean(errors[field.name])">
-          <option v-for="(label, policy) in exitLabels" :key="policy" :value="policy">{{ label }}</option>
+          <option v-for="(label, value) in setting.options" :key="value" :value="value">{{ label }}</option>
         </select>
         <textarea v-else-if="field.multiline" :id="fieldPrefix + field.name" v-model="form[field.name]" rows="4"
           required :disabled="submitting || Boolean(command)" :aria-invalid="Boolean(errors[field.name])" />
@@ -286,7 +293,7 @@ onBeforeUnmount(() => { ++generation; ++revision })
           <template v-for="field in fields" :key="field.name">
             <template v-if="change.before[field.name] !== change.after[field.name]">
               <dt>{{ field.label }}</dt>
-              <dd><p class="description">原内容：{{ displayChange(field.name, change.before[field.name]) }}</p><p class="description">更新后：{{ displayChange(field.name, change.after[field.name]) }}</p></dd>
+              <dd><p class="description">原内容：{{ displayChange(change.before[field.name]) }}</p><p class="description">更新后：{{ displayChange(change.after[field.name]) }}</p></dd>
             </template>
           </template>
         </dl>

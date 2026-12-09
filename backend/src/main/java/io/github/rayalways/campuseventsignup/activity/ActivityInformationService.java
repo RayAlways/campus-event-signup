@@ -29,18 +29,20 @@ public class ActivityInformationService {
     private final CommandReceipts receipts;
     private final PublicActivityReader reader;
     private final Notifications notifications;
+    private final RegistrationQueue queue;
     private final TransactionTemplate tx;
 
     private record Activity(String owner, String status, String version, Map<String,String> info,
-            Announcement announcement, ActivitySchedule schedule, String exitPolicy) { }
+            Announcement announcement, ActivitySchedule schedule, String exitPolicy, String enrollmentMode, int capacity) { }
 
     public ActivityInformationService(JdbcTemplate jdbc, ObjectMapper json, CommandReceipts receipts,
-            PublicActivityReader reader, Notifications notifications, PlatformTransactionManager manager) {
+            PublicActivityReader reader, Notifications notifications, PlatformTransactionManager manager, RegistrationQueue queue) {
         this.jdbc = jdbc;
         this.json = json;
         this.receipts = receipts;
         this.reader = reader;
         this.notifications = notifications;
+        this.queue = queue;
         tx = new TransactionTemplate(manager);
         tx.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
     }
@@ -143,7 +145,28 @@ public class ActivityInformationService {
             "exitPolicy", policy, "reason", reason, "expectedConfigVersion", version));
         return mutate(actor, id, key, version, canonical,
             current -> updateExitPolicy(id, current, policy, reason),
-            current -> requireExitPolicyOpen(current, databaseTime()));
+            current -> requireBeforeStart(current, databaseTime(), "修改退出策略"));
+    }
+
+    public DraftService.Result changeEnrollmentMode(String actor, String rawId, String key, Map<String,Object> input) {
+        String id = DraftFields.positiveId(rawId, "activityId");
+        requireKey(key);
+        if (!input.keySet().equals(Set.of("enrollmentMode", "reason", "expectedConfigVersion"))) {
+            throw invalid(Map.of("request", "请完整提交报名模式、变更说明和配置版本"));
+        }
+        String version = DraftFields.positiveId(input.get("expectedConfigVersion"), "expectedConfigVersion");
+        if (!(input.get("enrollmentMode") instanceof String mode)
+                || !Set.of("FIRST_COME_FIRST_SERVED", "APPROVAL_REQUIRED").contains(mode)) {
+            throw invalid(Map.of("enrollmentMode", "请选择有效的报名模式"));
+        }
+        var errors = new LinkedHashMap<String,String>();
+        String reason = requiredText(input, "reason", 500, true, errors);
+        if (!errors.isEmpty()) throw invalid(errors);
+        var canonical = new TreeMap<String,Object>(Map.of("method", "POST", "target", id + "/enrollment-mode",
+            "enrollmentMode", mode, "reason", reason, "expectedConfigVersion", version));
+        return mutate(actor, id, key, version, canonical,
+            current -> updateEnrollmentMode(id, current, mode, reason),
+            current -> requireBeforeStart(current, databaseTime(), "修改报名模式"));
     }
 
     private DraftService.Result mutate(String actor, String id, String key, String version, Map<String,Object> canonical,
@@ -234,10 +257,10 @@ public class ActivityInformationService {
     }
 
     private String updateExitPolicy(String id, Activity activity, String policy, String reason) {
-        requireExitPolicyOpen(activity, databaseTime());
+        requireBeforeStart(activity, databaseTime(), "修改退出策略");
         if (policy.equals(activity.exitPolicy())) return null;
         return applyChange(id, activity, "EXIT_POLICY_UPDATED", reason, Map.of("exitPolicy", activity.exitPolicy()), occurredAt -> {
-            requireExitPolicyOpen(activity, occurredAt);
+            requireBeforeStart(activity, occurredAt, "修改退出策略");
             jdbc.update("""
                 UPDATE activities SET exit_policy=?,config_version=config_version+1,updated_at=? WHERE activity_id=?
                 """, policy, occurredAt, id);
@@ -245,9 +268,24 @@ public class ActivityInformationService {
         });
     }
 
-    private static void requireExitPolicyOpen(Activity activity, LocalDateTime now) {
+    private String updateEnrollmentMode(String id, Activity activity, String mode, String reason) {
+        requireBeforeStart(activity, databaseTime(), "修改报名模式");
+        if (mode.equals(activity.enrollmentMode())) return null;
+        return applyChange(id, activity, "ENROLLMENT_MODE_UPDATED", reason,
+            Map.of("enrollmentMode", activity.enrollmentMode()), occurredAt -> {
+                requireBeforeStart(activity, occurredAt, "修改报名模式");
+                jdbc.update("""
+                    UPDATE activities SET enrollment_mode=?,config_version=config_version+1,updated_at=?
+                    WHERE activity_id=?
+                    """, mode, occurredAt, id);
+                queue.migrate(id, mode, activity.capacity(), activity.schedule().starts());
+                return Map.of("enrollmentMode", mode);
+            });
+    }
+
+    private static void requireBeforeStart(Activity activity, LocalDateTime now, String action) {
         if (!now.toInstant(ZoneOffset.UTC).isBefore(activity.schedule().starts())) {
-            throw new ApiFailure(409, "PROCESSING_CLOSED", "活动已开始，不能修改退出策略", Map.of());
+            throw new ApiFailure(409, "PROCESSING_CLOSED", "活动已开始，不能" + action, Map.of());
         }
     }
 
@@ -316,7 +354,7 @@ public class ActivityInformationService {
 
     private Activity owned(String actor, String id, boolean lock) {
         Activity activity = jdbc.query("""
-            SELECT owner_id,status,config_version,title,description,location,exit_policy,
+            SELECT owner_id,status,config_version,title,description,location,exit_policy,enrollment_mode,capacity,
                 announcement_body,announcement_version,announcement_published_at,
                 registration_opens_at,registration_closes_at,starts_at,ends_at,registration_closed_at
             FROM activities WHERE activity_id=?
@@ -324,7 +362,8 @@ public class ActivityInformationService {
                 var info = new LinkedHashMap<String,String>();
                 for (String field : INFO_FIELDS) info.put(field, row.getString(field));
                 return new Activity(row.getString("owner_id"), row.getString("status"), row.getString("config_version"),
-                    info, Announcement.read(row), ActivitySchedule.read(row), row.getString("exit_policy"));
+                    info, Announcement.read(row), ActivitySchedule.read(row), row.getString("exit_policy"),
+                    row.getString("enrollment_mode"), row.getInt("capacity"));
             }, id).stream().findFirst().orElseThrow(ActivityInformationService::missing);
         if (!actor.equals(activity.owner())) {
             if ("DRAFT".equals(activity.status())) throw missing();

@@ -51,12 +51,12 @@ public class ParticipationWithdrawalService {
         var old = receipts.find(actor, key);
         if (old.isPresent()) return replay(old.get(), digest);
         Instant first = now();
-        if (!attempt.equals(target.current) || !"PENDING".equals(target.state) || !version.equals(target.version)
+        if (!attempt.equals(target.current) || !Set.of("PENDING", "WAITLISTED").contains(target.state) || !version.equals(target.version)
                 || Long.parseLong(version) == Long.MAX_VALUE) throw conflict("申请状态或版本已变化，请重新查询本人结果");
         validate(activity, first);
         Instant withdrawn = now(); validate(activity, withdrawn);
-        int changed = jdbc.update("UPDATE registration_attempts SET state='WITHDRAWN',version=version+1,withdrawn_at=? WHERE attempt_id=? AND state='PENDING' AND version=?",
-                LocalDateTime.ofInstant(withdrawn, ZoneOffset.UTC), attempt, version);
+        int changed = jdbc.update("UPDATE registration_attempts SET state='WITHDRAWN',version=version+1,withdrawn_at=? WHERE attempt_id=? AND state=? AND version=?",
+                LocalDateTime.ofInstant(withdrawn, ZoneOffset.UTC), attempt, target.state, version);
         if (changed != 1) throw conflict("申请状态或版本已变化，请重新查询本人结果");
         if (jdbc.update("UPDATE participation_slots SET current_attempt_id=NULL WHERE slot_id=? AND current_attempt_id=?", target.slot, attempt) != 1)
             throw conflict("当前申请已变化，请重新查询本人结果");

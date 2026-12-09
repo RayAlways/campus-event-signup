@@ -53,6 +53,14 @@ public class ActivityInformationController {
         return mutation(activities.changeExitPolicy(actor(auth), id, key, input), request);
     }
 
+    @PostMapping("/api/activities/{id}/enrollment-mode")
+    ResponseEntity<?> changeEnrollmentMode(@PathVariable String id, @RequestBody Map<String,Object> input,
+            @RequestHeader(value = "Idempotency-Key", required = false) String key,
+            Authentication auth, HttpServletRequest request) {
+        check(request);
+        return mutation(activities.changeEnrollmentMode(actor(auth), id, key, input), request);
+    }
+
     private static ResponseEntity<?> mutation(DraftService.Result result, HttpServletRequest request) {
         var response = ResponseEntity.status(result.status()).header("Cache-Control", "no-store");
         if (result.replayed()) response.header("Idempotency-Replayed", "true");
