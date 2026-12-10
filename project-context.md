@@ -32,6 +32,8 @@ scope: 两位成员与各自 Codex 的课程项目实施
 
 2026-12-10，Story 3.7 从已验收的 Story 3.6 提交 `5f085a1f9b9e04e47047f49de952451f66d8f275` 创建 `codex/story-3-7-cancel-activity`。V12 增加取消原因和时间。取消、请求关闭、原成功名单通知和回执共享活动事务。前端全量 197 项、真实 MySQL 后端全量 202 项通过，构建、Edge 与正常重启验证通过。组员完成人工验收并批准通过，Story 3.7 状态为 `done`。Epic 3 七条故事均为 `done`，Epic 3 保持 `in-progress`，整体回归及最终交接待单独授权。见 [Story 3.7 验证记录](docs/verification/story-3-7.md)。
 
+2026-12-10，Epic 3 的七条故事完成开发、逐条人工验收和分支交付。以 `codex/story-3-7-cancel-activity` 的 `0b52c1b` 重新执行整体回归，前端全量 197 项、真实 MySQL 后端全量 202 项通过，Vue、JAR、真实 Edge 联动和应用及 MySQL 正常重启验证通过。Epic 3 已标为 `done`。累计功能分支尚未合并 `main`，最终交接文档等待确认及 Git 交付授权。见 [最终交接](docs/epic-3-final-handoff.md) 和 [后续启动提示词](docs/codex-startup-prompt-after-epic-3.md)。
+
 | 编号 | 具体规则 | 依据与验收方式 |
 |---|---|---|
 | PC-01 | Vue 只展示与调用 `/api`；身份、时限、状态和名额仅由 Java 后端裁决。后端为一个模块化单体，不另建名单写服务。 | AD-1；绕过页面直接请求也受到同一规则约束 |
