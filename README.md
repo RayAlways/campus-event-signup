@@ -37,6 +37,8 @@ Story 3.4 在「管理申请与名单 → 修改退出策略」提供双向切�
 
 Story 3.5 在「管理申请与名单 → 切换报名模式」提供审核与先到先得的双向切换。「候补名单」按原申请顺序展示，旧候补在先到先得的实际退出释放名额时优先补录，本人可在活动开始前撤回候补。Story 3.5 已通过人工验收，功能分支为 `codex/story-3-5-registration-mode`，状态为 `done`。参见[验证和人工验收记录](docs/verification/story-3-5.md)。
 
+Story 3.6 在「管理申请与名单 → 调整活动容量」支持开始前扩缩容。先到先得活动扩容时在同一事务内按原申请顺序补录候补。发起者可查看容量变更记录。Story 3.6 已通过人工验收，功能分支为 `codex/story-3-6-adjust-capacity`，状态为 `done`。参见[验证和人工验收记录](docs/verification/story-3-6.md)。
+
 ```powershell
 ./scripts/app.ps1 -Action Stop
 ./scripts/app.ps1 -Action Start

@@ -82,7 +82,7 @@ async function toolbar(page) {
     const { x, y, width, height } = item.getBoundingClientRect()
     return { x, y, width, height }
   }))
-  assert.equal(rectangles.length, 5)
+  assert.equal(rectangles.length, 6)
   const first = rectangles[0]
   const gaps = rectangles.slice(1).map((item, i) => item.x - rectangles[i].x - rectangles[i].width)
   assert.ok(rectangles.every(item => item.width === first.width && item.height === first.height && item.y === first.y))

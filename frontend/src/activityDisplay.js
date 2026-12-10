@@ -28,4 +28,5 @@ export const activityChangeLabels = {
   TIME_UPDATED: '活动时间已调整',
   EXIT_POLICY_UPDATED: '退出策略已修改',
   ENROLLMENT_MODE_UPDATED: '报名模式已切换',
+  CAPACITY_UPDATED: '活动容量已调整',
 }

@@ -23,10 +23,68 @@ beforeEach(() => {
   vi.spyOn(info, 'updateSchedule').mockResolvedValue({ changed: true })
   vi.spyOn(info, 'updateExitPolicy').mockResolvedValue({ changed: true })
   vi.spyOn(info, 'updateEnrollmentMode').mockResolvedValue({ changed: true })
+  vi.spyOn(info, 'updateCapacity').mockResolvedValue({ changed: true })
   vi.spyOn(auth, 'refreshCsrf').mockResolvedValue({ headerName: 'X-CSRF-TOKEN', token: 'test' })
 })
 
 afterEach(() => { sessionStorage.clear(); vi.restoreAllMocks() })
+
+it('validates capacity, preserves a rejected value and submits the same intent with the refreshed version', async () => {
+  activities.readPublicActivity.mockResolvedValue({ ...activity, capacity: 3, confirmedCount: 2 })
+  const wrapper = mount(Editor, { props: { activityId: '75', kind: 'capacity' } })
+  await flushPromises()
+  const capacity = wrapper.get('#activity-capacity-capacity')
+  const reason = wrapper.get('#activity-capacity-reason')
+  await reason.setValue('核对活动容量')
+  for (const value of ['0', '2147483648', '2.5', '2e1']) {
+    await capacity.setValue(value)
+    await submit(wrapper)
+    expect(wrapper.text()).toContain('容量须为 1 至 2147483647 的整数')
+  }
+  expect(info.updateCapacity).not.toHaveBeenCalled()
+  await capacity.setValue('3')
+  info.updateCapacity.mockRejectedValueOnce(new auth.ApiError({ code: 'STATE_CONFLICT', message: '版本已变化' }, 'sample', 409))
+  activities.readPublicActivity.mockResolvedValue({ ...activity, capacity: 4, confirmedCount: 2, configVersion: '3' })
+  await submit(wrapper)
+  await flushPromises()
+  expect(capacity.element.value).toBe('3')
+  expect(reason.element.value).toBe('核对活动容量')
+  await submit(wrapper)
+  await flushPromises()
+  const [first, second] = info.updateCapacity.mock.calls.map(call => call[1])
+  expect(first.key).not.toBe(second.key)
+  expect(JSON.parse(second.body)).toEqual({ capacity: 3, reason: '核对活动容量', expectedConfigVersion: '3' })
+  expect(wrapper.emitted('capacity-saved')).toEqual([[true]])
+  wrapper.unmount()
+})
+
+it('restores a pending capacity edit and replays its original body after a successful reread', async () => {
+  const props = { activityId: '75', kind: 'capacity' }
+  activities.readPublicActivity.mockResolvedValue({ ...activity, capacity: 3, confirmedCount: 2 })
+  let wrapper = mount(Editor, { props })
+  await flushPromises()
+  await wrapper.get('#activity-capacity-capacity').setValue('2147483647')
+  await wrapper.get('#activity-capacity-reason').setValue('扩容')
+  info.updateCapacity.mockRejectedValueOnce(new Error('lost response'))
+  await submit(wrapper)
+  await flushPromises()
+  const original = info.updateCapacity.mock.calls[0][1]
+  wrapper.unmount()
+  activities.readPublicActivity.mockResolvedValue({ ...activity, capacity: 2147483647, hasStarted: true, configVersion: '3' })
+  wrapper = mount(Editor, { props })
+  await flushPromises()
+  expect(wrapper.get('#activity-capacity-capacity').element.value).toBe('2147483647')
+  expect(wrapper.get('#activity-capacity-reason').element.value).toBe('扩容')
+  info.readActivityChanges.mockRejectedValueOnce(new Error('GET failed'))
+  await retry(wrapper).trigger('click')
+  await flushPromises()
+  expect(info.updateCapacity).toHaveBeenCalledTimes(1)
+  await retry(wrapper).trigger('click')
+  await flushPromises()
+  expect(info.updateCapacity.mock.calls[1][1]).toEqual(original)
+  expect(wrapper.emitted('capacity-saved')).toEqual([[true]])
+  wrapper.unmount()
+})
 
 it('preserves the selected mode and reason when a rejected write refreshes the version', async () => {
   const modeActivity = { ...activity, enrollmentMode: 'APPROVAL_REQUIRED', registrationPhase: 'CLOSED' }

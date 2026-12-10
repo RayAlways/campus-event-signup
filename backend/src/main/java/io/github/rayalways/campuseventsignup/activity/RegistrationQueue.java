@@ -41,7 +41,7 @@ class RegistrationQueue {
         }
     }
 
-    void fillAfterRelease(String id, String mode, int capacity, Instant starts) {
+    void fillWaitlist(String id, String mode, int capacity, Instant starts) {
         if (!DIRECT.equals(mode)) return;
         int seats = freeSeats(id, capacity);
         if (seats == 0) return;
@@ -57,12 +57,16 @@ class RegistrationQueue {
     }
 
     int freeSeats(String id, int capacity) {
-        long confirmed = jdbc.queryForObject(
-            "SELECT COUNT(*) FROM registration_attempts WHERE activity_id=? AND state='CONFIRMED'", Long.class, id);
+        long confirmed = confirmedCount(id);
         if (confirmed > capacity) {
             throw new ApiFailure(500, "INTERNAL_ERROR", "活动名额数据异常", Map.of());
         }
         return capacity - (int) confirmed;
+    }
+
+    long confirmedCount(String id) {
+        return jdbc.queryForObject(
+            "SELECT COUNT(*) FROM registration_attempts WHERE activity_id=? AND state='CONFIRMED'", Long.class, id);
     }
 
     private void move(String id, Candidate candidate, String source, String destination, Instant starts) {

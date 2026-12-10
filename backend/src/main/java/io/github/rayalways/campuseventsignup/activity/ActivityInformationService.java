@@ -169,6 +169,24 @@ public class ActivityInformationService {
             current -> requireBeforeStart(current, databaseTime(), "修改报名模式"));
     }
 
+    public DraftService.Result changeCapacity(String actor, String rawId, String key, Map<String,Object> input) {
+        String id = DraftFields.positiveId(rawId, "activityId");
+        requireKey(key);
+        if (!input.keySet().equals(Set.of("capacity", "reason", "expectedConfigVersion"))) {
+            throw invalid(Map.of("request", "请完整提交活动容量、变更说明和配置版本"));
+        }
+        String version = DraftFields.positiveId(input.get("expectedConfigVersion"), "expectedConfigVersion");
+        var errors = new LinkedHashMap<String,String>();
+        Integer capacity = DraftFields.capacity(input.get("capacity"), errors);
+        String reason = requiredText(input, "reason", 500, true, errors);
+        if (!errors.isEmpty()) throw invalid(errors);
+        var canonical = new TreeMap<String,Object>(Map.of("method", "POST", "target", id + "/capacity",
+            "capacity", capacity, "reason", reason, "expectedConfigVersion", version));
+        return mutate(actor, id, key, version, canonical,
+            current -> updateCapacity(id, current, capacity, reason),
+            current -> requireBeforeStart(current, databaseTime(), "调整活动容量"));
+    }
+
     private DraftService.Result mutate(String actor, String id, String key, String version, Map<String,Object> canonical,
             Function<Activity,String> change) {
         return mutate(actor, id, key, version, canonical, change, current -> { });
@@ -280,6 +298,26 @@ public class ActivityInformationService {
                     """, mode, occurredAt, id);
                 queue.migrate(id, mode, activity.capacity(), activity.schedule().starts());
                 return Map.of("enrollmentMode", mode);
+            });
+    }
+
+    private String updateCapacity(String id, Activity activity, int capacity, String reason) {
+        requireBeforeStart(activity, databaseTime(), "调整活动容量");
+        if (capacity == activity.capacity()) return null;
+        if (capacity < activity.capacity() && capacity < queue.confirmedCount(id)) {
+            throw new ApiFailure(409, "STATE_CONFLICT", "活动容量不能小于当前成功人数", Map.of());
+        }
+        return applyChange(id, activity, "CAPACITY_UPDATED", reason,
+            Map.of("capacity", activity.capacity()), occurredAt -> {
+                requireBeforeStart(activity, occurredAt, "调整活动容量");
+                jdbc.update("""
+                    UPDATE activities SET capacity=?,config_version=config_version+1,updated_at=?
+                    WHERE activity_id=?
+                    """, capacity, occurredAt, id);
+                if (capacity > activity.capacity()) {
+                    queue.fillWaitlist(id, activity.enrollmentMode(), capacity, activity.schedule().starts());
+                }
+                return Map.of("capacity", capacity);
             });
     }
 

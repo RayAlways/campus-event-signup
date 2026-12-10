@@ -21,14 +21,7 @@ public record DraftFields(String title, String description, String location, Int
         String title = text(input, "title", 100, true, errors);
         String description = text(input, "description", 5000, false, errors);
         String location = text(input, "location", 200, true, errors);
-        Integer capacity = null;
-        Object amount = input.get("capacity");
-        if (amount != null) {
-            if (amount instanceof Number && amount.toString().matches("[1-9][0-9]*")) {
-                try { capacity = Integer.valueOf(amount.toString()); } catch (NumberFormatException ignored) { }
-            }
-            if (capacity == null) errors.put("capacity", "容量须为1至2147483647的整数");
-        }
+        Integer capacity = input.get("capacity") == null ? null : capacity(input.get("capacity"), errors);
         String mode = choice(input, "enrollmentMode", Set.of("FIRST_COME_FIRST_SERVED", "APPROVAL_REQUIRED"), errors);
         String policy = choice(input, "exitPolicy", Set.of("FREE", "APPROVAL_REQUIRED"), errors);
         Instant opens = time(input, "registrationOpensAt", errors), closes = time(input, "registrationClosesAt", errors);
@@ -47,6 +40,14 @@ public record DraftFields(String title, String description, String location, Int
             result.put(NAMES.get(i), values[i] instanceof Instant time ? time.toString() : values[i]);
         return result;
     }
+    static Integer capacity(Object amount, Map<String,String> errors) {
+        if (amount instanceof Number && amount.toString().matches("[1-9][0-9]*")) {
+            try { return Integer.valueOf(amount.toString()); } catch (NumberFormatException ignored) { }
+        }
+        errors.put("capacity", "容量须为1至2147483647的整数");
+        return null;
+    }
+
     static String trim(String text) {
         int start = 0, end = text.length();
         while (start < end && blank(text.codePointAt(start))) start += Character.charCount(text.codePointAt(start));

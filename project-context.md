@@ -28,6 +28,8 @@ scope: 两位成员与各自 Codex 的课程项目实施
 
 2026-12-09，Story 3.5 从 Story 3.4 的验收提交 `5eb5997f58cf26085041fb764190fcb1c2021672` 创建 `codex/story-3-5-registration-mode`，通过人工验收后标为 `done`。按 D-041/D-042 在现有活动锁和事务中接入模式迁移、候补撤回、释放名额后的按序补录。V4 已支持候补及稳定受理序号。最终前端 193 项和真实 MySQL 后端 187 项通过，Edge 与正常重启验证通过。Story 3.6 和 3.7 保持 `backlog`，接力时先核对本地和远端分支并等待用户授权。见 [Story 3.5 验证记录](docs/verification/story-3-5.md)。
 
+2026-12-10，Story 3.6 从已验收的 Story 3.5 提交 `695e436c2c9c8f956b6bd4206c111a19cb2d4374` 创建 `codex/story-3-6-adjust-capacity`。命令复用活动根锁、原成功名单快照及候补补录。前端 195 项、真实 MySQL 后端 194 项全量通过，构建、Edge 和正常重启验证通过。组员完成人工验收并批准通过，状态为 `done`。Story 3.7 保持 `backlog`。见 [Story 3.6 验证记录](docs/verification/story-3-6.md)。
+
 | 编号 | 具体规则 | 依据与验收方式 |
 |---|---|---|
 | PC-01 | Vue 只展示与调用 `/api`；身份、时限、状态和名额仅由 Java 后端裁决。后端为一个模块化单体，不另建名单写服务。 | AD-1；绕过页面直接请求也受到同一规则约束 |

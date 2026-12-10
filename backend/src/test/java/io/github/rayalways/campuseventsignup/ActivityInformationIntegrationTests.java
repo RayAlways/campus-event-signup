@@ -1226,6 +1226,226 @@ class ActivityInformationIntegrationTests {
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM command_receipts WHERE command_key=?", Integer.class, commandKey));
     }
 
+    @Test
+    void capacityReductionAfterCloseKeepsConfirmedAndPendingExitAndRejectsBelowOccupied() throws Exception {
+        Browser owner = account(), exiting = account();
+        String id = activity(owner, DIRECT, REVIEW, 3);
+        join(owner, id, DIRECT);
+        String attempt = join(exiting, id, DIRECT);
+        exitRequest(exiting, id, attempt, "1");
+        jdbc.update("UPDATE activities SET registration_closes_at=UTC_TIMESTAMP(6)-INTERVAL 1 SECOND WHERE activity_id=?", id);
+        var before = data(exiting.get(base(id) + "/my-participation"));
+        error(capacity(owner, id, key(), "2", 1, "低于已占人数"), 409, "STATE_CONFLICT");
+        assertEquals(0, countNotices(id));
+        assertEquals("2", data(owner.get(base(id))).get("configVersion").asText());
+        var changed = data(capacity(owner, id, key(), "2", 2, "　缩容说明　"));
+        assertCapacity(changed.get("activity"), 2, 2);
+        assertEquals("3", changed.at("/activity/configVersion").asText());
+        assertEquals("CLOSED", changed.at("/activity/registrationPhase").asText());
+        assertCapacity(data(owner.get(base(id) + "/participation-management")).get("summary"), 2, 2);
+        assertEquals(before, data(exiting.get(base(id) + "/my-participation")));
+        for (Browser recipient : List.of(owner, exiting)) {
+            var notice = data(recipient.get(INBOX)).at("/items/0");
+            assertEquals("CAPACITY_UPDATED", notice.get("type").asText());
+            assertEquals("缩容说明", notice.get("reason").asText());
+            assertTrue(notice.get("readAt").isNull());
+        }
+        var history = data(owner.get(base(id) + "/changes")).at("/items/0");
+        assertEquals(json.readTree("{\"capacity\":3}"), history.get("before"));
+        assertEquals(json.readTree("{\"capacity\":2}"), history.get("after"));
+        assertEquals(2, countNotices(id));
+    }
+
+    @Test
+    void capacityIncreaseAfterClosePromotesInOriginalOrderAndNotifiesOnlyThePriorRoster() throws Exception {
+        Browser owner = account(), first = account(), second = account(), last = account(), former = account();
+        String id = activity(owner, REVIEW, "FREE", 1);
+        approve(owner, id, join(owner, id, REVIEW));
+        String a = join(first, id, REVIEW), b = join(second, id, REVIEW), c = join(last, id, REVIEW);
+        String history = join(former, id, REVIEW);
+        data(withdraw(former, id, history, "1"));
+        jdbc.update("UPDATE registration_attempts SET application_seq=10 WHERE attempt_id=?", b);
+        jdbc.update("UPDATE registration_attempts SET application_seq=20 WHERE attempt_id=?", c);
+        var stamp = jdbc.queryForObject("SELECT submitted_at FROM registration_attempts WHERE attempt_id=?", LocalDateTime.class, a);
+        jdbc.update("UPDATE registration_attempts SET submitted_at=? WHERE attempt_id IN (?,?)", stamp, b, c);
+        data(mode(owner, id, key(), "2", DIRECT, "迁移候补"));
+        var firstBefore = current(first, id);
+        var secondBefore = current(second, id);
+        var lastBefore = current(last, id);
+        jdbc.update("UPDATE activities SET registration_closes_at=UTC_TIMESTAMP(6)-INTERVAL 1 SECOND WHERE activity_id=?", id);
+        var result = data(capacity(owner, id, key(), "3", 3, "扩容补录"));
+        assertCapacity(result.get("activity"), 3, 3);
+        assertEquals("CLOSED", result.at("/activity/registrationPhase").asText());
+        assertMigrated(firstBefore, current(first, id), "CONFIRMED", "3");
+        assertMigrated(secondBefore, current(second, id), "CONFIRMED", "3");
+        assertEquals(lastBefore, current(last, id));
+        assertEquals("WITHDRAWN", data(former.get(base(id) + "/my-participation")).at("/latestAttempt/state").asText());
+        error(former.send("POST", base(id) + "/registrations", key(),
+            Map.of("expectedEnrollmentMode", DIRECT, "expectedPreviousAttemptId", history)), 409, "REGISTRATION_CLOSED");
+        assertEquals(1, data(owner.get(base(id) + "/participation-management")).at("/summary/waitlistedCount").asInt());
+        assertEquals(2, countNotices(id));
+        assertEquals("CAPACITY_UPDATED", data(owner.get(INBOX)).at("/items/0/type").asText());
+        for (Browser applicant : List.of(first, second, last, former)) {
+            assertEquals(0, data(applicant.get(INBOX)).get("unreadCount").asInt());
+        }
+    }
+
+    @Test
+    void capacityValidatesIntegerPermissionsAndReplaysBeforeNewExecutionChecks() throws Exception {
+        Browser owner = account(), member = account(), anonymous = new Browser();
+        anonymous.refreshCsrf();
+        String id = activity(owner, REVIEW, "FREE", 1);
+        error(capacity(anonymous, id, key(), "2", 2, "说明"), 401, "UNAUTHENTICATED");
+        error(capacity(member, id, key(), "2", 2, "说明"), 403, "FORBIDDEN");
+        String csrf = owner.csrf;
+        owner.csrf = null;
+        error(capacity(owner, id, key(), "2", 2, "说明"), 403, "CSRF_INVALID");
+        owner.csrf = csrf;
+        for (Object amount : List.of(0, -1, 1.0, 1.5, 2147483648L, new java.math.BigInteger("9223372036854775808"), "2")) {
+            error(capacity(owner, id, key(), "2", amount, "说明"), 400, "VALIDATION_ERROR");
+        }
+        error(capacity(owner, id, key(), "2", 2, "　"), 400, "VALIDATION_ERROR");
+        error(capacity(owner, id, key(), "2", 2, "🙂".repeat(501)), 400, "VALIDATION_ERROR");
+        var noop = data(capacity(owner, id, key(), "2", 1, "相同容量"));
+        assertFalse(noop.get("changed").asBoolean());
+        assertTrue(noop.get("changeId").isNull());
+        assertEquals("2", noop.at("/activity/configVersion").asText());
+        String originalKey = key(), reason = "🙂".repeat(500);
+        var changed = data(capacity(owner, id, originalKey, "2", Integer.MAX_VALUE, reason));
+        assertCapacity(changed.get("activity"), Integer.MAX_VALUE, 0);
+        join(member, id, REVIEW);
+        var pending = current(member, id);
+        error(capacity(owner, id, key(), "2", 2, "旧版本"), 409, "STATE_CONFLICT");
+        data(capacity(owner, id, key(), "3", 2, "缩容"));
+        assertCapacity(data(capacity(owner, id, key(), "4", 3, "审核模式扩容")).get("activity"), 3, 0);
+        assertEquals(pending, current(member, id));
+        jdbc.update("UPDATE activities SET registration_closes_at=UTC_TIMESTAMP(6)-INTERVAL 2 SECOND,starts_at=UTC_TIMESTAMP(6)-INTERVAL 1 SECOND WHERE activity_id=?", id);
+        error(capacity(owner, id, key(), "5", 3, "活动已开始"), 409, "PROCESSING_CLOSED");
+        var replay = capacity(owner, id, originalKey, "2", Integer.MAX_VALUE, reason);
+        assertEquals("true", replay.headers().firstValue("Idempotency-Replayed").orElseThrow());
+        assertEquals(changed, data(replay));
+        error(capacity(owner, id, originalKey, "2", 2, reason), 409, "IDEMPOTENCY_CONFLICT");
+        assertEquals(0, countNotices(id));
+        assertEquals(3, data(owner.get(base(id) + "/changes")).get("items").size());
+    }
+
+    @Test
+    void capacityIncreaseRacingAnEnrollmentAndModeSwitchKeepsTheOriginalQueueFirst() throws Exception {
+        Browser owner = account(), first = account(), newcomer = account();
+        String id = activity(owner, REVIEW, "FREE", 1);
+        approve(owner, id, join(owner, id, REVIEW));
+        join(first, id, REVIEW);
+        data(mode(owner, id, key(), "2", DIRECT, "先到先得"));
+        var responses = parallel(List.of(
+            () -> capacity(owner, id, key(), "3", 2, "扩容"),
+            () -> mode(owner, id, key(), "3", REVIEW, "切回审核"),
+            () -> newcomer.send("POST", base(id) + "/registrations", key(), Map.of("expectedEnrollmentMode", DIRECT))));
+        assertEquals(409, responses.get(2).statusCode(), responses.get(2).body());
+        assertTrue(current(newcomer, id).isNull());
+        var managed = data(owner.get(base(id) + "/participation-management"));
+        if (responses.get(0).statusCode() == 200) {
+            error(responses.get(1), 409, "STATE_CONFLICT");
+            assertEquals("CONFIRMED", current(first, id).get("state").asText());
+            assertCapacity(managed.get("summary"), 2, 2);
+        } else {
+            error(responses.get(0), 409, "STATE_CONFLICT");
+            data(responses.get(1));
+            assertEquals("PENDING", current(first, id).get("state").asText());
+            assertCapacity(managed.get("summary"), 1, 1);
+        }
+    }
+
+    @Test
+    void capacityReductionAndApprovalUseTheOccupiedCountAtTheirActualPosition() throws Exception {
+        Browser owner = account(), member = account();
+        String id = activity(owner, REVIEW, "FREE", 2);
+        approve(owner, id, join(owner, id, REVIEW));
+        String attempt = join(member, id, REVIEW);
+        var results = parallel(List.of(
+            () -> capacity(owner, id, key(), "2", 1, "缩容"),
+            () -> owner.send("POST", base(id) + "/registrations/" + attempt + "/approve", key(), Map.of("expectedVersion", "1"))));
+        var activity = data(owner.get(base(id)));
+        if (results.get(0).statusCode() == 200) {
+            error(results.get(1), 409, "CAPACITY_FULL");
+            assertCapacity(activity, 1, 1);
+            assertEquals("PENDING", current(member, id).get("state").asText());
+        } else {
+            error(results.get(0), 409, "STATE_CONFLICT");
+            data(results.get(1));
+            assertCapacity(activity, 2, 2);
+            assertEquals("CONFIRMED", current(member, id).get("state").asText());
+        }
+    }
+
+    @Test
+    void capacityIncreaseAndWithdrawOrExitSerializeWithoutPromotingAWithdrawnAttempt() throws Exception {
+        Browser owner = account(), head = account(), next = account(), last = account();
+        String id = activity(owner, REVIEW, "FREE", 1);
+        String organizer = join(owner, id, REVIEW);
+        approve(owner, id, organizer);
+        String first = join(head, id, REVIEW);
+        join(next, id, REVIEW);
+        join(last, id, REVIEW);
+        data(mode(owner, id, key(), "2", DIRECT, "迁移候补"));
+        var results = parallel(List.of(
+            () -> capacity(owner, id, key(), "3", 2, "扩容"),
+            () -> withdraw(head, id, first, "2"),
+            () -> directExit(owner, id, organizer, key(), "2")));
+        data(results.get(0));
+        data(results.get(2));
+        assertCapacity(data(owner.get(base(id))), 2, 2);
+        assertEquals("CONFIRMED", current(next, id).get("state").asText());
+        if (results.get(1).statusCode() == 200) {
+            assertEquals("WITHDRAWN", data(head.get(base(id) + "/my-participation")).at("/latestAttempt/state").asText());
+            assertEquals("CONFIRMED", current(last, id).get("state").asText());
+        } else {
+            error(results.get(1), 409, "STATE_CONFLICT");
+            assertEquals("CONFIRMED", current(head, id).get("state").asText());
+            assertEquals("WAITLISTED", current(last, id).get("state").asText());
+        }
+    }
+
+    @Test
+    void capacityIncreaseRollsBackPromotionHistoryNoticesAndReceiptOnEachFailure() throws Exception {
+        Browser owner = account(), member = account();
+        String id = activity(owner, REVIEW, "FREE", 1);
+        approve(owner, id, join(owner, id, REVIEW));
+        join(member, id, REVIEW);
+        data(mode(owner, id, key(), "2", DIRECT, "迁移候补"));
+        var before = current(member, id);
+        var changes = data(owner.get(base(id) + "/changes"));
+        for (String reason : List.of("候补写入失败", "INFO_TEST_FAIL_CHANGE", "INFO_TEST_FAIL_NOTICE",
+                "INFO_TEST_FAIL_RECEIPT", "TIME_TEST_CROSS_START")) {
+            boolean crossing = reason.startsWith("TIME");
+            if (crossing) {
+                jdbc.update("UPDATE activities SET registration_closes_at=UTC_TIMESTAMP(6)-INTERVAL 1 SECOND,starts_at=UTC_TIMESTAMP(6)+INTERVAL 2 SECOND WHERE activity_id=?", id);
+            }
+            jdbc.update("UPDATE activities SET title=? WHERE activity_id=?",
+                "候补写入失败".equals(reason) ? "QUEUE_MOVE_FAIL" : "测试活动", id);
+            String commandKey = key();
+            error(capacity(owner, id, commandKey, "3", 2, reason), crossing ? 409 : 503,
+                crossing ? "PROCESSING_CLOSED" : "RETRYABLE_FAILURE");
+            assertEquals(before, current(member, id));
+            var activity = data(owner.get(base(id)));
+            assertCapacity(activity, 1, 1);
+            assertEquals("3", activity.get("configVersion").asText());
+            assertEquals(changes, data(owner.get(base(id) + "/changes")));
+            assertEquals(1, countNotices(id));
+            assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM command_receipts WHERE command_key=?", Integer.class, commandKey));
+        }
+    }
+
+    private HttpResponse<String> capacity(Browser owner, String id, String key, String version, Object capacity, String reason) throws Exception {
+        return owner.send("POST", base(id) + "/capacity", key,
+            Map.of("expectedConfigVersion", version, "capacity", capacity, "reason", reason));
+    }
+
+    private static void assertCapacity(JsonNode data, int capacity, int confirmed) {
+        assertEquals(capacity, data.get("capacity").asInt());
+        assertEquals(confirmed, data.get("confirmedCount").asInt());
+        assertEquals(capacity - confirmed, data.get("availableSeats").asInt());
+    }
+
     private HttpResponse<String> mode(Browser owner, String id, String key, String version, String mode, String reason) throws Exception {
         return owner.send("POST", base(id) + "/enrollment-mode", key,
             Map.of("expectedConfigVersion", version, "enrollmentMode", mode, "reason", reason));

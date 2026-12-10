@@ -111,6 +111,9 @@ onBeforeUnmount(() => { ++revision; ++generation })
           <button v-if="!editorKind" class="btn btn-secondary" type="button" :disabled="exitReviewBusy" @click="openSettingsEditor('enrollmentMode')">
             {{ data.activity.hasStarted || data.activity.status === 'CANCELLED' ? '查看报名模式变更' : '切换报名模式' }}
           </button>
+          <button v-if="!editorKind" class="btn btn-secondary" type="button" @click="openSettingsEditor('capacity')">
+            {{ data.activity.hasStarted || data.activity.status === 'CANCELLED' ? '查看容量变更' : '调整活动容量' }}
+          </button>
           <button class="btn btn-secondary management-refresh" type="button" :disabled="submitting || exitReviewBusy" @click="load"><AppIcon name="refresh" :size="15" />刷新申请与名单</button>
         </div>
       </header>
@@ -119,7 +122,8 @@ onBeforeUnmount(() => { ++revision; ++generation })
     <ActivityInformationEditor v-if="editorKind && authenticated" :activity-id="props.id" :kind="editorKind"
       @close="editorKind = ''" @updated="load" @schedule-saved="settingsSaved($event, '活动时间已调整')"
       @exit-policy-saved="settingsSaved($event, '退出策略已修改')"
-      @enrollment-mode-saved="settingsSaved($event, '报名模式已切换')" />
+      @enrollment-mode-saved="settingsSaved($event, '报名模式已切换')"
+      @capacity-saved="settingsSaved($event, '活动容量已调整')" />
     <template v-if="authenticated && data">
       <section class="management-summary" aria-label="活动人数汇总">
         <div class="panel"><span>活动容量</span><strong data-summary="capacity">{{ data.summary.capacity }}</strong></div>
@@ -160,6 +164,6 @@ onBeforeUnmount(() => { ++revision; ++generation })
 </template>
 
 <style scoped>
-.management-toolbar { justify-content: flex-end; }
+.management-toolbar { justify-content: flex-end; flex-shrink: 0; max-width: 80%; }
 .management-toolbar .btn { width: 140px; min-height: 42px; justify-content: center; }
 </style>

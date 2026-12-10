@@ -74,7 +74,7 @@ public class ParticipationExitService {
         if (changed != 1) throw conflict("参加记录已变化，请重新查询本人结果");
         if (jdbc.update("UPDATE participation_slots SET current_attempt_id=NULL WHERE slot_id=? AND current_attempt_id=?",
                 target.slot, attempt) != 1) throw conflict("当前参加记录已变化，请重新查询本人结果");
-        queue.fillAfterRelease(id, activity.mode, activity.capacity, activity.starts);
+        queue.fillWaitlist(id, activity.mode, activity.capacity, activity.starts);
         Map<String,Object> result = EnrollmentService.attempt(attempt, id, "EXITED", target.submitted.toString(),
             target.seq, Long.toString(Long.parseLong(version) + 1), false);
         result.put("participationReviewedAt", target.reviewed == null ? null : target.reviewed.toString());

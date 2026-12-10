@@ -55,7 +55,7 @@ public class ExitRequestReviewService {
         if(parent!=1)throw conflict("报名或待审指针已变化");
         if(approve&&jdbc.update("UPDATE participation_slots SET current_attempt_id=NULL WHERE slot_id=? AND current_attempt_id=?",target.slot,target.attempt)!=1)
             throw conflict("当前参加指针已变化");
-        if(approve)queue.fillAfterRelease(id,activity.mode,activity.capacity,activity.starts);
+        if(approve)queue.fillWaitlist(id,activity.mode,activity.capacity,activity.starts);
         Map<String,Object> attempt=EnrollmentService.attempt(target.attempt,id,approve?"EXITED":"CONFIRMED",target.submitted.toString(),target.seq,next(target.version),!approve);
         attempt.put("participationReviewedAt",text(target.participationReviewed));attempt.put("participationReviewReason",target.participationReason);
         attempt.put("withdrawnAt",text(target.withdrawn));attempt.put("exitedAt",approve?at.toString():text(target.exited));

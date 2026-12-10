@@ -1,6 +1,6 @@
 <script setup>
 import { computed, inject, onBeforeUnmount, ref, watch } from 'vue'
-import { readActivityChanges, updateActivityInformation, updateAnnouncement, updateSchedule, updateExitPolicy, updateEnrollmentMode } from '../api/activityInformation.js'
+import { readActivityChanges, updateActivityInformation, updateAnnouncement, updateSchedule, updateExitPolicy, updateEnrollmentMode, updateCapacity } from '../api/activityInformation.js'
 import { readPublicActivity } from '../api/activities.js'
 import { refreshCsrf } from '../api/auth.js'
 import { beijingInput, utcInput } from '../api/drafts.js'
@@ -12,7 +12,7 @@ const props = defineProps({
   activityId: { type: String, required: true },
   kind: { type: String, default: 'info' },
 })
-const emit = defineEmits(['updated', 'close', 'announcement-saved', 'schedule-saved', 'exit-policy-saved', 'enrollment-mode-saved'])
+const emit = defineEmits(['updated', 'close', 'announcement-saved', 'schedule-saved', 'exit-policy-saved', 'enrollment-mode-saved', 'capacity-saved'])
 const session = useSession()
 const notifications = inject(notificationsKey, null)
 const informationFields = [
@@ -28,9 +28,11 @@ const scheduleFields = [
 ]
 const isAnnouncement = computed(() => props.kind === 'announcement')
 const isSchedule = computed(() => props.kind === 'schedule')
+const isCapacity = computed(() => props.kind === 'capacity')
 const setting = computed(() => ({
   exitPolicy: { label: '退出策略', options: exitLabels },
   enrollmentMode: { label: '报名模式', options: modeLabels },
+  capacity: { label: '活动容量' },
 })[props.kind])
 const preserveDraft = computed(() => isAnnouncement.value || isSchedule.value || Boolean(setting.value))
 const fields = computed(() => setting.value ? [{ name: props.kind, label: setting.value.label }] : ({
@@ -39,7 +41,7 @@ const fields = computed(() => setting.value ? [{ name: props.kind, label: settin
   schedule: scheduleFields,
 })[props.kind])
 const fieldPrefix = computed(() => 'activity-' + props.kind + '-')
-const title = computed(() => ({ info: '编辑活动信息', announcement: '编辑活动公告', schedule: '调整活动时间', exitPolicy: '修改退出策略', enrollmentMode: '切换报名模式' })[props.kind])
+const title = computed(() => ({ info: '编辑活动信息', announcement: '编辑活动公告', schedule: '调整活动时间', exitPolicy: '修改退出策略', enrollmentMode: '切换报名模式', capacity: '调整活动容量' })[props.kind])
 const saveLabel = computed(() => setting.value ? '保存' + setting.value.label
   : ({ info: '保存活动信息', announcement: '保存公告', schedule: '保存活动时间' })[props.kind])
 const activity = ref(null), changes = ref(null), form = ref({}), reason = ref('')
@@ -92,6 +94,7 @@ async function load(resetForm = true) {
     const types = {
       info: ['INFO_UPDATED'], announcement: ['ANNOUNCEMENT_PUBLISHED', 'ANNOUNCEMENT_UPDATED'],
       schedule: ['TIME_UPDATED'], exitPolicy: ['EXIT_POLICY_UPDATED'], enrollmentMode: ['ENROLLMENT_MODE_UPDATED'],
+      capacity: ['CAPACITY_UPDATED'],
     }
     changes.value = history.items.filter(change => types[props.kind].includes(change.type))
     activity.value = latest
@@ -102,9 +105,9 @@ async function load(resetForm = true) {
     } else if (setting.value) {
       const field = props.kind
       const draft = form.value[field]
-      const keep = command.value || (!resetForm && draft !== settingBaseline)
-      form.value = { [field]: keep && draft ? draft : latest[field] }
-      settingBaseline = latest[field]
+      const keep = command.value || (!resetForm && (isCapacity.value || draft !== settingBaseline))
+      settingBaseline = isCapacity.value ? String(latest[field]) : latest[field]
+      form.value = { [field]: keep ? draft ?? settingBaseline : settingBaseline }
     } else if (resetForm && !command.value) syncForm(latest)
     return true
   } catch (error) {
@@ -124,9 +127,12 @@ function validate() {
   const values = { reason: reason.value, ...form.value }
   for (const { name, label, limit } of [...fields.value, { name: 'reason', label: '变更说明', limit: 500 }]) {
     const value = values[name] ?? ''
-    const trimmed = value.replace(/^[\p{Z}\u0009-\u000d\u001c-\u001f]+|[\p{Z}\u0009-\u000d\u001c-\u001f]+$/gu, '')
+    const trimmed = name === 'capacity' ? value.trim()
+      : value.replace(/^[\p{Z}\u0009-\u000d\u001c-\u001f]+|[\p{Z}\u0009-\u000d\u001c-\u001f]+$/gu, '')
     if (!trimmed && !(isSchedule.value && name === 'endsAt')) errors.value[name] = '请填写' + label + '。'
-    else if (limit && [...(name === 'description' ? value : trimmed)].length > limit) errors.value[name] = '请控制在 ' + limit + ' 个字符内。'
+    else if (name === 'capacity' && (!/^\d+$/.test(trimmed) || Number(trimmed) < 1 || Number(trimmed) > 2147483647)) {
+      errors.value[name] = '容量须为 1 至 2147483647 的整数。'
+    } else if (limit && [...(name === 'description' ? value : trimmed)].length > limit) errors.value[name] = '请控制在 ' + limit + ' 个字符内。'
   }
   return Object.keys(errors.value).length === 0
 }
@@ -147,7 +153,8 @@ function newCommand() {
   const current = activity.value
   const fieldsToSend = isAnnouncement.value
     ? { body: form.value.body, expectedAnnouncementVersion: current.announcement?.announcementVersion ?? null }
-    : isSchedule.value ? changedTimes() : setting.value ? { [props.kind]: form.value[props.kind] }
+    : isSchedule.value ? changedTimes() : isCapacity.value ? { capacity: Number(form.value.capacity.trim()) }
+      : setting.value ? { [props.kind]: form.value[props.kind] }
       : Object.fromEntries(fields.value.filter(({ name }) => form.value[name] !== current[name])
       .map(({ name }) => [name, form.value[name]]))
   return { key: crypto.randomUUID(), body: JSON.stringify({
@@ -169,7 +176,8 @@ async function submit() {
     if (!original) storeCommand(key, newCommand())
     sent = true
     const write = { info: updateActivityInformation, announcement: updateAnnouncement,
-      schedule: updateSchedule, exitPolicy: updateExitPolicy, enrollmentMode: updateEnrollmentMode }[props.kind]
+      schedule: updateSchedule, exitPolicy: updateExitPolicy, enrollmentMode: updateEnrollmentMode,
+      capacity: updateCapacity }[props.kind]
     const result = await write(props.activityId, command.value, csrf)
     if (!active(ticket, key)) return
     storeCommand(key, null)
@@ -184,7 +192,8 @@ async function submit() {
       return
     }
     if (setting.value) {
-      emit(props.kind === 'exitPolicy' ? 'exit-policy-saved' : 'enrollment-mode-saved', result.changed)
+      const events = { exitPolicy: 'exit-policy-saved', enrollmentMode: 'enrollment-mode-saved', capacity: 'capacity-saved' }
+      emit(events[props.kind], result.changed)
       return
     }
     notice.value = result.changed ? '活动信息已更新，通知已发给变更前的成功名单。' : '没有变更。'
@@ -212,7 +221,7 @@ function reload() {
 
 function displayChange(value) {
   if (isSchedule.value) return beijingTime(value)
-  return setting.value ? setting.value.options[value] : value
+  return setting.value?.options ? setting.value.options[value] : value
 }
 
 watch([actor, () => props.activityId, () => props.kind], () => {
@@ -227,7 +236,8 @@ watch([actor, () => props.activityId, () => props.kind], () => {
     try {
       const pending = JSON.parse(command.value.body)
       form.value = isSchedule.value ? scheduleInputs(pending)
-        : setting.value ? { [props.kind]: pending[props.kind] } : { body: pending.body }
+        : isCapacity.value ? { capacity: String(pending.capacity) }
+          : setting.value ? { [props.kind]: pending[props.kind] } : { body: pending.body }
       reason.value = pending.reason
     } catch {
       storeCommand(storageKey.value, null)
@@ -259,14 +269,19 @@ onBeforeUnmount(() => { ++generation; ++revision })
       <p v-if="kind === 'enrollmentMode' && !editingClosed" class="field-help">
         切到先到先得时，原待审申请按提交顺序录入，满额后转候补。切回审核时，候补转为待审。已报名成功者保留名额。
       </p>
+      <p v-if="isCapacity && activity && !editingClosed" class="field-help">
+        当前成功 {{ activity.confirmedCount }} 人。先到先得活动扩容后，新增名额优先补录旧候补。
+      </p>
       <div v-for="field in fields" :key="field.name" class="activity-info-field">
         <label :for="fieldPrefix + field.name">{{ field.label }}</label>
         <input v-if="isSchedule" :id="fieldPrefix + field.name" v-model="form[field.name]" type="datetime-local" step="0.001"
           :required="field.name !== 'endsAt'" :disabled="submitting || Boolean(command) || timeLocked(field.name)" :aria-invalid="Boolean(errors[field.name])" />
-        <select v-else-if="setting" :id="fieldPrefix + field.name" v-model="form[field.name]"
+        <select v-else-if="setting?.options" :id="fieldPrefix + field.name" v-model="form[field.name]"
           required :disabled="submitting || Boolean(command) || editingClosed" :aria-invalid="Boolean(errors[field.name])">
           <option v-for="(label, value) in setting.options" :key="value" :value="value">{{ label }}</option>
         </select>
+        <input v-else-if="isCapacity" :id="fieldPrefix + field.name" v-model="form[field.name]" inputmode="numeric"
+          required :disabled="submitting || Boolean(command) || editingClosed" :aria-invalid="Boolean(errors[field.name])" />
         <textarea v-else-if="field.multiline" :id="fieldPrefix + field.name" v-model="form[field.name]" rows="4"
           required :disabled="submitting || Boolean(command)" :aria-invalid="Boolean(errors[field.name])" />
         <input v-else :id="fieldPrefix + field.name" v-model="form[field.name]"
