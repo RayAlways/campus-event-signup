@@ -24,6 +24,7 @@ export const updateSchedule = (id, command, csrf) => writeActivityChange(id, '/s
 export const updateExitPolicy = (id, command, csrf) => writeActivityChange(id, '/exit-policy', 'POST', command, csrf)
 export const updateEnrollmentMode = (id, command, csrf) => writeActivityChange(id, '/enrollment-mode', 'POST', command, csrf)
 export const updateCapacity = (id, command, csrf) => writeActivityChange(id, '/capacity', 'POST', command, csrf)
+export const cancelActivity = (id, command, csrf) => writeActivityChange(id, '/cancel', 'POST', command, csrf)
 
 export const readNotifications = () => request('/api/my/notifications', options)
 

@@ -16,7 +16,7 @@ import tools.jackson.databind.ObjectMapper;
 public class EnrollmentService {
     private final JdbcTemplate jdbc;private final CommandReceipts receipts;private final ObjectMapper json;private final TransactionTemplate tx;
     private final RegistrationQueue queue;
-    private record Activity(String id,int capacity,String mode,String policy,Instant opens,Instant closes,Instant starts,Instant closedAt){}
+    private record Activity(String status,int capacity,String mode,Instant opens,Instant closes,Instant starts,Instant closedAt){}
     public EnrollmentService(JdbcTemplate jdbc,CommandReceipts receipts,ObjectMapper json,PlatformTransactionManager manager,RegistrationQueue queue){
         this.jdbc=jdbc;this.receipts=receipts;this.json=json;this.queue=queue;tx=new TransactionTemplate(manager);tx.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
     }
@@ -34,6 +34,7 @@ public class EnrollmentService {
     }
     private DraftService.Result execute(String actor,String id,String key,String digest,String expectedMode,String previous){
         Activity a=activity(id,true);var prior=receipts.find(actor,key);if(prior.isPresent())return replay(prior.get(),digest);
+        if("CANCELLED".equals(a.status))throw failure("PROCESSING_CLOSED","活动已取消");
         Instant first=now();
         if(!a.mode.equals(expectedMode))throw failure("STATE_CONFLICT","报名方式已变化，请刷新活动后重新确认操作");
         var slots=jdbc.queryForList("SELECT slot_id,current_attempt_id FROM participation_slots WHERE activity_id=? AND user_id=?",id,actor);
@@ -83,19 +84,23 @@ public class EnrollmentService {
         """;}
     public Map<String,Object> mine(String actor,String rawId){
         String id=DraftFields.positiveId(rawId,"activityId");
-        return jdbc.query("SELECT a.activity_id,a.owner_id,a.exit_policy,a.starts_at,UTC_TIMESTAMP(6) AS read_time,"+ownColumns()+
+        return jdbc.query("SELECT a.activity_id,a.owner_id,a.status,a.exit_policy,a.starts_at,UTC_TIMESTAMP(6) AS read_time,"+ownColumns()+
             " FROM activities a LEFT JOIN participation_slots s ON s.activity_id=a.activity_id AND s.user_id=? "+ownJoins()+
-            " WHERE a.activity_id=? AND a.status='PUBLISHED' AND a.published_at IS NOT NULL",
+            " WHERE a.activity_id=? AND a.status IN ('PUBLISHED','CANCELLED') AND a.published_at IS NOT NULL",
             (r,n)->projectMine(r,id,actor),actor,id).stream().findFirst().orElseThrow(EnrollmentService::missing);
     }
 
     static Map<String,Object> projectMine(ResultSet r,String id,String actor)throws SQLException{
                 Map<String,Object> current=readAttempt(r,"current",id,true),latest=readAttempt(r,"latest",id,Objects.equals(r.getString("current_id"),r.getString("latest_id")));
                 Map<String,Object> result=new LinkedHashMap<>();result.put("activityId",id);result.put("canManage",actor.equals(r.getString("owner_id")));result.put("exitPolicy",r.getString("exit_policy"));result.put("currentAttempt",current);result.put("latestAttempt",latest);result.put("currentExitRequest",ExitRequestReader.read(r,"cq"));result.put("latestExitRequest",ExitRequestReader.read(r,"lq"));
-                result.put("canExit",current!=null && "CONFIRMED".equals(current.get("state")) && "FREE".equals(r.getString("exit_policy")) && time(r,"read_time").isBefore(time(r,"starts_at")));result.put("hasParticipation",current!=null && "CONFIRMED".equals(current.get("state")));result.put("processingClosed",!time(r,"read_time").isBefore(time(r,"starts_at")));return result;
+                boolean cancelled="CANCELLED".equals(r.getString("status"));
+                boolean closed=cancelled || !time(r,"read_time").isBefore(time(r,"starts_at"));
+                boolean participating=!cancelled && current!=null && "CONFIRMED".equals(current.get("state"));
+                result.put("canExit",participating && !closed && "FREE".equals(r.getString("exit_policy")));
+                result.put("hasParticipation",participating);result.put("processingClosed",closed);return result;
     }
-    private Activity activity(String id,boolean lock){return jdbc.query("SELECT activity_id,capacity,enrollment_mode,exit_policy,registration_opens_at,registration_closes_at,starts_at,registration_closed_at FROM activities WHERE activity_id=? AND status='PUBLISHED' AND published_at IS NOT NULL"+(lock?" FOR UPDATE":""),
-        (r,n)->new Activity(r.getString(1),r.getInt(2),r.getString(3),r.getString(4),time(r,"registration_opens_at"),time(r,"registration_closes_at"),time(r,"starts_at"),time(r,"registration_closed_at")),id).stream().findFirst().orElseThrow(EnrollmentService::missing);}
+    private Activity activity(String id,boolean lock){return jdbc.query("SELECT status,capacity,enrollment_mode,registration_opens_at,registration_closes_at,starts_at,registration_closed_at FROM activities WHERE activity_id=? AND status IN ('PUBLISHED','CANCELLED') AND published_at IS NOT NULL"+(lock?" FOR UPDATE":""),
+        (r,n)->new Activity(r.getString("status"),r.getInt("capacity"),r.getString("enrollment_mode"),time(r,"registration_opens_at"),time(r,"registration_closes_at"),time(r,"starts_at"),time(r,"registration_closed_at")),id).stream().findFirst().orElseThrow(EnrollmentService::missing);}
     private static void validateWindow(Activity a,Instant now){
         validateTime(now,a.opens,a.closes,a.starts,a.closedAt);
     }

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, inject, onBeforeUnmount, ref, watch } from 'vue'
-import { readActivityChanges, updateActivityInformation, updateAnnouncement, updateSchedule, updateExitPolicy, updateEnrollmentMode, updateCapacity } from '../api/activityInformation.js'
+import { readActivityChanges, updateActivityInformation, updateAnnouncement, updateSchedule, updateExitPolicy, updateEnrollmentMode, updateCapacity, cancelActivity } from '../api/activityInformation.js'
 import { readPublicActivity } from '../api/activities.js'
 import { refreshCsrf } from '../api/auth.js'
 import { beijingInput, utcInput } from '../api/drafts.js'
@@ -12,7 +12,7 @@ const props = defineProps({
   activityId: { type: String, required: true },
   kind: { type: String, default: 'info' },
 })
-const emit = defineEmits(['updated', 'close', 'announcement-saved', 'schedule-saved', 'exit-policy-saved', 'enrollment-mode-saved', 'capacity-saved'])
+const emit = defineEmits(['updated', 'close', 'announcement-saved', 'schedule-saved', 'exit-policy-saved', 'enrollment-mode-saved', 'capacity-saved', 'cancelled'])
 const session = useSession()
 const notifications = inject(notificationsKey, null)
 const informationFields = [
@@ -29,24 +29,28 @@ const scheduleFields = [
 const isAnnouncement = computed(() => props.kind === 'announcement')
 const isSchedule = computed(() => props.kind === 'schedule')
 const isCapacity = computed(() => props.kind === 'capacity')
+const isCancellation = computed(() => props.kind === 'cancel')
 const setting = computed(() => ({
   exitPolicy: { label: '退出策略', options: exitLabels },
   enrollmentMode: { label: '报名模式', options: modeLabels },
   capacity: { label: '活动容量' },
 })[props.kind])
-const preserveDraft = computed(() => isAnnouncement.value || isSchedule.value || Boolean(setting.value))
+const preserveDraft = computed(() => isAnnouncement.value || isSchedule.value || isCancellation.value || Boolean(setting.value))
 const fields = computed(() => setting.value ? [{ name: props.kind, label: setting.value.label }] : ({
   info: informationFields,
   announcement: [{ name: 'body', label: '公告正文', limit: 5000, multiline: true }],
   schedule: scheduleFields,
+  cancel: [],
 })[props.kind])
 const fieldPrefix = computed(() => 'activity-' + props.kind + '-')
-const title = computed(() => ({ info: '编辑活动信息', announcement: '编辑活动公告', schedule: '调整活动时间', exitPolicy: '修改退出策略', enrollmentMode: '切换报名模式', capacity: '调整活动容量' })[props.kind])
+const title = computed(() => ({ info: '编辑活动信息', announcement: '编辑活动公告', schedule: '调整活动时间', exitPolicy: '修改退出策略', enrollmentMode: '切换报名模式', capacity: '调整活动容量', cancel: '取消活动' })[props.kind])
 const saveLabel = computed(() => setting.value ? '保存' + setting.value.label
-  : ({ info: '保存活动信息', announcement: '保存公告', schedule: '保存活动时间' })[props.kind])
+  : ({ info: '保存活动信息', announcement: '保存公告', schedule: '保存活动时间', cancel: '确认取消活动' })[props.kind])
 const activity = ref(null), changes = ref(null), form = ref({}), reason = ref('')
-const editingClosed = computed(() => (isSchedule.value && activity.value?.hasStarted)
-  || (setting.value && (activity.value?.hasStarted || activity.value?.status === 'CANCELLED')))
+const activityCancelled = computed(() => activity.value?.status === 'CANCELLED')
+const editingClosed = computed(() => activityCancelled.value
+  || (activity.value?.hasStarted && (isSchedule.value || isCancellation.value || Boolean(setting.value))))
+const reasonLabel = computed(() => isCancellation.value ? '取消原因' : '变更说明')
 const loading = ref(false), submitting = ref(false), failure = ref(''), notice = ref(''), errors = ref({})
 const actor = computed(() => session.state.status === 'authenticated' ? session.state.user?.userId : null)
 const storageKey = computed(() => 'campus:activity-' + props.kind + ':' + actor.value + ':' + props.activityId)
@@ -95,6 +99,7 @@ async function load(resetForm = true) {
       info: ['INFO_UPDATED'], announcement: ['ANNOUNCEMENT_PUBLISHED', 'ANNOUNCEMENT_UPDATED'],
       schedule: ['TIME_UPDATED'], exitPolicy: ['EXIT_POLICY_UPDATED'], enrollmentMode: ['ENROLLMENT_MODE_UPDATED'],
       capacity: ['CAPACITY_UPDATED'],
+      cancel: ['ACTIVITY_CANCELLED'],
     }
     changes.value = history.items.filter(change => types[props.kind].includes(change.type))
     activity.value = latest
@@ -125,7 +130,7 @@ async function load(resetForm = true) {
 
 function validate() {
   const values = { reason: reason.value, ...form.value }
-  for (const { name, label, limit } of [...fields.value, { name: 'reason', label: '变更说明', limit: 500 }]) {
+  for (const { name, label, limit } of [...fields.value, { name: 'reason', label: reasonLabel.value, limit: 500 }]) {
     const value = values[name] ?? ''
     const trimmed = name === 'capacity' ? value.trim()
       : value.replace(/^[\p{Z}\u0009-\u000d\u001c-\u001f]+|[\p{Z}\u0009-\u000d\u001c-\u001f]+$/gu, '')
@@ -144,7 +149,7 @@ function changedTimes() {
 
 function timeLocked(name) {
   const current = activity.value
-  return !current || current.hasStarted
+  return !current || editingClosed.value
     || (name === 'registrationOpensAt' && current.registrationPhase !== 'NOT_OPEN')
     || (name === 'registrationClosesAt' && current.registrationPhase === 'CLOSED')
 }
@@ -177,12 +182,16 @@ async function submit() {
     sent = true
     const write = { info: updateActivityInformation, announcement: updateAnnouncement,
       schedule: updateSchedule, exitPolicy: updateExitPolicy, enrollmentMode: updateEnrollmentMode,
-      capacity: updateCapacity }[props.kind]
+      capacity: updateCapacity, cancel: cancelActivity }[props.kind]
     const result = await write(props.activityId, command.value, csrf)
     if (!active(ticket, key)) return
     storeCommand(key, null)
     reason.value = ''
     if (result.changed) notifications?.refresh()
+    if (isCancellation.value) {
+      emit('cancelled', result.changed)
+      return
+    }
     if (isAnnouncement.value) {
       emit('announcement-saved', result.changed)
       return
@@ -237,7 +246,8 @@ watch([actor, () => props.activityId, () => props.kind], () => {
       const pending = JSON.parse(command.value.body)
       form.value = isSchedule.value ? scheduleInputs(pending)
         : isCapacity.value ? { capacity: String(pending.capacity) }
-          : setting.value ? { [props.kind]: pending[props.kind] } : { body: pending.body }
+          : setting.value ? { [props.kind]: pending[props.kind] }
+            : isCancellation.value ? {} : { body: pending.body }
       reason.value = pending.reason
     } catch {
       storeCommand(storageKey.value, null)
@@ -262,10 +272,14 @@ onBeforeUnmount(() => { ++generation; ++revision })
       <p class="editor-warning">上次编辑结果尚未确认。重试会先查询最新信息，再使用原请求。</p>
       <button class="btn btn-primary" type="button" :disabled="submitting || loading" @click="submit">重试原编辑</button>
     </template>
-    <form v-if="preserveDraft ? (activity || command || Object.keys(form).length) : (activity && !command)" novalidate @submit.prevent="submit">
+    <form v-if="preserveDraft ? (activity || command || reason || Object.keys(form).length) : (activity && !command)" novalidate @submit.prevent="submit">
+      <p v-if="activityCancelled" class="editor-warning">活动已取消，仍可查看变更记录。</p>
+      <p v-else-if="isCancellation" class="editor-warning">
+        {{ editingClosed ? '活动已开始，不能取消。' : '确认后将关闭报名及待处理申请，并通知变更前的成功报名者。此操作无法撤销。' }}
+      </p>
       <p v-if="isSchedule" class="field-help">全部时间使用北京时间。到达原报名开始或截止后，对应时间锁定。清空活动结束时间可移除结束安排。</p>
-      <p v-if="isSchedule && activity?.hasStarted" class="editor-warning">活动已开始，时间变更记录仍可查看。</p>
-      <p v-if="setting && editingClosed" class="editor-warning">当前只能查看{{ setting.label }}变更记录。</p>
+      <p v-if="isSchedule && activity?.hasStarted && !activityCancelled" class="editor-warning">活动已开始，时间变更记录仍可查看。</p>
+      <p v-if="setting && editingClosed && !activityCancelled" class="editor-warning">当前只能查看{{ setting.label }}变更记录。</p>
       <p v-if="kind === 'enrollmentMode' && !editingClosed" class="field-help">
         切到先到先得时，原待审申请按提交顺序录入，满额后转候补。切回审核时，候补转为待审。已报名成功者保留名额。
       </p>
@@ -283,15 +297,15 @@ onBeforeUnmount(() => { ++generation; ++revision })
         <input v-else-if="isCapacity" :id="fieldPrefix + field.name" v-model="form[field.name]" inputmode="numeric"
           required :disabled="submitting || Boolean(command) || editingClosed" :aria-invalid="Boolean(errors[field.name])" />
         <textarea v-else-if="field.multiline" :id="fieldPrefix + field.name" v-model="form[field.name]" rows="4"
-          required :disabled="submitting || Boolean(command)" :aria-invalid="Boolean(errors[field.name])" />
+          required :disabled="submitting || Boolean(command) || editingClosed" :aria-invalid="Boolean(errors[field.name])" />
         <input v-else :id="fieldPrefix + field.name" v-model="form[field.name]"
-          required :disabled="submitting || Boolean(command)" :aria-invalid="Boolean(errors[field.name])" />
+          required :disabled="submitting || Boolean(command) || editingClosed" :aria-invalid="Boolean(errors[field.name])" />
         <p v-if="errors[field.name]" class="field-error">{{ errors[field.name] }}</p>
       </div>
       <div v-if="!editingClosed || command || reason" class="activity-info-field">
-        <label :for="fieldPrefix + 'reason'">变更说明</label>
+        <label :for="fieldPrefix + 'reason'">{{ reasonLabel }}</label>
         <textarea :id="fieldPrefix + 'reason'" v-model="reason" rows="3" required :disabled="submitting || Boolean(command) || editingClosed" :aria-invalid="Boolean(errors.reason)" :aria-describedby="fieldPrefix + 'reason-help'" />
-        <small :id="fieldPrefix + 'reason-help'" class="field-help">必填，最多 500 字符。变更说明将发送给变更前的成功报名者。</small>
+        <small :id="fieldPrefix + 'reason-help'" class="field-help">必填，最多 500 字符。{{ reasonLabel }}将发送给变更前的成功报名者。</small>
         <p v-if="errors.reason" class="field-error">{{ errors.reason }}</p>
       </div>
       <button v-if="!command && !editingClosed" class="btn btn-primary" type="submit" :disabled="submitting || loading || !activity">{{ saveLabel }}</button>
@@ -304,7 +318,7 @@ onBeforeUnmount(() => { ++generation; ++revision })
         <p class="field-help">{{ beijingTime(isAnnouncement ? change.after.announcement.publishedAt : change.occurredAt) }} · 北京时间</p>
         <p class="description">{{ isAnnouncement ? '变更说明：' : '' }}{{ change.reason }}</p>
         <p v-if="isAnnouncement" class="description">{{ change.after.announcement.body }}</p>
-        <dl v-else class="activity-info-diff">
+        <dl v-else-if="!isCancellation" class="activity-info-diff">
           <template v-for="field in fields" :key="field.name">
             <template v-if="change.before[field.name] !== change.after[field.name]">
               <dt>{{ field.label }}</dt>

@@ -1435,6 +1435,296 @@ class ActivityInformationIntegrationTests {
         }
     }
 
+    @Test
+    void cancellationPreservesConfirmedHistoryAndClosesWaitingAndPendingExit() throws Exception {
+        Browser owner = account(), member = account(), waiting = account(), former = account();
+        String id = activity(owner, REVIEW, REVIEW, 2);
+        String ownerAttempt = join(owner, id, REVIEW), memberAttempt = join(member, id, REVIEW);
+        approve(owner, id, ownerAttempt);
+        approve(owner, id, memberAttempt);
+        String waitingAttempt = join(waiting, id, REVIEW), formerAttempt = join(former, id, REVIEW);
+        data(withdraw(former, id, formerAttempt, "1"));
+        String exitId = exitRequest(member, id, memberAttempt, "2");
+        data(mode(owner, id, key(), "2", DIRECT, "准备候补"));
+        var waitingBefore = current(waiting, id);
+        jdbc.update("UPDATE activities SET registration_closes_at=UTC_TIMESTAMP(6)-INTERVAL 1 SECOND WHERE activity_id=?", id);
+
+        var cancelled = data(cancel(owner, id, key(), "3", "　<em>场地停用</em>　"));
+        var detail = data(new Browser().get(base(id)));
+        var publicSnapshot = (tools.jackson.databind.node.ObjectNode) detail.deepCopy();
+        publicSnapshot.put("serverTime", cancelled.at("/activity/serverTime").asText());
+        assertEquals(cancelled.get("activity"), publicSnapshot);
+        assertEquals("CANCELLED", detail.get("status").asText());
+        assertEquals("CANCELLED", detail.get("registrationPhase").asText());
+        assertEquals(2, detail.get("capacity").asInt());
+        assertEquals(2, detail.get("confirmedCount").asInt());
+        assertTrue(detail.get("availableSeats").isNull());
+        assertEquals("<em>场地停用</em>", detail.get("cancellationReason").asText());
+        assertEquals("4", detail.get("configVersion").asText());
+        String cancelledAt = detail.get("cancelledAt").asText();
+
+        var memberMine = data(member.get(base(id) + "/my-participation"));
+        assertEquals(memberAttempt, memberMine.at("/currentAttempt/attemptId").asText());
+        assertEquals("CONFIRMED", memberMine.at("/currentAttempt/state").asText());
+        assertEquals("4", memberMine.at("/currentAttempt/version").asText());
+        assertTrue(memberMine.at("/currentAttempt/exitedAt").isNull());
+        assertTrue(memberMine.at("/currentAttempt/pendingExitRequestId").isNull());
+        assertTrue(memberMine.get("processingClosed").asBoolean());
+        assertFalse(memberMine.get("hasParticipation").asBoolean());
+        assertFalse(memberMine.get("canExit").asBoolean());
+        assertTrue(memberMine.get("currentExitRequest").isNull());
+        assertEquals(exitId, memberMine.at("/latestExitRequest/exitRequestId").asText());
+        assertEquals("CLOSED_ACTIVITY_CANCELLED", memberMine.at("/latestExitRequest/state").asText());
+        assertEquals("2", memberMine.at("/latestExitRequest/version").asText());
+        assertEquals(cancelledAt, memberMine.at("/latestExitRequest/resolvedAt").asText());
+        assertTrue(memberMine.at("/latestExitRequest/reviewedAt").isNull());
+        assertEquals(ownerAttempt, current(owner, id).get("attemptId").asText());
+        assertEquals("2", current(owner, id).get("version").asText());
+
+        var waitHistory = data(waiting.get(base(id) + "/my-participation/history"));
+        assertTrue(waitHistory.get("currentAttemptId").isNull());
+        assertEquals(waitingAttempt, waitHistory.at("/items/0/attempt/attemptId").asText());
+        assertMigrated(waitingBefore, waitHistory.at("/items/0/attempt"), "CLOSED_ACTIVITY_CANCELLED", "3");
+        assertEquals(cancelledAt, waitHistory.at("/items/0/endedAt").asText());
+        assertTrue(waitHistory.at("/items/0/attempt/withdrawnAt").isNull());
+        assertEquals("WITHDRAWN", data(former.get(base(id) + "/my-participation/history")).at("/items/0/attempt/state").asText());
+        var group = data(member.get("/api/my/participations")).at("/items/0");
+        assertEquals(id, group.at("/activity/activityId").asText());
+        assertFalse(group.at("/myParticipation/hasParticipation").asBoolean());
+        var management = data(owner.get(base(id) + "/participation-management"));
+        assertEquals(2, management.get("roster").size());
+        assertEquals(0, management.at("/summary/waitlistedCount").asInt());
+        assertTrue(management.at("/summary/availableSeats").isNull());
+        var managedExit = data(owner.get(base(id) + "/exit-requests"));
+        assertTrue(managedExit.get("processingClosed").asBoolean());
+        assertFalse(managedExit.at("/items/0/hasParticipation").asBoolean());
+        error(waiting.get(base(id) + "/exit-requests"), 403, "FORBIDDEN");
+        error(waiting.get(base(id) + "/participation-management"), 403, "FORBIDDEN");
+        assertFalse(detail.has("roster"));
+        assertFalse(detail.has("exitRequest"));
+        var change = data(owner.get(base(id) + "/changes")).at("/items/0");
+        assertEquals("PUBLISHED", change.at("/before/status").asText());
+        assertTrue(change.at("/before/cancellationReason").isNull());
+        assertTrue(change.at("/before/cancelledAt").isNull());
+        assertEquals("CANCELLED", change.at("/after/status").asText());
+        assertEquals(cancelledAt, change.at("/after/cancelledAt").asText());
+        for (Browser recipient : List.of(owner, member)) {
+            var notice = data(recipient.get(INBOX)).at("/items/0");
+            assertEquals("ACTIVITY_CANCELLED", notice.get("type").asText());
+            assertEquals(change.get("changeId"), notice.get("changeId"));
+            assertEquals("/activities/" + id, notice.get("activityPath").asText());
+            assertTrue(notice.get("readAt").isNull());
+            data(recipient.send("POST", INBOX + "/" + notice.get("notificationId").asText() + "/read", null, null));
+            assertFalse(data(recipient.get(INBOX)).at("/items/0/readAt").isNull());
+        }
+        assertEquals(0, data(waiting.get(INBOX)).get("unreadCount").asInt());
+        assertEquals(0, data(former.get(INBOX)).get("unreadCount").asInt());
+    }
+
+    @Test
+    void cancellationBlocksAllNewActivityCommandsButKeepsOriginalReceipts() throws Exception {
+        Browser owner = account(), member = account(), pending = account(), former = account();
+        String id = activity(owner, REVIEW, REVIEW, 2), api = base(id);
+        String originalKey = key();
+        var enrollment = Map.of("expectedEnrollmentMode", REVIEW);
+        var original = data(pending.send("POST", api + "/registrations", originalKey, enrollment));
+        String pendingAttempt = original.at("/attempt/attemptId").asText();
+        String memberAttempt = join(member, id, REVIEW), formerAttempt = join(former, id, REVIEW);
+        approve(owner, id, memberAttempt);
+        data(withdraw(former, id, formerAttempt, "1"));
+        String exit = exitRequest(member, id, memberAttempt, "2");
+        var originalInfo = Map.of("title", "取消前标题", "expectedConfigVersion", "2", "reason", "更正");
+        String infoKey = key();
+        var info = data(update(owner, id, infoKey, originalInfo));
+        var outcome = data(cancel(owner, id, key(), "3", "取消"));
+        assertEquals("CLOSED_ACTIVITY_CANCELLED", data(pending.get(api + "/my-participation")).at("/latestAttempt/state").asText());
+        assertEquals(original, data(pending.send("POST", api + "/registrations", originalKey, enrollment)));
+        assertEquals(info, data(update(owner, id, infoKey, originalInfo)));
+
+        error(former.send("POST", api + "/registrations", key(),
+            Map.of("expectedEnrollmentMode", REVIEW, "expectedPreviousAttemptId", formerAttempt)), 409, "PROCESSING_CLOSED");
+        error(withdraw(pending, id, pendingAttempt, "2"), 409, "STATE_CONFLICT");
+        error(directExit(member, id, memberAttempt, key(), "4"), 409, "PROCESSING_CLOSED");
+        for (String action : List.of("approve", "reject")) {
+            error(owner.send("POST", api + "/registrations/" + pendingAttempt + "/" + action, key(),
+                Map.of("expectedVersion", "2")), 409, "STATE_CONFLICT");
+            error(resolveExit(owner, id, exit, action), 409, "STATE_CONFLICT");
+        }
+        error(member.send("POST", api + "/exit-requests/" + exit + "/withdraw", key(), Map.of("expectedVersion", "2")), 409, "STATE_CONFLICT");
+        error(member.send("POST", api + "/registrations/" + memberAttempt + "/exit-requests", key(),
+            Map.of("expectedVersion", "4", "reason", "新退出")), 409, "STATE_CONFLICT");
+        error(update(owner, id, key(), Map.of("title", "新标题", "expectedConfigVersion", "4", "reason", "编辑")), 409, "STATE_CONFLICT");
+        error(announce(owner, id, key(), announcement("4", null, "新公告", "编辑")), 409, "STATE_CONFLICT");
+        error(reschedule(owner, id, key(), Map.of("expectedConfigVersion", "4", "reason", "改期")), 409, "STATE_CONFLICT");
+        error(exitPolicy(owner, id, key(), policy("4", "FREE", "改退出策略")), 409, "STATE_CONFLICT");
+        error(mode(owner, id, key(), "4", DIRECT, "改模式"), 409, "STATE_CONFLICT");
+        error(capacity(owner, id, key(), "4", 4, "扩容"), 409, "STATE_CONFLICT");
+        assertEquals(outcome.at("/activity/configVersion"), data(owner.get(api)).get("configVersion"));
+        assertEquals(2, data(owner.get(api + "/changes")).get("items").size());
+    }
+
+    @Test
+    void cancellationValidatesOwnershipVersionReasonAndDifferentKeyRepeat() throws Exception {
+        Browser owner = account(), outsider = account(), anonymous = new Browser();
+        anonymous.refreshCsrf();
+        String id = activity(owner, REVIEW, "FREE", 1);
+        error(cancel(anonymous, id, key(), "2", "原因"), 401, "UNAUTHENTICATED");
+        error(cancel(outsider, id, key(), "2", "原因"), 403, "FORBIDDEN");
+        String csrf = owner.csrf;
+        owner.csrf = null;
+        error(cancel(owner, id, key(), "2", "原因"), 403, "CSRF_INVALID");
+        owner.csrf = csrf;
+        error(cancel(owner, id, key(), "1", "旧版本"), 409, "STATE_CONFLICT");
+        error(cancel(owner, id, key(), "2", "　"), 400, "VALIDATION_ERROR");
+        error(cancel(owner, id, key(), "2", "🙂".repeat(501)), 400, "VALIDATION_ERROR");
+        String command = key(), reason = "🙂".repeat(500);
+        var original = data(cancel(owner, id, command, "2", "　" + reason + "　"));
+        var repeat = cancel(owner, id, key(), "2", reason);
+        error(repeat, 409, "STATE_CONFLICT");
+        assertEquals("活动已取消", json.readTree(repeat.body()).at("/error/message").asText());
+        var replay = cancel(owner, id, command, "2", reason);
+        assertEquals("true", replay.headers().firstValue("Idempotency-Replayed").orElseThrow());
+        assertEquals(original, data(replay));
+        error(cancel(owner, id, command, "2", "异载荷"), 409, "IDEMPOTENCY_CONFLICT");
+        assertEquals(1, data(owner.get(base(id) + "/changes")).get("items").size());
+        assertEquals(0, countNotices(id));
+    }
+
+    @Test
+    void cancellationListGloballySortsCancelledActivitiesByPublicationTimeAndNumericId() throws Exception {
+        Browser owner = account();
+        String open = activity(owner, DIRECT, "FREE"), oldest = activity(owner, DIRECT, "FREE");
+        String sameTime = activity(owner, DIRECT, "FREE"), sameTimeLaterId = activity(owner, DIRECT, "FREE");
+        jdbc.update("UPDATE activities SET published_at='2026-01-01 00:00:00' WHERE activity_id=?", open);
+        jdbc.update("UPDATE activities SET published_at='2026-01-02 00:00:00' WHERE activity_id=?", oldest);
+        jdbc.update("UPDATE activities SET published_at='2026-01-03 00:00:00' WHERE activity_id IN (?,?)", sameTime, sameTimeLaterId);
+        for (String id : List.of(oldest, sameTime, sameTimeLaterId)) data(cancel(owner, id, key(), "2", "取消"));
+        var items = data(new Browser().get("/api/activities")).get("items");
+        var selected = new java.util.ArrayList<String>();
+        var tracked = List.of(open, oldest, sameTime, sameTimeLaterId);
+        boolean foundCancelled = false;
+        for (var row : items) {
+            boolean cancelled = "CANCELLED".equals(row.get("status").asText());
+            assertTrue(cancelled || !foundCancelled);
+            foundCancelled |= cancelled;
+            String id = row.get("activityId").asText();
+            if (tracked.contains(id)) selected.add(id);
+        }
+        assertEquals(List.of(open, sameTimeLaterId, sameTime, oldest), selected);
+    }
+
+    @Test
+    void cancellationAndEnrollmentSerializeBeforeClosingAnyNewPendingApplication() throws Exception {
+        Browser owner = account(), member = account();
+        String id = activity(owner, REVIEW, "FREE");
+        var results = parallel(List.of(
+            () -> cancel(owner, id, key(), "2", "取消"),
+            () -> member.send("POST", base(id) + "/registrations", key(), Map.of("expectedEnrollmentMode", REVIEW))));
+        data(results.getFirst());
+        var mine = data(member.get(base(id) + "/my-participation"));
+        assertTrue(mine.get("currentAttempt").isNull());
+        if (results.get(1).statusCode() == 201) {
+            assertEquals("CLOSED_ACTIVITY_CANCELLED", mine.at("/latestAttempt/state").asText());
+        } else {
+            error(results.get(1), 409, "PROCESSING_CLOSED");
+            assertTrue(mine.get("latestAttempt").isNull());
+        }
+        assertEquals(0, countNotices(id));
+    }
+
+    @Test
+    void cancellationAndDirectExitUseTheRosterAfterAnyEarlierWaitlistPromotion() throws Exception {
+        Browser owner = account(), waiting = account();
+        String id = activity(owner, REVIEW, "FREE", 1);
+        String organizer = join(owner, id, REVIEW);
+        approve(owner, id, organizer);
+        join(waiting, id, REVIEW);
+        data(mode(owner, id, key(), "2", DIRECT, "准备候补"));
+        String exitKey = key();
+        var results = parallel(List.of(
+            () -> cancel(owner, id, key(), "3", "取消"),
+            () -> directExit(owner, id, organizer, exitKey, "2")));
+        data(results.getFirst());
+        if (results.get(1).statusCode() == 200) {
+            assertEquals(data(results.get(1)), data(directExit(owner, id, organizer, exitKey, "2")));
+            assertEquals("CONFIRMED", current(waiting, id).get("state").asText());
+            assertEquals("ACTIVITY_CANCELLED", data(waiting.get(INBOX)).at("/items/0/type").asText());
+            assertEquals("ENROLLMENT_MODE_UPDATED", data(owner.get(INBOX)).at("/items/0/type").asText());
+        } else {
+            error(results.get(1), 409, "PROCESSING_CLOSED");
+            assertEquals("CLOSED_ACTIVITY_CANCELLED", data(waiting.get(base(id) + "/my-participation")).at("/latestAttempt/state").asText());
+            assertEquals("ACTIVITY_CANCELLED", data(owner.get(INBOX)).at("/items/0/type").asText());
+            assertEquals(0, data(waiting.get(INBOX)).get("unreadCount").asInt());
+        }
+        assertEquals(1, data(owner.get(base(id))).get("confirmedCount").asInt());
+        assertEquals(2, countNotices(id));
+    }
+
+    @Test
+    void cancellationRollsBackMigrationsHistoryNotificationsAndReceiptOnFailure() throws Exception {
+        Browser owner = account(), member = account();
+        String id = activity(owner, REVIEW, REVIEW, 1);
+        String attempt = join(owner, id, REVIEW);
+        approve(owner, id, attempt);
+        exitRequest(owner, id, attempt, "2");
+        join(member, id, REVIEW);
+        var ownerBefore = data(owner.get(base(id) + "/my-participation"));
+        var memberBefore = current(member, id);
+        for (String reason : List.of("关闭失败", "INFO_TEST_FAIL_CHANGE", "INFO_TEST_FAIL_NOTICE", "INFO_TEST_FAIL_RECEIPT", "TIME_TEST_CROSS_START")) {
+            boolean crossing = reason.startsWith("TIME");
+            if (crossing) {
+                jdbc.update("UPDATE activities SET registration_closes_at=UTC_TIMESTAMP(6)-INTERVAL 1 SECOND,starts_at=UTC_TIMESTAMP(6)+INTERVAL 2 SECOND WHERE activity_id=?", id);
+            }
+            jdbc.update("UPDATE activities SET title=? WHERE activity_id=?",
+                "关闭失败".equals(reason) ? "CANCEL_MIGRATION_FAIL" : "测试活动", id);
+            String command = key();
+            error(cancel(owner, id, command, "2", reason), crossing ? 409 : 503,
+                crossing ? "PROCESSING_CLOSED" : "RETRYABLE_FAILURE");
+            var detail = data(owner.get(base(id)));
+            assertEquals("PUBLISHED", detail.get("status").asText());
+            assertEquals("2", detail.get("configVersion").asText());
+            assertCapacity(detail, 1, 1);
+            var ownerAfter = (tools.jackson.databind.node.ObjectNode) data(owner.get(base(id) + "/my-participation"));
+            assertEquals(crossing, ownerAfter.get("processingClosed").asBoolean());
+            ownerAfter.put("processingClosed", false);
+            assertEquals(ownerBefore, ownerAfter);
+            assertEquals(memberBefore, current(member, id));
+            assertTrue(data(owner.get(base(id) + "/changes")).get("items").isEmpty());
+            assertEquals(0, countNotices(id));
+            assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM command_receipts WHERE command_key=?", Integer.class, command));
+        }
+    }
+
+    @Test
+    void cancellationWaitingOnTheRootRejectsACommandThatCrossesStart() throws Exception {
+        Browser owner = account();
+        String id = activity(owner, REVIEW, "FREE"), command = key();
+        try (var connection = Objects.requireNonNull(jdbc.getDataSource()).getConnection();
+                var pool = Executors.newSingleThreadExecutor()) {
+            connection.setAutoCommit(false);
+            try (var statement = connection.prepareStatement("""
+                UPDATE activities SET registration_closes_at=UTC_TIMESTAMP(6)-INTERVAL 1 SECOND,
+                    starts_at=UTC_TIMESTAMP(6)+INTERVAL 1 SECOND WHERE activity_id=?
+                """)) {
+                statement.setString(1, id);
+                statement.executeUpdate();
+                var response = pool.submit(() -> cancel(owner, id, command, "2", "等待活动锁"));
+                Thread.sleep(1300);
+                assertFalse(response.isDone());
+                connection.commit();
+                error(response.get(5, TimeUnit.SECONDS), 409, "PROCESSING_CLOSED");
+            } finally {
+                connection.rollback();
+            }
+        }
+        assertEquals("PUBLISHED", data(owner.get(base(id))).get("status").asText());
+        assertTrue(data(owner.get(base(id) + "/changes")).get("items").isEmpty());
+    }
+
+    private HttpResponse<String> cancel(Browser owner, String id, String key, String version, String reason) throws Exception {
+        return owner.send("POST", base(id) + "/cancel", key, Map.of("expectedConfigVersion", version, "reason", reason));
+    }
+
     private HttpResponse<String> capacity(Browser owner, String id, String key, String version, Object capacity, String reason) throws Exception {
         return owner.send("POST", base(id) + "/capacity", key,
             Map.of("expectedConfigVersion", version, "capacity", capacity, "reason", reason));
@@ -1621,6 +1911,10 @@ class ActivityInformationIntegrationTests {
 
                 @Override public int update(String sql, Object... args) {
                     int written = super.update(sql, args);
+                    if (sql.startsWith("UPDATE exit_requests SET state='CLOSED_ACTIVITY_CANCELLED'")) {
+                        String title = queryForObject("SELECT title FROM activities WHERE activity_id=?", String.class, args[1]);
+                        if ("CANCEL_MIGRATION_FAIL".equals(title)) execute("INSERT INTO missing_cancellation_failure VALUES (1)");
+                    }
                     if (sql.startsWith("UPDATE registration_attempts SET state=?,version=version+1")
                             && "WAITLISTED".equals(args[3])) {
                         String title = queryForObject("SELECT title FROM activities WHERE activity_id=?", String.class, args[1]);

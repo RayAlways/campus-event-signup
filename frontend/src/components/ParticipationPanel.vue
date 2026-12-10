@@ -7,7 +7,7 @@ import * as withdrawalApi from '../api/participationWithdrawals.js'
 import * as exits from '../api/participationExits.js'
 import AppIcon from './AppIcon.vue'
 import ExitRequestPanel from './ExitRequestPanel.vue'
-import { beijingTime, waitingLabel } from '../activityDisplay.js'
+import { beijingTime, waitingLabel, closedByCancellation, historicalConfirmation } from '../activityDisplay.js'
 const props = defineProps({ activity: { type: Object, required: true }, availabilityFresh: { type: Boolean, default: true } })
 const emit = defineEmits(['refresh'])
 const session = useSession(), result = ref(null), loaded = ref(false), loading = ref(false), submitting = ref(false)
@@ -16,16 +16,17 @@ const withdrawalCommand = ref(null), withdrawalUncertain = ref(false), withdrawa
 const exitTarget = ref(null), exitCommand = ref(null), exitUncertain = ref(false), exitFailure = ref('')
 let generation = 0, queryRevision = 0, actor = null
 const authenticated = computed(() => session.state.status === 'authenticated' && Boolean(session.state.user))
+const cancelled = computed(() => props.activity.status === 'CANCELLED')
 const approval = computed(() => props.activity.enrollmentMode === 'APPROVAL_REQUIRED')
 const originalApproval = computed(() => command.value ? JSON.parse(command.value.body).expectedEnrollmentMode === 'APPROVAL_REQUIRED' : approval.value)
 const canJoin = computed(() => authenticated.value && loaded.value && result.value && !result.value.currentAttempt && (!result.value.latestAttempt || ['REJECTED', 'WITHDRAWN', 'EXITED'].includes(result.value.latestAttempt.state))
   && props.availabilityFresh && ['FIRST_COME_FIRST_SERVED', 'APPROVAL_REQUIRED'].includes(props.activity.enrollmentMode) && props.activity.registrationPhase === 'OPEN'
-  && !props.activity.hasStarted && !props.activity.hasEnded && (approval.value || props.activity.availableSeats > 0))
+  && !cancelled.value && !props.activity.hasStarted && !props.activity.hasEnded && (approval.value || props.activity.availableSeats > 0))
 const loginTarget = computed(() => ({ path: '/login', query: { returnTo: '/activities/' + props.activity.activityId } }))
 const isWithdrawable = attempt => ['PENDING', 'WAITLISTED'].includes(attempt?.state)
 const canWithdraw = computed(() => authenticated.value && loaded.value && isWithdrawable(result.value?.currentAttempt)
   && !result.value.processingClosed && props.availabilityFresh && !props.activity.hasStarted && props.activity.status !== 'CANCELLED')
-const canExit = computed(() => authenticated.value && loaded.value && result.value?.canExit === true
+const canExit = computed(() => !cancelled.value && authenticated.value && loaded.value && result.value?.canExit === true
   && result.value?.hasParticipation && result.value?.currentAttempt?.state === 'CONFIRMED')
 function resetExit() { exitTarget.value = null; exitCommand.value = null; exitUncertain.value = false; exitFailure.value = '' }
 function matchesExit(data) {
@@ -143,16 +144,19 @@ watch([() => props.activity.activityId, () => session.state.user?.userId ?? null
   if (identity && authenticated.value) loadOwn()
 }, { immediate: true })
 watch(() => session.state.status, status => { if (status === 'authenticated' && !loaded.value && !loading.value && !submitting.value) loadOwn() })
+watch(cancelled, value => { if (value && authenticated.value && !submitting.value) loadOwn() })
 onBeforeUnmount(() => { ++generation; ++queryRevision })
 </script>
 
 <template>
   <section class="participation-panel" aria-label="本人报名">
     <h3>我的报名</h3>
-    <template v-if="!authenticated"><p class="field-help">登录后可以报名，并查看本人的最新结果。</p><RouterLink class="btn btn-primary enrollment-button" :to="loginTarget">登录后报名 <AppIcon name="arrow" :size="15" /></RouterLink></template>
+    <template v-if="!authenticated"><p class="field-help">{{ cancelled ? '登录后可查看本人历史。' : '登录后可以报名，并查看本人的最新结果。' }}</p><RouterLink class="btn btn-primary enrollment-button" :to="loginTarget">{{ cancelled ? '登录后查看' : '登录后报名' }} <AppIcon name="arrow" :size="15" /></RouterLink></template>
     <template v-else>
       <p v-if="loading" class="field-help" role="status">正在查询本人报名状态…</p>
-      <div v-else-if="result?.hasParticipation" class="enrollment-success" role="status"><span><AppIcon name="check" :size="16" />报名成功</span><p>已进入活动名单，以本次服务器查询为准。</p><small>退出策略：{{ result.exitPolicy === 'FREE' ? '自由退出' : '退出须发起者审核' }}</small></div>
+      <p v-else-if="cancelled && result?.currentAttempt?.state === 'CONFIRMED'" class="field-help" role="status">{{ historicalConfirmation }}，活动已取消。</p>
+      <p v-else-if="result?.latestAttempt?.state === 'CLOSED_ACTIVITY_CANCELLED'" class="field-help" role="status">{{ closedByCancellation }}</p>
+      <div v-else-if="result?.hasParticipation && !cancelled" class="enrollment-success" role="status"><span><AppIcon name="check" :size="16" />报名成功</span><p>已进入活动名单，以本次服务器查询为准。</p><small>退出策略：{{ result.exitPolicy === 'FREE' ? '自由退出' : '退出须发起者审核' }}</small></div>
       <div v-else-if="result?.currentAttempt?.state === 'PENDING'" class="enrollment-pending" role="status">
         <strong>{{ result.processingClosed ? '待审核，处理已截止' : '待审核，尚未报名成功' }}</strong>
         <p>{{ result.processingClosed ? '活动已开始，原申请记录保留。' : '申请已受理，审核通过后才会进入活动名单；待审核不占用名额。' }}</p>
@@ -177,17 +181,17 @@ onBeforeUnmount(() => { ++generation; ++queryRevision })
       <p v-if="uncertain" class="editor-warning">结果尚未确认，保留原请求；重试前会先查询本人状态。</p>
       <p v-if="exitFailure" class="field-error" role="alert">{{ exitFailure }}</p>
       <p v-if="exitUncertain" class="editor-warning">退出结果尚未确认，保留原请求；请重新查询本人结果。</p>
-      <div v-if="exitTarget" class="exit-confirmation">
+      <div v-if="exitTarget && (!cancelled || exitCommand)" class="exit-confirmation">
         <p>确认退出这次活动？退出后本次参加结束；报名仍开放时可重新申请，按新顺序受理。</p>
         <p v-if="exitTarget.pendingExitRequestId" class="field-help">直接退出会同时关闭本次待审核的退出申请。</p>
         <button class="btn btn-secondary exit-submit" type="button" :disabled="submitting || loading" @click="submitExit">{{ submitting ? '正在核对退出结果…' : exitCommand ? '重试原退出' : '确认退出活动' }}</button>
         <button class="btn btn-quiet exit-cancel" type="button" :disabled="submitting || Boolean(exitCommand)" @click="resetExit">取消</button>
       </div>
       <button v-else-if="canExit" class="btn btn-secondary exit-button" type="button" :disabled="submitting || loading" @click="chooseExit">退出活动</button>
-      <p v-else-if="result?.hasParticipation" class="field-help">{{ result.processingClosed ? '活动已开始，不能退出。' : result.currentExitRequest ? '退出申请待审核，当前仍保留参加资格。' : result.exitPolicy !== 'FREE' ? '此活动退出须审核，不能直接退出；可在下方填写退出理由。' : '请重新查询本人结果以确认可用操作。' }}</p>
-      <button v-if="command || (!result?.currentAttempt && (!result?.latestAttempt || ['REJECTED', 'WITHDRAWN', 'EXITED'].includes(result.latestAttempt.state) && props.activity.registrationPhase === 'OPEN') && ['FIRST_COME_FIRST_SERVED', 'APPROVAL_REQUIRED'].includes(props.activity.enrollmentMode))" class="btn btn-primary enrollment-button" type="button" :disabled="submitting || loading || (!command && !canJoin)" @click="submit">{{ submitting ? (originalApproval ? '正在提交申请…' : '正在确认报名…') : command ? (originalApproval ? '重试原申请' : '重试原报名') : result?.latestAttempt ? (approval ? '重新提交参加申请' : '重新报名') : approval ? '提交参加申请' : '报名参加' }}</button>
-      <p v-if="loaded && result?.latestAttempt && !result.currentAttempt && !canJoin && !command" class="field-help">{{ props.activity.hasStarted ? '活动已开始，不能重新申请。' : props.activity.registrationPhase === 'CLOSED' ? '报名已截止，历史记录仍可查看。' : props.activity.registrationPhase === 'NOT_OPEN' ? '报名尚未开始。' : props.activity.enrollmentMode === 'FIRST_COME_FIRST_SERVED' && props.activity.availableSeats < 1 ? '当前名额已满，暂时无法重新报名。' : '请刷新活动和本人结果后确认是否可以重新申请。' }}</p>
-      <ExitRequestPanel :activity-id="props.activity.activityId" :participation="result" :ready="loaded" :busy="loading || submitting" :reload="loadOwn" @changed="emit('refresh')" />
+      <p v-else-if="result?.hasParticipation && !cancelled" class="field-help">{{ result.processingClosed ? '活动已开始，不能退出。' : result.currentExitRequest ? '退出申请待审核，当前仍保留参加资格。' : result.exitPolicy !== 'FREE' ? '此活动退出须审核，不能直接退出；可在下方填写退出理由。' : '请重新查询本人结果以确认可用操作。' }}</p>
+      <button v-if="command || (!cancelled && !result?.currentAttempt && (!result?.latestAttempt || ['REJECTED', 'WITHDRAWN', 'EXITED'].includes(result.latestAttempt.state) && props.activity.registrationPhase === 'OPEN') && ['FIRST_COME_FIRST_SERVED', 'APPROVAL_REQUIRED'].includes(props.activity.enrollmentMode))" class="btn btn-primary enrollment-button" type="button" :disabled="submitting || loading || (!command && !canJoin)" @click="submit">{{ submitting ? (originalApproval ? '正在提交申请…' : '正在确认报名…') : command ? (originalApproval ? '重试原申请' : '重试原报名') : result?.latestAttempt ? (approval ? '重新提交参加申请' : '重新报名') : approval ? '提交参加申请' : '报名参加' }}</button>
+      <p v-if="!cancelled && loaded && result?.latestAttempt && !result.currentAttempt && !canJoin && !command" class="field-help">{{ props.activity.hasStarted ? '活动已开始，不能重新申请。' : props.activity.registrationPhase === 'CLOSED' ? '报名已截止，历史记录仍可查看。' : props.activity.registrationPhase === 'NOT_OPEN' ? '报名尚未开始。' : props.activity.enrollmentMode === 'FIRST_COME_FIRST_SERVED' && props.activity.availableSeats < 1 ? '当前名额已满，暂时无法重新报名。' : '请刷新活动和本人结果后确认是否可以重新申请。' }}</p>
+      <ExitRequestPanel :activity-id="props.activity.activityId" :participation="result" :cancelled="cancelled" :ready="loaded" :busy="loading || submitting" :reload="loadOwn" @changed="emit('refresh')" />
       <template v-if="result?.canManage">
         <RouterLink class="btn btn-secondary management-entry" :to="'/activities/' + props.activity.activityId + '/participation-management'">管理申请与名单</RouterLink>
         <slot name="management" />

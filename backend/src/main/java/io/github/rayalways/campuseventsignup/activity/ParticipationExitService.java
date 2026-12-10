@@ -19,7 +19,7 @@ public class ParticipationExitService {
     private final TransactionTemplate tx;
     private final RegistrationQueue queue;
 
-    private record Activity(String policy, String mode, int capacity, Instant starts) {}
+    private record Activity(String status, String policy, String mode, int capacity, Instant starts) {}
     private record Target(String slot, String current, String state, String version,
                           Instant submitted, String seq, Instant reviewed, String reason,
                           String pendingExitRequestId, Map<String,Object> pendingExitRequest) {}
@@ -58,6 +58,7 @@ public class ParticipationExitService {
         Target target = target(actor, id, attempt);
         var prior = receipts.find(actor, key);
         if (prior.isPresent()) return replay(prior.get(), digest);
+        if ("CANCELLED".equals(activity.status)) throw new ApiFailure(409, "PROCESSING_CLOSED", "活动已取消", Map.of());
         if (!attempt.equals(target.current) || !"CONFIRMED".equals(target.state) || !version.equals(target.version)
                 || Long.parseLong(version) == Long.MAX_VALUE)
             throw conflict("参加记录或版本已变化，请重新查询本人结果");
@@ -107,8 +108,8 @@ public class ParticipationExitService {
     }
 
     private Activity activity(String id, boolean lock) {
-        return jdbc.query("SELECT exit_policy,enrollment_mode,capacity,starts_at FROM activities WHERE activity_id=? AND status='PUBLISHED' AND published_at IS NOT NULL"
-            + (lock ? " FOR UPDATE" : ""), (r,n) -> new Activity(r.getString("exit_policy"), r.getString("enrollment_mode"),
+        return jdbc.query("SELECT status,exit_policy,enrollment_mode,capacity,starts_at FROM activities WHERE activity_id=? AND status IN ('PUBLISHED','CANCELLED') AND published_at IS NOT NULL"
+            + (lock ? " FOR UPDATE" : ""), (r,n) -> new Activity(r.getString("status"), r.getString("exit_policy"), r.getString("enrollment_mode"),
                 r.getInt("capacity"), time(r, "starts_at")), id)
             .stream().findFirst().orElseThrow(ParticipationExitService::missing);
     }

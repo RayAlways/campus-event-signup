@@ -187,6 +187,23 @@ public class ActivityInformationService {
             current -> requireBeforeStart(current, databaseTime(), "调整活动容量"));
     }
 
+    public DraftService.Result cancel(String actor, String rawId, String key, Map<String,Object> input) {
+        String id = DraftFields.positiveId(rawId, "activityId");
+        requireKey(key);
+        if (!input.keySet().equals(Set.of("reason", "expectedConfigVersion"))) {
+            throw invalid(Map.of("request", "请完整提交取消原因和配置版本"));
+        }
+        String version = DraftFields.positiveId(input.get("expectedConfigVersion"), "expectedConfigVersion");
+        var errors = new LinkedHashMap<String,String>();
+        String reason = requiredText(input, "reason", 500, true, errors);
+        if (!errors.isEmpty()) throw invalid(errors);
+        var canonical = new TreeMap<String,Object>(Map.of("method", "POST", "target", id + "/cancel",
+            "reason", reason, "expectedConfigVersion", version));
+        return mutate(actor, id, key, version, canonical,
+            current -> cancelActivity(id, current, reason),
+            current -> requireBeforeStart(current, databaseTime(), "取消活动"));
+    }
+
     private DraftService.Result mutate(String actor, String id, String key, String version, Map<String,Object> canonical,
             Function<Activity,String> change) {
         return mutate(actor, id, key, version, canonical, change, current -> { });
@@ -212,6 +229,9 @@ public class ActivityInformationService {
         Activity activity = owned(actor, id, true);
         var prior = receipts.find(actor, key);
         if (prior.isPresent()) return replay(prior.get(), digest);
+        if ("CANCELLED".equals(activity.status())) {
+            throw new ApiFailure(409, "STATE_CONFLICT", "活动已取消", Map.of());
+        }
         if (!"PUBLISHED".equals(activity.status())) throw notPublished();
         if (!version.equals(activity.version())) throw conflict();
 
@@ -319,6 +339,46 @@ public class ActivityInformationService {
                 }
                 return Map.of("capacity", capacity);
             });
+    }
+
+    private String cancelActivity(String id, Activity activity, String reason) {
+        requireBeforeStart(activity, databaseTime(), "取消活动");
+        return applyChange(id, activity, "ACTIVITY_CANCELLED", reason,
+            cancellationSnapshot(activity.status(), null, null), occurredAt -> {
+                requireBeforeStart(activity, occurredAt, "取消活动");
+                jdbc.update("""
+                    UPDATE registration_attempts r
+                    LEFT JOIN exit_requests e ON e.activity_id=r.activity_id AND e.attempt_id=r.attempt_id
+                        AND e.exit_request_id=r.pending_exit_request_id AND e.state='PENDING'
+                    SET r.state=CASE WHEN r.state IN ('PENDING','WAITLISTED') THEN 'CLOSED_ACTIVITY_CANCELLED' ELSE r.state END,
+                        r.pending_exit_request_id=NULL,r.version=r.version+1
+                    WHERE r.activity_id=? AND (r.state IN ('PENDING','WAITLISTED') OR e.exit_request_id IS NOT NULL)
+                    """, id);
+                jdbc.update("""
+                    UPDATE participation_slots s
+                    JOIN registration_attempts r ON r.activity_id=s.activity_id AND r.slot_id=s.slot_id
+                        AND r.attempt_id=s.current_attempt_id
+                    SET s.current_attempt_id=NULL WHERE s.activity_id=? AND r.state='CLOSED_ACTIVITY_CANCELLED'
+                    """, id);
+                jdbc.update("""
+                    UPDATE exit_requests SET state='CLOSED_ACTIVITY_CANCELLED',resolved_at=?,version=version+1
+                    WHERE activity_id=? AND state='PENDING'
+                    """, occurredAt, id);
+                requireBeforeStart(activity, databaseTime(), "取消活动");
+                jdbc.update("""
+                    UPDATE activities SET status='CANCELLED',cancellation_reason=?,cancelled_at=?,
+                        config_version=config_version+1,updated_at=? WHERE activity_id=?
+                    """, reason, occurredAt, occurredAt, id);
+                return cancellationSnapshot("CANCELLED", reason, occurredAt.toInstant(ZoneOffset.UTC).toString());
+            });
+    }
+
+    private static Map<String,Object> cancellationSnapshot(String status, String reason, String cancelledAt) {
+        var snapshot = new LinkedHashMap<String,Object>();
+        snapshot.put("status", status);
+        snapshot.put("cancellationReason", reason);
+        snapshot.put("cancelledAt", cancelledAt);
+        return snapshot;
     }
 
     private static void requireBeforeStart(Activity activity, LocalDateTime now, String action) {

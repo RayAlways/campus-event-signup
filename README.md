@@ -39,6 +39,8 @@ Story 3.5 在「管理申请与名单 → 切换报名模式」提供审核与�
 
 Story 3.6 在「管理申请与名单 → 调整活动容量」支持开始前扩缩容。先到先得活动扩容时在同一事务内按原申请顺序补录候补。发起者可查看容量变更记录。Story 3.6 已通过人工验收，功能分支为 `codex/story-3-6-adjust-capacity`，状态为 `done`。参见[验证和人工验收记录](docs/verification/story-3-6.md)。
 
+Story 3.7 在「管理申请与名单 → 取消活动」提供开始前取消。活动广场将已取消活动排在最后，原详情链接及私人历史仍可查看。Story 3.7 已通过人工验收，功能分支为 `codex/story-3-7-cancel-activity`，状态为 `done`。参见[验证和人工验收记录](docs/verification/story-3-7.md)。
+
 ```powershell
 ./scripts/app.ps1 -Action Stop
 ./scripts/app.ps1 -Action Start

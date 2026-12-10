@@ -1,5 +1,5 @@
 <script setup>
-import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import AppIcon from '../components/AppIcon.vue'
 import ParticipationPanel from '../components/ParticipationPanel.vue'
@@ -9,6 +9,7 @@ import { readPublicActivity } from '../api/activities.js'
 import { useSession } from '../composables/useSession.js'
 const props = defineProps({ id: { type: String, required: true } })
 const activity = ref(null), loading = ref(false), failure = ref(''), refreshing = ref(false), availabilityFailure = ref('')
+const cancelled = computed(() => activity.value?.status === 'CANCELLED')
 const editingAnnouncement = ref(false)
 const announcementNotice = ref(''), announcementFeedback = ref(null)
 const session = useSession()
@@ -51,9 +52,14 @@ onBeforeUnmount(() => { ++revision })
     <div v-if="failure" class="panel empty-state" role="alert"><AppIcon name="file" :size="38" /><h2>暂时无法查看活动</h2><p>{{ failure }}</p><button class="btn btn-secondary" type="button" @click="load"><AppIcon name="refresh" :size="15" />重新读取</button></div>
     <article v-if="activity" class="activity-layout">
       <div class="panel activity-main">
-        <span class="status-badge is-published"><AppIcon name="globe" :size="12" />已发布活动 · {{ activityStage(activity) }}</span>
+        <span class="status-badge" :class="{ 'is-published': !cancelled }"><AppIcon name="globe" :size="12" />{{ cancelled ? activityStage(activity) : '已发布活动 · ' + activityStage(activity) }}</span>
         <h1>{{ activity.title }}</h1>
         <p class="activity-organizer"><span class="user-avatar"><AppIcon name="users" :size="14" /></span>发起者：{{ activity.organizer.displayName }}</p>
+        <section v-if="cancelled" class="activity-section" aria-labelledby="cancellation-reason">
+          <h2 id="cancellation-reason">取消原因</h2>
+          <p class="description">{{ activity.cancellationReason }}</p>
+          <p class="field-help">取消于 {{ beijingTime(activity.cancelledAt) }}（北京时间）</p>
+        </section>
         <section class="activity-section"><h2>活动介绍</h2><p class="description">{{ activity.description }}</p></section>
         <p v-if="announcementNotice" ref="announcementFeedback" class="review-notice" role="status" tabindex="-1">{{ announcementNotice }}</p>
         <section v-if="activity.announcement" class="activity-section" aria-labelledby="current-announcement">
@@ -70,14 +76,18 @@ onBeforeUnmount(() => { ++revision })
         <p class="field-help" style="margin-top: 28px">发布时间：{{ beijingTime(activity.publishedAt) }}（北京时间）</p>
       </div>
       <aside class="panel activity-sidebar" aria-label="活动参与信息">
-        <p class="capacity-label">剩余名额</p><p class="capacity-value">{{ refreshing || availabilityFailure ? '—' : activity.availableSeats }}<small>位</small></p><p class="confirmed-copy">已确认 {{ refreshing || availabilityFailure ? '待查询' : activity.confirmedCount }} 人 · 活动容量 {{ activity.capacity }} 人</p><p v-if="!refreshing && !availabilityFailure" class="participation-hint">{{ participationHint(activity) }}</p>
+        <p v-if="cancelled" class="confirmed-copy">历史成功 {{ activity.confirmedCount }} 人 · 原容量 {{ activity.capacity }} 人</p>
+        <template v-else>
+          <p class="capacity-label">剩余名额</p><p class="capacity-value">{{ refreshing || availabilityFailure ? '—' : activity.availableSeats }}<small>位</small></p><p class="confirmed-copy">已确认 {{ refreshing || availabilityFailure ? '待查询' : activity.confirmedCount }} 人 · 活动容量 {{ activity.capacity }} 人</p>
+        </template>
+        <p v-if="!refreshing && !availabilityFailure" class="participation-hint">{{ participationHint(activity) }}</p>
         <p v-if="refreshing" class="field-help" role="status">正在刷新活动名额…</p>
         <p v-if="availabilityFailure" class="field-error" role="alert">{{ availabilityFailure }}<button class="btn btn-quiet btn-small" type="button" @click="refreshAvailability">刷新活动信息</button></p>
         <ParticipationPanel :activity="activity" :availability-fresh="!refreshing && !availabilityFailure" @refresh="refreshAvailability">
           <template #management>
-            <button v-if="!editingAnnouncement && activity.status === 'PUBLISHED'" class="btn btn-secondary management-entry"
+            <button v-if="!editingAnnouncement && (!cancelled || activity.announcement)" class="btn btn-secondary management-entry"
               type="button" :disabled="refreshing" @click="openAnnouncementEditor">
-              {{ activity.announcement ? '更新公告' : '发布公告' }}
+              {{ cancelled ? '查看公告版本' : activity.announcement ? '更新公告' : '发布公告' }}
             </button>
           </template>
         </ParticipationPanel>

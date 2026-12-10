@@ -63,5 +63,5 @@ development_status:
   3-4-修改退出策略并保障旧退出请求只处理一次: done
   3-5-切换报名模式并按原申请顺序补录: done
   3-6-调整活动容量并优先补录旧候补: done
-  3-7-取消整场活动并保留历史: backlog
+  3-7-取消整场活动并保留历史: done
   epic-3-retrospective: optional

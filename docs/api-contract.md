@@ -204,6 +204,8 @@ Story 3.5 已实现并通过人工验收，包含报名模式命令及 `ENROLLME
 
 Story 3.6 已实现并通过人工验收，包含容量命令和 `CAPACITY_UPDATED`。新容量低于锁下实际成功人数时返回 409 `STATE_CONFLICT`。先到先得扩容复用原序补录，报名截止状态保持，活动开始时拒绝新执行并返回 409 `PROCESSING_CLOSED`。参见[验证和人工验收记录](verification/story-3-6.md)。
 
+Story 3.7 已实现取消命令和 `ACTIVITY_CANCELLED`，并通过人工验收。已取消的活动投影提供 `cancellationReason` 和 `cancelledAt`，未取消活动沿用原字段。取消后新增命令按取消状态拒绝，原成功回执仍按规则重放。待审、候补和待审退出进入 `CLOSED_ACTIVITY_CANCELLED`，关闭的参加历史 `endedAt` 取活动的 `cancelledAt`。原成功资格只作历史，保留数据库参加指针。活动广场先按取消状态分组，再按发布时间和数值 ID 倒序返回全量。参见[验证和人工验收记录](verification/story-3-7.md)。
+
 公告当前对象 Announcement：`{body,announcementVersion,publishedAt}`，无公告为 null。初次为 "1"、每次有效更新加一；publishedAt 为当前版本发布时间。公告命令同时核对 expectedConfigVersion 和 expectedAnnouncementVersion，首次在锁内验证不存在；有旧公告或配置已变而版本不匹配则 409，不覆盖。公告历史保留各版正文、时间和说明；开始后允许首次发布/更新，取消后禁止。正文去首尾空白后 1–5000 Unicode 码点纯文本，沿用 PRD FR-20/D-035 和 Story 3.2，不扩大富文本能力。
 
 若本次提交的所有修改字段均与当前值相同（包括 enrollmentMode、exitPolicy、capacity 等字段），则不迁移、不补录、不发通知。不同设置生效时，原名单快照在迁移/补录/关闭前获取；本次新补录者不追加入该次原名单。configVersion 不因报名、参加审核、退出或已读单独变化；这些变化由对象版本表达。
