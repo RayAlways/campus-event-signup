@@ -2,6 +2,8 @@
 
 面向班级与社团的课程项目，包括活动发布、两种报名模式、名单、退出审批、历史和活动变更通知。2026-12-11，Epic 3 累计功能分支经本机独立检查后合入 `main`；Epic 1–3 共 21 条故事均为 `done`，保留原功能提交。前端 197 项、真实 MySQL 后端 202 项及真实 Edge 联动检查通过。见[合并与独立验证记录](docs/verification/epic-3-merge.md)、[最终交接报告](docs/epic-3-final-handoff.md)和[后续 Codex 启动提示词](docs/codex-startup-prompt-after-epic-3.md)。注册成功后可单独登录。
 
+适用对象为班级/社团活动发起者、参与者和匿名浏览者，适用于电脑端小型校园活动的发布、限额报名、审核、退出、名单维护和变更通知。现实组织身份核验、多组织隔离、支付及外部消息渠道不在当前范围；详见[适用对象与范围](_bmad-output/planning-artifacts/product-brief.md)。
+
 仓库：[RayAlways/campus-event-signup](https://github.com/RayAlways/campus-event-signup)。Story1.1已通过[PR #3](https://github.com/RayAlways/campus-event-signup/pull/3)合并main。Story1.2–1.5、2.1及电脑端界面已于2026-12-06通过[PR #4](https://github.com/RayAlways/campus-event-signup/pull/4)合并main，保留全部阶段提交；这些故事经实现、评审和验证后标为done。Story2.2–2.4已通过[PR #5](https://github.com/RayAlways/campus-event-signup/pull/5)合并main并标done，保留原阶段提交和验证记录。证据见[注册](docs/verification/story-1-1.md)、[登录退出](docs/verification/story-1-2.md)、[活动草稿](docs/verification/story-1-3.md)、[发布活动](docs/verification/story-1-4.md)、[公开发现](docs/verification/story-1-5.md)、[先到先得报名](docs/verification/story-2-1.md)、[审核申请](docs/verification/story-2-2.md)、[申请与名单管理](docs/verification/story-2-3.md)、[通过与拒绝审核](docs/verification/story-2-4.md)。
 
 ## 环境
@@ -92,7 +94,7 @@ Epic 1–3 共 21 条故事已合入 `main`；Epic 3 合并及本机独立验证
 
 ## AI 使用声明
 
-Codex 辅助规划、环境和 Epic 1–3 的代码、测试、验证及文档。逐故事组员验收、D-063/D-064 实质修改、AI 自主评审及实验 A 的口径见最终交接。官方 BMAD 技能、脚本与生成器代码不计作本组原创实现。具体模型名按实际客户端记录核实。[人机协作记录](docs/epic-3-final-handoff.md#4-人机协作与人工修改)
+Codex 辅助规划、环境和 Epic 1–3 的代码、测试、验证及文档。逐故事组员验收、D-063/D-064 实质修改、AI 自主评审及实验 A 的口径见最终交接。官方 BMAD 技能、脚本与生成器代码不计作本组原创实现。具体模型名按实际客户端记录核实。人机过程以[决策摘要与实质修改索引](decision-log.md)呈现，普通批准和实际修改分别记录；摘要不称为原始聊天导出。[人机协作记录](docs/epic-3-final-handoff.md#4-人机协作与人工修改)
 
 草稿页面在登录后访问 `/drafts`。仅本人可见，允许空草稿及未设字段；保存结果未知时使用“重试原保存”，不要换新请求。已有草稿版本冲突时先重新读取再编辑。
 
