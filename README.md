@@ -1,6 +1,6 @@
 # 班级与社团活动报名管理
 
-面向班级与社团的课程项目，完整产品规划包括活动发布、两种报名模式、名单、退出审批、历史和活动变更通知。Epic 1 与 Epic 2 共 14 条故事已合入 `main`。Story 3.1–3.5 均已通过人工验收，保留在各自功能分支。交接基线见[交接报告](docs/handoff.md)和[组员 Codex 启动提示词](docs/codex-startup-prompt.md)。注册成功后可单独登录。
+面向班级与社团的课程项目，包括活动发布、两种报名模式、名单、退出审批、历史和活动变更通知。2026-12-11，Epic 3 累计功能分支经本机独立检查后合入 `main`；Epic 1–3 共 21 条故事均为 `done`，保留原功能提交。前端 197 项、真实 MySQL 后端 202 项及真实 Edge 联动检查通过。见[合并与独立验证记录](docs/verification/epic-3-merge.md)、[最终交接报告](docs/epic-3-final-handoff.md)和[后续 Codex 启动提示词](docs/codex-startup-prompt-after-epic-3.md)。注册成功后可单独登录。
 
 仓库：[RayAlways/campus-event-signup](https://github.com/RayAlways/campus-event-signup)。Story1.1已通过[PR #3](https://github.com/RayAlways/campus-event-signup/pull/3)合并main。Story1.2–1.5、2.1及电脑端界面已于2026-12-06通过[PR #4](https://github.com/RayAlways/campus-event-signup/pull/4)合并main，保留全部阶段提交；这些故事经实现、评审和验证后标为done。Story2.2–2.4已通过[PR #5](https://github.com/RayAlways/campus-event-signup/pull/5)合并main并标done，保留原阶段提交和验证记录。证据见[注册](docs/verification/story-1-1.md)、[登录退出](docs/verification/story-1-2.md)、[活动草稿](docs/verification/story-1-3.md)、[发布活动](docs/verification/story-1-4.md)、[公开发现](docs/verification/story-1-5.md)、[先到先得报名](docs/verification/story-2-1.md)、[审核申请](docs/verification/story-2-2.md)、[申请与名单管理](docs/verification/story-2-3.md)、[通过与拒绝审核](docs/verification/story-2-4.md)。
 
