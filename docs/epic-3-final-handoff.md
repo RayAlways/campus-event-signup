@@ -1,6 +1,6 @@
 # Epic 3 最终开发交接
 
-> 最终材料补充（2026-12-11）：[NFR 报告](verification/nfr-validation.md)、[23 FR/4 NFR 追溯矩阵](requirements-traceability.md)与[脱敏证据包](verification/final-evidence-2026-12-11/README.md)已整理，G-04 完成。后续优先另一成员最终版本干净检出，课程口径及提交见[核对表](assignment-checklist.md)。
+> 最终材料补充（2026-12-11）：[NFR 报告](verification/nfr-validation.md)、[23 FR/4 NFR 追溯矩阵](requirements-traceability.md)与[脱敏证据包](verification/final-evidence-2026-12-11/README.md)已整理，G-04 完成。后续仅保留最终版本干净检出和关键原始片段审阅；原文候选已在本地筛选、按用户要求暂不上传，见[核对表](assignment-checklist.md)。
 
 > 成员信息补充（2026-12-11）：何欣阳参与项目设计讨论，完成 Epic 3 设计与功能开发；其余工作由雷龙完成。使用工具 Codex，模型名称按成员提供标注为 ChatGPT 6.1 Sol。正式声明见 [README](../README.md#成员分工)。下文保留原交接时点，其中当时未提供的个人/模型信息以本补充为准。
 
