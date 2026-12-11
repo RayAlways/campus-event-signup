@@ -139,7 +139,8 @@ class DraftIntegrationTests {
     }
     @Test void onlyCurrentTablesExistAndMissingKeyIsRejected() throws Exception {
         Browser a=account();error(a.save(null,null,Map.of()),400,"VALIDATION_ERROR");
-        assertEquals(Set.of("users","activities","command_receipts","participation_slots","registration_attempts","flyway_schema_history","exit_requests"),new HashSet<>(jdbc.queryForList("SHOW TABLES",String.class)));
+        assertEquals(Set.of("users","activities","command_receipts","participation_slots","registration_attempts",
+            "flyway_schema_history","exit_requests","activity_changes","notifications"),new HashSet<>(jdbc.queryForList("SHOW TABLES",String.class)));
         assertEquals(404,a.get("/api/not-an-endpoint").statusCode());
     }
     List<HttpResponse<String>> parallel(Callable<HttpResponse<String>> one,Callable<HttpResponse<String>> two) throws Exception {

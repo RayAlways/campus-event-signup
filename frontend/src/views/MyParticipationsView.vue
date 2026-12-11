@@ -3,11 +3,19 @@ import { onBeforeUnmount, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useSession } from '../composables/useSession.js'
 import { readMyParticipations, readParticipationHistory } from '../api/participationHistory.js'
-import { beijingTime, modeLabels, activityStage } from '../activityDisplay.js'
+import { beijingTime, modeLabels, activityStage, exitLabels, exitClosedByDirectExit, waitingLabel, closedByCancellation, historicalConfirmation } from '../activityDisplay.js'
 import AppIcon from '../components/AppIcon.vue'
 const session = useSession(), items = ref(null), loading = ref(false), failure = ref(''), histories = ref({})
-const names = { PENDING: '待审核，尚未报名成功', CONFIRMED: '报名成功', REJECTED: '参加申请已拒绝', WITHDRAWN: '参加申请已撤回', EXITED: '已退出活动', WAITLISTED: '候补中', CLOSED_ACTIVITY_CANCELLED: '活动已取消' }
-const exitNames = { PENDING: '退出待审核，仍参加活动', APPROVED: '退出已获批', REJECTED: '退出申请已拒绝，参加资格保留', WITHDRAWN: '退出申请已撤回，参加资格保留', CLOSED_ACTIVITY_CANCELLED: '活动已取消', CLOSED_PARTICIPATION_ENDED: '本次参加已结束' }
+const names = { PENDING: '待审核，尚未报名成功', CONFIRMED: '报名成功', REJECTED: '参加申请已拒绝', WITHDRAWN: '参加申请已撤回', EXITED: '已退出活动', WAITLISTED: waitingLabel, CLOSED_ACTIVITY_CANCELLED: closedByCancellation }
+const exitNames = { PENDING: '退出待审核，仍参加活动', APPROVED: '退出已获批', REJECTED: '退出申请已拒绝', WITHDRAWN: '退出申请已撤回', CLOSED_ACTIVITY_CANCELLED: closedByCancellation, CLOSED_PARTICIPATION_ENDED: exitClosedByDirectExit }
+function participationLabel(item, state) {
+  return item.activity.status === 'CANCELLED' && state === 'CONFIRMED' ? historicalConfirmation : names[state]
+}
+function exitLabel(item, state) {
+  const label = exitNames[state] || state
+  return item.activity.status !== 'CANCELLED' && ['REJECTED', 'WITHDRAWN'].includes(state)
+    ? label + '，参加资格保留' : label
+}
 let generation = 0, revision = 0
 const valid = (ticket, actor) => ticket === generation && session.state.status === 'authenticated' && actor === session.state.user?.userId
 async function load() {
@@ -49,14 +57,15 @@ function overview(item) {
     currentExitRequest: current?.exitRequests.find(q => q.exitRequestId === current.attempt.pendingExitRequestId && q.state === 'PENDING') ?? null }
 }
 function currentLabel(item) {
+  if (item.activity.status === 'CANCELLED') return '活动已取消，无当前参加资格'
   const own = overview(item)
   if (!own.currentAttempt) return '当前无有效申请'
   if (own.currentAttempt.state === 'CONFIRMED' && own.currentExitRequest) return '报名成功，退出待审核'
   return names[own.currentAttempt.state] || '请查询最新状态'
 }
-function attemptLabel(entry) {
+function attemptLabel(item, entry) {
   if (entry.attempt.state === 'EXITED') return entry.exitRequests.some(q => q.state === 'APPROVED') ? '退出获批，已退出活动' : '已自由退出活动'
-  return names[entry.attempt.state] || entry.attempt.state
+  return participationLabel(item, entry.attempt.state) || entry.attempt.state
 }
 function reapplyLink(item) {
   const own = overview(item), activity = item.activity
@@ -77,19 +86,20 @@ onBeforeUnmount(() => { ++generation; ++revision })
     <section v-else-if="items && !items.length" class="panel empty-state my-participations-empty"><AppIcon name="calendar" :size="36" /><h2>还没有报名记录</h2><p>报名或提交参加申请后，会在这里保留记录。</p><RouterLink class="btn btn-primary" to="/activities">去活动广场看看</RouterLink></section>
     <div v-else-if="items" class="participation-records">
       <article v-for="item in items" :key="item.activity.activityId" class="panel participation-record" :data-activity-id="item.activity.activityId">
-        <header class="participation-record-header"><div><span class="status-badge">{{ modeLabels[item.activity.enrollmentMode] }} · {{ activityStage(item.activity) }}</span><h2><RouterLink :to="'/activities/' + item.activity.activityId">{{ item.activity.title }}</RouterLink></h2><p class="field-help">活动开始 {{ beijingTime(item.activity.startsAt) }} · {{ item.activity.location }}</p></div><RouterLink class="btn btn-secondary history-detail-link" :to="'/activities/' + item.activity.activityId">{{ reapplyLink(item) ? '查看活动并重新申请' : '查看活动与操作' }}</RouterLink></header>
-        <div class="participation-record-summary"><div><small>当前资格</small><strong class="history-current-status">{{ currentLabel(item) }}</strong></div><div><small>最近一次结果</small><strong>{{ names[overview(item).latestAttempt?.state] || '暂无记录' }}</strong></div><div><small>最近一次报名提交</small><span>{{ beijingTime(overview(item).latestAttempt?.submittedAt || item.latestSubmittedAt) }}</span></div></div>
+        <header class="participation-record-header"><div><span class="status-badge">{{ modeLabels[item.activity.enrollmentMode] }} · {{ activityStage(item.activity) }}</span><h2><RouterLink :to="'/activities/' + item.activity.activityId">{{ item.activity.title }}</RouterLink></h2><p class="field-help">活动开始 {{ beijingTime(item.activity.startsAt) }} · {{ item.activity.location }}</p></div><RouterLink class="btn btn-secondary history-detail-link" :to="'/activities/' + item.activity.activityId">{{ item.activity.status === 'CANCELLED' ? '查看活动详情' : reapplyLink(item) ? '查看活动并重新申请' : '查看活动与操作' }}</RouterLink></header>
+        <div class="participation-record-summary"><div><small>当前资格</small><strong class="history-current-status">{{ currentLabel(item) }}</strong></div><div><small>最近一次结果</small><strong>{{ participationLabel(item, overview(item).latestAttempt?.state) || '暂无记录' }}</strong></div><div><small>最近一次报名提交</small><span>{{ beijingTime(overview(item).latestAttempt?.submittedAt || item.latestSubmittedAt) }}</span></div></div>
+        <p v-if="exitLabels[item.activity.exitPolicy]" class="field-help">当前退出策略：{{ exitLabels[item.activity.exitPolicy] }}</p>
         <button type="button" class="btn btn-quiet history-toggle" :disabled="histories[item.activity.activityId]?.loading" :aria-expanded="Boolean(histories[item.activity.activityId]?.open)" @click="expand(item.activity.activityId)">{{ histories[item.activity.activityId]?.loading ? '正在读取历史…' : histories[item.activity.activityId]?.open ? '收起报名历史' : '查看报名历史' }}</button>
         <section v-if="histories[item.activity.activityId]?.open" class="attempt-history" aria-label="本活动报名历史">
           <p v-if="histories[item.activity.activityId].failure" class="field-error" role="alert">{{ histories[item.activity.activityId].failure }}<button class="btn btn-quiet history-retry" @click="expand(item.activity.activityId)">重试历史查询</button></p>
           <template v-else-if="histories[item.activity.activityId].data">
             <p v-if="!histories[item.activity.activityId].data.items.length" class="field-help">本活动暂无本人报名历史。</p>
             <article v-for="entry in histories[item.activity.activityId].data.items" :key="entry.attempt.attemptId" class="attempt-history-entry" :data-attempt-id="entry.attempt.attemptId">
-              <div class="attempt-history-title"><h3>{{ attemptLabel(entry) }}</h3><span v-if="entry.attempt.attemptId === histories[item.activity.activityId].data.currentAttemptId" class="status-badge">当前有效记录</span><span v-else class="field-help">历史记录</span></div>
+              <div class="attempt-history-title"><h3>{{ attemptLabel(item, entry) }}</h3><span v-if="item.activity.status !== 'CANCELLED' && entry.attempt.attemptId === histories[item.activity.activityId].data.currentAttemptId" class="status-badge">当前有效记录</span><span v-else class="field-help">历史记录</span></div>
               <p>提交于 {{ beijingTime(entry.attempt.submittedAt) }}<small class="field-help"> · 记录 #{{ entry.attempt.attemptId }} · 受理序号 {{ entry.attempt.applicationSeq }}</small></p>
               <p v-if="entry.participationReviewedAt" class="field-help">参加审核于 {{ beijingTime(entry.participationReviewedAt) }}</p><p v-if="entry.participationReviewReason" class="history-private-reason">参加拒绝理由：{{ entry.participationReviewReason }}</p>
               <p v-if="entry.endedAt" class="field-help">{{ entry.attempt.state === 'WITHDRAWN' ? '撤回于' : '退出于' }} {{ beijingTime(entry.endedAt) }}</p>
-              <ul v-if="entry.exitRequests.length" class="exit-history-list"><li v-for="request in entry.exitRequests" :key="request.exitRequestId"><strong>{{ exitNames[request.state] || request.state }}</strong><p class="history-private-reason">退出理由：{{ request.reason }}</p><small>提交于 {{ beijingTime(request.submittedAt) }}<span v-if="request.resolvedAt"> · {{ request.reviewedAt ? '审核于' : '处理于' }} {{ beijingTime(request.reviewedAt || request.resolvedAt) }}</span></small></li></ul>
+              <ul v-if="entry.exitRequests.length" class="exit-history-list"><li v-for="request in entry.exitRequests" :key="request.exitRequestId"><strong>{{ exitLabel(item, request.state) }}</strong><p class="history-private-reason">退出理由：{{ request.reason }}</p><small>提交于 {{ beijingTime(request.submittedAt) }}<span v-if="request.resolvedAt"> · {{ request.reviewedAt ? '审核于' : '处理于' }} {{ beijingTime(request.reviewedAt || request.resolvedAt) }}</span></small></li></ul>
             </article>
           </template>
         </section>

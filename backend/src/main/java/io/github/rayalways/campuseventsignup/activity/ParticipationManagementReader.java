@@ -33,7 +33,7 @@ public class ParticipationManagementReader {
                     if(!owner)throw missing();
                     throw new ApiFailure(409,"ACTIVITY_NOT_PUBLISHED","活动尚未发布，暂不能查看参加管理",Map.of());
                 }
-                if(!"PUBLISHED".equals(r.getString("status")) || r.getObject("published_at")==null)throw missing();
+                if(!Set.of("PUBLISHED","CANCELLED").contains(r.getString("status")) || r.getObject("published_at")==null)throw missing();
                 if(!owner)throw new ApiFailure(403,"FORBIDDEN","只有活动发起者可以查看申请与名单",Map.of());
                 Map<String,Object> activity=publicReader.project(r,0);
                 List<Map<String,Object>> applications=new ArrayList<>(),roster=new ArrayList<>();
@@ -53,7 +53,8 @@ public class ParticipationManagementReader {
                 }while(r.next());
                 int confirmed=(int)activity.get("confirmedCount");
                 if(confirmed!=roster.size())throw new ApiFailure(500,"INTERNAL_ERROR","活动名单数据异常，请稍后重试",Map.of());
-                Map<String,Object> summary=Map.of("capacity",activity.get("capacity"),"confirmedCount",confirmed,"pendingCount",pending,"waitlistedCount",waiting,"availableSeats",activity.get("availableSeats"));
+                Map<String,Object> summary=new LinkedHashMap<>(Map.of("capacity",activity.get("capacity"),"confirmedCount",confirmed,"pendingCount",pending,"waitlistedCount",waiting));
+                summary.put("availableSeats",activity.get("availableSeats"));
                 return Map.of("activity",activity,"summary",summary,"applications",applications,"roster",roster);
             },actor,id);
     }

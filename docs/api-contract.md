@@ -5,7 +5,7 @@ approvalDecision: D-052
 approvedOn: 2026-12-04
 created: 2026-12-04
 sourceCommit: 07ea505ecde6c0ee48d739978136b21f7a9540f2
-implementationStatus: partial-story-2-9
+implementationStatus: partial-story-3-5
 ---
 
 # 前后端共同接口契约
@@ -117,6 +117,8 @@ AttemptHistory：`{attempt,isCurrent,participationReviewedAt,participationReview
 
 参加拒绝 reason 选填、去首尾空白后至多 500 码点，空白按未提供；不能用拒绝参加移除 CONFIRMED。本人撤回待审/候补无需理由和审批，可在截止后开始前执行；自由退出实际按锁下策略判断。普通先到先得满额失败不会自动建立 WAITLISTED。
 
+Story 3.5 接入 `WAITLISTED` 迁移及撤回。本人撤回端点沿用同一载荷、撤回历史与版本规则。管理聚合按原提交时间及数值受理序号提供有效候补行和 `waitlistedCount`，完整队列在发起者私人视图展示。自由退出及退出获批释放名额时，先到先得模式在同事务按序补录，含关闭旧待审退出请求的直退路径。报名截止后仍可处理旧候补。
+
 Story2.9增量：两条本人GET均仅取会话，拒绝全部查询参数，private/no-store；列表为{items:[MyActivityParticipation]}，history为{activityId,currentAttemptId,items:[AttemptHistory]}。集合、当前/最近资格与理由关联在同一SQL快照读取；列表按最近报名原submittedAt DESC、活动数值ID DESC，历史按submittedAt DESC/applicationSeq数值DESC，退出请求按submittedAt DESC/数值ID DESC。没有记录200空集合，不可见活动404。历史endedAt在WITHDRAWN取withdrawnAt、EXITED取exitedAt，其余当前阶段null；REJECTED的处理时点另显participationReviewedAt。
 重报复用POST：current为空、最近为REJECTED/WITHDRAWN/EXITED且expectedPreviousAttemptId匹配才创建新attempt；无历史必须缺省/null，有历史却缺省/null或旧前次ID为409 STATE_CONFLICT。当前有效申请仍409 ALREADY_PARTICIPATING，退出请求被拒/撤回不改变参加资格。重新使用唯一slot、新ID/原始时间/新递增seq/版本1；原摘要canonical中的null保持兼容，原成功回执优先于新前次/时限检查。当前模式、名额、开放/截止/开始及持久关闭沿用原裁决。旧操作仍按目标/版本/当前指针校验，不能修改后来的参加。当前不新增表或迁移，V1–V9不变，未来取消读取和终结语义在Epic3与取消入口同批验证。
 
@@ -138,7 +140,13 @@ Story2.7增量：提交退出请求只接受expectedVersion（父attempt版本�
 
 Story2.8增量：owner通过/拒绝仅接受退出请求的expectedVersion字符串，不接受reason、reviewerId、reviewedAt或任何状态字段。200时请求APPROVED/REJECTED、version+1、resolvedAt/reviewedAt取服务端数据库UTC处理时间，reviewer_id仅作数据库审计，不向公开或名单DTO暴露。父attempt同步version+1并清pendingExitRequestId；通过还写EXITED/exitedAt并清当前槽位，恰释放一个CONFIRMED名额；拒绝保持CONFIRMED/当前槽位，允许2.7用父新版本新建请求。已有请求在报名截止后、活动开始前仍能审核，不要求当前策略仍受限。开始后新执行409 EXIT_REVIEW_CLOSED；目标状态、指针或版本过期409 STATE_CONFLICT。身份及owner权限先于目标解析，原成功回执先于新执行时限校验；同键异命令409 IDEMPOTENCY_CONFLICT。通过后的本人结果currentAttempt/currentExitRequest为null，latestAttempt/latestExitRequest保留真实终态；拒绝退出明确区别于参加被拒。V9追加审核人/审核时间字段，V1–V8不改写。候补补录随Epic3、真实重新报名随2.9接入。
 
+Story 3.4 增量：自由退出命令成功关闭本轮旧待审申请时，`ParticipationMutation.exitRequest` 返回该请求的 `CLOSED_PARTICIPATION_ENDED` 终态。请求版本加一，`resolvedAt` 与本次 `exitedAt` 一致，保留原理由及提交时间，`reviewedAt` 为 null。没有本次关闭的请求时，`exitRequest` 仍为 null。发起者的退出申请列表与本人历史沿用已有私人读接口。
+
 ## 6. 通知与变更历史
+
+Story 3.1 已实现本节三个端点及第 7 节普通信息编辑端点。实现和验收证据见[验证记录](verification/story-3-1.md)。两节保留后续故事已确认的契约。
+
+Story 3.2 已实现并通过人工复验，包含 `ANNOUNCEMENT_PUBLISHED` 和 `ANNOUNCEMENT_UPDATED`、第 7 节公告写入端点及公开活动的可空 `announcement` 字段。公告历史和通知沿用本节结构。D-063 的界面调整沿用已确认的公告契约。参见[验证记录](verification/story-3-2.md)。
 
 | 方法与路径 | 请求 | data / 故事 |
 |---|---|---|
@@ -187,6 +195,18 @@ before/after 必须按 type 使用下列同形对象，不能由两个开发者�
 | POST `/activities/{activityId}/cancel` | `{reason}` | 开始前；不同键重复取消 409；3.7 |
 
 PATCH 省略字段为保留当前值；只有 endsAt 可显式 null 清空；其他已发布必填字段不能设 null。时间实际变化按解析后的 Instant 比较，等价时区表示归为同一时刻。到达原 open/close 后不能再改变对应边界；未变化的旧字段不妨碍其他合法修改。所有实际新设时间须在锁后与最终复核时严格为未来，合并后满足 open＜close≤start，end 未填或＞start；跨原 start 则不允许改期。
+
+Story 3.3 已实现并通过人工复验，包含改期命令、`TIME_UPDATED` 变更记录与原名单通知。使用已有 `registration_closed_at` 保存截止事实，历史快照中的对应字段为 `admissionClosedAt`。有效改期按原边界复核，结束时间缺省与显式 null 的语义保持不同。D-064 的界面调整沿用该契约。参见[验证记录](verification/story-3-3.md)。
+
+Story 3.4 已实现并通过人工验收，包含退出策略命令、`EXIT_POLICY_UPDATED` 变更及原名单通知。允许 `FREE` 和 `APPROVAL_REQUIRED` 双向切换。新执行到达活动开始时返回 409 `PROCESSING_CLOSED`，报名截止后仍可切换。切换本身保留参加资格、名额及已有请求。参见[验证和人工验收记录](verification/story-3-4.md)。
+
+Story 3.5 已实现并通过人工验收，包含报名模式命令及 `ENROLLMENT_MODE_UPDATED`。待审和候补按锁下实际模式迁移，保留原次序，每次迁移推进对象版本。通知收件人取变更前的成功名单。开始时及以后拒绝新执行并返回 409 `PROCESSING_CLOSED`。同值仍保存无变化回执。参见[验证和人工验收记录](verification/story-3-5.md)。
+
+Story 3.6 已实现并通过人工验收，包含容量命令和 `CAPACITY_UPDATED`。新容量低于锁下实际成功人数时返回 409 `STATE_CONFLICT`。先到先得扩容复用原序补录，报名截止状态保持，活动开始时拒绝新执行并返回 409 `PROCESSING_CLOSED`。参见[验证和人工验收记录](verification/story-3-6.md)。
+
+Story 3.7 已实现取消命令和 `ACTIVITY_CANCELLED`，并通过人工验收。已取消的活动投影提供 `cancellationReason` 和 `cancelledAt`，未取消活动沿用原字段。取消后新增命令按取消状态拒绝，原成功回执仍按规则重放。待审、候补和待审退出进入 `CLOSED_ACTIVITY_CANCELLED`，关闭的参加历史 `endedAt` 取活动的 `cancelledAt`。原成功资格只作历史，保留数据库参加指针。活动广场先按取消状态分组，再按发布时间和数值 ID 倒序返回全量。参见[验证和人工验收记录](verification/story-3-7.md)。
+
+2026-12-10，Epic 3 的 3.1–3.7 已在累计功能分支 `codex/story-3-7-cancel-activity` 通过逐故事人工验收和整体回归。已实现范围包括本节的配置、公告及取消命令，以及前述报名、历史、通知和公开读取的联动。[最终交接与验证结果](epic-3-final-handoff.md)
 
 公告当前对象 Announcement：`{body,announcementVersion,publishedAt}`，无公告为 null。初次为 "1"、每次有效更新加一；publishedAt 为当前版本发布时间。公告命令同时核对 expectedConfigVersion 和 expectedAnnouncementVersion，首次在锁内验证不存在；有旧公告或配置已变而版本不匹配则 409，不覆盖。公告历史保留各版正文、时间和说明；开始后允许首次发布/更新，取消后禁止。正文去首尾空白后 1–5000 Unicode 码点纯文本，沿用 PRD FR-20/D-035 和 Story 3.2，不扩大富文本能力。
 

@@ -42,7 +42,12 @@ public class ParticipationHistoryReader {
                     var attempt=EnrollmentService.readAttempt(rows,"history",activity,attemptId.equals(group.current));
                     entry=new LinkedHashMap<>();entry.put("attempt",attempt);entry.put("isCurrent",attemptId.equals(group.current));
                     entry.put("participationReviewedAt",attempt.get("participationReviewedAt"));entry.put("participationReviewReason",attempt.get("participationReviewReason"));
-                    entry.put("endedAt","WITHDRAWN".equals(attempt.get("state"))?attempt.get("withdrawnAt"):"EXITED".equals(attempt.get("state"))?attempt.get("exitedAt"):null);
+                    entry.put("endedAt",switch((String)attempt.get("state")){
+                        case "WITHDRAWN" -> attempt.get("withdrawnAt");
+                        case "EXITED" -> attempt.get("exitedAt");
+                        case "CLOSED_ACTIVITY_CANCELLED" -> group.activity.get("cancelledAt");
+                        default -> null;
+                    });
                     entry.put("exitRequests",new ArrayList<Map<String,Object>>());group.attempts.put(attemptId,entry);
                 }
                 Map<String,Object> exit=ExitRequestReader.read(rows,"exit");

@@ -42,8 +42,9 @@ class PublicActivityIntegrationTests {
         assertTrue(ids.indexOf(b)<ids.indexOf(a));assertFalse(ids.contains(draft));
         error(get("/api/activities/"+draft),404,"NOT_FOUND");assertFalse(response.body().contains("私密草稿"));
         var detail=data(get("/api/activities/"+a));Set<String> allowed=new HashSet<>(DraftFields.NAMES);
-        allowed.addAll(List.of("activityId","status","configVersion","publishedAt","organizer","registrationPhase","hasStarted","hasEnded","detailUrl","serverTime","confirmedCount","availableSeats"));
+        allowed.addAll(List.of("activityId","status","configVersion","publishedAt","organizer","registrationPhase","hasStarted","hasEnded","detailUrl","serverTime","confirmedCount","availableSeats","announcement"));
         assertEquals(allowed,detail.propertyNames());assertFalse(response.body().contains("read-fixture-not-a-login-credential"));
+        assertTrue(detail.get("announcement").isNull());
     }
     @Test void confirmedIsTheOnlySeatTruthAndSlotsEnforceActivityUserOwnership()throws Exception{
         String id=activity(user(),"真实计数",8);

@@ -5,7 +5,9 @@ import { computed, nextTick, reactive, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useSession } from '../composables/useSession.js'
 const props = defineProps({ returnTo: { type: String, default: '' } })
-const returnPath = computed(() => /^\/activities\/[1-9][0-9]{0,18}(\/participation-management)?$/.test(props.returnTo) ? props.returnTo : null)
+const returnPath = computed(() => props.returnTo === '/my/notifications' || /^\/activities\/[1-9][0-9]{0,18}(\/participation-management)?$/.test(props.returnTo) ? props.returnTo : null)
+const returnLabel = computed(() => returnPath.value === '/my/notifications' ? '返回站内通知'
+  : returnPath.value?.endsWith('/participation-management') ? '返回参加管理' : '返回活动继续报名')
 const session = useSession()
 const fields = reactive({ username: '', password: '' })
 const errors = ref({}), failure = ref(''), requestId = ref(''), submitting = ref(false), form = ref(null)
@@ -31,7 +33,7 @@ async function submit() {
       <h1 id="login-title">登录你的账号</h1>
       <p class="intro">登录后，继续准备和管理你的活动。</p>
       <p v-if="session.state.pending || session.state.restoring" role="status">正在确认当前身份…</p>
-      <div v-else-if="session.state.status === 'authenticated' && session.state.user" class="success" role="status">当前已登录：{{ session.state.user.nickname }}（{{ session.state.user.username }}）<p v-if="returnPath" style="margin-top: 10px"><RouterLink class="btn btn-primary btn-small" :to="returnPath">{{ returnPath.endsWith('/participation-management') ? '返回参加管理' : '返回活动继续报名' }} <AppIcon name="arrow" :size="14" /></RouterLink></p></div>
+      <div v-else-if="session.state.status === 'authenticated' && session.state.user" class="success" role="status">当前已登录：{{ session.state.user.nickname }}（{{ session.state.user.username }}）<p v-if="returnPath" style="margin-top: 10px"><RouterLink class="btn btn-primary btn-small" :to="returnPath">{{ returnLabel }} <AppIcon name="arrow" :size="14" /></RouterLink></p></div>
       <form v-else ref="form" @submit.prevent="submit" novalidate :aria-busy="submitting">
         <label for="username">用户名</label>
         <input id="username" name="username" v-model="fields.username" required autocomplete="username" autocapitalize="none"

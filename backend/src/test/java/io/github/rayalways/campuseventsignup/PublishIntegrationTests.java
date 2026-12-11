@@ -37,14 +37,16 @@ class PublishIntegrationTests {
             assertEquals(mode,published.get("enrollmentMode").asText());assertEquals(policy,published.get("exitPolicy").asText());
             assertFalse(Instant.parse(published.get("publishedAt").asText()).isBefore(before));assertFalse(Instant.parse(published.get("publishedAt").asText()).isAfter(now()));
             var publicData=data(anonymous.get(publicPath(id)));assertEquals(withoutReadTime(published),withoutReadTime(publicData));
-            Set<String> allowed=new HashSet<>(DraftFields.NAMES);allowed.addAll(List.of("activityId","status","configVersion","publishedAt","organizer","registrationPhase","hasStarted","hasEnded","detailUrl","serverTime","confirmedCount","availableSeats"));
+            Set<String> allowed=new HashSet<>(DraftFields.NAMES);allowed.addAll(List.of("activityId","status","configVersion","publishedAt","organizer","registrationPhase","hasStarted","hasEnded","detailUrl","serverTime","confirmedCount","availableSeats","announcement"));
             assertEquals(allowed,publicData.propertyNames());assertEquals(Set.of("displayName"),publicData.get("organizer").propertyNames());
+            assertTrue(publicData.get("announcement").isNull());
             assertEquals("公开昵称",publicData.get("organizer").get("displayName").asText());assertFalse(publicData.toString().contains(actor.username));
             assertEquals("/activities/"+id,publicData.get("detailUrl").asText());assertTrue(publicData.get("hasEnded").isNull());
             error(actor.get(draftPath(id)),404,"NOT_FOUND");error(actor.save(id,key(),edit(draft)),409,"STATE_CONFLICT");
         }
         assertEquals(0,data(actor.get("/api/me/activity-drafts")).get("items").size());
-        assertEquals(Set.of("users","activities","command_receipts","participation_slots","registration_attempts","flyway_schema_history","exit_requests"),new HashSet<>(jdbc.queryForList("SHOW TABLES",String.class)));
+        assertEquals(Set.of("users","activities","command_receipts","participation_slots","registration_attempts",
+            "flyway_schema_history","exit_requests","activity_changes","notifications"),new HashSet<>(jdbc.queryForList("SHOW TABLES",String.class)));
     }
     @Test void everyMissingRequiredFieldIsAFieldErrorAndLeavesTheDraftUntouched()throws Exception {
         Browser actor=account();

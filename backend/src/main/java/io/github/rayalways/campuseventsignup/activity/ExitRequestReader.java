@@ -49,13 +49,14 @@ public class ExitRequestReader {
                     if(!owner)throw missing();
                     throw new ApiFailure(409,"ACTIVITY_NOT_PUBLISHED","活动尚未发布",Map.of());
                 }
-                if(!"PUBLISHED".equals(r.getString("status"))||r.getObject("published_at")==null)throw missing();
+                if(!Set.of("PUBLISHED","CANCELLED").contains(r.getString("status"))||r.getObject("published_at")==null)throw missing();
                 if(!owner)throw new ApiFailure(403,"FORBIDDEN","只有活动发起者可查看退出申请",Map.of());
-                boolean closed=!time(r,"read_time").isBefore(time(r,"starts_at"));
+                boolean cancelled="CANCELLED".equals(r.getString("status"));
+                boolean closed=cancelled||!time(r,"read_time").isBefore(time(r,"starts_at"));
                 List<Map<String,Object>> items=new ArrayList<>();
                 do {
                     Map<String,Object> item=read(r,"request");if(item==null)continue;
-                    boolean participation=item.get("attemptId").equals(r.getString("current_attempt_id"))&&"CONFIRMED".equals(r.getString("participation_state"));
+                    boolean participation=!cancelled&&item.get("attemptId").equals(r.getString("current_attempt_id"))&&"CONFIRMED".equals(r.getString("participation_state"));
                     item.put("username",r.getString("username"));item.put("nickname",r.getString("nickname"));
                     item.put("attemptVersion",r.getString("attempt_version"));item.put("hasParticipation",participation);
                     item.put("isCurrent",participation&&"PENDING".equals(item.get("state"))&&item.get("exitRequestId").equals(r.getString("pending_exit_request_id")));

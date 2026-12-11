@@ -20,6 +20,20 @@ scope: 两位成员与各自 Codex 的课程项目实施
 
 ## 必须共同遵守的实现规则
 
+2026-12-08，Story 3.1 通过人工验收并推送功能分支，提交为 `0d2bd34f264d34cc88b221e70876c051ab8f685f`。Story 3.2 从该提交创建独立分支 `codex/story-3-2-announcements`，经 D-063 界面修改及人工复验后标记 `done`。V11 只增加当前公告字段。公告写入核对配置和公告两个版本，并复用活动锁、不可变历史、原成功名单通知及回执事务。Story 3.3–3.7 保持 `backlog`。恢复开发前先等用户授权并核对远端，后续功能分支须继承已验收的 Story 3.2。见 [Story 3.1 验证记录](docs/verification/story-3-1.md)和 [Story 3.2 验证记录](docs/verification/story-3-2.md)。上文保留 PR #7 合并时的基线。
+
+2026-12-09，Story 3.3 分支 `codex/story-3-3-reschedule` 继承已验收的 Story 3.2 提交 `92fc9e389c0cb483ee5c9b8c3f95c9bb8a55ada8`，经 D-064 调整和人工复验后标为 `done`。改期使用活动根锁、锁后数据库 UTC、实际变化字段和原边界复核，保留原报名顺序及资格。V4 已有字段保存持久截止事实，历史、原名单通知与回执同事务。Story 3.4–3.7 保持 `backlog`。下一条须等用户授权，核对远程后从包含已验收 Story 3.3 的提交创建独立功能分支。见 [Story 3.3 验证记录](docs/verification/story-3-3.md)。
+
+2026-12-09，Story 3.4 从 Story 3.3 的验收提交 `e5c84a82f0f72d9cc52361b772c08fe617831f0a` 创建 `codex/story-3-4-exit-policy`，通过人工验收后标为 `done`。采用 D-039/D-040 规则。策略切换复用活动变更事务，直接退出在同事务关闭本轮旧待审请求并清理指针。已有 V8 终态及字段足够使用。最终前端 190 项和真实 MySQL 后端 177 项通过，Edge 与正常重启验证通过。Story 3.5–3.7 处于 `backlog`。参见 [Story 3.4 验证记录](docs/verification/story-3-4.md)。
+
+2026-12-09，Story 3.5 从 Story 3.4 的验收提交 `5eb5997f58cf26085041fb764190fcb1c2021672` 创建 `codex/story-3-5-registration-mode`，通过人工验收后标为 `done`。按 D-041/D-042 在现有活动锁和事务中接入模式迁移、候补撤回、释放名额后的按序补录。V4 已支持候补及稳定受理序号。最终前端 193 项和真实 MySQL 后端 187 项通过，Edge 与正常重启验证通过。Story 3.6 和 3.7 保持 `backlog`，接力时先核对本地和远端分支并等待用户授权。见 [Story 3.5 验证记录](docs/verification/story-3-5.md)。
+
+2026-12-10，Story 3.6 从已验收的 Story 3.5 提交 `695e436c2c9c8f956b6bd4206c111a19cb2d4374` 创建 `codex/story-3-6-adjust-capacity`。命令复用活动根锁、原成功名单快照及候补补录。前端 195 项、真实 MySQL 后端 194 项全量通过，构建、Edge 和正常重启验证通过。组员完成人工验收并批准通过，状态为 `done`。Story 3.7 保持 `backlog`。见 [Story 3.6 验证记录](docs/verification/story-3-6.md)。
+
+2026-12-10，Story 3.7 从已验收的 Story 3.6 提交 `5f085a1f9b9e04e47047f49de952451f66d8f275` 创建 `codex/story-3-7-cancel-activity`。V12 增加取消原因和时间。取消、请求关闭、原成功名单通知和回执共享活动事务。前端全量 197 项、真实 MySQL 后端全量 202 项通过，构建、Edge 与正常重启验证通过。组员完成人工验收并批准通过，Story 3.7 状态为 `done`。Epic 3 七条故事均为 `done`，Epic 3 保持 `in-progress`，整体回归及最终交接待单独授权。见 [Story 3.7 验证记录](docs/verification/story-3-7.md)。
+
+2026-12-10，Epic 3 的七条故事完成开发、逐条人工验收和分支交付。以 `codex/story-3-7-cancel-activity` 的 `0b52c1b` 重新执行整体回归，前端全量 197 项、真实 MySQL 后端全量 202 项通过，Vue、JAR、真实 Edge 联动和应用及 MySQL 正常重启验证通过。Epic 3 已标为 `done`。累计功能分支尚未合并 `main`，最终交接文档等待确认及 Git 交付授权。见 [最终交接](docs/epic-3-final-handoff.md) 和 [后续启动提示词](docs/codex-startup-prompt-after-epic-3.md)。
+
 | 编号 | 具体规则 | 依据与验收方式 |
 |---|---|---|
 | PC-01 | Vue 只展示与调用 `/api`；身份、时限、状态和名额仅由 Java 后端裁决。后端为一个模块化单体，不另建名单写服务。 | AD-1；绕过页面直接请求也受到同一规则约束 |

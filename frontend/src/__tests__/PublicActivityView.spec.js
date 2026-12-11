@@ -37,3 +37,42 @@ it('prioritizes server started flags over full-approval hints regardless of the 
   const wrapper=mountView();await flushPromises();expect(wrapper.text()).toContain('活动已开始');expect(wrapper.text()).not.toContain('仍可提交待审核')
   wrapper.unmount()
 })
+
+it('shows the current announcement and its version time to anonymous visitors as plain text', async () => {
+  vi.spyOn(api, 'readPublicActivity').mockResolvedValue({ ...activity('有公告的活动'), announcement: {
+    body: '<em>地点变更</em>\n第二行', announcementVersion: '2', publishedAt: '2026-12-08T02:30:00Z',
+  } })
+  const wrapper = mountView()
+  await flushPromises()
+  const section = wrapper.get('[aria-labelledby="current-announcement"]')
+  expect(section.text()).toContain('版本 2')
+  expect(section.text()).toContain('10:30')
+  expect(section.text()).toContain('<em>地点变更</em>\n第二行')
+  expect(section.find('em').exists()).toBe(false)
+  expect(wrapper.find('button').exists()).toBe(false)
+  wrapper.unmount()
+})
+
+it('collapses the announcement editor and keeps a visible success message after saving', async () => {
+  const initial = { ...activity('公告测试'), status: 'PUBLISHED', announcement: null }
+  vi.spyOn(api, 'readPublicActivity').mockResolvedValueOnce(initial).mockResolvedValue({
+    ...initial, announcement: { body: '更新后的公告', announcementVersion: '1', publishedAt: '2026-12-08T02:30:00Z' },
+  })
+  const wrapper = mount(PublicActivityView, { props: { id: '9' }, attachTo: document.body, global: { stubs: {
+    RouterLink: true,
+    ParticipationPanel: { template: '<section><slot name="management" /></section>' },
+    ActivityInformationEditor: { template: '<button @click="$emit(\'announcement-saved\', true)">完成保存</button>' },
+  } } })
+  await flushPromises()
+  await wrapper.get('button.management-entry').trigger('click')
+  await wrapper.findAll('button').find(button => button.text() === '完成保存').trigger('click')
+  await flushPromises()
+  const notice = wrapper.get('.review-notice')
+  expect(notice.text()).toContain('公告已保存')
+  expect(document.activeElement).toBe(notice.element)
+  expect(wrapper.get('button.management-entry').text()).toBe('更新公告')
+  expect(wrapper.findAll('button').some(button => button.text() === '完成保存')).toBe(false)
+  await wrapper.get('button.management-entry').trigger('click')
+  expect(wrapper.find('.review-notice').exists()).toBe(false)
+  wrapper.unmount()
+})

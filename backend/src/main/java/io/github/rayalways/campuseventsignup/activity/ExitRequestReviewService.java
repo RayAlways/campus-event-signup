@@ -16,12 +16,13 @@ public class ExitRequestReviewService {
     private final CommandReceipts receipts;
     private final ObjectMapper json;
     private final TransactionTemplate tx;
-    private record Activity(String status,Instant starts) {}
+    private final RegistrationQueue queue;
+    private record Activity(String status,String mode,int capacity,Instant starts) {}
     private record Target(String attempt,String slot,String current,String state,String version,String pending,
                           Instant submitted,String seq,Instant participationReviewed,String participationReason,
                           Instant withdrawn,Instant exited,Map<String,Object> request) {}
-    public ExitRequestReviewService(JdbcTemplate jdbc,CommandReceipts receipts,ObjectMapper json,PlatformTransactionManager manager) {
-        this.jdbc=jdbc;this.receipts=receipts;this.json=json;tx=new TransactionTemplate(manager);
+    public ExitRequestReviewService(JdbcTemplate jdbc,CommandReceipts receipts,ObjectMapper json,PlatformTransactionManager manager,RegistrationQueue queue) {
+        this.jdbc=jdbc;this.receipts=receipts;this.json=json;this.queue=queue;tx=new TransactionTemplate(manager);
         tx.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
     }
     public DraftService.Result review(String actor,String rawId,String rawRequest,String key,Map<String,Object> input,boolean approve) {
@@ -54,6 +55,7 @@ public class ExitRequestReviewService {
         if(parent!=1)throw conflict("报名或待审指针已变化");
         if(approve&&jdbc.update("UPDATE participation_slots SET current_attempt_id=NULL WHERE slot_id=? AND current_attempt_id=?",target.slot,target.attempt)!=1)
             throw conflict("当前参加指针已变化");
+        if(approve)queue.fillWaitlist(id,activity.mode,activity.capacity,activity.starts);
         Map<String,Object> attempt=EnrollmentService.attempt(target.attempt,id,approve?"EXITED":"CONFIRMED",target.submitted.toString(),target.seq,next(target.version),!approve);
         attempt.put("participationReviewedAt",text(target.participationReviewed));attempt.put("participationReviewReason",target.participationReason);
         attempt.put("withdrawnAt",text(target.withdrawn));attempt.put("exitedAt",approve?at.toString():text(target.exited));
@@ -66,7 +68,7 @@ public class ExitRequestReviewService {
         return new DraftService.Result(200,data,false);
     }
     private Activity owned(String actor,String id,boolean lock) {
-        return jdbc.query("SELECT owner_id,status,published_at,starts_at FROM activities WHERE activity_id=?"+(lock?" FOR UPDATE":""),(r,n)->{
+        return jdbc.query("SELECT owner_id,status,published_at,enrollment_mode,capacity,starts_at FROM activities WHERE activity_id=?"+(lock?" FOR UPDATE":""),(r,n)->{
             boolean owner=actor.equals(r.getString("owner_id"));
             if("DRAFT".equals(r.getString("status"))){
                 if(!owner)throw ExitRequestReader.missing();
@@ -74,7 +76,7 @@ public class ExitRequestReviewService {
             }
             if(r.getObject("published_at")==null)throw ExitRequestReader.missing();
             if(!owner)throw new ApiFailure(403,"FORBIDDEN","只有本活动发起者可以审核退出申请",Map.of());
-            return new Activity(r.getString("status"),ExitRequestReader.time(r,"starts_at"));
+            return new Activity(r.getString("status"),r.getString("enrollment_mode"),r.getInt("capacity"),ExitRequestReader.time(r,"starts_at"));
         },id).stream().findFirst().orElseThrow(ExitRequestReader::missing);
     }
     private Target target(String id,String request) {

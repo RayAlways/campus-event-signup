@@ -2,8 +2,9 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useSession } from '../composables/useSession.js'
 import * as api from '../api/exitRequests.js'
-import { beijingTime } from '../activityDisplay.js'
+import { beijingTime, exitClosedByDirectExit, closedByCancellation } from '../activityDisplay.js'
 const props = defineProps({
+  cancelled: Boolean,
   activityId: { type: String, required: true }, participation: { type: Object, default: null },
   ready: Boolean, busy: Boolean, reload: { type: Function, required: true },
 })
@@ -70,16 +71,16 @@ async function act(withdraw) {
     <template v-if="props.ready">
       <div v-if="pending" class="exit-request-current" role="status">
         <strong>报名成功，退出待审核</strong>
-        <p>仍在活动名单中并占用名额，审核通过后才退出。</p>
+        <p>{{ props.participation.canExit ? '仍在活动名单中并占用名额。直接退出会关闭这条申请。' : '仍在活动名单中并占用名额，审核通过后才退出。' }}</p>
         <p class="exit-request-reason">{{ pending.reason }}</p>
         <small>提交于 {{ beijingTime(pending.submittedAt) }}</small>
       </div>
       <div v-else-if="latest" class="exit-request-last" role="status">
-        <strong>{{ ({ WITHDRAWN: '退出申请已撤回，报名仍然有效', APPROVED: '退出申请已通过，已退出活动', REJECTED: '退出申请已拒绝，报名仍然有效' })[latest.state] || '退出申请记录' }}</strong>
+        <strong>{{ ({ WITHDRAWN: props.cancelled ? '退出申请已撤回' : '退出申请已撤回，报名仍然有效', APPROVED: '退出申请已通过，已退出活动', REJECTED: props.cancelled ? '退出申请已拒绝' : '退出申请已拒绝，报名仍然有效', CLOSED_ACTIVITY_CANCELLED: closedByCancellation, CLOSED_PARTICIPATION_ENDED: exitClosedByDirectExit })[latest.state] || '退出申请记录' }}</strong>
         <p class="exit-request-reason">{{ latest.reason }}</p>
         <small v-if="latest.reviewedAt">审核于 {{ beijingTime(latest.reviewedAt) }}</small><small v-else-if="latest.resolvedAt">处理于 {{ beijingTime(latest.resolvedAt) }}</small>
       </div>
-      <p v-if="props.participation.processingClosed" class="field-help">活动已开始，退出申请处理已截止，原记录保留。</p>
+      <p v-if="props.participation.processingClosed" class="field-help">{{ props.cancelled ? '活动已取消，退出申请历史仍可查看。' : '活动已开始，退出申请处理已截止，原记录保留。' }}</p>
     </template>
     <p v-else class="field-help">暂时无法确认退出申请状态，请先重新查询本人结果。</p>
     <p v-if="failure" class="field-error" role="alert">{{ failure }}</p>
