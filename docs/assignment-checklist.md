@@ -40,7 +40,7 @@
 | 2. PRD.md | [PRD](../_bmad-output/planning-artifacts/prds/prd-campus-event-signup-2026-11-25/prd.md)：23 条编号 FR、4 条 NFR、范围和关键决定 | **已具备**需求基线；A-6 是未确认的验证预算建议，不能写成已执行的硬性负载。 |
 | 3. architecture.md 与 ADR | [架构入口](../_bmad-output/planning-artifacts/architecture.md)、[Spine](../_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/ARCHITECTURE-SPINE.md)、[8 条 ADR](../_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/adrs.md) | **已具备**正式基线，各 ADR 包含备选方案、否决理由、代价和验证计划。实施后的证据见[最终追溯矩阵](requirements-traceability.md)，不覆盖历史规划时点。 |
 | 4. epics.md 与故事卡 | [正式故事](../_bmad-output/planning-artifacts/epics.md)、[规划终验](../_bmad-output/planning-artifacts/epics-final-validation-2026-12-04.md)、[实施卡目录](../_bmad-output/implementation-artifacts/) | **已具备**3 个史诗、21 条故事和 164 个唯一 AC；所有故事已实现。164 组 AC 不等于 164 个自动化测试，不能混用计数。 |
-| 5. project-context.md | [共同规则](../project-context.md)、[AGENTS.md](../AGENTS.md)、构建清单及锁文件 | **已具备**技术栈/版本和 PC-01–PC-17，超过课件要求的 8 条；已补当前 main 状态。 |
+| 5. project-context.md | [共同规则](../project-context.md)、[AGENTS.md](../AGENTS.md)、构建清单及锁文件 | **已具备**技术栈/版本和 PC-01–PC-17，超过课件要求的 8 条；已精简为技术栈、固定版本与共同实现规则，阶段进度另见实施状态和交接记录。 |
 | 6. sprint-status.yaml | [状态文件](../_bmad-output/implementation-artifacts/sprint-status.yaml)、Git 历史及[两次冲刺总结](sprint-2-review.md) | **已具备**版本化和阶段变更，21 条故事 done。课程 Sprint/项目总结已形成；本次没有据此批量修改史诗专用 retrospective 的 optional 键。 |
 | 7. 源码与测试 | [后端](../backend/)、[前端](../frontend/)、[运行脚本](../scripts/)、[最新验证](verification/epic-3-merge.md) | **待收口**：完整功能、全量测试和本机运行均有证据；[NFR 报告](verification/nfr-validation.md)、[需求追溯](requirements-traceability.md)与[脱敏证据包](verification/final-evidence-2026-12-11/README.md)已整理；还缺最终版由另一成员干净检出的完整记录，见 G-06。 |
 | 8. decision-log.md | [日志](../decision-log.md)：70 条编号，五项业务实质修改的阅读索引，以及流程选择和界面修改 | **摘要已整理**：核心条目补齐原方案、人的判断、产物变化及真实验证；普通“通过”保持批准性质，原始会话未附。历史规划复审记录保留，不仅凭计数认定评分。 |
@@ -92,7 +92,7 @@ G-01 适用范围、G-02 决策摘要、G-03 迭代/项目复盘、G-04 NFR/追�
 | G-02 / 摘要已整理 | 关键人机决策的事实整理与可核查索引 | 已据当前沟通、文档与 Git 记录润色 | 五项明确业务修改及界面修改均有前后方案和验证链接；方案批准与实质修改分别归类。正文为过程摘要，原始会话导出/截图未附，若后续归档需另列来源。 |
 | G-03 / 已整理 | Sprint 2 最终收尾和课程项目最终复盘 | 已据现有沟通、Git 与验证记录整理 | [Sprint 2](sprint-2-review.md)记录 12 条交付、接力、验收和返工；[最终复盘](../retrospective.md)包含度量、规则作用、规划成本收益及实验 A 三个问题。当前计划摘要已更新，历史时点保留；没有代填全组会议或个人工时。 |
 | G-04 / 已整理 | 最终 NFR/追溯索引与脱敏验证证据包 | 已据原实际运行及本轮脚本复现整理 | [4 项 NFR](verification/nfr-validation.md)、[23 FR/4 NFR 矩阵及 55 个通过方法](requirements-traceability.md)和[脱敏证据包](verification/final-evidence-2026-12-11/README.md)已入库；有来源、命令、范围及 SHA-256。保留原前两次脚本失败，新复现 12 组通过；不冒称补做 A-6 建议规模或 G-06 干净检出。 |
-| G-05 / 已整理 | 两人分工与 AI 工具/模型声明 | 用户于 2026-12-11 提供，已写入 [README](../README.md#成员分工) | 组长雷龙（2601072172）负责 Epic 3 分工外的其余工作；组员何欣阳（2601027173）参与项目设计讨论，完成 Epic 3 设计、功能开发及相应验证交接。README 已展开具体职责，工具 Codex，模型名称按成员提供信息标注为 ChatGPT 6.1 Sol；未补造工时或贡献比例。 |
+| G-05 / 已整理 | 两人分工与 AI 工具/模型声明 | 用户于 2026-12-11 提供，已写入 [README](../README.md#成员分工) | README 列明：组长雷龙（2601072172）负责 Epic 1、Epic 2 的设计与功能开发，组员何欣阳（2601027173）负责 Epic 3 的设计与功能开发。工具 Codex，模型名称按成员提供信息标注为 ChatGPT 6.1 Sol；未补造工时或贡献比例。 |
 | G-06 / 提交前 | 最终版本由另一成员干净检出复现 | 另一成员实际执行，Codex 可准备步骤和记录格式 | 记录提交 SHA、全新目录、环境供应、README 命令、启动/验证结果及发现的问题；不依赖原工作副本未提交配置。 |
 | G-07 / 待确认 | 两人组队的课程口径 | 由成员提供老师已有说明或向老师核实 | 保留实际两人分工，记录课件原定 3–4 人的例外说明；演示视频已按用户本轮要求移出待交清单。 |
 | G-08 / 最后 | 提交入口、最终版本和提交记录 | Codex 可整理仓库入口；由用户通过课程渠道提交 | README 能直达必交材料；确认仓库访问权限；记录实际提交链接、版本与时间。公开仓库及 push 成功不等于已向老师提交。 |
@@ -110,4 +110,4 @@ G-01 适用范围、G-02 决策摘要、G-03 迭代/项目复盘、G-04 NFR/追�
 
 ## 8. 本轮更新范围
 
-本轮完成 G-04：整理四项 NFR 报告、全量 FR/NFR 追溯矩阵及脱敏证据包，并同步 README、复盘、冲刺总结和接力入口。新增的浏览器复现脚本只调整原断言的环境提示、端口与输出目录，已实际跑通 12 组及正常重启；原 197/202 全量结果沿用同业务源码的独立验证，不记为本轮新全量运行。随后按用户要求精简 README，补充组长/组员及学号、展开职责、设置九项产物导航和启动步骤；按用户明确说明移出演示视频待交项。业务源码、实验 A 冻结记录和历史批准快照未改；G-06、组队口径、正式提交和原始会话状态分别保留。
+本轮完成 G-04：整理四项 NFR 报告、全量 FR/NFR 追溯矩阵及脱敏证据包，并同步 README、复盘、冲刺总结和接力入口。新增的浏览器复现脚本只调整原断言的环境提示、端口与输出目录，已实际跑通 12 组及正常重启；原 197/202 全量结果沿用同业务源码的独立验证，不记为本轮新全量运行。随后按用户要求精简 README，补充组长/组员及学号、按 Epic 列明设计与功能开发职责、设置九项产物导航和启动步骤；按用户明确说明移出演示视频待交项。业务源码、实验 A 冻结记录和历史批准快照未改；G-06、组队口径、正式提交和原始会话状态分别保留。
