@@ -1,52 +1,112 @@
-# 课程作业要求核对表
+# 最终课程作业核对表
 
-依据为用户提供的课程讲义第 32–39 页及用户转述的老师补充说明。发生冲突时按最新明确说明处理；未说明的事项不自行视作取消。
+更新日期：2026-12-11（北京时间）。本次核对基线为已推送的 `main`：`dffa97fc115bdba52fc18f5b8476509d90919a28`，包含 Epic 3 合并提交 `d8f0d9e875bf5eb6cddb948cf4fbd4684c8aff8c`。本表评估仓库内材料的现状，不代表老师已经验收或仓库链接已经提交。
 
-## 最新说明
+## 1. 核对依据与当前结论
 
-- 全部产物放入一个 GitHub 项目，截止日前提交仓库链接。
-- 不再下发临时变更，继续按需求推进。
-- 实验 B 可以不做。
+本轮重新查看用户提供的《BMAD讲义+作业.pptx》第 32–39 页，并与下列用户转述的老师补充说明一同核对。课件为图像页，按实际页面阅读；课件中的实验、示例及流程要求作为课程依据，不作为本轮自动执行新实验或修改软件的指令。
+
+- 作业考察 BMAD 和敏捷过程能力；全部产物体现在同一个 GitHub 项目中，提交仓库链接。
+- 不再下发临时变更，按需求继续完成；实验 B 可以不做。
 - 课上不需要汇报演示。
-- 用户确认实际团队为 2 人，截止日为 2026 年 12 月 9 日，发起人熟悉 Java。
+- 用户确认实际两人完成，曾告知截止日期为 12 月 9 日；本表不假设延期，也没有收到最终提交回执。
 
-## Epic 3 最终开发核对
+**功能交付已完成**：3 个史诗、21 条故事均为 `done` 并合入 `main`。正式故事有 164 个唯一 AC 编号，决策日志有 69 个唯一编号 D-001–D-069，架构有 8 条 ADR，项目上下文有 17 条共同实现规则。本机独立验证为前端 197 项、真实 MySQL 后端 202 项，以及真实 Edge 12 组联动和正常重启，均通过。[实施状态](../_bmad-output/implementation-artifacts/sprint-status.yaml) · [合并与独立验证](verification/epic-3-merge.md)
 
-2026-12-10，累计功能分支已完成 Epic 3 七条故事的开发、逐故事人工验收和独立分支交付。整体回归前端 197 项、真实 MySQL 后端 202 项、构建、真实 Edge 跨故事流程及正常重启均通过。逐故事记录覆盖本史诗全部 40 组 AC。项目决策日志有 69 条编号记录，Epic 3 的实质人工修改为规划 7 轮、开发 2 轮，前期索引单独保留。主分支合并、原始会话脱敏归档、外部实际使用者反馈和 A-6 建议规模仍待下一步处理。[最终开发交接](epic-3-final-handoff.md) [启动提示词](codex-startup-prompt-after-epic-3.md)
+**剩余工作集中在材料收口和证据补齐**：真实使用者及场景、关键 AI 原始会话、最终复盘、两人贡献和模型声明、最终 NFR/追溯证据索引、另一成员的最终版本干净检出记录，以及正式提交情况。已存在的文档和测试不重复列为“没有完成”。
 
-## Epic 2 交接时的历史完成度
+状态口径：**已具备**表示对应产物和可核查内容已经存在；**待收口**表示已有主要内容但缺最终汇总、更新或交付证据；**缺材料**表示未找到所需实际记录；**待确认**表示需要课程口径或实际提供方确认；**不执行**按老师最新说明处理。不估算完成百分比或得分。
 
-| 要求 | 对应产物或证据 | 当前状态 |
+## 2. 选题与过程要求
+
+| 要求与课件来源 | 现有证据 | 当前状态及缺口 |
 |---|---|---|
-| 真实小问题与明确使用者 | 产品简报、需求沟通与试用记录 | 领域已选，具体使用者尚未联系 |
-| 产品简报包含目标用户、成功度量与范围边界 | product-brief.md | 已有初稿，业务假设待验证 |
-| 说明规划深度及选择理由 | PRD 第 8 节 | 已说明完整方案设计路径及两人规模裁剪，后续按实际过程执行 |
-| 功能需求编号、至少 2 条可测非功能需求 | [PRD](../_bmad-output/planning-artifacts/prds/prd-campus-event-signup-2026-11-25/prd.md) | 已形成当前基线，23 条 FR、4 条 NFR；少量保留项在故事及测试计划前复核；软件尚未完整实现验证 |
-| 至少 1 个并发或一致性风险点 | PRD、架构与并发测试 | 活动根锁/共享事务、末席竞争和同SQL快照已实际验证；队列/通知与完整NFR仍待实现/验证 |
-| 至少 5 条架构决策，每条包含被否决的备选方案及理由 | [架构说明](../_bmad-output/planning-artifacts/architecture.md)、[ADR](../_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/adrs.md) | 已有 8 条初稿，均含备选、理由、代价和验证计划；高层组合与故事采用约定已确认，架构/SPINE 与本轮契约已由 D-052 确认定稿，已实现阶段的运行证据见Story1.1–2.4，其余机制待相应故事 |
-| 至少 3 个史诗、12 个故事，可测试的验收标准 | [epics.md](../_bmad-output/planning-artifacts/epics.md)、[最终验证](../_bmad-output/planning-artifacts/epics-final-validation-2026-12-04.md)与批准快照 | 3 个史诗、21 条规范/164 组 AC 已批准；Step 04 检查通过，D-048 确认工作流完成、epics.md 定稿为 final，Epic1/2共14条故事已合并main并done（含PR #7），另7条Epic3 backlog |
-| 技术栈版本与至少 8 条具体实现规则 | [project-context.md](../project-context.md)及[开发准备记录](development-preparation-2026-12-04.md) | 17条共同规则及技术种子已定稿；AGENTS.md已按D-052创建，K盘工具/数据库环境与脚本已验证，main已包含2.7–2.9，172与148业务测试、补充路由专项、构建、真实浏览器及正常重启通过；main历史验证记录保留 |
-| 两个冲刺，状态持续更新，多次真实提交 | [冲刺计划](sprint-plan.md)、[sprint-status.yaml](../_bmad-output/implementation-artifacts/sprint-status.yaml)与 Git 历史 | Sprint1于12月5日实际开始；Story1.1–1.5及2.1已实现、评审、验证并合并main、标done，最新阶段见[PR #4](https://github.com/RayAlways/campus-event-signup/pull/4)；Epic1全部故事完成；Story2.2–2.4已通过[PR #5](https://github.com/RayAlways/campus-event-signup/pull/5)合并并done，用户试用通过，Sprint1评审/技术小结已记录；Sprint2本轮整合2.5/2.6及用户试用已记录，已通过PR #6合入，见[Sprint2评审](sprint-2-review.md)；2.7–2.9已通过PR #7合入main，Epic2全部done，另7条Epic3 backlog |
-| 源码可按 README 运行，每条 NFR 有测试证据 | 源码、测试、结果记录 | Story1.1/1.2历史干净源码复现通过；当前含Story2.4的完整Test前端104/后端88、真实通过/拒绝/理由隐私/未知恢复与重启通过；审核最后一席2×3、原管理快照与报名回归通过；末席实测10×3每轮唯一成功，完整50×20/NFR未执行；本批2.5/2.6整合129/112及真实Edge/重启通过，见[整合验证](verification/story-2-5-2-6.md)；Story2.7本批142/125及真实页面/重启通过，见[证据](verification/story-2-7.md)；2.9最终172/148、真实六条重报来源与正常重启通过，见[2.9证据](verification/story-2-9.md)及[Epic2覆盖](epic-2-implementation-check.md)；全项目与每条NFR完整证据仍待完成 |
-| 需求、ADR、故事、测试之间可追溯 | 编号引用、最终验证报告与实际测试记录 | FR/NFR→AD/ADR→故事/AC 的规划追溯已核对；已实现故事已有AC→实际测试/结果引用；未实现及完整NFR继续补齐 |
-| 至少 15 条决策，至少 5 条否决或实质修改 AI 输出 | decision-log.md 与原始会话证据 | 62 条真实决定；原 D-003/D-007 至 D-010 五条与 Epic 3 七次复审修改分别索引；流程恢复/批准不计实质修改，原始证据仍待保存，软件效果待验证 |
-| 实验 A，对照可比、控制条件、相同评审标准 | [执行方案](experiments/a/protocol.md)、[复盘](../retrospective.md) | 同基线Y→X已实际执行，操作者/日期/模型用户确认；原始快照、统一首评及Y返工留存，见[对照报告](experiments/a/comparison.md)；原始聊天归档仍待补 |
-| 实验 A 五项指标及可信结论，说明局限 | [对照报告](experiments/a/comparison.md)、[X记录](experiments/a/runs/x.json)、[Y记录](experiments/a/runs/y.json) | 五项实测已填：聊天各1，X首评1/1、Y0/1；Y同一根因的规则/ADR冲突各1、返工1，X各0；单样本/难度与顺序等限制保留，未测成本仍null |
-| 度量与复盘：规划成本收益、项目规则作用与改进 | [retrospective.md](../retrospective.md) | Sprint1技术事实、用户反馈和改进已记录；实验结果与Sprint2用户试用已记录；完整成本度量和课程最终复盘待完成 |
-| 启动步骤、分工、AI 工具与模型版本声明 | README.md | 实际启动/验证入口已记录；用户与Codex顺序实施，未预填组员贡献；12月6日实验模型按用户报告6.1 Sol / Extra High，过去阶段版本不倒填 |
-| 关键 AI 会话记录 | 匿名化导出或截图 | 待保存原始证据 |
-| GitHub 仓库链接与老师访问权限 | [RayAlways/campus-event-signup](https://github.com/RayAlways/campus-event-signup) | 已创建公开仓库，老师可直接访问 |
+| 真实可用的小系统，明确真实使用者（第 32 页选题门槛） | [产品简报](../_bmad-output/planning-artifacts/product-brief.md)、[PRD](../_bmad-output/planning-artifacts/prds/prd-campus-event-signup-2026-11-25/prd.md)；软件已可实际运行 | **缺材料**：尚无具体班级/社团、实际组织者及使用场景的确认记录。项目发起人和组员的功能试用已有记录，不能据此称外部使用者已联系或痛点已验证。见 G-01。 |
+| 至少 3 个史诗、12 个故事；至少 2 条可测 NFR；至少 1 个并发/一致性风险（第 32–33 页） | 3 个史诗、21 条故事、164 组 AC；PRD 有 FR-01–FR-23、NFR-01–NFR-04；有末席、队列、通知与状态回滚证据 | **已具备**：原先“Epic 3 backlog”“队列/通知尚未实现”均已过时；最终 NFR 交付口径见第 4 节。 |
+| 说明规划深度及理由（第 34 页、规划材料） | [PRD 第 8 节](../_bmad-output/planning-artifacts/prds/prd-campus-event-signup-2026-11-25/prd.md)、[实验 A 方案](experiments/a/protocol.md) | **已具备**规划路径与裁剪理由；规划投入是否值得，仍需在最终复盘中回答，见 G-03。 |
+| 两次冲刺、真实状态流转和多次提交（第 32、33、37–39 页） | [冲刺计划](sprint-plan.md)、[Sprint 1 评审](sprint-1-review.md)、[Sprint 2 增量评审](sprint-2-review.md)、[实施状态](../_bmad-output/implementation-artifacts/sprint-status.yaml)、Git 阶段历史 | **待收口**：两次迭代及持续交付已有记录；冲刺计划开头仍停在 Epic 2，Sprint 2 尾部仍写累计分支待合并。应补最终实际范围与接力结果，不能将建议日期、未记录的会议或工时补写成实际发生。见 G-03。 |
+| 决策体现人的判断，保留取舍和事后验证（第 36–37 页） | [决策日志](../decision-log.md)、逐故事评审/验证与组员最终交接 | **待收口**：69 条编号及实质修改索引已具备；部分早期记录的事后验证仍保留当时“待实现”状态，需以追加说明链接到真实结果。触发、依据和原始会话仍需可追溯，不能仅按数量宣称评分达标。见 G-02、G-04。 |
+| AI 会话组织方式及原始过程证据（第 32、39 页） | [实验 A 原始指标](experiments/a/comparison.md)记录 X/Y 各 1 个独立实现聊天；其他阶段有整理后的决策/交接 | **缺材料**：关键会话导出或截图未归档；现有材料不足以核查各工作流的会话分离方式。应据实际会话说明，不能事后补造“所有工作流均为独立聊天”。见 G-02。 |
 
-## 不执行与待核实事项
+## 3. 十类必交产物逐项核对
 
-实验 B 和课堂汇报演示按老师最新说明不执行。实验 B 取消后的评分调整尚未说明，不自行重分配原评分表。
+以下目录遵循课件第 33 页允许的 `_bmad-output/` 结构；文件名以仓库实际路径为准，不因根目录没有同名副本判定缺失。
 
-课件原定 3–4 人组队，与实际两人存在差异，需要核实人数是否获准调整。课件原列演示录屏，最新说明仅明确无需课上汇报演示，录屏是否仍需提交尚未单独说明。
+| 产物 | 实际入口与已具备内容 | 状态与剩余事项 |
+|---|---|---|
+| 1. product-brief.md | [产品简报](../_bmad-output/planning-artifacts/product-brief.md)：问题、目标用户、成功度量、范围边界 | **待收口**：文档存在，状态仍为 draft；问题假设和真实场景需按 G-01 补证，不能直接改成“已验证”。 |
+| 2. PRD.md | [PRD](../_bmad-output/planning-artifacts/prds/prd-campus-event-signup-2026-11-25/prd.md)：23 条编号 FR、4 条 NFR、范围和关键决定 | **已具备**需求基线；A-6 是未确认的验证预算建议，不能写成已执行的硬性负载。 |
+| 3. architecture.md 与 ADR | [架构入口](../_bmad-output/planning-artifacts/architecture.md)、[Spine](../_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/ARCHITECTURE-SPINE.md)、[8 条 ADR](../_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/adrs.md) | **已具备**正式基线，各 ADR 包含备选方案、否决理由、代价和验证计划。实施后的最终证据可在 G-04 汇总，不覆盖历史规划时点。 |
+| 4. epics.md 与故事卡 | [正式故事](../_bmad-output/planning-artifacts/epics.md)、[规划终验](../_bmad-output/planning-artifacts/epics-final-validation-2026-12-04.md)、[实施卡目录](../_bmad-output/implementation-artifacts/) | **已具备**3 个史诗、21 条故事和 164 个唯一 AC；所有故事已实现。164 组 AC 不等于 164 个自动化测试，不能混用计数。 |
+| 5. project-context.md | [共同规则](../project-context.md)、[AGENTS.md](../AGENTS.md)、构建清单及锁文件 | **已具备**技术栈/版本和 PC-01–PC-17，超过课件要求的 8 条；已补当前 main 状态。 |
+| 6. sprint-status.yaml | [状态文件](../_bmad-output/implementation-artifacts/sprint-status.yaml)及 Git 历史 | **已具备**版本化、多次阶段变更，21 条故事均 done。史诗 retrospective 的 optional 状态不代表课程最终复盘已经完成。 |
+| 7. 源码与测试 | [后端](../backend/)、[前端](../frontend/)、[运行脚本](../scripts/)、[最新验证](verification/epic-3-merge.md) | **待收口**：完整功能、全量测试和本机运行均有证据；还缺最终版由另一成员干净检出的完整记录及面向老师的 NFR/追溯汇总。见 G-04、G-06。 |
+| 8. decision-log.md | [日志](../decision-log.md)：69 条编号；早期 D-003、D-007–D-010 五条实质修改，另有 Epic 3 七次规划复审及 D-063/D-064 两轮开发修改索引 | **待收口**：数量和实质修改实例已具备；原始会话与事后验证链接仍待补。批准、流程恢复和同一反馈的细分不重复计为“否决”。 |
+| 9. retrospective.md | [复盘](../retrospective.md)、[实验 A 对照结果](experiments/a/comparison.md)、两次冲刺评审 | **待收口**：根复盘仍 in-progress，尚停在早期 Sprint 2。需纳入最终结果、两人接力、规划收益/代价、项目规则作用和改进；未测 Token、费用和全程工时如实说明。实验 B 影响分析按老师说明不执行。见 G-03。 |
+| 10. README.md 与录屏 | [README](../README.md)：环境、启动、验证、流程入口及 AI 使用声明 | **待收口/待确认**：启动入口已具备；缺清晰的两人贡献表和完整可核实的模型使用范围，见 G-05。课件原列 10 分钟录屏，目前只明确取消课堂汇报，录屏是否仍交待确认，见第 7 节。 |
 
-## 实验 A 记录口径
+## 4. 四项 NFR 的证据与缺口
 
-从项目中选择难度相当的故事 X 和 Y，并解释可比性。X 使用 PRD、架构、ADR、项目规则与故事卡；Y 使用干净会话，只描述需求而不提供上游产物。按课件要求保持同一操作者、同一天、同一宿主与模型，采用相同代码评审标准。
+四项均已有实现和相关测试依据；本表不把“需要最终汇总”改写为“尚未测试”。
 
-五项指标为会话轮数、代码评审首轮通过率、违反项目规则的次数、与 ADR 冲突的实现次数、返工故事数。课件度量表将首项解释为从开始到 done 开了几次对话；实施前应记录统一口径，并可另外保存会话内往返数。只有一个故事时，通过率与返工故事数的取值有限，应在报告中说明，不夸大差异。
+| NFR | 已有实际证据 | 尚需收口的范围 |
+|---|---|---|
+| NFR-01 名额与状态一致性 | [报名验证](verification/story-2-1.md)、[参加审核](verification/story-2-4.md)、[模式切换/队列](verification/story-3-5.md)、[容量](verification/story-3-6.md)、[取消](verification/story-3-7.md)、[本机独立验证](verification/epic-3-merge.md)：真实 MySQL 末席、锁顺序、队列优先、并发迁移和注入故障回滚；历史直接报名有 10 请求×3 轮、审核有 2 请求×3 轮，本机另有 2 请求抢 1 席 | **证据已有，预算待确认**：A-6「50 并发、每模式 20 轮」尚未执行，也非课件指定数量；最终报告需记录实际范围及局限，是否补做该规模应先确定预算。 |
+| NFR-02 身份与资源隔离 | [账号/会话](verification/story-1-2.md)、[参加管理](verification/story-2-3.md)、[退出审核](verification/story-2-8.md)、[通知](verification/story-3-1.md)、[取消后边界](verification/story-3-7.md)：Session、CSRF、owner/participant/recipient、私密理由和未授权路径；本机通知越权标记返回 403 | **证据已有，待索引**：汇总允许/拒绝路径及对应测试；不把已存在的权限测试重复列为待开发。 |
+| NFR-03 状态持久性与可复现 | [历史与重报](verification/story-2-9.md)、[组员累计回归](epic-3-final-handoff.md)、[本机正常重启](verification/epic-3-merge.md)：应用/MySQL 正常重启后数据和已读保留，旧会话失效 | **部分缺证据**：最新版由另一成员从干净检出按 README 初始化、启动、验证的记录未找到。早期 Story 1.1/1.2 的干净源码检查不能代替最终版复现。见 G-06。 |
+| NFR-04 变更与通知一致性 | [普通信息](verification/story-3-1.md)、[公告](verification/story-3-2.md)、[模式切换](verification/story-3-5.md)、[扩容](verification/story-3-6.md)、[取消](verification/story-3-7.md)：原成功名单快照、退出待审仍接收、新补录者不追收同次通知、重复与失败回滚、通知权限及已读 | **证据已有，待索引**：按变更类型和收件人状态列出对应测试/结果，将必要的脱敏最终摘要放入 GitHub。 |
 
-另建议记录规划、实现、评审与返工耗时，用于讨论成本收益。样本量小、没有随机化，以及先做任务带来的熟悉效应等限制应如实说明；不为得到正结果改变评审标准。
+最新独立验证的文字报告已入库；其完整运行日志、截图和累计复现脚本目前在忽略目录 `.local/run/epic-3-local-check-20261211/`。GitHub 中另有源码测试、逐故事报告和已提交的浏览器脚本。最终材料整理应选取可复现、脱敏的最小证据包入库，不上传数据库、真实凭据或未脱敏会话。该证据包尚未由本轮核对代为完成，见 G-04。
+
+## 5. 追溯抽查与实验 A
+
+### 两条 FR 抽查入口
+
+课件第 37 页按 FR→ADR→故事→测试抽查。下表给出实际入口；全体 FR/AC 的原规划覆盖见[规划终验](../_bmad-output/planning-artifacts/epics-final-validation-2026-12-04.md)。
+
+| 需求 | 架构与故事 | 实现/测试及实际结果 |
+|---|---|---|
+| FR-23 报名模式切换与公平补录 | ADR-002/004/006/007；Story 3.5，AC-3.5-01/02/03/06 | [模式切换实施卡](../_bmad-output/implementation-artifacts/spec-3-5-registration-mode.md)、[ActivityInformationService](../backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ActivityInformationService.java)、[RegistrationQueue](../backend/src/main/java/io/github/rayalways/campuseventsignup/activity/RegistrationQueue.java)；[集成测试](../backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java)中的 `modeMigrationUsesOriginalNumericOrderAndOnlyNotifiesThePreviousRoster` 等；[3.5 结果](verification/story-3-5.md)，亦在本机 202 项全量中通过。 |
+| FR-22 取消整场活动并保留历史 | ADR-002/003/006/007；Story 3.7，AC-3.7-02/04/05 | [取消实施卡](../_bmad-output/implementation-artifacts/spec-3-7-cancel-activity.md)、[ActivityInformationService](../backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ActivityInformationService.java)；同一[集成测试](../backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java)中的 `cancellationPreservesConfirmedHistoryAndClosesWaitingAndPendingExit`、`cancellationListGloballySortsCancelledActivitiesByPublicationTimeAndNumericId` 等；[3.7 结果](verification/story-3-7.md)及[独立验证](verification/epic-3-merge.md)。 |
+
+上述两条抽查链已具备。最终可再汇总 23 条 FR、4 条 NFR 与实际测试/证据，便于老师阅读；不宣称本轮重新逐项执行了全部 164 组 AC。
+
+### 实验 A 当前状态
+
+**已执行，待补原始会话及最终成本讨论，无需重做对照。** [冻结方案](experiments/a/protocol.md)、[统一评审标准](experiments/a/evaluator-criteria.md)、[对照结果](experiments/a/comparison.md)、[X 指标](experiments/a/runs/x.json)、[Y 指标](experiments/a/runs/y.json)、源码/补丁与首评/返工证据均已入库。
+
+- 用户确认 2026-12-06 本人同日、同宿主，全程使用 6.1 Sol / Extra High，Y→X，各 1 个实现聊天。模型和聊天数为用户报告，未自动识别。
+- X 首评 1/1 通过，规则违反/ADR 冲突/首评后返工故事均为 0；Y 首评 0/1，通过一次返工完成，后三项各 1。Y 的两类冲突计数来自同一错误码根因，不算两个独立缺陷。
+- 五项指标已有实测；原始聊天链接/导出仍缺，见 G-02。单样本、难度差异、顺序和既有代码惯例等局限已有说明。
+- 第 34 页要求讨论差异来源及规划投入是否值得。已有契约差异分析，最终复盘仍需结合本项目讨论收益与成本；全程 Token/费用/耗时未测，不能补估为精确实测。既有 X/Y 冻结指标和原始失败不回写。
+
+## 6. 缺失材料与建议补齐顺序
+
+以下是待办建议，不代表成员已经认领、执行或确认。G-01、G-02、G-05 所需的人的材料可并行收集，文档整理优先推进 G-03、G-04。
+
+| 编号/优先级 | 需要补齐的材料 | 谁能提供或协助 | 完成判据 |
+|---|---|---|---|
+| G-01 / 高 | 真实使用者、具体活动场景及反馈 | 两位成员联系实际班级/社团使用者，Codex 协助整理 | 记录组织/角色、现有处理方式、具体问题、试用日期与反馈；依记录更新问题假设。未做访谈就保留未验证，不能用合成测试账号充当真实使用者。 |
+| G-02 / 高 | 关键 AI 会话脱敏导出/截图，含实验 A 两条会话和实质修改 | 两位成员提供原始记录，Codex 协助脱敏、索引 | GitHub 可查看关键建议→人的判断→产物变化→验证的证据链；与决策编号和 X/Y 记录对应，并如实说明会话组织方式。 |
+| G-03 / 高 | Sprint 2 最终收尾和课程最终复盘 | Codex 可据现有材料起草，两位成员确认个人反馈与事实 | 更新实际完成范围、接力及改进，回答规划成本收益、规则作用、实验 A 三个问题；消除当前摘要中的过期 backlog/未合并描述，保留历史时点。 |
+| G-04 / 高 | 最终 NFR/追溯索引与脱敏验证证据包 | Codex 可据现有测试和实际日志整理；A-6 规模需确认 | 四条 NFR 各有路径、命令、环境、实际结果及局限；FR 抽查可走通，早期决定追加事后验证引用；必要的最终日志/截图/复现材料在 GitHub 可访问。只补实际缺口，不把相同源码重复全量测试算新进度。 |
+| G-05 / 高 | 两人实际分工和 AI 工具/模型使用范围 | 两位成员提供实际署名、贡献和可核实模型信息，Codex 整理入 README | 区分本人规划/Epic 1–2、组员 Epic 3、后续检查合并与 AI 协助；按实际确认，不凭同一 Git 作者推算个人贡献比例，也不把实验 A 模型倒填到全部阶段。 |
+| G-06 / 提交前 | 最终版本由另一成员干净检出复现 | 另一成员实际执行，Codex 可准备步骤和记录格式 | 记录提交 SHA、全新目录、环境供应、README 命令、启动/验证结果及发现的问题；不依赖原工作副本未提交配置。 |
+| G-07 / 待确认 | 两人组队与录屏要求等课程口径 | 由成员提供老师已有说明或向老师核实 | 将明确答复及其适用范围记录在仓库。录屏是否需要明确前，不称其已经取消，也不自动启动录制。 |
+| G-08 / 最后 | 提交入口、最终版本和提交记录 | Codex 可整理仓库入口；由用户通过课程渠道提交 | README 能直达必交材料；确认仓库访问权限；记录实际提交链接、版本与时间。公开仓库及 push 成功不等于已向老师提交。 |
+
+## 7. 不执行、待确认和未测事项
+
+| 事项 | 当前处理 |
+|---|---|
+| 实验 B 及老师临时变更影响分析 | **不执行**，按老师最新说明；不把日常需求修订冒充实验 B，也不自行重分配原评分权重。 |
+| 课堂汇报演示 | **不执行**，按老师补充说明。课件原四周课堂里程碑不作为本次补办课堂汇报的依据，仓库不声称已通过未记录的课堂验收。 |
+| 10 分钟演示录屏 | **待确认**。第 33 页原列必交；老师已明确无需课上汇报，尚无单独说明录屏是否保留。 |
+| 实际两人、课件原定 3–4 人 | **待确认例外是否已获准**；保留实际两人事实，不补造组员。 |
+| A-6 的 50 并发/每模式 20 轮 | **预算建议待确认，尚未执行该规模**，来源是本项目 PRD 假设，不是课件硬性请求数。 |
+| 全程 Token、费用、精确人时 | **未测量**。可讨论有证据的返工和过程代价，不能从 Git 时间或测试耗时反推全程成本。 |
+| 原 bmb 自定义工作流/智能体加分项 | **未作为本次交付目标**。课件称最多 5 分加分，不属于核心 BMad Method 必交范围，不因存在官方技能目录就声称本组完成自定义扩展。 |
+
+## 8. 本轮更新范围
+
+本轮只核对并更新材料状态，修正 README 中仍称 Epic 3 未合并的当前摘要；未修改业务功能、实验 A 冻结指标、原始测试或历史批准快照，也未运行新的业务测试。原 Epic 2 时点核对表可从 Git 历史查看；当前检查点以本表和 [Epic 3 合并记录](verification/epic-3-merge.md)为准。
