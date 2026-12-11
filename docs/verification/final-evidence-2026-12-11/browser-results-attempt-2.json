@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-12-11T10:06:49.900Z",
+  "database": "campus_event_test",
+  "activityId": "2533",
+  "cases": [
+    "3.1 普通信息修改，原成功名单通知，待审不收通知，纯文本说明",
+    "3.2 公告首发、更新、双版本及不可变历史",
+    "3.3 改期与显式清空可选结束时间，未变报名时间保留",
+    "3.4 切换自由退出，旧待审退出请求保持",
+    "3.5 报名模式双向切换，原时间/序号/顺序保持",
+    "3.6 扩容按序补录，新补录者不追收本次通知；拒绝缩到占用数以下并保留输入",
+    "旧待审退出者直接退出只释放一次，自动补录第二位，第三位继续候补"
+  ],
+  "errors": [],
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n9 !== 8\n\n    at file:///K:/campus-event-signup/.local/run/epic-3-local-check-20261211/verify-cumulative.mjs:170:10"
+}

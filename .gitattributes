@@ -17,3 +17,5 @@ docs/verification/story-2-5-2-6/** -text -whitespace
 docs/verification/story-2-7/** -text -whitespace
 docs/verification/story-2-8/** -text -whitespace
 docs/verification/story-2-9/** -text -whitespace
+# Preserve final verification evidence, including recorded line endings.
+docs/verification/final-evidence-2026-12-11/** -text -whitespace

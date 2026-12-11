@@ -1,0 +1,175 @@
+{
+  "preparedOn": "2026-12-11",
+  "originalFullRunCompletedAt": "2026-12-11T18:03:32+08:00",
+  "testedSourceCommit": "5887dd67dab780d7b44370ff06be82b5b78c10fd",
+  "functionalCommit": "0b52c1baa85ac04b3d740e6604fbeabe66ea4f06",
+  "mergeCommit": "d8f0d9e875bf5eb6cddb948cf4fbd4684c8aff8c",
+  "documentationBaseline": "61de2b4f6246c3e3431d7c3ddea00792b6d31bb9",
+  "reproductionCheckedAt": "2026-12-11T11:07:13.465Z",
+  "reproductionCases": 12,
+  "reproductionPageErrors": 0,
+  "replayRunner": {
+    "file": "scripts/verify-final-flows.mjs",
+    "sha256": "94e169760bc1c899b75db71fb41cec243c8311710610e35749e5f1e5c4ab8d2e",
+    "adaptations": [
+      "require loaded project environment",
+      "use timestamp/UUID output folder",
+      "select validated local test port"
+    ]
+  },
+  "artifactObservedAtCuration": {
+    "file": "backend/target/campus-event-signup-0.0.1-SNAPSHOT.jar",
+    "sha256": "5be6128f88d8508abe553a3c84552682b1d4a6bd194ef1a5fd033dab40577e8f",
+    "lastWriteUtc": "1980-02-01T00:00:00.0000000Z",
+    "published": false
+  },
+  "files": [
+    {
+      "file": "backend-cases.json",
+      "bytes": 56450,
+      "sha256": "4663e54626aaacc93a83311001399bacd3a808191cf8a41041a6daf10ee965ee",
+      "sourceSha256": null,
+      "transformation": "Generated summary or extraction; source scope described in README"
+    },
+    {
+      "file": "browser-attempt-1.txt",
+      "bytes": 433,
+      "sha256": "b5565a301ba13d2db61ccd21580cfa7b771e323ec29a9b3b5cda9e9904bf8bd6",
+      "sourceSha256": "b5565a301ba13d2db61ccd21580cfa7b771e323ec29a9b3b5cda9e9904bf8bd6",
+      "transformation": "byte-for-byte copy of original run evidence"
+    },
+    {
+      "file": "browser-attempt-2.txt",
+      "bytes": 765,
+      "sha256": "70d3138991959518226439187fbcf03010c61a849dc2c9825e1d15d510d6a22a",
+      "sourceSha256": "70d3138991959518226439187fbcf03010c61a849dc2c9825e1d15d510d6a22a",
+      "transformation": "byte-for-byte copy of original run evidence"
+    },
+    {
+      "file": "browser-results-attempt-1.json",
+      "bytes": 614,
+      "sha256": "b7abb40fa48b4862d203b6c63f1f26e53139bafa007cb506d1bfe1b6edb77554",
+      "sourceSha256": "b7abb40fa48b4862d203b6c63f1f26e53139bafa007cb506d1bfe1b6edb77554",
+      "transformation": "byte-for-byte copy of original run evidence"
+    },
+    {
+      "file": "browser-results-attempt-2.json",
+      "bytes": 917,
+      "sha256": "aca7b0d1fb067b1a468077b7ef333371d9649aa8bf47fae10239fa849cabedb6",
+      "sourceSha256": "aca7b0d1fb067b1a468077b7ef333371d9649aa8bf47fae10239fa849cabedb6",
+      "transformation": "byte-for-byte copy of original run evidence"
+    },
+    {
+      "file": "browser-results.json",
+      "bytes": 1185,
+      "sha256": "f2e45eab402da9b6abe3b1dfe9fe4a27d91e09a717583b0aa27946992e000b71",
+      "sourceSha256": "f2e45eab402da9b6abe3b1dfe9fe4a27d91e09a717583b0aa27946992e000b71",
+      "transformation": "byte-for-byte copy of original run evidence"
+    },
+    {
+      "file": "browser.txt",
+      "bytes": 1048,
+      "sha256": "f0d64e3b4cab76c5a3839971150cd15a0eb89cdb446a401fd961c1eb0c361d99",
+      "sourceSha256": "f0d64e3b4cab76c5a3839971150cd15a0eb89cdb446a401fd961c1eb0c361d99",
+      "transformation": "byte-for-byte copy of original run evidence"
+    },
+    {
+      "file": "cancelled-detail.png",
+      "bytes": 74481,
+      "sha256": "b23d5f5e7d714d4ffbf74d7af8de659cfacf5190bdb30e0409baace21f8039f6",
+      "sourceSha256": "b23d5f5e7d714d4ffbf74d7af8de659cfacf5190bdb30e0409baace21f8039f6",
+      "transformation": "byte-for-byte copy of original run evidence"
+    },
+    {
+      "file": "development-data-preserved.json",
+      "bytes": 70,
+      "sha256": "d396c0273eb7ed271ed5a57cf3bc442b6de1a548375b866e427b0e7ad174d65c",
+      "sourceSha256": "d396c0273eb7ed271ed5a57cf3bc442b6de1a548375b866e427b0e7ad174d65c",
+      "transformation": "byte-for-byte copy of original run evidence"
+    },
+    {
+      "file": "extraction.json",
+      "bytes": 377,
+      "sha256": "4bca9cf916152f264a4d48f2d6bf5363425974c813219c64664bbfe25450966e",
+      "sourceSha256": null,
+      "transformation": "Generated summary or extraction; source scope described in README"
+    },
+    {
+      "file": "full-test.redacted.txt",
+      "bytes": 93033,
+      "sha256": "0d3ee415186adbe9d69ead96758d2bdc40a743db5d7c8c2049a0885517da62a9",
+      "sourceSha256": "707b6b0e39348fbb43e3fb332df1008007943c62dab90a89ac416a316a893347",
+      "transformation": "Windows process-owner labels replaced with <local-user>; test results unchanged"
+    },
+    {
+      "file": "management.png",
+      "bytes": 97681,
+      "sha256": "fbf243632a72d1fd850b7206f5bf7c90ef8ac8c1d0a576e0f5de26fe4029d22d",
+      "sourceSha256": "fbf243632a72d1fd850b7206f5bf7c90ef8ac8c1d0a576e0f5de26fe4029d22d",
+      "transformation": "byte-for-byte copy of original run evidence"
+    },
+    {
+      "file": "merge.json",
+      "bytes": 329,
+      "sha256": "198f4afcb78e3eaf9b8886569657f214b5857bca16d27beceac36b334045a4ec",
+      "sourceSha256": "198f4afcb78e3eaf9b8886569657f214b5857bca16d27beceac36b334045a4ec",
+      "transformation": "byte-for-byte copy of original run evidence"
+    },
+    {
+      "file": "notifications.png",
+      "bytes": 135588,
+      "sha256": "a241d2ad72a07d3c6a6e431947cb50f944639c6771e550ed9c4f35fa192e115f",
+      "sourceSha256": "a241d2ad72a07d3c6a6e431947cb50f944639c6771e550ed9c4f35fa192e115f",
+      "transformation": "byte-for-byte copy of original run evidence"
+    },
+    {
+      "file": "README.md",
+      "bytes": 4015,
+      "sha256": "3c92737f2ffab10b181d71b0561c11d245a994369ef86c565b33c9ab3d7581a0",
+      "sourceSha256": null,
+      "transformation": "Generated summary or extraction; source scope described in README"
+    },
+    {
+      "file": "reproduction/browser-results.json",
+      "bytes": 1185,
+      "sha256": "35ce6f1005f5252c7e051d99e87c8954e52e7264af9a8a6865edee73a7bcff0b",
+      "sourceSha256": "35ce6f1005f5252c7e051d99e87c8954e52e7264af9a8a6865edee73a7bcff0b",
+      "transformation": "byte-for-byte replay result or synthetic screenshot"
+    },
+    {
+      "file": "reproduction/browser.txt",
+      "bytes": 1146,
+      "sha256": "f3da424234d0e4f383d673cbe738119405798f300ef36549221a056884b86119",
+      "sourceSha256": "f3da424234d0e4f383d673cbe738119405798f300ef36549221a056884b86119",
+      "transformation": "byte-for-byte replay console log"
+    },
+    {
+      "file": "reproduction/cancelled-detail.png",
+      "bytes": 74477,
+      "sha256": "044e01d10e0138c61f1c59794efe3eac99ba34d20a44b82b80a22fea0361c7c0",
+      "sourceSha256": "044e01d10e0138c61f1c59794efe3eac99ba34d20a44b82b80a22fea0361c7c0",
+      "transformation": "byte-for-byte replay result or synthetic screenshot"
+    },
+    {
+      "file": "reproduction/management.png",
+      "bytes": 97190,
+      "sha256": "fd1d39cae5a89ad3639f15e8ad45c655a13af9e5878e363e6cb583d736bfb81d",
+      "sourceSha256": "fd1d39cae5a89ad3639f15e8ad45c655a13af9e5878e363e6cb583d736bfb81d",
+      "transformation": "byte-for-byte replay result or synthetic screenshot"
+    },
+    {
+      "file": "reproduction/notifications.png",
+      "bytes": 135665,
+      "sha256": "1f98aeb08a27b699b95f618122b00dd97cc6214b56203d9363fa99c745a098a1",
+      "sourceSha256": "1f98aeb08a27b699b95f618122b00dd97cc6214b56203d9363fa99c745a098a1",
+      "transformation": "byte-for-byte replay result or synthetic screenshot"
+    },
+    {
+      "file": "verify-cumulative.source.mjs",
+      "bytes": 16911,
+      "sha256": "616b84ec529e6feaaf4e48e7b0f48f6abd008fbacd57378a2903ceaf479e70d2",
+      "sourceSha256": "616b84ec529e6feaaf4e48e7b0f48f6abd008fbacd57378a2903ceaf479e70d2",
+      "transformation": "byte-for-byte original successful script snapshot"
+    }
+  ]
+}

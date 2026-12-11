@@ -1,0 +1,9 @@
+{
+  "frontendFiles": 18,
+  "frontendTests": 197,
+  "backendSuites": 17,
+  "backendTests": 202,
+  "originalFullLogSha256": "707b6b0e39348fbb43e3fb332df1008007943c62dab90a89ac416a316a893347",
+  "logRedaction": "Replaced Windows process-owner label in started-by messages with <local-user>; no test counters or results changed",
+  "rawReportPropertiesPublished": false
+}

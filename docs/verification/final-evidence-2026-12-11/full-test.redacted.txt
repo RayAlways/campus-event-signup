@@ -1,0 +1,678 @@
+当前终端已载入项目数据库环境变量，未输出密码。
+
+added 162 packages in 12s
+
+> campus-event-signup-frontend@0.0.0 test:unit
+> vitest run
+
+
+ RUN  v4.1.11 K:/campus-event-signup/frontend
+
+
+ Test Files  18 passed (18)
+      Tests  197 passed (197)
+   Start at  18:00:32
+   Duration  5.14s (transform 2.10s, setup 0ms, import 6.09s, tests 3.22s, environment 71.30s)
+
+
+> campus-event-signup-frontend@0.0.0 build
+> vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 54 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.37 kB │ gzip:  0.30 kB
+dist/assets/index-DWySQ-Gq.css   22.82 kB │ gzip:  5.81 kB
+dist/assets/index-D8Jyi6u0.js   207.89 kB │ gzip: 68.89 kB
+
+✓ built in 478ms
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir="K:\campus-event-signup\.local\tmp" -Duser.home="K:\campus-event-signup\.local\user" -Djansi.tmpdir="K:\campus-event-signup\.local\tmp"
+[INFO] Scanning for projects...
+[INFO] Loaded 24841 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --------------< io.github.rayalways:campus-event-signup >---------------
+[INFO] Building campus-event-signup 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 24841 auto-discovered prefixes for remote repository maven-central (prefixes-maven-central.txt)
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to flyway-community-db-support (https://maven.pkg.github.com/flyway/flyway-community-db-support): HTTP Status: 401
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to MavenFeed (https://red-gate.pkgs.visualstudio.com/MavenFeed/_packaging/MavenFeed/maven/v1/): HTTP Status: 401
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ campus-event-signup ---
+[INFO] Deleting K:\campus-event-signup\backend\target
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ campus-event-signup ---
+[INFO] Copying 14 resources from src\main\resources to target\classes
+[INFO] Copying 4 resources from ..\frontend\dist to target\classes\static
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ campus-event-signup ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 44 source files with javac [debug parameters release 21] to target\classes
+[INFO] /K:/campus-event-signup/backend/src/main/java/io/github/rayalways/campuseventsignup/notification/Notifications.java: K:\campus-event-signup\backend\src\main\java\io\github\rayalways\campuseventsignup\notification\Notifications.javaʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /K:/campus-event-signup/backend/src/main/java/io/github/rayalways/campuseventsignup/notification/Notifications.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ campus-event-signup ---
+[INFO] skip non existing resourceDirectory K:\campus-event-signup\backend\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ campus-event-signup ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 16 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] /K:/campus-event-signup/backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java: ĳЩ�����ļ�ʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /K:/campus-event-signup/backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ campus-event-signup ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir="K:\campus-event-signup\.local\tmp" -Duser.home="K:\campus-event-signup\.local\user" -Djansi.tmpdir="K:\campus-event-signup\.local\tmp"
+[INFO] Running io.github.rayalways.campuseventsignup.ActivityInformationIntegrationTests
+18:01:01.332 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration io.github.rayalways.campuseventsignup.CampusEventSignupApplication for test class io.github.rayalways.campuseventsignup.ActivityInformationIntegrationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-11T18:01:01.709+08:00  INFO 26008 --- [campus-event-signup] [           main] .r.c.ActivityInformationIntegrationTests : Starting ActivityInformationIntegrationTests using Java 21.0.13.1 with PID 26008 (started by <local-user> in K:\campus-event-signup\backend)
+2026-12-11T18:01:01.711+08:00  INFO 26008 --- [campus-event-signup] [           main] .r.c.ActivityInformationIntegrationTests : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T18:01:03.020+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-11T18:01:03.032+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-11T18:01:03.033+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-11T18:01:03.073+08:00  INFO 26008 --- [campus-event-signup] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1338 ms
+2026-12-11T18:01:03.744+08:00  INFO 26008 --- [campus-event-signup] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:3307/campus_event_test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-11T18:01:03.880+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.035s)
+2026-12-11T18:01:03.889+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 9
+2026-12-11T18:01:03.901+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `campus_event_test` to version "10 - activity changes and notifications"
+2026-12-11T18:01:03.999+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `campus_event_test` to version "11 - activity announcements"
+2026-12-11T18:01:04.172+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `campus_event_test` to version "12 - activity cancellation"
+2026-12-11T18:01:04.342+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 3 migrations to schema `campus_event_test`, now at version v12 (execution time 00:00.390s)
+2026-12-11T18:01:04.561+08:00  INFO 26008 --- [campus-event-signup] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name noDefaultUser
+2026-12-11T18:01:04.741+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-11T18:01:05.133+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 51813 (http) with context path '/'
+2026-12-11T18:01:05.139+08:00  INFO 26008 --- [campus-event-signup] [           main] .r.c.ActivityInformationIntegrationTests : Started ActivityInformationIntegrationTests in 3.678 seconds (process running for 5.488)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (K:\campus-event-signup\.local\cache\maven-repository\net\bytebuddy\byte-buddy-agent\1.18.17\byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-11T18:01:05.725+08:00  INFO 26008 --- [campus-event-signup] [1-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-11T18:01:05.725+08:00  INFO 26008 --- [campus-event-signup] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-11T18:01:05.726+08:00  INFO 26008 --- [campus-event-signup] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-11T18:01:06.197+08:00  WARN 26008 --- [campus-event-signup] [1-auto-1-exec-5] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=4effaf42-fe99-47e3-b74d-44ac5751add5
+2026-12-11T18:01:06.230+08:00  WARN 26008 --- [campus-event-signup] [1-auto-1-exec-9] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=0db74003-9209-442d-ad6b-0a376cbed5dd
+2026-12-11T18:01:06.255+08:00  WARN 26008 --- [campus-event-signup] [1-auto-1-exec-3] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=26344ba3-231c-438d-8de8-a3dccdcf416f
+2026-12-11T18:01:11.406+08:00  WARN 26008 --- [campus-event-signup] [1-auto-1-exec-9] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=89d6e367-f82f-4156-8c5b-dd428aa49cb6
+2026-12-11T18:01:11.422+08:00  WARN 26008 --- [campus-event-signup] [1-auto-1-exec-2] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=cb915861-bb0a-4a9c-b6fc-9074a7e58119
+2026-12-11T18:01:11.440+08:00  WARN 26008 --- [campus-event-signup] [1-auto-1-exec-5] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=7307a666-3078-47b7-ae40-26a76d7130f9
+2026-12-11T18:01:18.906+08:00  WARN 26008 --- [campus-event-signup] [1-auto-1-exec-4] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=7889b79e-653e-4f43-9890-0dba40710946
+2026-12-11T18:01:23.602+08:00  WARN 26008 --- [campus-event-signup] [1-auto-1-exec-1] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=b7f2fea9-91e0-4b5f-bb64-b8ef205d0c16
+2026-12-11T18:01:23.620+08:00  WARN 26008 --- [campus-event-signup] [1-auto-1-exec-8] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=becce4ff-9932-4400-934a-16ac9d0c1cfe
+2026-12-11T18:01:23.634+08:00  WARN 26008 --- [campus-event-signup] [1-auto-1-exec-7] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=2b5ac72c-2829-45e7-b842-480a1b0b0767
+2026-12-11T18:01:23.649+08:00  WARN 26008 --- [campus-event-signup] [-auto-1-exec-10] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=5a69e5a5-c941-4439-86c3-710899e5c8da
+2026-12-11T18:01:27.328+08:00  WARN 26008 --- [campus-event-signup] [1-auto-1-exec-8] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=8df33731-9e58-4245-b48a-85170868f12a
+2026-12-11T18:01:27.345+08:00  WARN 26008 --- [campus-event-signup] [1-auto-1-exec-5] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=2af66543-29f5-495d-a397-89bf297aadfe
+2026-12-11T18:01:27.357+08:00  WARN 26008 --- [campus-event-signup] [1-auto-1-exec-4] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=1bce1d08-d705-4d37-907a-49e00fde13cc
+2026-12-11T18:01:27.370+08:00  WARN 26008 --- [campus-event-signup] [-auto-1-exec-13] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=3a826f19-c22f-4cd6-b0ab-07522b1b73b4
+2026-12-11T18:01:34.179+08:00  WARN 26008 --- [campus-event-signup] [1-auto-1-exec-2] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=83f61037-d285-46da-b006-ee564bf6bcf8
+2026-12-11T18:01:34.192+08:00  WARN 26008 --- [campus-event-signup] [1-auto-1-exec-3] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=ae798968-d1da-424f-b965-2a2e89587c70
+2026-12-11T18:01:38.307+08:00  WARN 26008 --- [campus-event-signup] [-auto-1-exec-15] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=ecdc296d-7e9a-442a-8086-a13858bd2e0f
+2026-12-11T18:01:38.346+08:00  WARN 26008 --- [campus-event-signup] [1-auto-1-exec-6] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=4694c6d4-e936-4463-9f06-2b9b36a07989
+2026-12-11T18:01:38.388+08:00  WARN 26008 --- [campus-event-signup] [-auto-1-exec-15] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=56eaa744-c130-489d-aa21-8182e92c9e37
+2026-12-11T18:01:39.057+08:00  WARN 26008 --- [campus-event-signup] [1-auto-1-exec-7] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=bb236012-1ccc-4c83-b345-4e21b5f05f0c
+2026-12-11T18:01:39.093+08:00  WARN 26008 --- [campus-event-signup] [-auto-1-exec-12] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=153def24-1d1a-4011-a49a-44f18a84acf4
+2026-12-11T18:01:39.132+08:00  WARN 26008 --- [campus-event-signup] [-auto-1-exec-11] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=6569894e-bd5b-4757-9637-a8fd5b14008c
+2026-12-11T18:01:39.881+08:00  WARN 26008 --- [campus-event-signup] [1-auto-1-exec-5] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=24507661-0a92-4e32-b54d-4d7cf0f7bab7
+2026-12-11T18:01:39.926+08:00  WARN 26008 --- [campus-event-signup] [1-auto-1-exec-6] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=af7c8314-e6d1-4378-b7b4-c8749736d066
+2026-12-11T18:01:39.975+08:00  WARN 26008 --- [campus-event-signup] [-auto-1-exec-13] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=a6c62361-e192-435e-aaa2-8927ba3ac005
+[INFO] Tests run: 53, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 41.65 s -- in io.github.rayalways.campuseventsignup.ActivityInformationIntegrationTests
+[INFO] Running io.github.rayalways.campuseventsignup.ConfiguredSessionTimeoutIntegrationTests
+2026-12-11T18:01:42.598+08:00  INFO 26008 --- [campus-event-signup] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.github.rayalways.campuseventsignup.ConfiguredSessionTimeoutIntegrationTests]: ConfiguredSessionTimeoutIntegrationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-11T18:01:42.600+08:00  INFO 26008 --- [campus-event-signup] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.github.rayalways.campuseventsignup.CampusEventSignupApplication for test class io.github.rayalways.campuseventsignup.ConfiguredSessionTimeoutIntegrationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-11T18:01:42.615+08:00  INFO 26008 --- [campus-event-signup] [           main] ConfiguredSessionTimeoutIntegrationTests : Starting ConfiguredSessionTimeoutIntegrationTests using Java 21.0.13.1 with PID 26008 (started by <local-user> in K:\campus-event-signup\backend)
+2026-12-11T18:01:42.615+08:00  INFO 26008 --- [campus-event-signup] [           main] ConfiguredSessionTimeoutIntegrationTests : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T18:01:42.768+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-11T18:01:42.769+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-11T18:01:42.770+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-11T18:01:42.780+08:00  INFO 26008 --- [campus-event-signup] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 164 ms
+2026-12-11T18:01:42.838+08:00  INFO 26008 --- [campus-event-signup] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:3307/campus_event_test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-11T18:01:42.854+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.008s)
+2026-12-11T18:01:42.857+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 12
+2026-12-11T18:01:42.858+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Schema `campus_event_test` is up to date. No migration necessary.
+2026-12-11T18:01:42.950+08:00  INFO 26008 --- [campus-event-signup] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name noDefaultUser
+2026-12-11T18:01:42.971+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-11T18:01:42.999+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 64918 (http) with context path '/'
+2026-12-11T18:01:43.001+08:00  INFO 26008 --- [campus-event-signup] [           main] ConfiguredSessionTimeoutIntegrationTests : Started ConfiguredSessionTimeoutIntegrationTests in 0.398 seconds (process running for 43.35)
+2026-12-11T18:01:43.009+08:00  INFO 26008 --- [campus-event-signup] [1-auto-2-exec-1] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-11T18:01:43.009+08:00  INFO 26008 --- [campus-event-signup] [1-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-11T18:01:43.010+08:00  INFO 26008 --- [campus-event-signup] [1-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.417 s -- in io.github.rayalways.campuseventsignup.ConfiguredSessionTimeoutIntegrationTests
+[INFO] Running io.github.rayalways.campuseventsignup.DraftIntegrationTests
+2026-12-11T18:01:43.018+08:00  INFO 26008 --- [campus-event-signup] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.github.rayalways.campuseventsignup.CampusEventSignupApplication for test class io.github.rayalways.campuseventsignup.DraftIntegrationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-11T18:01:43.031+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.DraftIntegrationTests            : Starting DraftIntegrationTests using Java 21.0.13.1 with PID 26008 (started by <local-user> in K:\campus-event-signup\backend)
+2026-12-11T18:01:43.032+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.DraftIntegrationTests            : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T18:01:43.160+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-11T18:01:43.161+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-11T18:01:43.162+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-11T18:01:43.171+08:00  INFO 26008 --- [campus-event-signup] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 138 ms
+2026-12-11T18:01:43.225+08:00  INFO 26008 --- [campus-event-signup] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:3307/campus_event_test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-11T18:01:43.237+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.005s)
+2026-12-11T18:01:43.241+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 12
+2026-12-11T18:01:43.241+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Schema `campus_event_test` is up to date. No migration necessary.
+2026-12-11T18:01:43.342+08:00  INFO 26008 --- [campus-event-signup] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name noDefaultUser
+2026-12-11T18:01:43.355+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-11T18:01:43.381+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 64922 (http) with context path '/'
+2026-12-11T18:01:43.383+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.DraftIntegrationTests            : Started DraftIntegrationTests in 0.363 seconds (process running for 43.731)
+2026-12-11T18:01:43.389+08:00  INFO 26008 --- [campus-event-signup] [1-auto-3-exec-1] o.a.c.c.C.[Tomcat-2].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-11T18:01:43.390+08:00  INFO 26008 --- [campus-event-signup] [1-auto-3-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-11T18:01:43.390+08:00  INFO 26008 --- [campus-event-signup] [1-auto-3-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-11T18:01:44.549+08:00  WARN 26008 --- [campus-event-signup] [1-auto-3-exec-6] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=7eec20fa-cfed-4213-8305-d3d3659eb420
+2026-12-11T18:01:45.794+08:00  WARN 26008 --- [campus-event-signup] [-auto-3-exec-10] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=49c4089b-e43f-4caa-b156-f4d5f04e3e35
+2026-12-11T18:01:45.807+08:00  WARN 26008 --- [campus-event-signup] [1-auto-3-exec-2] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=d4e8efa5-2d7f-4169-918b-0e05417879ab
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.938 s -- in io.github.rayalways.campuseventsignup.DraftIntegrationTests
+[INFO] Running io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests
+2026-12-11T18:01:45.954+08:00  INFO 26008 --- [campus-event-signup] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.github.rayalways.campuseventsignup.CampusEventSignupApplication for test class io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-11T18:01:45.966+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.EnrollmentIntegrationTests       : Starting EnrollmentIntegrationTests using Java 21.0.13.1 with PID 26008 (started by <local-user> in K:\campus-event-signup\backend)
+2026-12-11T18:01:45.967+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.EnrollmentIntegrationTests       : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T18:01:46.071+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-11T18:01:46.072+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-11T18:01:46.072+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-11T18:01:46.081+08:00  INFO 26008 --- [campus-event-signup] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 113 ms
+2026-12-11T18:01:46.125+08:00  INFO 26008 --- [campus-event-signup] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:3307/campus_event_test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-11T18:01:46.136+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.005s)
+2026-12-11T18:01:46.138+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 12
+2026-12-11T18:01:46.139+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Schema `campus_event_test` is up to date. No migration necessary.
+2026-12-11T18:01:46.220+08:00  INFO 26008 --- [campus-event-signup] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name noDefaultUser
+2026-12-11T18:01:46.230+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-11T18:01:46.252+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 64965 (http) with context path '/'
+2026-12-11T18:01:46.253+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.EnrollmentIntegrationTests       : Started EnrollmentIntegrationTests in 0.297 seconds (process running for 46.602)
+2026-12-11T18:01:46.258+08:00  INFO 26008 --- [campus-event-signup] [1-auto-4-exec-1] o.a.c.c.C.[Tomcat-3].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-11T18:01:46.259+08:00  INFO 26008 --- [campus-event-signup] [1-auto-4-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-11T18:01:46.259+08:00  INFO 26008 --- [campus-event-signup] [1-auto-4-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-11T18:01:52.502+08:00  WARN 26008 --- [campus-event-signup] [1-auto-4-exec-4] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=08a768fe-89d0-4649-874c-2287c68c97d0
+2026-12-11T18:01:54.545+08:00  WARN 26008 --- [campus-event-signup] [1-auto-4-exec-8] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=614eaa13-d07a-4232-87ae-23315c4e1728
+2026-12-11T18:01:55.456+08:00  WARN 26008 --- [campus-event-signup] [1-auto-4-exec-9] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=32c424bd-8e20-4135-9161-d4e8dee44a89
+2026-12-11T18:01:57.504+08:00  WARN 26008 --- [campus-event-signup] [1-auto-4-exec-3] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=0cc4ce11-718c-477d-8486-92d2adb939d7
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.83 s -- in io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests
+[INFO] Running io.github.rayalways.campuseventsignup.ExitRequestIntegrationTests
+2026-12-11T18:02:01.789+08:00  INFO 26008 --- [campus-event-signup] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.github.rayalways.campuseventsignup.CampusEventSignupApplication for test class io.github.rayalways.campuseventsignup.ExitRequestIntegrationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-11T18:02:01.800+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.ExitRequestIntegrationTests      : Starting ExitRequestIntegrationTests using Java 21.0.13.1 with PID 26008 (started by <local-user> in K:\campus-event-signup\backend)
+2026-12-11T18:02:01.800+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.ExitRequestIntegrationTests      : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T18:02:01.893+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-11T18:02:01.894+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-11T18:02:01.894+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-11T18:02:01.902+08:00  INFO 26008 --- [campus-event-signup] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 100 ms
+2026-12-11T18:02:01.935+08:00  INFO 26008 --- [campus-event-signup] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:3307/campus_event_test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-11T18:02:01.945+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.005s)
+2026-12-11T18:02:01.948+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 12
+2026-12-11T18:02:01.949+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Schema `campus_event_test` is up to date. No migration necessary.
+2026-12-11T18:02:02.031+08:00  INFO 26008 --- [campus-event-signup] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name noDefaultUser
+2026-12-11T18:02:02.044+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-11T18:02:02.064+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 65048 (http) with context path '/'
+2026-12-11T18:02:02.065+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.ExitRequestIntegrationTests      : Started ExitRequestIntegrationTests in 0.274 seconds (process running for 62.414)
+2026-12-11T18:02:02.068+08:00  INFO 26008 --- [campus-event-signup] [1-auto-5-exec-1] o.a.c.c.C.[Tomcat-4].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-11T18:02:02.068+08:00  INFO 26008 --- [campus-event-signup] [1-auto-5-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-11T18:02:02.069+08:00  INFO 26008 --- [campus-event-signup] [1-auto-5-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-11T18:02:14.179+08:00  WARN 26008 --- [campus-event-signup] [1-auto-5-exec-6] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=23334416-a5f4-4052-abbd-cf415ff5bee1
+2026-12-11T18:02:14.920+08:00  WARN 26008 --- [campus-event-signup] [-auto-5-exec-10] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=c59eff7d-dd39-4cee-8720-3f420a53ecc2
+2026-12-11T18:02:14.945+08:00  WARN 26008 --- [campus-event-signup] [1-auto-5-exec-5] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=9bc59ab9-0fa0-4aaa-9cc8-43860c869969
+2026-12-11T18:02:14.986+08:00  WARN 26008 --- [campus-event-signup] [1-auto-5-exec-8] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=90e9e211-d594-46ce-af2e-7ea159bc8904
+2026-12-11T18:02:15.008+08:00  WARN 26008 --- [campus-event-signup] [1-auto-5-exec-2] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=60871686-cfa0-4e32-aff5-78c936cb5597
+2026-12-11T18:02:15.050+08:00  WARN 26008 --- [campus-event-signup] [1-auto-5-exec-3] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=ccadaec0-614b-4a72-a514-0a2b7667ee78
+2026-12-11T18:02:15.079+08:00  WARN 26008 --- [campus-event-signup] [1-auto-5-exec-7] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=f7a7ffb5-6339-44c3-a191-d31441b13087
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.59 s -- in io.github.rayalways.campuseventsignup.ExitRequestIntegrationTests
+[INFO] Running io.github.rayalways.campuseventsignup.ExitRequestReviewIntegrationTests
+2026-12-11T18:02:15.375+08:00  INFO 26008 --- [campus-event-signup] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.github.rayalways.campuseventsignup.CampusEventSignupApplication for test class io.github.rayalways.campuseventsignup.ExitRequestReviewIntegrationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-11T18:02:15.386+08:00  INFO 26008 --- [campus-event-signup] [           main] .g.r.c.ExitRequestReviewIntegrationTests : Starting ExitRequestReviewIntegrationTests using Java 21.0.13.1 with PID 26008 (started by <local-user> in K:\campus-event-signup\backend)
+2026-12-11T18:02:15.386+08:00  INFO 26008 --- [campus-event-signup] [           main] .g.r.c.ExitRequestReviewIntegrationTests : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T18:02:15.480+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-11T18:02:15.481+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-11T18:02:15.481+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-11T18:02:15.488+08:00  INFO 26008 --- [campus-event-signup] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 100 ms
+2026-12-11T18:02:15.518+08:00  INFO 26008 --- [campus-event-signup] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:3307/campus_event_test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-11T18:02:15.528+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.004s)
+2026-12-11T18:02:15.530+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 12
+2026-12-11T18:02:15.530+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Schema `campus_event_test` is up to date. No migration necessary.
+2026-12-11T18:02:15.608+08:00  INFO 26008 --- [campus-event-signup] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name noDefaultUser
+2026-12-11T18:02:15.620+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-11T18:02:15.638+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 65120 (http) with context path '/'
+2026-12-11T18:02:15.639+08:00  INFO 26008 --- [campus-event-signup] [           main] .g.r.c.ExitRequestReviewIntegrationTests : Started ExitRequestReviewIntegrationTests in 0.262 seconds (process running for 75.989)
+2026-12-11T18:02:15.644+08:00  INFO 26008 --- [campus-event-signup] [1-auto-6-exec-1] o.a.c.c.C.[Tomcat-5].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-11T18:02:15.644+08:00  INFO 26008 --- [campus-event-signup] [1-auto-6-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-11T18:02:15.644+08:00  INFO 26008 --- [campus-event-signup] [1-auto-6-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-11T18:02:16.556+08:00  WARN 26008 --- [campus-event-signup] [1-auto-6-exec-6] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=8637178f-bba3-48f0-900e-866ab9518050
+2026-12-11T18:02:16.612+08:00  WARN 26008 --- [campus-event-signup] [1-auto-6-exec-6] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=00ee2ab0-d273-48dd-8525-6dcd67684a12
+2026-12-11T18:02:16.664+08:00  WARN 26008 --- [campus-event-signup] [1-auto-6-exec-6] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=5f19ba55-c02f-4461-a7a8-b3b784b0d126
+2026-12-11T18:02:16.722+08:00  WARN 26008 --- [campus-event-signup] [1-auto-6-exec-6] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=a26325aa-9d9d-4daa-baa4-f8bf2c48fe96
+2026-12-11T18:02:16.773+08:00  WARN 26008 --- [campus-event-signup] [1-auto-6-exec-6] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=3f9449f7-21a6-4834-9a25-34535759f63f
+2026-12-11T18:02:16.830+08:00  WARN 26008 --- [campus-event-signup] [1-auto-6-exec-6] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=d4796e57-4178-46ef-8ced-65305500f19a
+2026-12-11T18:02:16.885+08:00  WARN 26008 --- [campus-event-signup] [1-auto-6-exec-6] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=ff3685dd-470c-43d5-a26f-1d7007422c9e
+2026-12-11T18:02:19.183+08:00  WARN 26008 --- [campus-event-signup] [1-auto-6-exec-4] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=0a46eb32-a345-45a4-a3da-f34d65bd994b
+2026-12-11T18:02:24.633+08:00  WARN 26008 --- [campus-event-signup] [1-auto-6-exec-1] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=e3244b01-72ab-454e-a459-8bab12d84a3c
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.62 s -- in io.github.rayalways.campuseventsignup.ExitRequestReviewIntegrationTests
+[INFO] Running io.github.rayalways.campuseventsignup.HttpsCookieIntegrationTests
+2026-12-11T18:02:30.997+08:00  INFO 26008 --- [campus-event-signup] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.github.rayalways.campuseventsignup.HttpsCookieIntegrationTests]: HttpsCookieIntegrationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-11T18:02:30.998+08:00  INFO 26008 --- [campus-event-signup] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.github.rayalways.campuseventsignup.CampusEventSignupApplication for test class io.github.rayalways.campuseventsignup.HttpsCookieIntegrationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-11T18:02:31.011+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.HttpsCookieIntegrationTests      : Starting HttpsCookieIntegrationTests using Java 21.0.13.1 with PID 26008 (started by <local-user> in K:\campus-event-signup\backend)
+2026-12-11T18:02:31.011+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.HttpsCookieIntegrationTests      : The following 1 profile is active: "https"
+2026-12-11T18:02:31.097+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-11T18:02:31.099+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-11T18:02:31.099+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-11T18:02:31.113+08:00  INFO 26008 --- [campus-event-signup] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 101 ms
+2026-12-11T18:02:31.145+08:00  INFO 26008 --- [campus-event-signup] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:3307/campus_event_test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-11T18:02:31.154+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.004s)
+2026-12-11T18:02:31.156+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 12
+2026-12-11T18:02:31.157+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Schema `campus_event_test` is up to date. No migration necessary.
+2026-12-11T18:02:31.230+08:00  INFO 26008 --- [campus-event-signup] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name noDefaultUser
+2026-12-11T18:02:31.239+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-11T18:02:31.256+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 60182 (http) with context path '/'
+2026-12-11T18:02:31.258+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.HttpsCookieIntegrationTests      : Started HttpsCookieIntegrationTests in 0.258 seconds (process running for 91.606)
+2026-12-11T18:02:31.262+08:00  INFO 26008 --- [campus-event-signup] [1-auto-7-exec-1] o.a.c.c.C.[Tomcat-6].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-11T18:02:31.263+08:00  INFO 26008 --- [campus-event-signup] [1-auto-7-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-11T18:02:31.263+08:00  INFO 26008 --- [campus-event-signup] [1-auto-7-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.271 s -- in io.github.rayalways.campuseventsignup.HttpsCookieIntegrationTests
+[INFO] Running io.github.rayalways.campuseventsignup.ParticipationExitIntegrationTests
+2026-12-11T18:02:31.268+08:00  INFO 26008 --- [campus-event-signup] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.github.rayalways.campuseventsignup.CampusEventSignupApplication for test class io.github.rayalways.campuseventsignup.ParticipationExitIntegrationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-11T18:02:31.278+08:00  INFO 26008 --- [campus-event-signup] [           main] .g.r.c.ParticipationExitIntegrationTests : Starting ParticipationExitIntegrationTests using Java 21.0.13.1 with PID 26008 (started by <local-user> in K:\campus-event-signup\backend)
+2026-12-11T18:02:31.278+08:00  INFO 26008 --- [campus-event-signup] [           main] .g.r.c.ParticipationExitIntegrationTests : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T18:02:31.370+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-11T18:02:31.371+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-11T18:02:31.371+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-11T18:02:31.379+08:00  INFO 26008 --- [campus-event-signup] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 99 ms
+2026-12-11T18:02:31.411+08:00  INFO 26008 --- [campus-event-signup] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:3307/campus_event_test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-11T18:02:31.421+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.004s)
+2026-12-11T18:02:31.423+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 12
+2026-12-11T18:02:31.424+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Schema `campus_event_test` is up to date. No migration necessary.
+2026-12-11T18:02:31.500+08:00  INFO 26008 --- [campus-event-signup] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name noDefaultUser
+2026-12-11T18:02:31.509+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-11T18:02:31.526+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 60186 (http) with context path '/'
+2026-12-11T18:02:31.527+08:00  INFO 26008 --- [campus-event-signup] [           main] .g.r.c.ParticipationExitIntegrationTests : Started ParticipationExitIntegrationTests in 0.257 seconds (process running for 91.876)
+2026-12-11T18:02:31.531+08:00  INFO 26008 --- [campus-event-signup] [1-auto-8-exec-1] o.a.c.c.C.[Tomcat-7].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-11T18:02:31.531+08:00  INFO 26008 --- [campus-event-signup] [1-auto-8-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-11T18:02:31.531+08:00  INFO 26008 --- [campus-event-signup] [1-auto-8-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-11T18:02:34.670+08:00  WARN 26008 --- [campus-event-signup] [1-auto-8-exec-4] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=ae0c4526-48e4-40b7-b33b-27a2a6bdbf6a
+2026-12-11T18:02:36.698+08:00  WARN 26008 --- [campus-event-signup] [1-auto-8-exec-5] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=3bae5fd0-7977-4e91-bcae-27c08f5591a9
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.538 s -- in io.github.rayalways.campuseventsignup.ParticipationExitIntegrationTests
+[INFO] Running io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests
+2026-12-11T18:02:40.807+08:00  INFO 26008 --- [campus-event-signup] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.github.rayalways.campuseventsignup.CampusEventSignupApplication for test class io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-11T18:02:40.816+08:00  INFO 26008 --- [campus-event-signup] [           main] r.c.ParticipationHistoryIntegrationTests : Starting ParticipationHistoryIntegrationTests using Java 21.0.13.1 with PID 26008 (started by <local-user> in K:\campus-event-signup\backend)
+2026-12-11T18:02:40.816+08:00  INFO 26008 --- [campus-event-signup] [           main] r.c.ParticipationHistoryIntegrationTests : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T18:02:40.902+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-11T18:02:40.903+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-11T18:02:40.903+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-11T18:02:40.910+08:00  INFO 26008 --- [campus-event-signup] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 93 ms
+2026-12-11T18:02:40.941+08:00  INFO 26008 --- [campus-event-signup] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:3307/campus_event_test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-11T18:02:40.949+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.004s)
+2026-12-11T18:02:40.951+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 12
+2026-12-11T18:02:40.952+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Schema `campus_event_test` is up to date. No migration necessary.
+2026-12-11T18:02:41.024+08:00  INFO 26008 --- [campus-event-signup] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name noDefaultUser
+2026-12-11T18:02:41.039+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-11T18:02:41.067+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 60257 (http) with context path '/'
+2026-12-11T18:02:41.069+08:00  INFO 26008 --- [campus-event-signup] [           main] r.c.ParticipationHistoryIntegrationTests : Started ParticipationHistoryIntegrationTests in 0.26 seconds (process running for 101.418)
+2026-12-11T18:02:41.074+08:00  INFO 26008 --- [campus-event-signup] [1-auto-9-exec-1] o.a.c.c.C.[Tomcat-8].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-11T18:02:41.074+08:00  INFO 26008 --- [campus-event-signup] [1-auto-9-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-11T18:02:41.074+08:00  INFO 26008 --- [campus-event-signup] [1-auto-9-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-11T18:02:44.928+08:00  WARN 26008 --- [campus-event-signup] [1-auto-9-exec-1] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=00430d5f-ccd4-4fed-9110-4878cc71b71d
+2026-12-11T18:02:50.371+08:00  WARN 26008 --- [campus-event-signup] [1-auto-9-exec-6] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=4dd3ddfd-d436-442f-911f-abc6d7427e53
+2026-12-11T18:02:54.856+08:00  WARN 26008 --- [campus-event-signup] [1-auto-9-exec-4] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=8d7d66bb-f3b2-41b2-81ff-37c73c9be43c
+2026-12-11T18:02:54.908+08:00  WARN 26008 --- [campus-event-signup] [1-auto-9-exec-5] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=694607e3-bd01-43de-bc2e-13973203b95e
+2026-12-11T18:02:54.960+08:00  WARN 26008 --- [campus-event-signup] [1-auto-9-exec-1] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=ba9d5a29-cc6e-4ccf-a560-2b5752f00e09
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.68 s -- in io.github.rayalways.campuseventsignup.ParticipationHistoryIntegrationTests
+[INFO] Running io.github.rayalways.campuseventsignup.ParticipationManagementIntegrationTests
+2026-12-11T18:02:56.487+08:00  INFO 26008 --- [campus-event-signup] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.github.rayalways.campuseventsignup.CampusEventSignupApplication for test class io.github.rayalways.campuseventsignup.ParticipationManagementIntegrationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-11T18:02:56.496+08:00  INFO 26008 --- [campus-event-signup] [           main] .ParticipationManagementIntegrationTests : Starting ParticipationManagementIntegrationTests using Java 21.0.13.1 with PID 26008 (started by <local-user> in K:\campus-event-signup\backend)
+2026-12-11T18:02:56.496+08:00  INFO 26008 --- [campus-event-signup] [           main] .ParticipationManagementIntegrationTests : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T18:02:56.579+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-11T18:02:56.579+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-11T18:02:56.579+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-11T18:02:56.586+08:00  INFO 26008 --- [campus-event-signup] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 89 ms
+2026-12-11T18:02:56.613+08:00  INFO 26008 --- [campus-event-signup] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:3307/campus_event_test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-11T18:02:56.623+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.005s)
+2026-12-11T18:02:56.625+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 12
+2026-12-11T18:02:56.625+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Schema `campus_event_test` is up to date. No migration necessary.
+2026-12-11T18:02:56.696+08:00  INFO 26008 --- [campus-event-signup] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name noDefaultUser
+2026-12-11T18:02:56.705+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-11T18:02:56.720+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 60413 (http) with context path '/'
+2026-12-11T18:02:56.721+08:00  INFO 26008 --- [campus-event-signup] [           main] .ParticipationManagementIntegrationTests : Started ParticipationManagementIntegrationTests in 0.232 seconds (process running for 117.069)
+2026-12-11T18:02:56.724+08:00  INFO 26008 --- [campus-event-signup] [-auto-10-exec-1] o.a.c.c.C.[Tomcat-9].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-11T18:02:56.725+08:00  INFO 26008 --- [campus-event-signup] [-auto-10-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-11T18:02:56.725+08:00  INFO 26008 --- [campus-event-signup] [-auto-10-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-11T18:02:57.523+08:00  WARN 26008 --- [campus-event-signup] [-auto-10-exec-1] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=80a62672-9f8e-4cb4-8a05-7036896c7ec4
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.828 s -- in io.github.rayalways.campuseventsignup.ParticipationManagementIntegrationTests
+[INFO] Running io.github.rayalways.campuseventsignup.ParticipationReviewIntegrationTests
+2026-12-11T18:02:59.316+08:00  INFO 26008 --- [campus-event-signup] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.github.rayalways.campuseventsignup.CampusEventSignupApplication for test class io.github.rayalways.campuseventsignup.ParticipationReviewIntegrationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-11T18:02:59.330+08:00  INFO 26008 --- [campus-event-signup] [           main] .r.c.ParticipationReviewIntegrationTests : Starting ParticipationReviewIntegrationTests using Java 21.0.13.1 with PID 26008 (started by <local-user> in K:\campus-event-signup\backend)
+2026-12-11T18:02:59.330+08:00  INFO 26008 --- [campus-event-signup] [           main] .r.c.ParticipationReviewIntegrationTests : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T18:02:59.418+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-11T18:02:59.418+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-11T18:02:59.419+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-11T18:02:59.426+08:00  INFO 26008 --- [campus-event-signup] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 95 ms
+2026-12-11T18:02:59.453+08:00  INFO 26008 --- [campus-event-signup] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:3307/campus_event_test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-11T18:02:59.463+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.004s)
+2026-12-11T18:02:59.465+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 12
+2026-12-11T18:02:59.465+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Schema `campus_event_test` is up to date. No migration necessary.
+2026-12-11T18:02:59.543+08:00  INFO 26008 --- [campus-event-signup] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name noDefaultUser
+2026-12-11T18:02:59.552+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-11T18:02:59.573+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 62580 (http) with context path '/'
+2026-12-11T18:02:59.574+08:00  INFO 26008 --- [campus-event-signup] [           main] .r.c.ParticipationReviewIntegrationTests : Started ParticipationReviewIntegrationTests in 0.254 seconds (process running for 119.923)
+2026-12-11T18:02:59.578+08:00  INFO 26008 --- [campus-event-signup] [-auto-11-exec-1] o.a.c.c.C.[Tomcat-10].[localhost].[/]    : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-11T18:02:59.578+08:00  INFO 26008 --- [campus-event-signup] [-auto-11-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-11T18:02:59.579+08:00  INFO 26008 --- [campus-event-signup] [-auto-11-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-11T18:03:01.948+08:00  WARN 26008 --- [campus-event-signup] [-auto-11-exec-5] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=2d413e03-625a-4eb3-a6f8-a8d3966d1427
+2026-12-11T18:03:01.984+08:00  WARN 26008 --- [campus-event-signup] [-auto-11-exec-1] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=a5cdf64d-f406-42be-a99e-7419e1d319ca
+2026-12-11T18:03:04.027+08:00  WARN 26008 --- [campus-event-signup] [-auto-11-exec-7] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=c0a4bc1f-2922-473e-82f7-655a3569b60c
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.576 s -- in io.github.rayalways.campuseventsignup.ParticipationReviewIntegrationTests
+[INFO] Running io.github.rayalways.campuseventsignup.ParticipationWithdrawalIntegrationTests
+2026-12-11T18:03:08.893+08:00  INFO 26008 --- [campus-event-signup] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.github.rayalways.campuseventsignup.CampusEventSignupApplication for test class io.github.rayalways.campuseventsignup.ParticipationWithdrawalIntegrationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-11T18:03:08.901+08:00  INFO 26008 --- [campus-event-signup] [           main] .ParticipationWithdrawalIntegrationTests : Starting ParticipationWithdrawalIntegrationTests using Java 21.0.13.1 with PID 26008 (started by <local-user> in K:\campus-event-signup\backend)
+2026-12-11T18:03:08.901+08:00  INFO 26008 --- [campus-event-signup] [           main] .ParticipationWithdrawalIntegrationTests : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T18:03:08.982+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-11T18:03:08.983+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-11T18:03:08.983+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-11T18:03:08.990+08:00  INFO 26008 --- [campus-event-signup] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 88 ms
+2026-12-11T18:03:09.014+08:00  INFO 26008 --- [campus-event-signup] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:3307/campus_event_test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-11T18:03:09.022+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.004s)
+2026-12-11T18:03:09.024+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 12
+2026-12-11T18:03:09.025+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Schema `campus_event_test` is up to date. No migration necessary.
+2026-12-11T18:03:09.097+08:00  INFO 26008 --- [campus-event-signup] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name noDefaultUser
+2026-12-11T18:03:09.104+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-11T18:03:09.120+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 62641 (http) with context path '/'
+2026-12-11T18:03:09.121+08:00  INFO 26008 --- [campus-event-signup] [           main] .ParticipationWithdrawalIntegrationTests : Started ParticipationWithdrawalIntegrationTests in 0.226 seconds (process running for 129.469)
+2026-12-11T18:03:09.124+08:00  INFO 26008 --- [campus-event-signup] [-auto-12-exec-1] o.a.c.c.C.[Tomcat-11].[localhost].[/]    : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-11T18:03:09.124+08:00  INFO 26008 --- [campus-event-signup] [-auto-12-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-11T18:03:09.124+08:00  INFO 26008 --- [campus-event-signup] [-auto-12-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-11T18:03:10.956+08:00  WARN 26008 --- [campus-event-signup] [-auto-12-exec-1] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=4bd88298-44e1-4f7d-9c65-bd5e825c0c36
+2026-12-11T18:03:10.997+08:00  WARN 26008 --- [campus-event-signup] [auto-12-exec-10] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=36ba2d44-4849-4fbf-b846-40302a201296
+2026-12-11T18:03:11.039+08:00  WARN 26008 --- [campus-event-signup] [-auto-12-exec-7] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=4e6d7372-a13b-4fc8-a7dd-ccb2e53551d1
+2026-12-11T18:03:13.322+08:00  WARN 26008 --- [campus-event-signup] [-auto-12-exec-4] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=3f403391-9a48-4cd3-b282-cf2263d891ea
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.375 s -- in io.github.rayalways.campuseventsignup.ParticipationWithdrawalIntegrationTests
+[INFO] Running io.github.rayalways.campuseventsignup.PublicActivityIntegrationTests
+2026-12-11T18:03:18.267+08:00  INFO 26008 --- [campus-event-signup] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.github.rayalways.campuseventsignup.PublicActivityIntegrationTests]: PublicActivityIntegrationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-11T18:03:18.268+08:00  INFO 26008 --- [campus-event-signup] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.github.rayalways.campuseventsignup.CampusEventSignupApplication for test class io.github.rayalways.campuseventsignup.PublicActivityIntegrationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-11T18:03:18.278+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.PublicActivityIntegrationTests   : Starting PublicActivityIntegrationTests using Java 21.0.13.1 with PID 26008 (started by <local-user> in K:\campus-event-signup\backend)
+2026-12-11T18:03:18.279+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.PublicActivityIntegrationTests   : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T18:03:18.356+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-11T18:03:18.356+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-11T18:03:18.356+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-11T18:03:18.364+08:00  INFO 26008 --- [campus-event-signup] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 85 ms
+2026-12-11T18:03:18.390+08:00  INFO 26008 --- [campus-event-signup] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:3307/campus_event_test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-11T18:03:18.399+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.004s)
+2026-12-11T18:03:18.401+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 12
+2026-12-11T18:03:18.401+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Schema `campus_event_test` is up to date. No migration necessary.
+2026-12-11T18:03:18.471+08:00  INFO 26008 --- [campus-event-signup] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name noDefaultUser
+2026-12-11T18:03:18.479+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-11T18:03:18.495+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 64284 (http) with context path '/'
+2026-12-11T18:03:18.496+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.PublicActivityIntegrationTests   : Started PublicActivityIntegrationTests in 0.225 seconds (process running for 138.845)
+2026-12-11T18:03:18.525+08:00  INFO 26008 --- [campus-event-signup] [-auto-13-exec-1] o.a.c.c.C.[Tomcat-12].[localhost].[/]    : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-11T18:03:18.525+08:00  INFO 26008 --- [campus-event-signup] [-auto-13-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-11T18:03:18.526+08:00  INFO 26008 --- [campus-event-signup] [-auto-13-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.964 s -- in io.github.rayalways.campuseventsignup.PublicActivityIntegrationTests
+[INFO] Running io.github.rayalways.campuseventsignup.PublishIntegrationTests
+2026-12-11T18:03:19.231+08:00  INFO 26008 --- [campus-event-signup] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.github.rayalways.campuseventsignup.CampusEventSignupApplication for test class io.github.rayalways.campuseventsignup.PublishIntegrationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-11T18:03:19.241+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.PublishIntegrationTests          : Starting PublishIntegrationTests using Java 21.0.13.1 with PID 26008 (started by <local-user> in K:\campus-event-signup\backend)
+2026-12-11T18:03:19.241+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.PublishIntegrationTests          : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T18:03:19.317+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-11T18:03:19.318+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-11T18:03:19.318+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-11T18:03:19.326+08:00  INFO 26008 --- [campus-event-signup] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 84 ms
+2026-12-11T18:03:19.350+08:00  INFO 26008 --- [campus-event-signup] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:3307/campus_event_test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-11T18:03:19.359+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.004s)
+2026-12-11T18:03:19.361+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 12
+2026-12-11T18:03:19.361+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Schema `campus_event_test` is up to date. No migration necessary.
+2026-12-11T18:03:19.435+08:00  INFO 26008 --- [campus-event-signup] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name noDefaultUser
+2026-12-11T18:03:19.444+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-11T18:03:19.458+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 64299 (http) with context path '/'
+2026-12-11T18:03:19.459+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.PublishIntegrationTests          : Started PublishIntegrationTests in 0.226 seconds (process running for 139.807)
+2026-12-11T18:03:19.462+08:00  INFO 26008 --- [campus-event-signup] [-auto-14-exec-1] o.a.c.c.C.[Tomcat-13].[localhost].[/]    : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-11T18:03:19.462+08:00  INFO 26008 --- [campus-event-signup] [-auto-14-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-11T18:03:19.463+08:00  INFO 26008 --- [campus-event-signup] [-auto-14-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-11T18:03:22.962+08:00  WARN 26008 --- [campus-event-signup] [-auto-14-exec-2] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=a6da1165-0202-43cc-b982-29828f5336c9
+2026-12-11T18:03:24.990+08:00  WARN 26008 --- [campus-event-signup] [-auto-14-exec-5] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=b6bd629d-218c-4859-8da5-92713981b67b
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.534 s -- in io.github.rayalways.campuseventsignup.PublishIntegrationTests
+[INFO] Running io.github.rayalways.campuseventsignup.RegistrationIntegrationTests
+2026-12-11T18:03:25.765+08:00  INFO 26008 --- [campus-event-signup] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.github.rayalways.campuseventsignup.CampusEventSignupApplication for test class io.github.rayalways.campuseventsignup.RegistrationIntegrationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-11T18:03:25.774+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.RegistrationIntegrationTests     : Starting RegistrationIntegrationTests using Java 21.0.13.1 with PID 26008 (started by <local-user> in K:\campus-event-signup\backend)
+2026-12-11T18:03:25.775+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.RegistrationIntegrationTests     : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T18:03:25.848+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-11T18:03:25.849+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-11T18:03:25.849+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-11T18:03:25.856+08:00  INFO 26008 --- [campus-event-signup] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 81 ms
+2026-12-11T18:03:25.880+08:00  INFO 26008 --- [campus-event-signup] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:3307/campus_event_test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-11T18:03:25.888+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.004s)
+2026-12-11T18:03:25.890+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 12
+2026-12-11T18:03:25.891+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Schema `campus_event_test` is up to date. No migration necessary.
+2026-12-11T18:03:25.961+08:00  INFO 26008 --- [campus-event-signup] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name noDefaultUser
+2026-12-11T18:03:25.969+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-11T18:03:25.984+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 64338 (http) with context path '/'
+2026-12-11T18:03:25.985+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.RegistrationIntegrationTests     : Started RegistrationIntegrationTests in 0.218 seconds (process running for 146.334)
+2026-12-11T18:03:25.989+08:00  INFO 26008 --- [campus-event-signup] [-auto-15-exec-1] o.a.c.c.C.[Tomcat-14].[localhost].[/]    : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-11T18:03:25.989+08:00  INFO 26008 --- [campus-event-signup] [-auto-15-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-11T18:03:25.989+08:00  INFO 26008 --- [campus-event-signup] [-auto-15-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-11T18:03:26.980+08:00  WARN 26008 --- [campus-event-signup] [-auto-15-exec-2] i.g.r.c.web.ApiExceptionHandler          : Database operation failed; requestId=105020e3-5db6-4ab3-9b44-42eb22efa845
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.459 s -- in io.github.rayalways.campuseventsignup.RegistrationIntegrationTests
+[INFO] Running io.github.rayalways.campuseventsignup.SessionIntegrationTests
+2026-12-11T18:03:27.226+08:00  INFO 26008 --- [campus-event-signup] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.github.rayalways.campuseventsignup.CampusEventSignupApplication for test class io.github.rayalways.campuseventsignup.SessionIntegrationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-11T18:03:27.236+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.SessionIntegrationTests          : Starting SessionIntegrationTests using Java 21.0.13.1 with PID 26008 (started by <local-user> in K:\campus-event-signup\backend)
+2026-12-11T18:03:27.236+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.SessionIntegrationTests          : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T18:03:27.312+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-11T18:03:27.313+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-11T18:03:27.313+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-11T18:03:27.320+08:00  INFO 26008 --- [campus-event-signup] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 83 ms
+2026-12-11T18:03:27.344+08:00  INFO 26008 --- [campus-event-signup] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:3307/campus_event_test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-11T18:03:27.353+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.003s)
+2026-12-11T18:03:27.354+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 12
+2026-12-11T18:03:27.355+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Schema `campus_event_test` is up to date. No migration necessary.
+2026-12-11T18:03:27.423+08:00  INFO 26008 --- [campus-event-signup] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name noDefaultUser
+2026-12-11T18:03:27.431+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-11T18:03:27.445+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 64385 (http) with context path '/'
+2026-12-11T18:03:27.446+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.SessionIntegrationTests          : Started SessionIntegrationTests in 0.219 seconds (process running for 147.795)
+2026-12-11T18:03:27.449+08:00  INFO 26008 --- [campus-event-signup] [-auto-16-exec-1] o.a.c.c.C.[Tomcat-15].[localhost].[/]    : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-11T18:03:27.450+08:00  INFO 26008 --- [campus-event-signup] [-auto-16-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-11T18:03:27.450+08:00  INFO 26008 --- [campus-event-signup] [-auto-16-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.678 s -- in io.github.rayalways.campuseventsignup.SessionIntegrationTests
+[INFO] Running io.github.rayalways.campuseventsignup.SessionTimeoutIntegrationTests
+2026-12-11T18:03:30.904+08:00  INFO 26008 --- [campus-event-signup] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.github.rayalways.campuseventsignup.CampusEventSignupApplication for test class io.github.rayalways.campuseventsignup.SessionTimeoutIntegrationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-11T18:03:30.916+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.SessionTimeoutIntegrationTests   : Starting SessionTimeoutIntegrationTests using Java 21.0.13.1 with PID 26008 (started by <local-user> in K:\campus-event-signup\backend)
+2026-12-11T18:03:30.917+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.SessionTimeoutIntegrationTests   : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T18:03:30.991+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-11T18:03:30.992+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-11T18:03:30.992+08:00  INFO 26008 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-11T18:03:30.999+08:00  INFO 26008 --- [campus-event-signup] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 82 ms
+2026-12-11T18:03:31.021+08:00  INFO 26008 --- [campus-event-signup] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:3307/campus_event_test?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-11T18:03:31.030+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.004s)
+2026-12-11T18:03:31.032+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_test`: 12
+2026-12-11T18:03:31.033+08:00  INFO 26008 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Schema `campus_event_test` is up to date. No migration necessary.
+2026-12-11T18:03:31.102+08:00  INFO 26008 --- [campus-event-signup] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name noDefaultUser
+2026-12-11T18:03:31.111+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-11T18:03:31.126+08:00  INFO 26008 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 64414 (http) with context path '/'
+2026-12-11T18:03:31.127+08:00  INFO 26008 --- [campus-event-signup] [           main] i.g.r.c.SessionTimeoutIntegrationTests   : Started SessionTimeoutIntegrationTests in 0.221 seconds (process running for 151.476)
+2026-12-11T18:03:31.129+08:00  INFO 26008 --- [campus-event-signup] [-auto-17-exec-1] o.a.c.c.C.[Tomcat-16].[localhost].[/]    : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-11T18:03:31.130+08:00  INFO 26008 --- [campus-event-signup] [-auto-17-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-11T18:03:31.130+08:00  INFO 26008 --- [campus-event-signup] [-auto-17-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.229 s -- in io.github.rayalways.campuseventsignup.SessionTimeoutIntegrationTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 202, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ campus-event-signup ---
+[INFO] Building jar: K:\campus-event-signup\backend\target\campus-event-signup-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:4.2.0:repackage (repackage) @ campus-event-signup ---
+[INFO] Replacing main artifact K:\campus-event-signup\backend\target\campus-event-signup-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to K:\campus-event-signup\backend\target\campus-event-signup-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:50 min
+[INFO] Finished at: 2026-12-11T18:03:32+08:00
+[INFO] ------------------------------------------------------------------------

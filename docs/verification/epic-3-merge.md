@@ -32,3 +32,7 @@
 本机原始日志、累计复现脚本、结果 JSON 和截图保存于 Git 忽略目录 `.local/run/epic-3-local-check-20261211/`：`full-test.txt`、`verify-cumulative.mjs`、`browser.txt`、`browser-results.json`、`merge.json` 和 `development-data-preserved.json`。随机口令、Cookie 和数据库未提交。
 
 自写浏览器检查前两次失败记录也保留在该目录：第一次使用了与当前界面不同的公告按钮名称，第二次在标记已读响应完成前读取未读数。改为实际按钮名称、等待真实已读响应及页面更新后，累计检查通过。这两次为检查脚本问题，没有修改业务代码。组员逐故事历史证据及实验 A 原始证据未覆盖。
+
+## 最终证据归档补充（2026-12-11）
+
+上述原始运行保留不动，已另整理[脱敏证据包](final-evidence-2026-12-11/README.md)，含原全量日志、202 条后端 testcase 导出、浏览器结果/截图、成功脚本快照及前两次失败记录。来源、变换与 SHA-256 见包内清单；[NFR 报告](nfr-validation.md)与[全量需求追溯](../requirements-traceability.md)提供阅读入口。新增独立输出的复现脚本也已实际通过 12 组及正常重启，结果与原运行分别保存；未重跑相同源码的 197/202 全量，也未完成 A-6 建议规模或另一成员最终干净检出。

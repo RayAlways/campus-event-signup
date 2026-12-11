@@ -1,6 +1,6 @@
 # 最终课程作业核对表
 
-更新日期：2026-12-11（北京时间）。本次核对基线为已推送的 `main`：`e45f1616b1c990a4d160dcd8488837a018f5c41d`，包含 Epic 3 合并提交 `d8f0d9e875bf5eb6cddb948cf4fbd4684c8aff8c`。本表评估仓库内材料的现状，不代表老师已经验收或仓库链接已经提交。
+更新日期：2026-12-11（北京时间）。本次核对基线为已推送的 `main`：`61de2b4f6246c3e3431d7c3ddea00792b6d31bb9`，包含 Epic 3 合并提交 `d8f0d9e875bf5eb6cddb948cf4fbd4684c8aff8c`。本表评估仓库内材料的现状，不代表老师已经验收或仓库链接已经提交。
 
 ## 1. 核对依据与当前结论
 
@@ -13,7 +13,7 @@
 
 **功能交付已完成**：3 个史诗、21 条故事均为 `done` 并合入 `main`。正式故事有 164 个唯一 AC 编号，决策日志有 70 个唯一编号 D-001–D-070，架构有 8 条 ADR，项目上下文有 17 条共同实现规则。本机独立验证为前端 197 项、真实 MySQL 后端 202 项，以及真实 Edge 12 组联动和正常重启，均通过。[实施状态](../_bmad-output/implementation-artifacts/sprint-status.yaml) · [合并与独立验证](verification/epic-3-merge.md)
 
-**当前材料口径**：软件介绍采用适用对象、典型场景和适用范围，不再设置联系使用者、访谈或收集使用反馈的待办。决策日志已按原方案、人的判断、产物变化和实际验证整理，保留普通批准与实质修改的区别。Sprint 2 最终总结和项目最终复盘已整理完成。成员已提供分工与模型信息，并整理入 README，G-05 已完成。后续主要收尾为 NFR/追溯证据、干净检出、课程口径及正式提交。原始会话导出未附，整理摘要与原始记录分别标注。
+**当前材料口径**：软件介绍采用适用对象、典型场景和适用范围，不再设置联系使用者、访谈或收集使用反馈的待办。决策日志已按原方案、人的判断、产物变化和实际验证整理，保留普通批准与实质修改的区别。Sprint 2 最终总结和项目最终复盘已整理完成。成员已提供分工与模型信息，并整理入 README，G-05 已完成。NFR/追溯索引与脱敏证据包已整理，G-04 已完成；后续主要收尾为最终版本另一成员干净检出、课程口径及正式提交。原始会话导出未附，整理摘要与原始记录分别标注。
 
 状态口径：**已具备**表示对应产物和可核查内容已经存在；**待收口**表示已有主要内容但缺最终汇总、更新或交付证据；**缺材料**表示未找到所需实际记录；**待确认**表示需要课程口径或实际提供方确认；**不执行**按老师最新说明处理。不估算完成百分比或得分。
 
@@ -38,27 +38,27 @@
 |---|---|---|
 | 1. product-brief.md | [产品简报](../_bmad-output/planning-artifacts/product-brief.md)：产品目标、适用对象、典型场景、成功度量与范围边界 | **已整理**：改为当前适用范围说明，移除联系、访谈和使用反馈任务；不声称已经完成外部使用验证。 |
 | 2. PRD.md | [PRD](../_bmad-output/planning-artifacts/prds/prd-campus-event-signup-2026-11-25/prd.md)：23 条编号 FR、4 条 NFR、范围和关键决定 | **已具备**需求基线；A-6 是未确认的验证预算建议，不能写成已执行的硬性负载。 |
-| 3. architecture.md 与 ADR | [架构入口](../_bmad-output/planning-artifacts/architecture.md)、[Spine](../_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/ARCHITECTURE-SPINE.md)、[8 条 ADR](../_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/adrs.md) | **已具备**正式基线，各 ADR 包含备选方案、否决理由、代价和验证计划。实施后的最终证据可在 G-04 汇总，不覆盖历史规划时点。 |
+| 3. architecture.md 与 ADR | [架构入口](../_bmad-output/planning-artifacts/architecture.md)、[Spine](../_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/ARCHITECTURE-SPINE.md)、[8 条 ADR](../_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/adrs.md) | **已具备**正式基线，各 ADR 包含备选方案、否决理由、代价和验证计划。实施后的证据见[最终追溯矩阵](requirements-traceability.md)，不覆盖历史规划时点。 |
 | 4. epics.md 与故事卡 | [正式故事](../_bmad-output/planning-artifacts/epics.md)、[规划终验](../_bmad-output/planning-artifacts/epics-final-validation-2026-12-04.md)、[实施卡目录](../_bmad-output/implementation-artifacts/) | **已具备**3 个史诗、21 条故事和 164 个唯一 AC；所有故事已实现。164 组 AC 不等于 164 个自动化测试，不能混用计数。 |
 | 5. project-context.md | [共同规则](../project-context.md)、[AGENTS.md](../AGENTS.md)、构建清单及锁文件 | **已具备**技术栈/版本和 PC-01–PC-17，超过课件要求的 8 条；已补当前 main 状态。 |
 | 6. sprint-status.yaml | [状态文件](../_bmad-output/implementation-artifacts/sprint-status.yaml)、Git 历史及[两次冲刺总结](sprint-2-review.md) | **已具备**版本化和阶段变更，21 条故事 done。课程 Sprint/项目总结已形成；本次没有据此批量修改史诗专用 retrospective 的 optional 键。 |
-| 7. 源码与测试 | [后端](../backend/)、[前端](../frontend/)、[运行脚本](../scripts/)、[最新验证](verification/epic-3-merge.md) | **待收口**：完整功能、全量测试和本机运行均有证据；还缺最终版由另一成员干净检出的完整记录及面向老师的 NFR/追溯汇总。见 G-04、G-06。 |
+| 7. 源码与测试 | [后端](../backend/)、[前端](../frontend/)、[运行脚本](../scripts/)、[最新验证](verification/epic-3-merge.md) | **待收口**：完整功能、全量测试和本机运行均有证据；[NFR 报告](verification/nfr-validation.md)、[需求追溯](requirements-traceability.md)与[脱敏证据包](verification/final-evidence-2026-12-11/README.md)已整理；还缺最终版由另一成员干净检出的完整记录，见 G-06。 |
 | 8. decision-log.md | [日志](../decision-log.md)：70 条编号，五项业务实质修改的阅读索引，以及流程选择和界面修改 | **摘要已整理**：核心条目补齐原方案、人的判断、产物变化及真实验证；普通“通过”保持批准性质，原始会话未附。历史规划复审记录保留，不仅凭计数认定评分。 |
 | 9. retrospective.md | [项目最终复盘](../retrospective.md)、[Sprint 2 最终总结](sprint-2-review.md)、[实验 A](experiments/a/comparison.md) | **已整理**：包含最终度量、两人接力、人的实质修改、共同规则作用、实际问题及改进，回答规划收益/成本和实验 A 三个问题。未测工时/Token/费用保持未测，原始实验不回写；实验 B 按老师说明不执行。 |
 | 10. README.md 与录屏 | [README](../README.md)：环境、启动、验证、流程入口、两人分工及 AI 使用声明 | **README 已整理，录屏待确认**：何欣阳承担 Epic 3 设计开发并参与项目设计讨论，其余工作由雷龙完成；工具 Codex，模型按成员提供标注为 ChatGPT 6.1 Sol，见 G-05。录屏是否仍交见 G-07。 |
 
 ## 4. 四项 NFR 的证据与缺口
 
-四项均已有实现和相关测试依据；本表不把“需要最终汇总”改写为“尚未测试”。
+四项最终证据已整理到[NFR 验证报告](verification/nfr-validation.md)，关联[23 条 FR/4 条 NFR 追溯矩阵](requirements-traceability.md)中的 55 个实际通过方法。原全量运行前端 197 项、后端 202 项未重复执行；本轮新增复现脚本的真实 Edge 12 组检查单独记录，不与原样本相加。
 
 | NFR | 已有实际证据 | 尚需收口的范围 |
 |---|---|---|
-| NFR-01 名额与状态一致性 | [报名验证](verification/story-2-1.md)、[参加审核](verification/story-2-4.md)、[模式切换/队列](verification/story-3-5.md)、[容量](verification/story-3-6.md)、[取消](verification/story-3-7.md)、[本机独立验证](verification/epic-3-merge.md)：真实 MySQL 末席、锁顺序、队列优先、并发迁移和注入故障回滚；历史直接报名有 10 请求×3 轮、审核有 2 请求×3 轮，本机另有 2 请求抢 1 席 | **证据已有，预算待确认**：A-6「50 并发、每模式 20 轮」尚未执行，也非课件指定数量；最终报告需记录实际范围及局限，是否补做该规模应先确定预算。 |
-| NFR-02 身份与资源隔离 | [账号/会话](verification/story-1-2.md)、[参加管理](verification/story-2-3.md)、[退出审核](verification/story-2-8.md)、[通知](verification/story-3-1.md)、[取消后边界](verification/story-3-7.md)：Session、CSRF、owner/participant/recipient、私密理由和未授权路径；本机通知越权标记返回 403 | **证据已有，待索引**：汇总允许/拒绝路径及对应测试；不把已存在的权限测试重复列为待开发。 |
-| NFR-03 状态持久性与可复现 | [历史与重报](verification/story-2-9.md)、[组员累计回归](epic-3-final-handoff.md)、[本机正常重启](verification/epic-3-merge.md)：应用/MySQL 正常重启后数据和已读保留，旧会话失效 | **部分缺证据**：最新版由另一成员从干净检出按 README 初始化、启动、验证的记录未找到。早期 Story 1.1/1.2 的干净源码检查不能代替最终版复现。见 G-06。 |
-| NFR-04 变更与通知一致性 | [普通信息](verification/story-3-1.md)、[公告](verification/story-3-2.md)、[模式切换](verification/story-3-5.md)、[扩容](verification/story-3-6.md)、[取消](verification/story-3-7.md)：原成功名单快照、退出待审仍接收、新补录者不追收同次通知、重复与失败回滚、通知权限及已读 | **证据已有，待索引**：按变更类型和收件人状态列出对应测试/结果，将必要的脱敏最终摘要放入 GitHub。 |
+| NFR-01 名额与状态一致性 | [报名验证](verification/story-2-1.md)、[参加审核](verification/story-2-4.md)、[模式切换/队列](verification/story-3-5.md)、[容量](verification/story-3-6.md)、[取消](verification/story-3-7.md)、[本机独立验证](verification/epic-3-merge.md)：真实 MySQL 末席、锁顺序、队列优先、并发迁移和注入故障回滚；历史直接报名有 10 请求×3 轮、审核有 2 请求×3 轮，本机另有 2 请求抢 1 席 | **已索引，建议预算未执行**：[NFR-01](verification/nfr-validation.md#nfr-01)列出实际并发/回滚范围；A-6「50 并发、每模式 20 轮」尚未执行，也非课件指定数量，未把较小样本替代该规模。 |
+| NFR-02 身份与资源隔离 | [账号/会话](verification/story-1-2.md)、[参加管理](verification/story-2-3.md)、[退出审核](verification/story-2-8.md)、[通知](verification/story-3-1.md)、[取消后边界](verification/story-3-7.md)：Session、CSRF、owner/participant/recipient、私密理由和未授权路径；本机通知越权标记返回 403 | **已索引**：[NFR-02](verification/nfr-validation.md#nfr-02)关联允许/拒绝路径及通过用例；范围内的验收不等于完整安全审计。 |
+| NFR-03 状态持久性与可复现 | [历史与重报](verification/story-2-9.md)、[组员累计回归](epic-3-final-handoff.md)、[本机正常重启](verification/epic-3-merge.md)：应用/MySQL 正常重启后数据和已读保留，旧会话失效 | **正常重启已索引，最终干净检出仍缺记录**：[NFR-03](verification/nfr-validation.md#nfr-03)关联实际应用/MySQL 重启及本轮脚本复现。既有副本和早期干净检查不能代替最新版由另一成员初始化，见 G-06。 |
+| NFR-04 变更与通知一致性 | [普通信息](verification/story-3-1.md)、[公告](verification/story-3-2.md)、[模式切换](verification/story-3-5.md)、[扩容](verification/story-3-6.md)、[取消](verification/story-3-7.md)：原成功名单快照、退出待审仍接收、新补录者不追收同次通知、重复与失败回滚、通知权限及已读 | **已索引并归档**：[NFR-04](verification/nfr-validation.md#nfr-04)按变更类型、原名单、重复和故障回滚列出通过测试，必要的脱敏日志、结果与截图已入库。 |
 
-最新独立验证的文字报告已入库；其完整运行日志、截图和累计复现脚本目前在忽略目录 `.local/run/epic-3-local-check-20261211/`。GitHub 中另有源码测试、逐故事报告和已提交的浏览器脚本。最终材料整理应选取可复现、脱敏的最小证据包入库，不上传数据库、真实凭据或未脱敏会话。该证据包尚未由本轮核对代为完成，见 G-04。
+原独立运行保留于忽略目录 `.local/run/epic-3-local-check-20261211/`；已另将脱敏构建日志、202 条后端 testcase 导出、原浏览器结果/截图/成功脚本快照和前两次检查脚本失败记录保存为[最终证据包](verification/final-evidence-2026-12-11/README.md)。[SHA-256 清单](verification/final-evidence-2026-12-11/manifest.json)标明来源和变换；[复现入口](../scripts/verify-final-flows.mjs)使用新的输出目录，实际复现结果另存。未上传数据库、真实凭据或原 XML 环境属性；G-04 已整理。
 
 ## 5. 追溯抽查与实验 A
 
@@ -71,7 +71,7 @@
 | FR-23 报名模式切换与公平补录 | ADR-002/004/006/007；Story 3.5，AC-3.5-01/02/03/06 | [模式切换实施卡](../_bmad-output/implementation-artifacts/spec-3-5-registration-mode.md)、[ActivityInformationService](../backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ActivityInformationService.java)、[RegistrationQueue](../backend/src/main/java/io/github/rayalways/campuseventsignup/activity/RegistrationQueue.java)；[集成测试](../backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java)中的 `modeMigrationUsesOriginalNumericOrderAndOnlyNotifiesThePreviousRoster` 等；[3.5 结果](verification/story-3-5.md)，亦在本机 202 项全量中通过。 |
 | FR-22 取消整场活动并保留历史 | ADR-002/003/006/007；Story 3.7，AC-3.7-02/04/05 | [取消实施卡](../_bmad-output/implementation-artifacts/spec-3-7-cancel-activity.md)、[ActivityInformationService](../backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ActivityInformationService.java)；同一[集成测试](../backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java)中的 `cancellationPreservesConfirmedHistoryAndClosesWaitingAndPendingExit`、`cancellationListGloballySortsCancelledActivitiesByPublicationTimeAndNumericId` 等；[3.7 结果](verification/story-3-7.md)及[独立验证](verification/epic-3-merge.md)。 |
 
-上述两条抽查链已具备。最终可再汇总 23 条 FR、4 条 NFR 与实际测试/证据，便于老师阅读；不宣称本轮重新逐项执行了全部 164 组 AC。
+上述两条抽查链保留为阅读样例；[最终矩阵](requirements-traceability.md)及[结构化索引](requirements-traceability.json)已覆盖全部 23 条 FR、4 条 NFR，关联 ADR、故事/代表 AC、实现、55 个实际通过方法及阶段报告。代表 AC 索引不等于本轮逐项重新执行了全部 164 组 AC。
 
 ### 实验 A 当前状态
 
@@ -84,14 +84,14 @@
 
 ## 6. 材料整理状态与后续顺序
 
-G-01 适用范围、G-02 决策摘要、G-03 迭代/项目复盘及 G-05 成员分工和模型声明均已整理；原始会话按未附记录。后续优先推进 G-04 的 NFR/追溯汇总，G-06 的干净检出由实际执行方补充，课程口径与实际提交继续单列。
+G-01 适用范围、G-02 决策摘要、G-03 迭代/项目复盘、G-04 NFR/追溯证据及 G-05 成员分工和模型声明均已整理；原始会话按未附记录。下一步为 G-06 最终版由另一成员干净检出并提供实际记录；课程口径和正式提交继续单列，A-6 建议规模未执行。
 
 | 编号/优先级 | 需要补齐的材料 | 谁能提供或协助 | 完成判据 |
 |---|---|---|---|
 | G-01 / 已整理 | 软件适用对象、典型场景和范围 | 已按本次用户要求整理 | 产品简报与 PRD 说明发起者、参与者、匿名浏览者及电脑端小型校园活动范围；联系使用者和使用反馈任务已移除。 |
 | G-02 / 摘要已整理 | 关键人机决策的事实整理与可核查索引 | 已据当前沟通、文档与 Git 记录润色 | 五项明确业务修改及界面修改均有前后方案和验证链接；方案批准与实质修改分别归类。正文为过程摘要，原始会话导出/截图未附，若后续归档需另列来源。 |
 | G-03 / 已整理 | Sprint 2 最终收尾和课程项目最终复盘 | 已据现有沟通、Git 与验证记录整理 | [Sprint 2](sprint-2-review.md)记录 12 条交付、接力、验收和返工；[最终复盘](../retrospective.md)包含度量、规则作用、规划成本收益及实验 A 三个问题。当前计划摘要已更新，历史时点保留；没有代填全组会议或个人工时。 |
-| G-04 / 高 | 最终 NFR/追溯索引与脱敏验证证据包 | Codex 可据现有测试和实际日志整理；A-6 规模需确认 | 四条 NFR 各有路径、命令、环境、实际结果及局限；FR 抽查可走通，早期决定追加事后验证引用；必要的最终日志/截图/复现材料在 GitHub 可访问。只补实际缺口，不把相同源码重复全量测试算新进度。 |
+| G-04 / 已整理 | 最终 NFR/追溯索引与脱敏验证证据包 | 已据原实际运行及本轮脚本复现整理 | [4 项 NFR](verification/nfr-validation.md)、[23 FR/4 NFR 矩阵及 55 个通过方法](requirements-traceability.md)和[脱敏证据包](verification/final-evidence-2026-12-11/README.md)已入库；有来源、命令、范围及 SHA-256。保留原前两次脚本失败，新复现 12 组通过；不冒称补做 A-6 建议规模或 G-06 干净检出。 |
 | G-05 / 已整理 | 两人分工与 AI 工具/模型声明 | 用户于 2026-12-11 提供，已写入 [README](../README.md#成员分工) | 何欣阳参与项目设计讨论、完成 Epic 3 设计和功能开发；其余工作由雷龙完成。工具为 Codex，模型名称按提供信息标注为 ChatGPT 6.1 Sol；未补造工时、贡献比例或全项目推理档位。 |
 | G-06 / 提交前 | 最终版本由另一成员干净检出复现 | 另一成员实际执行，Codex 可准备步骤和记录格式 | 记录提交 SHA、全新目录、环境供应、README 命令、启动/验证结果及发现的问题；不依赖原工作副本未提交配置。 |
 | G-07 / 待确认 | 两人组队与录屏要求等课程口径 | 由成员提供老师已有说明或向老师核实 | 将明确答复及其适用范围记录在仓库。录屏是否需要明确前，不称其已经取消，也不自动启动录制。 |
@@ -111,4 +111,4 @@ G-01 适用范围、G-02 决策摘要、G-03 迭代/项目复盘及 G-05 成员�
 
 ## 8. 本轮更新范围
 
-此前按 D-070 整理适用对象/范围与决策摘要，随后完成 Sprint 2 总结及项目最终复盘。本轮按用户补充的姓名、分工和模型信息完善 README，并同步当前总结、核对表与接力入口，G-05 已整理。业务代码、实验 A 冻结记录和历史批准快照未改，未运行新的业务测试。
+本轮完成 G-04：整理四项 NFR 报告、全量 FR/NFR 追溯矩阵及脱敏证据包，并同步 README、复盘、冲刺总结和接力入口。新增的浏览器复现脚本只调整原断言的环境提示、端口与输出目录，已实际跑通 12 组及正常重启；原 197/202 全量结果沿用同业务源码的独立验证，不记为本轮新全量运行。业务源码、实验 A 冻结记录和历史批准快照未改；G-06、课程口径、正式提交和原始会话状态分别保留。

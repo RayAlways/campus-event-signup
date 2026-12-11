@@ -1,0 +1,7 @@
+PASS: 3.1 普通信息修改，原成功名单通知，待审不收通知，纯文本说明
+locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: '发布活动公告', exact: true })
+
+    at edit (K:\campus-event-signup\.local\run\epic-3-local-check-20261211\verify-cumulative.mjs:61:30)
+    at K:\campus-event-signup\.local\run\epic-3-local-check-20261211\verify-cumulative.mjs:107:9

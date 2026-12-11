@@ -1,0 +1,12 @@
+PASS: 3.1 普通信息修改，原成功名单通知，待审不收通知，纯文本说明
+PASS: 3.2 公告首发、更新、双版本及不可变历史
+PASS: 3.3 改期与显式清空可选结束时间，未变报名时间保留
+PASS: 3.4 切换自由退出，旧待审退出请求保持
+PASS: 3.5 报名模式双向切换，原时间/序号/顺序保持
+PASS: 3.6 扩容按序补录，新补录者不追收本次通知；拒绝缩到占用数以下并保留输入
+PASS: 旧待审退出者直接退出只释放一次，自动补录第二位，第三位继续候补
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+9 !== 8
+
+    at file:///K:/campus-event-signup/.local/run/epic-3-local-check-20261211/verify-cumulative.mjs:170:10

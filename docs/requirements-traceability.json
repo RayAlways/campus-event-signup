@@ -1,0 +1,1572 @@
+{
+  "preparedOn": "2026-12-11",
+  "documentationBaseline": "61de2b4f6246c3e3431d7c3ddea00792b6d31bb9",
+  "testedSourceCommit": "5887dd67dab780d7b44370ff06be82b5b78c10fd",
+  "scope": "Representative FR/NFR to ADR, story, AC, source and actually executed backend testcase. Not an exhaustive assertion-by-assertion proof of all 164 AC groups.",
+  "executionEvidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json",
+  "requirements": [
+    {
+      "id": "FR-01",
+      "title": "注册与登录",
+      "adrs": [
+        "ADR-001",
+        "ADR-005",
+        "ADR-008"
+      ],
+      "stories": [
+        "1.1",
+        "1.2"
+      ],
+      "representativeAcceptanceCriteria": [
+        "AC-1.1-02",
+        "AC-1.1-03",
+        "AC-1.2-01",
+        "AC-1.2-02"
+      ],
+      "implementation": [
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/identity/RegistrationService.java",
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/web/AuthController.java",
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/web/SecurityConfiguration.java"
+      ],
+      "tests": [
+        "T-01",
+        "T-02"
+      ],
+      "reports": [
+        "docs/verification/story-1-1.md",
+        "docs/verification/story-1-2.md"
+      ]
+    },
+    {
+      "id": "FR-02",
+      "title": "退出登录",
+      "adrs": [
+        "ADR-005"
+      ],
+      "stories": [
+        "1.2"
+      ],
+      "representativeAcceptanceCriteria": [
+        "AC-1.2-05",
+        "AC-1.2-06"
+      ],
+      "implementation": [
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/web/AuthController.java",
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/web/SecurityConfiguration.java"
+      ],
+      "tests": [
+        "T-03",
+        "T-04"
+      ],
+      "reports": [
+        "docs/verification/story-1-2.md"
+      ]
+    },
+    {
+      "id": "FR-03",
+      "title": "创建与修改草稿",
+      "adrs": [
+        "ADR-001",
+        "ADR-005",
+        "ADR-007",
+        "ADR-008"
+      ],
+      "stories": [
+        "1.3"
+      ],
+      "representativeAcceptanceCriteria": [
+        "AC-1.3-01",
+        "AC-1.3-02",
+        "AC-1.3-09"
+      ],
+      "implementation": [
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/DraftService.java"
+      ],
+      "tests": [
+        "T-05",
+        "T-06"
+      ],
+      "reports": [
+        "docs/verification/story-1-3.md"
+      ]
+    },
+    {
+      "id": "FR-04",
+      "title": "发布及报名模式",
+      "adrs": [
+        "ADR-002",
+        "ADR-004",
+        "ADR-007"
+      ],
+      "stories": [
+        "1.4",
+        "3.5"
+      ],
+      "representativeAcceptanceCriteria": [
+        "AC-1.4-01",
+        "AC-1.4-04",
+        "AC-1.4-07",
+        "AC-3.5-01",
+        "AC-3.5-02"
+      ],
+      "implementation": [
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/PublishService.java",
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ActivityInformationService.java",
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/RegistrationQueue.java"
+      ],
+      "tests": [
+        "T-07",
+        "T-08"
+      ],
+      "reports": [
+        "docs/verification/story-1-4.md",
+        "docs/verification/story-3-5.md"
+      ]
+    },
+    {
+      "id": "FR-05",
+      "title": "活动列表与详情",
+      "adrs": [
+        "ADR-001",
+        "ADR-002",
+        "ADR-003",
+        "ADR-008"
+      ],
+      "stories": [
+        "1.5",
+        "3.7"
+      ],
+      "representativeAcceptanceCriteria": [
+        "AC-1.5-01",
+        "AC-1.5-02",
+        "AC-3.7-04"
+      ],
+      "implementation": [
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/PublicActivityReader.java",
+        "frontend/src/views/ActivitiesView.vue",
+        "frontend/src/views/PublicActivityView.vue"
+      ],
+      "tests": [
+        "T-09",
+        "T-10"
+      ],
+      "reports": [
+        "docs/verification/story-1-5.md",
+        "docs/verification/story-3-7.md"
+      ]
+    },
+    {
+      "id": "FR-06",
+      "title": "修改已发布活动",
+      "adrs": [
+        "ADR-002",
+        "ADR-004",
+        "ADR-006",
+        "ADR-007"
+      ],
+      "stories": [
+        "3.1",
+        "3.3",
+        "3.4",
+        "3.5",
+        "3.6"
+      ],
+      "representativeAcceptanceCriteria": [
+        "AC-3.1-01",
+        "AC-3.1-02",
+        "AC-3.3-01",
+        "AC-3.3-04",
+        "AC-3.4-01",
+        "AC-3.5-01",
+        "AC-3.6-01",
+        "AC-3.6-03"
+      ],
+      "implementation": [
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ActivityInformationService.java",
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ActivitySchedule.java"
+      ],
+      "tests": [
+        "T-11",
+        "T-12",
+        "T-13"
+      ],
+      "reports": [
+        "docs/verification/story-3-1.md",
+        "docs/verification/story-3-3.md",
+        "docs/verification/story-3-4.md",
+        "docs/verification/story-3-5.md",
+        "docs/verification/story-3-6.md"
+      ]
+    },
+    {
+      "id": "FR-07",
+      "title": "先到先得报名",
+      "adrs": [
+        "ADR-002",
+        "ADR-004",
+        "ADR-007"
+      ],
+      "stories": [
+        "2.1",
+        "2.9",
+        "3.5"
+      ],
+      "representativeAcceptanceCriteria": [
+        "AC-2.1-01",
+        "AC-2.1-03",
+        "AC-2.1-04",
+        "AC-2.9-04",
+        "AC-3.5-03"
+      ],
+      "implementation": [
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/EnrollmentService.java",
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/RegistrationQueue.java"
+      ],
+      "tests": [
+        "T-14",
+        "T-15"
+      ],
+      "reports": [
+        "docs/verification/story-2-1.md",
+        "docs/verification/story-2-9.md",
+        "docs/verification/story-3-5.md"
+      ]
+    },
+    {
+      "id": "FR-08",
+      "title": "提交审核申请",
+      "adrs": [
+        "ADR-002",
+        "ADR-003",
+        "ADR-004"
+      ],
+      "stories": [
+        "2.2",
+        "3.5"
+      ],
+      "representativeAcceptanceCriteria": [
+        "AC-2.2-01",
+        "AC-2.2-02",
+        "AC-2.2-04",
+        "AC-3.5-02"
+      ],
+      "implementation": [
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/EnrollmentService.java",
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/RegistrationQueue.java"
+      ],
+      "tests": [
+        "T-16",
+        "T-17"
+      ],
+      "reports": [
+        "docs/verification/story-2-2.md",
+        "docs/verification/story-3-5.md"
+      ]
+    },
+    {
+      "id": "FR-09",
+      "title": "发起者查看申请",
+      "adrs": [
+        "ADR-002",
+        "ADR-003",
+        "ADR-005"
+      ],
+      "stories": [
+        "2.3",
+        "3.5"
+      ],
+      "representativeAcceptanceCriteria": [
+        "AC-2.3-01",
+        "AC-2.3-02",
+        "AC-2.3-05",
+        "AC-3.5-04"
+      ],
+      "implementation": [
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ParticipationManagementReader.java"
+      ],
+      "tests": [
+        "T-18",
+        "T-19"
+      ],
+      "reports": [
+        "docs/verification/story-2-3.md",
+        "docs/verification/story-3-5.md"
+      ]
+    },
+    {
+      "id": "FR-10",
+      "title": "审核通过",
+      "adrs": [
+        "ADR-002",
+        "ADR-004",
+        "ADR-005",
+        "ADR-007"
+      ],
+      "stories": [
+        "2.4",
+        "3.5"
+      ],
+      "representativeAcceptanceCriteria": [
+        "AC-2.4-01",
+        "AC-2.4-03",
+        "AC-2.4-04",
+        "AC-3.5-05"
+      ],
+      "implementation": [
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ParticipationReviewService.java"
+      ],
+      "tests": [
+        "T-20",
+        "T-21"
+      ],
+      "reports": [
+        "docs/verification/story-2-4.md",
+        "docs/verification/story-3-5.md"
+      ]
+    },
+    {
+      "id": "FR-11",
+      "title": "审核拒绝",
+      "adrs": [
+        "ADR-002",
+        "ADR-003",
+        "ADR-005",
+        "ADR-007"
+      ],
+      "stories": [
+        "2.4"
+      ],
+      "representativeAcceptanceCriteria": [
+        "AC-2.4-02",
+        "AC-2.4-03",
+        "AC-2.4-06"
+      ],
+      "implementation": [
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ParticipationReviewService.java"
+      ],
+      "tests": [
+        "T-22",
+        "T-23"
+      ],
+      "reports": [
+        "docs/verification/story-2-4.md"
+      ]
+    },
+    {
+      "id": "FR-12",
+      "title": "撤回待审核申请",
+      "adrs": [
+        "ADR-002",
+        "ADR-003",
+        "ADR-004",
+        "ADR-007"
+      ],
+      "stories": [
+        "2.5",
+        "3.5",
+        "3.7"
+      ],
+      "representativeAcceptanceCriteria": [
+        "AC-2.5-01",
+        "AC-2.5-02",
+        "AC-2.5-03",
+        "AC-3.5-04",
+        "AC-3.7-03"
+      ],
+      "implementation": [
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ParticipationWithdrawalService.java"
+      ],
+      "tests": [
+        "T-24",
+        "T-25"
+      ],
+      "reports": [
+        "docs/verification/story-2-5-2-6.md",
+        "docs/verification/story-3-5.md",
+        "docs/verification/story-3-7.md"
+      ]
+    },
+    {
+      "id": "FR-13",
+      "title": "已入名单者退出",
+      "adrs": [
+        "ADR-002",
+        "ADR-003",
+        "ADR-004",
+        "ADR-007"
+      ],
+      "stories": [
+        "2.6",
+        "2.8",
+        "3.4",
+        "3.5"
+      ],
+      "representativeAcceptanceCriteria": [
+        "AC-2.6-01",
+        "AC-2.6-02",
+        "AC-2.8-01",
+        "AC-2.8-02",
+        "AC-3.4-02",
+        "AC-3.5-03"
+      ],
+      "implementation": [
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ParticipationExitService.java",
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ExitRequestReviewService.java",
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/RegistrationQueue.java"
+      ],
+      "tests": [
+        "T-26",
+        "T-27"
+      ],
+      "reports": [
+        "docs/verification/story-2-5-2-6.md",
+        "docs/verification/story-2-8.md",
+        "docs/verification/story-3-4.md",
+        "docs/verification/story-3-5.md"
+      ]
+    },
+    {
+      "id": "FR-14",
+      "title": "再次报名与历史",
+      "adrs": [
+        "ADR-002",
+        "ADR-003",
+        "ADR-004",
+        "ADR-007"
+      ],
+      "stories": [
+        "2.9",
+        "3.5"
+      ],
+      "representativeAcceptanceCriteria": [
+        "AC-2.9-03",
+        "AC-2.9-04",
+        "AC-2.9-06",
+        "AC-2.9-07",
+        "AC-3.5-04"
+      ],
+      "implementation": [
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/EnrollmentService.java",
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ParticipationHistoryReader.java"
+      ],
+      "tests": [
+        "T-28",
+        "T-29"
+      ],
+      "reports": [
+        "docs/verification/story-2-9.md",
+        "docs/verification/story-3-5.md"
+      ]
+    },
+    {
+      "id": "FR-15",
+      "title": "查看本人记录",
+      "adrs": [
+        "ADR-003",
+        "ADR-005",
+        "ADR-008"
+      ],
+      "stories": [
+        "2.9",
+        "2.7",
+        "2.8",
+        "3.5",
+        "3.7"
+      ],
+      "representativeAcceptanceCriteria": [
+        "AC-2.9-01",
+        "AC-2.9-02",
+        "AC-2.7-07",
+        "AC-2.8-07",
+        "AC-3.5-04",
+        "AC-3.7-04"
+      ],
+      "implementation": [
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ParticipationHistoryReader.java",
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ExitRequestReader.java",
+        "frontend/src/views/MyParticipationsView.vue"
+      ],
+      "tests": [
+        "T-30",
+        "T-31"
+      ],
+      "reports": [
+        "docs/verification/story-2-9.md",
+        "docs/verification/story-2-7.md",
+        "docs/verification/story-2-8.md",
+        "docs/verification/story-3-7.md"
+      ]
+    },
+    {
+      "id": "FR-16",
+      "title": "查看活动成功名单",
+      "adrs": [
+        "ADR-002",
+        "ADR-003",
+        "ADR-005"
+      ],
+      "stories": [
+        "2.3",
+        "2.8",
+        "3.7"
+      ],
+      "representativeAcceptanceCriteria": [
+        "AC-2.3-03",
+        "AC-2.3-04",
+        "AC-2.8-07",
+        "AC-3.7-02"
+      ],
+      "implementation": [
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ParticipationManagementReader.java",
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/PublicActivityReader.java"
+      ],
+      "tests": [
+        "T-18",
+        "T-32"
+      ],
+      "reports": [
+        "docs/verification/story-2-3.md",
+        "docs/verification/story-2-8.md",
+        "docs/verification/story-3-7.md"
+      ]
+    },
+    {
+      "id": "FR-17",
+      "title": "重复请求与失败反馈",
+      "adrs": [
+        "ADR-002",
+        "ADR-005",
+        "ADR-006",
+        "ADR-007"
+      ],
+      "stories": [
+        "2.1",
+        "2.4",
+        "2.8",
+        "2.9",
+        "3.1",
+        "3.7"
+      ],
+      "representativeAcceptanceCriteria": [
+        "AC-2.1-04",
+        "AC-2.4-05",
+        "AC-2.8-05",
+        "AC-2.9-06",
+        "AC-2.9-07",
+        "AC-3.1-05",
+        "AC-3.7-06"
+      ],
+      "implementation": [
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/CommandReceipts.java",
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ActivityInformationService.java",
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/EnrollmentService.java"
+      ],
+      "tests": [
+        "T-33",
+        "T-34",
+        "T-35"
+      ],
+      "reports": [
+        "docs/verification/story-2-1.md",
+        "docs/verification/story-2-4.md",
+        "docs/verification/story-2-8.md",
+        "docs/verification/story-2-9.md",
+        "docs/verification/story-3-1.md",
+        "docs/verification/story-3-7.md"
+      ]
+    },
+    {
+      "id": "FR-18",
+      "title": "设置退出策略",
+      "adrs": [
+        "ADR-002",
+        "ADR-003",
+        "ADR-004",
+        "ADR-007"
+      ],
+      "stories": [
+        "1.4",
+        "2.6",
+        "2.7",
+        "3.4"
+      ],
+      "representativeAcceptanceCriteria": [
+        "AC-1.4-04",
+        "AC-2.6-02",
+        "AC-2.7-01",
+        "AC-3.4-01",
+        "AC-3.4-03"
+      ],
+      "implementation": [
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/PublishService.java",
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ActivityInformationService.java",
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ParticipationExitService.java"
+      ],
+      "tests": [
+        "T-07",
+        "T-36"
+      ],
+      "reports": [
+        "docs/verification/story-1-4.md",
+        "docs/verification/story-2-5-2-6.md",
+        "docs/verification/story-2-7.md",
+        "docs/verification/story-3-4.md"
+      ]
+    },
+    {
+      "id": "FR-19",
+      "title": "提交和审核退出申请",
+      "adrs": [
+        "ADR-002",
+        "ADR-003",
+        "ADR-005",
+        "ADR-007"
+      ],
+      "stories": [
+        "2.7",
+        "2.8",
+        "3.4",
+        "3.7"
+      ],
+      "representativeAcceptanceCriteria": [
+        "AC-2.7-01",
+        "AC-2.7-04",
+        "AC-2.7-07",
+        "AC-2.8-01",
+        "AC-2.8-02",
+        "AC-2.8-04",
+        "AC-3.4-02",
+        "AC-3.7-02"
+      ],
+      "implementation": [
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ExitRequestService.java",
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ExitRequestReviewService.java",
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ExitRequestReader.java"
+      ],
+      "tests": [
+        "T-37",
+        "T-38"
+      ],
+      "reports": [
+        "docs/verification/story-2-7.md",
+        "docs/verification/story-2-8.md",
+        "docs/verification/story-3-4.md",
+        "docs/verification/story-3-7.md"
+      ]
+    },
+    {
+      "id": "FR-20",
+      "title": "活动公告",
+      "adrs": [
+        "ADR-002",
+        "ADR-005",
+        "ADR-006",
+        "ADR-007"
+      ],
+      "stories": [
+        "3.2"
+      ],
+      "representativeAcceptanceCriteria": [
+        "AC-3.2-01",
+        "AC-3.2-02",
+        "AC-3.2-03",
+        "AC-3.2-05",
+        "AC-3.2-06"
+      ],
+      "implementation": [
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ActivityInformationService.java",
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/Announcement.java"
+      ],
+      "tests": [
+        "T-39",
+        "T-40"
+      ],
+      "reports": [
+        "docs/verification/story-3-2.md"
+      ]
+    },
+    {
+      "id": "FR-21",
+      "title": "站内通知",
+      "adrs": [
+        "ADR-002",
+        "ADR-005",
+        "ADR-006",
+        "ADR-007"
+      ],
+      "stories": [
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "3.5",
+        "3.6",
+        "3.7"
+      ],
+      "representativeAcceptanceCriteria": [
+        "AC-3.1-03",
+        "AC-3.1-04",
+        "AC-3.1-05",
+        "AC-3.2-04",
+        "AC-3.5-06",
+        "AC-3.6-04",
+        "AC-3.7-05"
+      ],
+      "implementation": [
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/notification/Notifications.java",
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ActivityInformationService.java",
+        "frontend/src/views/NotificationsView.vue"
+      ],
+      "tests": [
+        "T-11",
+        "T-41"
+      ],
+      "reports": [
+        "docs/verification/story-3-1.md",
+        "docs/verification/story-3-2.md",
+        "docs/verification/story-3-5.md",
+        "docs/verification/story-3-6.md",
+        "docs/verification/story-3-7.md"
+      ]
+    },
+    {
+      "id": "FR-22",
+      "title": "发起者取消活动",
+      "adrs": [
+        "ADR-002",
+        "ADR-003",
+        "ADR-005",
+        "ADR-006",
+        "ADR-007"
+      ],
+      "stories": [
+        "3.7"
+      ],
+      "representativeAcceptanceCriteria": [
+        "AC-3.7-01",
+        "AC-3.7-02",
+        "AC-3.7-03",
+        "AC-3.7-04",
+        "AC-3.7-05",
+        "AC-3.7-06"
+      ],
+      "implementation": [
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ActivityInformationService.java",
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/PublicActivityReader.java",
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ParticipationHistoryReader.java"
+      ],
+      "tests": [
+        "T-32",
+        "T-35",
+        "T-10"
+      ],
+      "reports": [
+        "docs/verification/story-3-7.md"
+      ]
+    },
+    {
+      "id": "FR-23",
+      "title": "切换模式与按序补录",
+      "adrs": [
+        "ADR-002",
+        "ADR-003",
+        "ADR-004",
+        "ADR-006",
+        "ADR-007"
+      ],
+      "stories": [
+        "3.5",
+        "3.6",
+        "3.7"
+      ],
+      "representativeAcceptanceCriteria": [
+        "AC-3.5-01",
+        "AC-3.5-02",
+        "AC-3.5-03",
+        "AC-3.5-04",
+        "AC-3.5-05",
+        "AC-3.5-06",
+        "AC-3.6-02",
+        "AC-3.6-04",
+        "AC-3.7-03"
+      ],
+      "implementation": [
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/RegistrationQueue.java",
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ActivityInformationService.java",
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ParticipationExitService.java",
+        "backend/src/main/java/io/github/rayalways/campuseventsignup/activity/ExitRequestReviewService.java"
+      ],
+      "tests": [
+        "T-08",
+        "T-42",
+        "T-43"
+      ],
+      "reports": [
+        "docs/verification/story-3-5.md",
+        "docs/verification/story-3-6.md",
+        "docs/verification/story-3-7.md"
+      ]
+    }
+  ],
+  "nfrs": [
+    {
+      "id": "NFR-01",
+      "title": "名额与状态一致性",
+      "adrs": [
+        "ADR-002",
+        "ADR-003",
+        "ADR-004",
+        "ADR-007",
+        "ADR-008"
+      ],
+      "status": "所列并发、一致性及回滚场景有通过证据；A-6 建议规模未执行",
+      "runtimeCases": [
+        5,
+        6,
+        9,
+        10
+      ],
+      "tests": [
+        "T-14",
+        "T-20",
+        "T-44",
+        "T-27",
+        "T-45",
+        "T-46"
+      ]
+    },
+    {
+      "id": "NFR-02",
+      "title": "身份与资源隔离",
+      "adrs": [
+        "ADR-003",
+        "ADR-005",
+        "ADR-007"
+      ],
+      "status": "所列身份、权限、CSRF、私人数据与退出凭据边界有通过证据",
+      "runtimeCases": [
+        7,
+        10,
+        11
+      ],
+      "tests": [
+        "T-01",
+        "T-47",
+        "T-03",
+        "T-19",
+        "T-48",
+        "T-49",
+        "T-31",
+        "T-50"
+      ]
+    },
+    {
+      "id": "NFR-03",
+      "title": "状态持久性与可复现",
+      "adrs": [
+        "ADR-003",
+        "ADR-008"
+      ],
+      "status": "正常应用/MySQL 重启已验证；最终版本另一成员干净检出记录待 G-06",
+      "runtimeCases": [
+        11
+      ],
+      "tests": [
+        "T-28",
+        "T-51",
+        "T-32"
+      ]
+    },
+    {
+      "id": "NFR-04",
+      "title": "变更与通知一致性",
+      "adrs": [
+        "ADR-002",
+        "ADR-005",
+        "ADR-006",
+        "ADR-007",
+        "ADR-008"
+      ],
+      "status": "所列变更类型、原名单、重复、隔离、故障回滚与已读持久性有通过证据",
+      "runtimeCases": [
+        0,
+        1,
+        5,
+        7,
+        10,
+        11
+      ],
+      "tests": [
+        "T-52",
+        "T-41",
+        "T-53",
+        "T-54",
+        "T-55",
+        "T-46",
+        "T-34"
+      ]
+    }
+  ],
+  "testCatalog": [
+    {
+      "id": "T-01",
+      "suite": "RegistrationIntegrationTests",
+      "method": "successPersistsNormalizedUserWithUnmodifiedBcryptPasswordAndNoAuthentication",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/RegistrationIntegrationTests.java",
+      "line": 63,
+      "result": "passed",
+      "executedCaseNames": [
+        "successPersistsNormalizedUserWithUnmodifiedBcryptPasswordAndNoAuthentication"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-02",
+      "suite": "SessionIntegrationTests",
+      "method": "realRegistrationLoginRotatesSessionAndRestoresOnlyTheSessionIdentity",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/SessionIntegrationTests.java",
+      "line": 38,
+      "result": "passed",
+      "executedCaseNames": [
+        "realRegistrationLoginRotatesSessionAndRestoresOnlyTheSessionIdentity"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-03",
+      "suite": "SessionIntegrationTests",
+      "method": "logoutInvalidatesOldCookieAndProtectedWriteRejectsAnonymousIdentitySeparately",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/SessionIntegrationTests.java",
+      "line": 113,
+      "result": "passed",
+      "executedCaseNames": [
+        "logoutInvalidatesOldCookieAndProtectedWriteRejectsAnonymousIdentitySeparately"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-04",
+      "suite": "SessionIntegrationTests",
+      "method": "loginAndLogoutRequireCurrentCsrfAndGetNeverLogsOut",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/SessionIntegrationTests.java",
+      "line": 89,
+      "result": "passed",
+      "executedCaseNames": [
+        "loginAndLogoutRequireCurrentCsrfAndGetNeverLogsOut"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-05",
+      "suite": "DraftIntegrationTests",
+      "method": "emptyDraftIsPrivateNullableAndSameTitleDoesNotImposeUniqueness",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/DraftIntegrationTests.java",
+      "line": 29,
+      "result": "passed",
+      "executedCaseNames": [
+        "emptyDraftIsPrivateNullableAndSameTitleDoesNotImposeUniqueness"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-06",
+      "suite": "DraftIntegrationTests",
+      "method": "receiptsReplayOriginalResultsBeforeVersionChecksAndCanonicalizeTimes",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/DraftIntegrationTests.java",
+      "line": 87,
+      "result": "passed",
+      "executedCaseNames": [
+        "receiptsReplayOriginalResultsBeforeVersionChecksAndCanonicalizeTimes"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-07",
+      "suite": "PublishIntegrationTests",
+      "method": "allFourIndependentCombinationsPublishSameIdAndExposeOnlyPublicFields",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/PublishIntegrationTests.java",
+      "line": 30,
+      "result": "passed",
+      "executedCaseNames": [
+        "allFourIndependentCombinationsPublishSameIdAndExposeOnlyPublicFields"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-08",
+      "suite": "ActivityInformationIntegrationTests",
+      "method": "modeMigrationUsesOriginalNumericOrderAndOnlyNotifiesThePreviousRoster",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java",
+      "line": 938,
+      "result": "passed",
+      "executedCaseNames": [
+        "modeMigrationUsesOriginalNumericOrderAndOnlyNotifiesThePreviousRoster"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-09",
+      "suite": "PublicActivityIntegrationTests",
+      "method": "anonymousListUsesNumericStableOrderAndNeverExposesDraftsOrAccountFields",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/PublicActivityIntegrationTests.java",
+      "line": 32,
+      "result": "passed",
+      "executedCaseNames": [
+        "anonymousListUsesNumericStableOrderAndNeverExposesDraftsOrAccountFields"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-10",
+      "suite": "ActivityInformationIntegrationTests",
+      "method": "cancellationListGloballySortsCancelledActivitiesByPublicationTimeAndNumericId",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java",
+      "line": 1594,
+      "result": "passed",
+      "executedCaseNames": [
+        "cancellationListGloballySortsCancelledActivitiesByPublicationTimeAndNumericId"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-11",
+      "suite": "ActivityInformationIntegrationTests",
+      "method": "editsAllFieldsOnceAndNotifiesOriginalSuccessfulMembersIncludingAwaitingExitAndOwner",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java",
+      "line": 58,
+      "result": "passed",
+      "executedCaseNames": [
+        "editsAllFieldsOnceAndNotifiesOriginalSuccessfulMembersIncludingAwaitingExitAndOwner"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-12",
+      "suite": "ActivityInformationIntegrationTests",
+      "method": "rescheduleNormalizesActuallyChangedFieldsAndDistinguishesOmittedAndClearedEnd",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java",
+      "line": 444,
+      "result": "passed",
+      "executedCaseNames": [
+        "rescheduleNormalizesActuallyChangedFieldsAndDistinguishesOmittedAndClearedEnd"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-13",
+      "suite": "ActivityInformationIntegrationTests",
+      "method": "capacityValidatesIntegerPermissionsAndReplaysBeforeNewExecutionChecks",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java",
+      "line": 1294,
+      "result": "passed",
+      "executedCaseNames": [
+        "capacityValidatesIntegerPermissionsAndReplaysBeforeNewExecutionChecks"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-14",
+      "suite": "EnrollmentIntegrationTests",
+      "method": "lastSeatTenUsersAcrossThreeRealHttpRoundsNeverOversells",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/EnrollmentIntegrationTests.java",
+      "line": 76,
+      "result": "passed",
+      "executedCaseNames": [
+        "lastSeatTenUsersAcrossThreeRealHttpRoundsNeverOversells"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-15",
+      "suite": "EnrollmentIntegrationTests",
+      "method": "historyNeedsExplicitPreviousAndOldQueueCannotBeBypassed",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/EnrollmentIntegrationTests.java",
+      "line": 115,
+      "result": "passed",
+      "executedCaseNames": [
+        "historyNeedsExplicitPreviousAndOldQueueCannotBeBypassed"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-16",
+      "suite": "EnrollmentIntegrationTests",
+      "method": "fullApprovalActivityAcceptsMultiplePendingRequestsWithoutUsingAnySeats",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/EnrollmentIntegrationTests.java",
+      "line": 134,
+      "result": "passed",
+      "executedCaseNames": [
+        "fullApprovalActivityAcceptsMultiplePendingRequestsWithoutUsingAnySeats"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-17",
+      "suite": "ActivityInformationIntegrationTests",
+      "method": "switchingBackStopsAutomaticApprovalAndInvalidatesOldVersionsEvenAfterRoundTrips",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java",
+      "line": 988,
+      "result": "passed",
+      "executedCaseNames": [
+        "switchingBackStopsAutomaticApprovalAndInvalidatesOldVersionsEvenAfterRoundTrips"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-18",
+      "suite": "ParticipationManagementIntegrationTests",
+      "method": "realDirectRegistrationsAndPendingApplicationsProduceTheCorrectViews",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ParticipationManagementIntegrationTests.java",
+      "line": 33,
+      "result": "passed",
+      "executedCaseNames": [
+        "realDirectRegistrationsAndPendingApplicationsProduceTheCorrectViews"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-19",
+      "suite": "ParticipationManagementIntegrationTests",
+      "method": "authenticationOwnershipDraftVisibilityAndForgedQueryControlsAreEnforced",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ParticipationManagementIntegrationTests.java",
+      "line": 53,
+      "result": "passed",
+      "executedCaseNames": [
+        "authenticationOwnershipDraftVisibilityAndForgedQueryControlsAreEnforced"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-20",
+      "suite": "ParticipationReviewIntegrationTests",
+      "method": "lastSeatConcurrentReviewsAcrossThreeRoundsOnlyConfirmOneApplicant",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ParticipationReviewIntegrationTests.java",
+      "line": 57,
+      "result": "passed",
+      "executedCaseNames": [
+        "lastSeatConcurrentReviewsAcrossThreeRoundsOnlyConfirmOneApplicant"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-21",
+      "suite": "ParticipationReviewIntegrationTests",
+      "method": "cutoffAllowsExistingReviewButStartedModeAndOldPointerRejectFreshCommands",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ParticipationReviewIntegrationTests.java",
+      "line": 51,
+      "result": "passed",
+      "executedCaseNames": [
+        "cutoffAllowsExistingReviewButStartedModeAndOldPointerRejectFreshCommands"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-22",
+      "suite": "ParticipationReviewIntegrationTests",
+      "method": "rejectingAtFullCapacityKeepsHistoryAndPrivateOptionalUnicodeReasons",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ParticipationReviewIntegrationTests.java",
+      "line": 37,
+      "result": "passed",
+      "executedCaseNames": [
+        "rejectingAtFullCapacityKeepsHistoryAndPrivateOptionalUnicodeReasons(CapturedOutput)"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-23",
+      "suite": "ParticipationReviewIntegrationTests",
+      "method": "csrfOwnershipTargetMembershipAndPrivateReasonBoundariesRemainEnforced",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ParticipationReviewIntegrationTests.java",
+      "line": 70,
+      "result": "passed",
+      "executedCaseNames": [
+        "csrfOwnershipTargetMembershipAndPrivateReasonBoundariesRemainEnforced"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-24",
+      "suite": "ParticipationWithdrawalIntegrationTests",
+      "method": "bothExitPoliciesAllowSelfWithdrawalAfterRegistrationClosesWithoutChangingSeatsOrOrder",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ParticipationWithdrawalIntegrationTests.java",
+      "line": 33,
+      "result": "passed",
+      "executedCaseNames": [
+        "bothExitPoliciesAllowSelfWithdrawalAfterRegistrationClosesWithoutChangingSeatsOrOrder"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-25",
+      "suite": "ActivityInformationIntegrationTests",
+      "method": "waitlistWithdrawalRacesPromotionAndCanReapplyOnlyWithANewAttempt",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java",
+      "line": 1068,
+      "result": "passed",
+      "executedCaseNames": [
+        "waitlistWithdrawalRacesPromotionAndCanReapplyOnlyWithANewAttempt"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-26",
+      "suite": "ParticipationExitIntegrationTests",
+      "method": "twoPagesWithDifferentKeysReleaseOneSeatAndSameKeyReplaysAcrossStart",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ParticipationExitIntegrationTests.java",
+      "line": 106,
+      "result": "passed",
+      "executedCaseNames": [
+        "twoPagesWithDifferentKeysReleaseOneSeatAndSameKeyReplaysAcrossStart"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-27",
+      "suite": "ActivityInformationIntegrationTests",
+      "method": "directExitWithAnOldRequestAndPromotionRollBackAsOneThenFillBeforeNewEnrollment",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java",
+      "line": 1010,
+      "result": "passed",
+      "executedCaseNames": [
+        "directExitWithAnOldRequestAndPromotionRollBackAsOneThenFillBeforeNewEnrollment"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-28",
+      "suite": "ParticipationHistoryIntegrationTests",
+      "method": "realReapplicationsAfterRejectionWithdrawalFreeAndApprovedExitUseNewAttemptAndSameSlot",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ParticipationHistoryIntegrationTests.java",
+      "line": 32,
+      "result": "passed",
+      "executedCaseNames": [
+        "realReapplicationsAfterRejectionWithdrawalFreeAndApprovedExitUseNewAttemptAndSameSlot"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-29",
+      "suite": "ParticipationHistoryIntegrationTests",
+      "method": "allOldParticipationCommandsAndReceiptsStayOnTheirOriginalAttempt",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ParticipationHistoryIntegrationTests.java",
+      "line": 123,
+      "result": "passed",
+      "executedCaseNames": [
+        "allOldParticipationCommandsAndReceiptsStayOnTheirOriginalAttempt"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-30",
+      "suite": "ParticipationHistoryIntegrationTests",
+      "method": "historyAndActivityGroupsUseStableNumericOrderAndExplicitCurrentPointer",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ParticipationHistoryIntegrationTests.java",
+      "line": 73,
+      "result": "passed",
+      "executedCaseNames": [
+        "historyAndActivityGroupsUseStableNumericOrderAndExplicitCurrentPointer"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-31",
+      "suite": "ParticipationHistoryIntegrationTests",
+      "method": "emptyPrivateReadsAndReasonsAreSessionOnlyReadonlyAndRemainAvailableAfterStart",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ParticipationHistoryIntegrationTests.java",
+      "line": 84,
+      "result": "passed",
+      "executedCaseNames": [
+        "emptyPrivateReadsAndReasonsAreSessionOnlyReadonlyAndRemainAvailableAfterStart"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-32",
+      "suite": "ActivityInformationIntegrationTests",
+      "method": "cancellationPreservesConfirmedHistoryAndClosesWaitingAndPendingExit",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java",
+      "line": 1439,
+      "result": "passed",
+      "executedCaseNames": [
+        "cancellationPreservesConfirmedHistoryAndClosesWaitingAndPendingExit"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-33",
+      "suite": "EnrollmentIntegrationTests",
+      "method": "samePersonRacesAndIdenticalReceiptReplaysNeverUseTwoSeats",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/EnrollmentIntegrationTests.java",
+      "line": 59,
+      "result": "passed",
+      "executedCaseNames": [
+        "samePersonRacesAndIdenticalReceiptReplaysNeverUseTwoSeats"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-34",
+      "suite": "ActivityInformationIntegrationTests",
+      "method": "unchangedAndEffectiveReceiptsReplayBeforeVersionAndRejectMismatchedCommands",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java",
+      "line": 174,
+      "result": "passed",
+      "executedCaseNames": [
+        "unchangedAndEffectiveReceiptsReplayBeforeVersionAndRejectMismatchedCommands"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-35",
+      "suite": "ActivityInformationIntegrationTests",
+      "method": "cancellationBlocksAllNewActivityCommandsButKeepsOriginalReceipts",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java",
+      "line": 1525,
+      "result": "passed",
+      "executedCaseNames": [
+        "cancellationBlocksAllNewActivityCommandsButKeepsOriginalReceipts"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-36",
+      "suite": "ActivityInformationIntegrationTests",
+      "method": "exitPolicySwitchesAfterRegistrationClosesAndKeepsOldRequestAndOriginalRoster",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java",
+      "line": 690,
+      "result": "passed",
+      "executedCaseNames": [
+        "exitPolicySwitchesAfterRegistrationClosesAndKeepsOldRequestAndOriginalRoster"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-37",
+      "suite": "ExitRequestIntegrationTests",
+      "method": "reasonIsRequiredUnicodeCodePointsAreBoundedAndClientFieldsCannotOverrideState",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ExitRequestIntegrationTests.java",
+      "line": 55,
+      "result": "passed",
+      "executedCaseNames": [
+        "reasonIsRequiredUnicodeCodePointsAreBoundedAndClientFieldsCannotOverrideState"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-38",
+      "suite": "ExitRequestReviewIntegrationTests",
+      "method": "approveAndRejectBothSourcesAfterRegistrationCutoffPreserveAuditAndPrivateResults",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ExitRequestReviewIntegrationTests.java",
+      "line": 31,
+      "result": "passed",
+      "executedCaseNames": [
+        "approveAndRejectBothSourcesAfterRegistrationCutoffPreserveAuditAndPrivateResults"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-39",
+      "suite": "ActivityInformationIntegrationTests",
+      "method": "announcementPublishesAndUpdatesAfterStartWithoutRecipientsAndKeepsImmutableVersions",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java",
+      "line": 260,
+      "result": "passed",
+      "executedCaseNames": [
+        "announcementPublishesAndUpdatesAfterStartWithoutRecipientsAndKeepsImmutableVersions"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-40",
+      "suite": "ActivityInformationIntegrationTests",
+      "method": "parallelFirstPublicationsOnlyCreateOneVersionAndSameKeyCanReplayConcurrently",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java",
+      "line": 422,
+      "result": "passed",
+      "executedCaseNames": [
+        "parallelFirstPublicationsOnlyCreateOneVersionAndSameKeyCanReplayConcurrently"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-41",
+      "suite": "ActivityInformationIntegrationTests",
+      "method": "publicationAndUpdateBothUseOriginalRosterAndRecipientReadPermissions",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java",
+      "line": 368,
+      "result": "passed",
+      "executedCaseNames": [
+        "publicationAndUpdateBothUseOriginalRosterAndRecipientReadPermissions"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-42",
+      "suite": "ActivityInformationIntegrationTests",
+      "method": "capacityIncreaseAfterClosePromotesInOriginalOrderAndNotifiesOnlyThePriorRoster",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java",
+      "line": 1260,
+      "result": "passed",
+      "executedCaseNames": [
+        "capacityIncreaseAfterClosePromotesInOriginalOrderAndNotifiesOnlyThePriorRoster"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-43",
+      "suite": "ActivityInformationIntegrationTests",
+      "method": "exitApprovalAfterRegistrationClosesPromotesOldQueueAndDenialOrWithdrawalDoesNot",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java",
+      "line": 1042,
+      "result": "passed",
+      "executedCaseNames": [
+        "exitApprovalAfterRegistrationClosesPromotesOldQueueAndDenialOrWithdrawalDoesNot"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-44",
+      "suite": "PublicActivityIntegrationTests",
+      "method": "capacityAndCountAlwaysShareOneSqlSnapshotDuringAtomicFixtureChanges",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/PublicActivityIntegrationTests.java",
+      "line": 120,
+      "result": "passed",
+      "executedCaseNames": [
+        "capacityAndCountAlwaysShareOneSqlSnapshotDuringAtomicFixtureChanges"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-45",
+      "suite": "ActivityInformationIntegrationTests",
+      "method": "capacityIncreaseRacingAnEnrollmentAndModeSwitchKeepsTheOriginalQueueFirst",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java",
+      "line": 1333,
+      "result": "passed",
+      "executedCaseNames": [
+        "capacityIncreaseRacingAnEnrollmentAndModeSwitchKeepsTheOriginalQueueFirst"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-46",
+      "suite": "ActivityInformationIntegrationTests",
+      "method": "cancellationRollsBackMigrationsHistoryNotificationsAndReceiptOnFailure",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java",
+      "line": 1664,
+      "result": "passed",
+      "executedCaseNames": [
+        "cancellationRollsBackMigrationsHistoryNotificationsAndReceiptOnFailure"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-47",
+      "suite": "RegistrationIntegrationTests",
+      "method": "realDatabaseFailureRollsBackAndAllPathsKeepSecretsOutOfResponsesAndLogs",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/RegistrationIntegrationTests.java",
+      "line": 175,
+      "result": "passed",
+      "executedCaseNames": [
+        "realDatabaseFailureRollsBackAndAllPathsKeepSecretsOutOfResponsesAndLogs(CapturedOutput)"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-48",
+      "suite": "ExitRequestIntegrationTests",
+      "method": "sessionCsrfOwnershipAndDedicatedOwnerReadingCannotBeBypassed",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ExitRequestIntegrationTests.java",
+      "line": 69,
+      "result": "passed",
+      "executedCaseNames": [
+        "sessionCsrfOwnershipAndDedicatedOwnerReadingCannotBeBypassed"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-49",
+      "suite": "ExitRequestReviewIntegrationTests",
+      "method": "onlyOwnerWithSessionCsrfAndCorrectResourceMayReviewIncludingSelf",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ExitRequestReviewIntegrationTests.java",
+      "line": 59,
+      "result": "passed",
+      "executedCaseNames": [
+        "onlyOwnerWithSessionCsrfAndCorrectResourceMayReviewIncludingSelf"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-50",
+      "suite": "ActivityInformationIntegrationTests",
+      "method": "validatesPermissionScopeAndCsrfAndAllowsChangesAfterStart",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java",
+      "line": 131,
+      "result": "passed",
+      "executedCaseNames": [
+        "validatesPermissionScopeAndCsrfAndAllowsChangesAfterStart"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-51",
+      "suite": "ParticipationHistoryIntegrationTests",
+      "method": "historyPageSupportsDirectNavigationAndRefreshWithoutCatchingApi404",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ParticipationHistoryIntegrationTests.java",
+      "line": 180,
+      "result": "passed",
+      "executedCaseNames": [
+        "historyPageSupportsDirectNavigationAndRefreshWithoutCatchingApi404"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-52",
+      "suite": "ActivityInformationIntegrationTests",
+      "method": "eachFailingWriteRollsBackActivityChangeNoticesAndReceipt",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java",
+      "line": 204,
+      "result": "passed",
+      "executedCaseNames": [
+        "eachFailingWriteRollsBackActivityChangeNoticesAndReceipt"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-53",
+      "suite": "ActivityInformationIntegrationTests",
+      "method": "failedAnnouncementHistoryNotificationOrReceiptRollsBackBothVersions",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java",
+      "line": 400,
+      "result": "passed",
+      "executedCaseNames": [
+        "failedAnnouncementHistoryNotificationOrReceiptRollsBackBothVersions"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-54",
+      "suite": "ActivityInformationIntegrationTests",
+      "method": "failedModeChangesRollBackMigrationNotificationsAndReceiptsIncludingCrossingStart",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java",
+      "line": 1134,
+      "result": "passed",
+      "executedCaseNames": [
+        "failedModeChangesRollBackMigrationNotificationsAndReceiptsIncludingCrossingStart"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    },
+    {
+      "id": "T-55",
+      "suite": "ActivityInformationIntegrationTests",
+      "method": "capacityIncreaseRollsBackPromotionHistoryNoticesAndReceiptOnEachFailure",
+      "file": "backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java",
+      "line": 1409,
+      "result": "passed",
+      "executedCaseNames": [
+        "capacityIncreaseRollsBackPromotionHistoryNoticesAndReceiptOnEachFailure"
+      ],
+      "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
+    }
+  ]
+}

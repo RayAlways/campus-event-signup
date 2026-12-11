@@ -90,7 +90,7 @@ Vite只将 `/api` 代理到本机后端。页面保留可修正的用户名/昵�
 
 [正式故事/164组AC](_bmad-output/planning-artifacts/epics.md)、[API契约](docs/api-contract.md)、[17条规则](project-context.md)、[架构与ADR](_bmad-output/planning-artifacts/architecture/architecture-campus-event-signup-2026-11-26/ARCHITECTURE-SPINE.md)、[冲刺计划](docs/sprint-plan.md)、[Sprint 2 总结](docs/sprint-2-review.md)、[项目最终复盘](retrospective.md)、[实施状态](_bmad-output/implementation-artifacts/sprint-status.yaml)、[课程核对](docs/assignment-checklist.md)、[决策日志](decision-log.md)、[最终开发交接](docs/epic-3-final-handoff.md)、[后续启动提示词](docs/codex-startup-prompt-after-epic-3.md)。历史资料保留原时点。[此前接力交接](docs/handoff.md) [原启动提示词](docs/codex-startup-prompt.md) [Epic 3 规划交接](docs/epic-3-handoff.md)
 
-Epic 1–3 共 21 条故事已合入 `main`；Epic 3 合并及本机独立验证见[合并记录](docs/verification/epic-3-merge.md)。团队按两人顺序接力。已整理[Sprint 2 最终总结](docs/sprint-2-review.md)和[项目最终复盘](retrospective.md)，记录 12 条增量交付、两人接力、实验 A、规则作用和改进。剩余材料、证据范围及待确认事项统一见[最终作业核对表](docs/assignment-checklist.md)。[Epic 2 历史核对](docs/epic-2-implementation-check.md) [PR #7 合并记录](docs/verification/pr-7-merge.md) [Epic 3 最终交接](docs/epic-3-final-handoff.md)
+Epic 1–3 共 21 条故事已合入 `main`；Epic 3 合并及本机独立验证见[合并记录](docs/verification/epic-3-merge.md)。团队按两人顺序接力。最终证据入口：[NFR 验证报告](docs/verification/nfr-validation.md)、[23 FR/4 NFR 追溯矩阵](docs/requirements-traceability.md)、[脱敏日志/用例/截图证据包](docs/verification/final-evidence-2026-12-11/README.md)。已整理[Sprint 2 最终总结](docs/sprint-2-review.md)和[项目最终复盘](retrospective.md)，记录 12 条增量交付、两人接力、实验 A、规则作用和改进。剩余材料、证据范围及待确认事项统一见[最终作业核对表](docs/assignment-checklist.md)。[Epic 2 历史核对](docs/epic-2-implementation-check.md) [PR #7 合并记录](docs/verification/pr-7-merge.md) [Epic 3 最终交接](docs/epic-3-final-handoff.md)
 
 ## 成员分工
 
