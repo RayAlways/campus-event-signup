@@ -117,7 +117,7 @@ evidenceBaseline: 22e95915cc05cc9c3080fdda7b3740b5ee3e4a71
 | NFR/追溯及脱敏证据包 | 已整理，G-04 完成 | [4 项 NFR](docs/verification/nfr-validation.md)、[23 FR/4 NFR 及 55 个通过方法](docs/requirements-traceability.md)、[脱敏证据包](docs/verification/final-evidence-2026-12-11/README.md)已入库；新增复现 12 组通过，A-6 建议规模未执行 |
 | 两人署名、贡献和模型范围 | 已整理 | 用户已提供何欣阳、雷龙的工作范围及 Codex / ChatGPT 6.1 Sol 模型声明，见 [README](README.md#成员分工) |
 | 最终版本干净检出 | 待完成记录 | 由另一成员按 README 实际初始化、运行并记录提交和环境 |
-| 原始会话、课程口径及提交记录 | 原始导出未附；组队/录屏和正式提交待确认 | 按[最终核对表](docs/assignment-checklist.md)分别标注，不将当前文档完成视为老师已验收或已经提交 |
+| 原始会话、课程口径及提交记录 | 原始导出未附；组队口径和正式提交待确认 | 按[最终核对表](docs/assignment-checklist.md)分别标注，不将当前文档完成视为老师已验收或已经提交 |
 
 上述待办建议不等于成员已认领或完成。实验 B、课堂汇报按老师最新说明不执行。产品介绍按 D-070 使用适用对象和范围，未重新加入联系使用者或收集使用反馈的任务。
 
