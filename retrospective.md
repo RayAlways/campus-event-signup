@@ -25,6 +25,7 @@ evidenceBaseline: 22e95915cc05cc9c3080fdda7b3740b5ee3e4a71
 | 人机决策 | D-001–D-070 共 70 条；五项明确业务修改单列索引，另有界面和流程调整 | [决策日志](decision-log.md)；批准、修改与授权分开计，不把每条记录都视为否决 |
 | 最终全量验证 | 前端 18 文件 197 项；真实 MySQL 后端 202 项，0 失败/错误/跳过；生产构建成功 | [12 月 11 日独立验证](docs/verification/epic-3-merge.md)，与组员 12 月 10 日回归分开记录 |
 | 最终浏览器与持久性 | Edge 12 组联动通过，0 页面错误；应用/MySQL 正常重启后状态和已读保留 | 同上，含两请求争抢末席只有一条成功 |
+| 新增并发验证 | 50 请求×20 轮/模式，共 2,000 条竞争请求；19 项交错复验通过 | [12 月 12 日实际记录](docs/verification/concurrency-2026-12-12/README.md)，不与旧全量相加 |
 | 最终功能集成 | Epic 3 来源 `5887dd6`，合并 `d8f0d9e`；合并 tree 与已测来源一致 | [Git 与源码核对](docs/verification/epic-3-merge.md#git-与源码一致性) |
 | 工具与成本 | 成员声明使用 Codex，模型 ChatGPT 6.1 Sol；实验 A 历史档位为 6.1 Sol / Extra High；工时/Token/费用未测 | [README 声明](README.md#ai-使用声明)、[实验 A](docs/experiments/a/comparison.md)；模型名称按成员提供记录 |
 
@@ -114,7 +115,7 @@ evidenceBaseline: 22e95915cc05cc9c3080fdda7b3740b5ee3e4a71
 |---|---|---|
 | 轻量流程和电脑端范围 | 已采用 | 继续以已批准规则、一次集中评审和必要验证推进，保留真实问题与修正 |
 | 功能集成与两次迭代总结 | 已完成 | 本文与 [Sprint 2 总结](docs/sprint-2-review.md)提供最终入口，历史材料按原时点保存 |
-| NFR/追溯及脱敏证据包 | 已整理，G-04 完成 | [4 项 NFR](docs/verification/nfr-validation.md)、[23 FR/4 NFR 及 55 个通过方法](docs/requirements-traceability.md)、[脱敏证据包](docs/verification/final-evidence-2026-12-11/README.md)已入库；新增复现 12 组通过，A-6 建议规模未执行 |
+| NFR/追溯及脱敏证据包 | 已整理，G-04 完成 | [4 项 NFR](docs/verification/nfr-validation.md)、[23 FR/4 NFR 及 55 个通过方法](docs/requirements-traceability.md)、[脱敏证据包](docs/verification/final-evidence-2026-12-11/README.md)已入库；新增复现 12 组通过，A-6 的两模式 50×20 及 19 项交错复验已通过，见[并发报告](docs/verification/concurrency-2026-12-12/README.md) |
 | 两人署名、贡献和模型范围 | 已整理 | 用户已提供何欣阳、雷龙的工作范围及 Codex / GPT-6.1 Sol 模型声明，见 [README](README.md#成员分工) |
 | 最终版本干净检出 | 待完成记录 | 用户稍后安排执行人，按 README 实际初始化、运行并记录版本和环境 |
 | 关键原始会话片段 | 已入库，G-02 完成 | 27 条可见原文已与主会话和 X/Y 源日志核对，按用户确认归档；[原文索引](docs/evidence/README.md)保留四份阅读稿与来源信息 |

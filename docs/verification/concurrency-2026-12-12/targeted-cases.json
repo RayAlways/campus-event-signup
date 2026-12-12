@@ -1,0 +1,177 @@
+{
+  "sourceCommit": "c0445fe8df523ae7c251a77c6ddf831011959594",
+  "startedAt": "2026-12-12T09:41:26.7689573+08:00",
+  "completedAt": "2026-12-12T09:42:12.7247802+08:00",
+  "database": "campus_event_test",
+  "mysql": "8.4.13",
+  "command": "mvnw.cmd -B -ntp -Dtest=<selector below> test",
+  "selector": "EnrollmentIntegrationTests#samePersonRacesAndIdenticalReceiptReplaysNeverUseTwoSeats+pendingSamePersonRacesAndReceiptsKeepOriginalIntentAndCurrentReadTruth+pendingCrossActivitySameKeyRaceRollsBackLosingObjectsAndSequence,ParticipationReviewIntegrationTests#sameAttemptConflictsAndIdenticalReceiptsNeverApplyTwice+crossActivityReceiptCollisionRollsBackAuditStatePointerAndSeat,ParticipationWithdrawalIntegrationTests#identicalConcurrentCommandsReplayBeforeTimeAndNewKeysCannotRewriteHistory,ParticipationExitIntegrationTests#exitRacingNewRegistrationKeepsCapacityAndApprovalStillNeedsOwner,PublicActivityIntegrationTests#capacityAndCountAlwaysShareOneSqlSnapshotDuringAtomicFixtureChanges,ActivityInformationIntegrationTests#concurrentEnrollmentAndExitReceiveNoticeExactlyWhenTheyWereOnRosterAtEdit+parallelFirstPublicationsOnlyCreateOneVersionAndSameKeyCanReplayConcurrently+directExitAndReviewOrWithdrawalSerializeAndReleaseExactlyOnce+waitlistWithdrawalRacesPromotionAndCanReapplyOnlyWithANewAttempt+modeSwitchRacingAnOldPageDoesNotSilentlyConvertItsCommand+capacityIncreaseRacingAnEnrollmentAndModeSwitchKeepsTheOriginalQueueFirst+capacityIncreaseAndWithdrawOrExitSerializeWithoutPromotingAWithdrawnAttempt+capacityReductionAndApprovalUseTheOccupiedCountAtTheirActualPosition+cancellationAndEnrollmentSerializeBeforeClosingAnyNewPendingApplication+exitApprovalAfterRegistrationClosesPromotesOldQueueAndDenialOrWithdrawalDoesNot+cancellationAndDirectExitUseTheRosterAfterAnyEarlierWaitlistPromotion",
+  "tests": 19,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suites": [
+    {
+      "suite": "io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "samePersonRacesAndIdenticalReceiptReplaysNeverUseTwoSeats",
+          "className": "io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests",
+          "result": "passed"
+        },
+        {
+          "name": "pendingSamePersonRacesAndReceiptsKeepOriginalIntentAndCurrentReadTruth",
+          "className": "io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests",
+          "result": "passed"
+        },
+        {
+          "name": "pendingCrossActivitySameKeyRaceRollsBackLosingObjectsAndSequence",
+          "className": "io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests",
+          "result": "passed"
+        }
+      ],
+      "sourceReport": "TEST-io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests.xml",
+      "sourceReportSha256": "f335eae8edbc4e978d72477bbaa572820656efa0ccc771c5afa23417b9b8452f"
+    },
+    {
+      "suite": "io.github.rayalways.campuseventsignup.ParticipationReviewIntegrationTests",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "sameAttemptConflictsAndIdenticalReceiptsNeverApplyTwice",
+          "className": "io.github.rayalways.campuseventsignup.ParticipationReviewIntegrationTests",
+          "result": "passed"
+        },
+        {
+          "name": "crossActivityReceiptCollisionRollsBackAuditStatePointerAndSeat",
+          "className": "io.github.rayalways.campuseventsignup.ParticipationReviewIntegrationTests",
+          "result": "passed"
+        }
+      ],
+      "sourceReport": "TEST-io.github.rayalways.campuseventsignup.ParticipationReviewIntegrationTests.xml",
+      "sourceReportSha256": "06ffe54c62e204266d2324c0fecb6e72178352083eef1ebcb9196fca9600b09c"
+    },
+    {
+      "suite": "io.github.rayalways.campuseventsignup.ParticipationWithdrawalIntegrationTests",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "identicalConcurrentCommandsReplayBeforeTimeAndNewKeysCannotRewriteHistory",
+          "className": "io.github.rayalways.campuseventsignup.ParticipationWithdrawalIntegrationTests",
+          "result": "passed"
+        }
+      ],
+      "sourceReport": "TEST-io.github.rayalways.campuseventsignup.ParticipationWithdrawalIntegrationTests.xml",
+      "sourceReportSha256": "9e61e1d1c449ed761f453c3b884ad9ad25e07ae1f05fa35239274adc49827b5b"
+    },
+    {
+      "suite": "io.github.rayalways.campuseventsignup.ParticipationExitIntegrationTests",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "exitRacingNewRegistrationKeepsCapacityAndApprovalStillNeedsOwner",
+          "className": "io.github.rayalways.campuseventsignup.ParticipationExitIntegrationTests",
+          "result": "passed"
+        }
+      ],
+      "sourceReport": "TEST-io.github.rayalways.campuseventsignup.ParticipationExitIntegrationTests.xml",
+      "sourceReportSha256": "6c2bc0b73cce689a55dd42d7a2599c155a5766ba80e0d379b72ab66508088144"
+    },
+    {
+      "suite": "io.github.rayalways.campuseventsignup.PublicActivityIntegrationTests",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "capacityAndCountAlwaysShareOneSqlSnapshotDuringAtomicFixtureChanges",
+          "className": "io.github.rayalways.campuseventsignup.PublicActivityIntegrationTests",
+          "result": "passed"
+        }
+      ],
+      "sourceReport": "TEST-io.github.rayalways.campuseventsignup.PublicActivityIntegrationTests.xml",
+      "sourceReportSha256": "80cffb7a7f227c077d8a94901a982447fcadbf8deea197d4f371c378ffdcd4fd"
+    },
+    {
+      "suite": "io.github.rayalways.campuseventsignup.ActivityInformationIntegrationTests",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "modeSwitchRacingAnOldPageDoesNotSilentlyConvertItsCommand",
+          "className": "io.github.rayalways.campuseventsignup.ActivityInformationIntegrationTests",
+          "result": "passed"
+        },
+        {
+          "name": "concurrentEnrollmentAndExitReceiveNoticeExactlyWhenTheyWereOnRosterAtEdit",
+          "className": "io.github.rayalways.campuseventsignup.ActivityInformationIntegrationTests",
+          "result": "passed"
+        },
+        {
+          "name": "capacityReductionAndApprovalUseTheOccupiedCountAtTheirActualPosition",
+          "className": "io.github.rayalways.campuseventsignup.ActivityInformationIntegrationTests",
+          "result": "passed"
+        },
+        {
+          "name": "capacityIncreaseAndWithdrawOrExitSerializeWithoutPromotingAWithdrawnAttempt",
+          "className": "io.github.rayalways.campuseventsignup.ActivityInformationIntegrationTests",
+          "result": "passed"
+        },
+        {
+          "name": "waitlistWithdrawalRacesPromotionAndCanReapplyOnlyWithANewAttempt",
+          "className": "io.github.rayalways.campuseventsignup.ActivityInformationIntegrationTests",
+          "result": "passed"
+        },
+        {
+          "name": "exitApprovalAfterRegistrationClosesPromotesOldQueueAndDenialOrWithdrawalDoesNot",
+          "className": "io.github.rayalways.campuseventsignup.ActivityInformationIntegrationTests",
+          "result": "passed"
+        },
+        {
+          "name": "parallelFirstPublicationsOnlyCreateOneVersionAndSameKeyCanReplayConcurrently",
+          "className": "io.github.rayalways.campuseventsignup.ActivityInformationIntegrationTests",
+          "result": "passed"
+        },
+        {
+          "name": "capacityIncreaseRacingAnEnrollmentAndModeSwitchKeepsTheOriginalQueueFirst",
+          "className": "io.github.rayalways.campuseventsignup.ActivityInformationIntegrationTests",
+          "result": "passed"
+        },
+        {
+          "name": "cancellationAndDirectExitUseTheRosterAfterAnyEarlierWaitlistPromotion",
+          "className": "io.github.rayalways.campuseventsignup.ActivityInformationIntegrationTests",
+          "result": "passed"
+        },
+        {
+          "name": "directExitAndReviewOrWithdrawalSerializeAndReleaseExactlyOnce",
+          "className": "io.github.rayalways.campuseventsignup.ActivityInformationIntegrationTests",
+          "result": "passed"
+        },
+        {
+          "name": "cancellationAndEnrollmentSerializeBeforeClosingAnyNewPendingApplication",
+          "className": "io.github.rayalways.campuseventsignup.ActivityInformationIntegrationTests",
+          "result": "passed"
+        }
+      ],
+      "sourceReport": "TEST-io.github.rayalways.campuseventsignup.ActivityInformationIntegrationTests.xml",
+      "sourceReportSha256": "242f5875cc45491014f7cd3f66c57fbd443b104167204c564c491e01cee07c86"
+    }
+  ],
+  "extraction": "Names, statuses, counters and raw report hashes only; environment properties and system output excluded"
+}

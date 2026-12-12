@@ -819,7 +819,7 @@
         "ADR-007",
         "ADR-008"
       ],
-      "status": "所列并发、一致性及回滚场景有通过证据；A-6 建议规模未执行",
+      "status": "50 请求×20 轮/模式共 2,000 条竞争请求及 19 项交错复验通过；最终干净检出仍按 G-06 处理",
       "runtimeCases": [
         5,
         6,
@@ -1568,5 +1568,18 @@
       ],
       "evidence": "docs/verification/final-evidence-2026-12-11/backend-cases.json"
     }
-  ]
+  ],
+  "updatedOn": "2026-12-12",
+  "additionalExecutionEvidence": {
+    "preparedOn": "2026-12-12",
+    "sourceCommit": "c0445fe8df523ae7c251a77c6ddf831011959594",
+    "report": "docs/verification/concurrency-2026-12-12/README.md",
+    "raceResults": "docs/verification/concurrency-2026-12-12/load-results.json",
+    "targetedCases": "docs/verification/concurrency-2026-12-12/targeted-cases.json",
+    "concurrentRequestsPerRound": 50,
+    "roundsPerMode": 20,
+    "raceRequests": 2000,
+    "targetedMethods": 19,
+    "fullSuiteRerun": false
+  }
 }

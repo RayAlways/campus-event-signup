@@ -1,0 +1,7 @@
+{
+  "checkedAt": "2026-12-12T01:51:43.1135032+00:00",
+  "testApplication8081Stopped": true,
+  "developmentApplication8080Running": false,
+  "mysqlRunning": false,
+  "databaseDataRetained": true
+}

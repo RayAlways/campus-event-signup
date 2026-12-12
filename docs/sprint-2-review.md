@@ -51,7 +51,7 @@ Sprint 1 交付账号、活动草稿/发布/发现、两种报名和参加审核
 | 本机最终独立检查 | 前端 18 文件 197 项；真实 MySQL 后端 202 项，0 失败/错误/跳过；构建通过 | 12 月 11 日在 `campus_event_test` 实际执行，未将组员历史记录重复计为本轮运行 |
 | 本机浏览器与重启 | Edge 12 组联动通过，0 页面错误；两请求争抢末席仅一条 201；应用/MySQL 正常重启后状态与已读保留 | 覆盖变更、模式往返、顺序补录、退出、重报、通知、取消和直达路由 |
 
-测试数量描述各阶段的验证范围，不能相加当作独立覆盖数量，也不直接代表软件质量。最终四项 NFR 均已有相关证据；[NFR 汇总](verification/nfr-validation.md)和[追溯矩阵](requirements-traceability.md)已完成，最终干净检出及 A-6 建议预算的状态见[最终核对表](assignment-checklist.md#4-四项-nfr-的证据与缺口)。
+测试数量描述各阶段的验证范围，不能相加当作独立覆盖数量，也不直接代表软件质量。最终四项 NFR 均已有相关证据；[NFR 汇总](verification/nfr-validation.md)和[追溯矩阵](requirements-traceability.md)已完成，A-6 已另于 12 月 12 日完成[并发补验](verification/concurrency-2026-12-12/README.md)，最终干净检出状态见[最终核对表](assignment-checklist.md#4-四项-nfr-的证据与缺口)。
 
 合并 `d8f0d9e` 的 tree 与已检查分支 `5887dd6` 完全相同。后续只整理文档，沿用相同业务源码的既有结果。本轮总结没有启动新的业务测试或改变实验 A 数据。
 

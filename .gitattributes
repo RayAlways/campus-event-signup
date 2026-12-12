@@ -28,3 +28,6 @@ docs/evidence/03-experiment-x.md -text -whitespace
 docs/evidence/04-experiment-confirmations.md -text -whitespace
 docs/evidence/selected-records.jsonl -text -whitespace
 docs/evidence/manifest.json -text -whitespace
+
+# Preserve actual concurrency evidence and checksums.
+docs/verification/concurrency-2026-12-12/** -text -whitespace

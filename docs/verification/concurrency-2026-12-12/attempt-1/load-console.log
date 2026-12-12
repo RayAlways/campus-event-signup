@@ -1,0 +1,6 @@
+Ready: 52 synthetic accounts; test DB verified
+FAIL FIRST_COME_FIRST_SERVED/1: Expected values to be strictly equal:
+
+1 !== 3
+
+RESULT=K:\campus-event-signup\.local\run\concurrency-20261212-45f1931e\load-results.json

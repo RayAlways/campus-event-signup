@@ -1,0 +1,30 @@
+{
+  "sourceCommit": "c0445fe8df523ae7c251a77c6ddf831011959594",
+  "sourceBusinessTree": "4211858025519656cedd68e6e0bccc294e4fed41",
+  "jarSha256": "5be6128f88d8508abe553a3c84552682b1d4a6bd194ef1a5fd033dab40577e8f",
+  "environment": {
+    "platform": "win32",
+    "release": "10.0.26200",
+    "cpu": "AMD Ryzen 9 8940HX with Radeon Graphics        ",
+    "logicalCpus": 32,
+    "memoryGiB": 32,
+    "node": "v22.22.2",
+    "mysql": "8.4.13",
+    "database": "campus_event_test"
+  },
+  "developmentBefore": {
+    "users": 2,
+    "database": "campus_event_dev",
+    "activities": 1,
+    "registrationAttempts": 0
+  },
+  "developmentAfter": {
+    "users": 2,
+    "database": "campus_event_dev",
+    "activities": 1,
+    "registrationAttempts": 0
+  },
+  "fullTargetedLogSha256": "58d1c4d68824ece823afbfdf6cfdf2d81d74157536efc5748e5eb6c84c9f4e2a",
+  "targetedSummaryExtraction": "Only original INFO Running/Tests run/BUILD SUCCESS/Total time/Finished at lines; full log retained privately",
+  "previousFullRunXmlPreservedPrivately": true
+}

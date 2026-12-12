@@ -1,0 +1,82 @@
+{
+  "preparedOn": "2026-12-12",
+  "sourceCommit": "c0445fe8df523ae7c251a77c6ddf831011959594",
+  "sourceBusinessTree": "4211858025519656cedd68e6e0bccc294e4fed41",
+  "jarSha256": "5be6128f88d8508abe553a3c84552682b1d4a6bd194ef1a5fd033dab40577e8f",
+  "loadStatus": "passed",
+  "rounds": 40,
+  "concurrentRequestsPerRound": 50,
+  "raceRequests": 2000,
+  "targetedPassed": 19,
+  "runner": {
+    "file": "scripts/verify-concurrency.mjs",
+    "sha256": "7fb9dee7850b3d5234600c2d79a3b343c9c662ce22bab8f6d7db70413c54407e",
+    "executedSnapshot": "verify-concurrency.executed.mjs",
+    "executedSha256": "010901077b14ef0fb54d4d605d6d6d0dea935b5b2398e403fb87c8b44a12a79f",
+    "changeAfterRun": "LF line endings normalized only; assertions unchanged"
+  },
+  "fullTargetedLogSha256": "58d1c4d68824ece823afbfdf6cfdf2d81d74157536efc5748e5eb6c84c9f4e2a",
+  "fullRawXmlPublished": false,
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 6791,
+      "sha256": "56fb2e041bd758b6123c5c9c4e1b30da8fd6efd2bf5e19c0597f78489d215a11"
+    },
+    {
+      "file": "attempt-1/load-console.log",
+      "bytes": 222,
+      "sha256": "853637b7361d2eae36ab6b30a385a4985a4f3b780107823d8e4c462cf3db59cd"
+    },
+    {
+      "file": "attempt-1/load-results.json",
+      "bytes": 10905,
+      "sha256": "3bd8647b1d34b9dd74c1244dec9b3a67a8f356eae4e10cf0dd58e5bd6d64a6ad"
+    },
+    {
+      "file": "attempt-1/verify-concurrency.source.mjs",
+      "bytes": 13939,
+      "sha256": "b431e5fe4b71a73b92cb6874cd45acafe2ea4918006ad2ed11ed5ae9ba02725b"
+    },
+    {
+      "file": "environment.json",
+      "bytes": 1034,
+      "sha256": "dad3d29ffdf196fd886b5319075bf9e71614147c860d949d05617e7aaf9d95e6"
+    },
+    {
+      "file": "harness-correction.json",
+      "bytes": 709,
+      "sha256": "bf29ea0d440d34440c23184b92925fa860b814b38e65f8dbf1fec915a80bc3f7"
+    },
+    {
+      "file": "load-console.log",
+      "bytes": 3920,
+      "sha256": "89d83f8fb2735b5201ff23a217680da04601c7343d074ec422f6a4e9261cceb8"
+    },
+    {
+      "file": "load-results.json",
+      "bytes": 417875,
+      "sha256": "580d7d14d40466a952360d5ab29a9f690bfef61a2b8473fa80d1dd90f90425d2"
+    },
+    {
+      "file": "runtime-closure.json",
+      "bytes": 203,
+      "sha256": "ff47b36574afb4b1816f86cf79938a60391a114c72332444f9c3d1ff8b5f33e8"
+    },
+    {
+      "file": "targeted-cases.json",
+      "bytes": 9147,
+      "sha256": "dc009bdd356e0ce52e934a3d12a95ba5cfe33dbe2f202bef5a594df09f6fa9bd"
+    },
+    {
+      "file": "targeted-summary.log",
+      "bytes": 1618,
+      "sha256": "b9f70c824aeb3e0a62aa2c5aa7fb27ce28d86d131e58f4d018bbb60971019a45"
+    },
+    {
+      "file": "verify-concurrency.executed.mjs",
+      "bytes": 13947,
+      "sha256": "010901077b14ef0fb54d4d605d6d6d0dea935b5b2398e403fb87c8b44a12a79f"
+    }
+  ]
+}

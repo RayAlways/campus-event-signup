@@ -1,0 +1,20 @@
+{
+  "failureEvidence": "load-results-attempt-1.json",
+  "sourceBeforeCorrection": "verify-concurrency-attempt-1.mjs",
+  "firstRace": {
+    "succeeded": 1,
+    "capacityFull": 49,
+    "unexpected": []
+  },
+  "databaseAfterFailure": {
+    "pending": 0,
+    "capacity": 3,
+    "confirmed": 3,
+    "activityId": "2570",
+    "confirmedSlots": 3
+  },
+  "rootCause": "Harness expected roster.userId; actual published RosterEntry contract provides username. Undefined identities collapsed to one set entry.",
+  "correction": "Match documented roster usernames to the registered synthetic actors; keep capacity/count/SQL assertions.",
+  "businessCodeChanged": false,
+  "rerun": "Full 50-request x 20 rounds per mode"
+}

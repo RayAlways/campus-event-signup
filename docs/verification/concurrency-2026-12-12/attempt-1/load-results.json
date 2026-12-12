@@ -1,0 +1,397 @@
+{
+  "startedAt": "2026-12-12T01:46:01.057Z",
+  "sourceCommit": "c0445fe8df523ae7c251a77c6ddf831011959594",
+  "database": "campus_event_test",
+  "mysqlVersion": "8.4.13",
+  "concurrency": 50,
+  "roundsPerMode": 20,
+  "capacity": 3,
+  "preconfirmed": 2,
+  "freeSeatsAtBarrier": 1,
+  "setup": "Fresh activity and fresh per-activity attempts/slots each round; two incumbents remain confirmed; no database truncation",
+  "requestCounts": {
+    "setup": 212,
+    "race": 50,
+    "assertion": 3
+  },
+  "developmentBefore": {
+    "users": 2,
+    "database": "campus_event_dev",
+    "activities": 1,
+    "registrationAttempts": 0
+  },
+  "results": [
+    {
+      "mode": "FIRST_COME_FIRST_SERVED",
+      "round": 1,
+      "activityId": "2570",
+      "attempted": 50,
+      "successStatus": 201,
+      "succeeded": 1,
+      "capacityFull": 49,
+      "unexpected": [],
+      "maxClientOutstanding": 50,
+      "batchMs": 118.49219999999968,
+      "dispatchWindowMs": 2.507600000000366,
+      "samples": [
+        {
+          "participant": 0,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 30.051400000000285,
+          "startedMs": 0.05739999999968859
+        },
+        {
+          "participant": 1,
+          "status": 201,
+          "code": null,
+          "latencyMs": 17.67679999999973,
+          "startedMs": 0.18859999999995125
+        },
+        {
+          "participant": 2,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 30.00709999999981,
+          "startedMs": 0.24890000000004875
+        },
+        {
+          "participant": 3,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 29.94230000000016,
+          "startedMs": 0.2947999999996682
+        },
+        {
+          "participant": 4,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 32.010099999999966,
+          "startedMs": 0.33599999999978536
+        },
+        {
+          "participant": 5,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 29.870300000000043,
+          "startedMs": 0.3768000000000029
+        },
+        {
+          "participant": 6,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 35.71329999999989,
+          "startedMs": 0.42279999999982465
+        },
+        {
+          "participant": 7,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 33.41820000000007,
+          "startedMs": 0.4636999999997897
+        },
+        {
+          "participant": 8,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 37.24549999999999,
+          "startedMs": 0.5016999999998006
+        },
+        {
+          "participant": 9,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 39.78690000000006,
+          "startedMs": 0.5399999999999636
+        },
+        {
+          "participant": 10,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 109.49220000000014,
+          "startedMs": 0.5888999999997395
+        },
+        {
+          "participant": 11,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 44.134199999999964,
+          "startedMs": 0.6287999999999556
+        },
+        {
+          "participant": 12,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 45.74230000000034,
+          "startedMs": 0.6652999999996609
+        },
+        {
+          "participant": 13,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 47.79930000000013,
+          "startedMs": 0.7100999999997839
+        },
+        {
+          "participant": 14,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 49.460799999999836,
+          "startedMs": 0.7476999999998952
+        },
+        {
+          "participant": 15,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 51.41239999999971,
+          "startedMs": 0.7998999999999796
+        },
+        {
+          "participant": 16,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 53.1561999999999,
+          "startedMs": 0.8512000000000626
+        },
+        {
+          "participant": 17,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 55.77130000000034,
+          "startedMs": 0.9008999999996377
+        },
+        {
+          "participant": 18,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 57.870600000000195,
+          "startedMs": 0.949699999999666
+        },
+        {
+          "participant": 19,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 59.896799999999985,
+          "startedMs": 0.9879000000000815
+        },
+        {
+          "participant": 20,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 62.753799999999956,
+          "startedMs": 1.030699999999797
+        },
+        {
+          "participant": 21,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 63.47370000000001,
+          "startedMs": 1.067700000000059
+        },
+        {
+          "participant": 22,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 65.33039999999983,
+          "startedMs": 1.1044999999999163
+        },
+        {
+          "participant": 23,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 67.54639999999972,
+          "startedMs": 1.1476999999999862
+        },
+        {
+          "participant": 24,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 69.04390000000012,
+          "startedMs": 1.1844999999998436
+        },
+        {
+          "participant": 25,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 71.10800000000017,
+          "startedMs": 1.225999999999658
+        },
+        {
+          "participant": 26,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 72.48140000000012,
+          "startedMs": 1.29529999999977
+        },
+        {
+          "participant": 27,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 74.0272,
+          "startedMs": 1.3671999999996842
+        },
+        {
+          "participant": 28,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 76.61830000000009,
+          "startedMs": 1.4198999999998705
+        },
+        {
+          "participant": 29,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 78.25770000000011,
+          "startedMs": 1.458599999999933
+        },
+        {
+          "participant": 30,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 80.81590000000006,
+          "startedMs": 1.506199999999808
+        },
+        {
+          "participant": 31,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 82.63799999999992,
+          "startedMs": 1.6122999999997774
+        },
+        {
+          "participant": 32,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 84.63279999999986,
+          "startedMs": 1.7618999999999687
+        },
+        {
+          "participant": 33,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 86.57630000000017,
+          "startedMs": 1.8600999999998749
+        },
+        {
+          "participant": 34,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 88.58689999999979,
+          "startedMs": 1.914299999999912
+        },
+        {
+          "participant": 35,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 90.23570000000018,
+          "startedMs": 1.9732999999996537
+        },
+        {
+          "participant": 36,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 92.45980000000009,
+          "startedMs": 2.027299999999741
+        },
+        {
+          "participant": 37,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 93.70229999999992,
+          "startedMs": 2.0787999999997737
+        },
+        {
+          "participant": 38,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 95.79830000000038,
+          "startedMs": 2.118999999999687
+        },
+        {
+          "participant": 39,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 97.93640000000005,
+          "startedMs": 2.1581999999998516
+        },
+        {
+          "participant": 40,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 99.29980000000023,
+          "startedMs": 2.201999999999771
+        },
+        {
+          "participant": 41,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 101.61130000000003,
+          "startedMs": 2.239900000000034
+        },
+        {
+          "participant": 42,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 103.46090000000004,
+          "startedMs": 2.280899999999747
+        },
+        {
+          "participant": 43,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 105.79640000000018,
+          "startedMs": 2.319999999999709
+        },
+        {
+          "participant": 44,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 40.115099999999984,
+          "startedMs": 2.3566000000000713
+        },
+        {
+          "participant": 45,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 109.08550000000014,
+          "startedMs": 2.3979999999996835
+        },
+        {
+          "participant": 46,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 110.71369999999979,
+          "startedMs": 2.442399999999907
+        },
+        {
+          "participant": 47,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 112.2489999999998,
+          "startedMs": 2.4911999999999352
+        },
+        {
+          "participant": 48,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 113.98450000000003,
+          "startedMs": 2.5294999999996435
+        },
+        {
+          "participant": 49,
+          "status": 409,
+          "code": "CAPACITY_FULL",
+          "latencyMs": 115.89879999999994,
+          "startedMs": 2.5650000000000546
+        }
+      ],
+      "passed": false
+    }
+  ],
+  "status": "failed",
+  "failure": {
+    "phase": "FIRST_COME_FIRST_SERVED/1",
+    "message": "Expected values to be strictly equal:\n\n1 !== 3\n"
+  },
+  "completedAt": "2026-12-12T01:46:03.154Z"
+}

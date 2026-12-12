@@ -1,19 +1,19 @@
 # 最终 NFR 验证报告
 
-更新日期：2026-12-11。按正式 PRD 的 NFR-01–NFR-04 汇总现有实现和实际验证。主代码验证基线 `5887dd6`（功能提交 `0b52c1b`），后续 `d8f0d9e` 合并保持相同 tree；当前材料基线 `61de2b4` 的业务源码无差异。新复现脚本只调整输出目录、端口及环境提示，实际运行记录另存，未重跑相同源码的 197/202 全量测试。
+更新日期：2026-12-12。按正式 PRD 的 NFR-01–NFR-04 汇总现有实现和实际验证。主代码验证基线 `5887dd6`（功能提交 `0b52c1b`），后续 `d8f0d9e` 合并保持相同 tree；本轮并发验证基线 `c0445fe` 的业务源码无差异。新复现脚本只调整输出目录、端口及环境提示，实际运行记录另存，未重跑相同源码的 197/202 全量测试。
 
 ## 1. 结论与证据入口
 
 | NFR | 结论 | 主要证据 |
 |---|---|---|
-| [NFR-01 名额与状态一致性](#nfr-01) | 所列并发、一致性及回滚场景有通过证据；A-6 建议规模未执行 | [T-14](../requirements-traceability.md#t-14)、[T-20](../requirements-traceability.md#t-20)、[T-44](../requirements-traceability.md#t-44)、[T-27](../requirements-traceability.md#t-27)、[T-45](../requirements-traceability.md#t-45)、[T-46](../requirements-traceability.md#t-46) |
+| [NFR-01 名额与状态一致性](#nfr-01) | 所列并发、一致性及回滚场景有通过证据；A-6 末席规模及 19 项交错复验已通过，见[并发报告](concurrency-2026-12-12/README.md) | [T-14](../requirements-traceability.md#t-14)、[T-20](../requirements-traceability.md#t-20)、[T-44](../requirements-traceability.md#t-44)、[T-27](../requirements-traceability.md#t-27)、[T-45](../requirements-traceability.md#t-45)、[T-46](../requirements-traceability.md#t-46) |
 | [NFR-02 身份与资源隔离](#nfr-02) | 所列身份、权限、CSRF、私人数据与退出凭据边界有通过证据 | [T-01](../requirements-traceability.md#t-01)、[T-47](../requirements-traceability.md#t-47)、[T-03](../requirements-traceability.md#t-03)、[T-19](../requirements-traceability.md#t-19)、[T-48](../requirements-traceability.md#t-48)、[T-49](../requirements-traceability.md#t-49)、[T-31](../requirements-traceability.md#t-31)、[T-50](../requirements-traceability.md#t-50) |
 | [NFR-03 状态持久性与可复现](#nfr-03) | 正常应用/MySQL 重启已验证；最终版本另一成员干净检出记录待 G-06 | [T-28](../requirements-traceability.md#t-28)、[T-51](../requirements-traceability.md#t-51)、[T-32](../requirements-traceability.md#t-32) |
 | [NFR-04 变更与通知一致性](#nfr-04) | 所列变更类型、原名单、重复、隔离、故障回滚与已读持久性有通过证据 | [T-52](../requirements-traceability.md#t-52)、[T-41](../requirements-traceability.md#t-41)、[T-53](../requirements-traceability.md#t-53)、[T-54](../requirements-traceability.md#t-54)、[T-55](../requirements-traceability.md#t-55)、[T-46](../requirements-traceability.md#t-46)、[T-34](../requirements-traceability.md#t-34) |
 
 原始独立全量运行于 2026-12-11 18:03:32（北京时间）完成：前端 18 文件 197 项、后端 17 个 JUnit suite 共 202 项，0 失败/错误/跳过，Vue 和 Boot JAR 构建成功。suite 数包含会话超时测试的派生类，不等于独立源码文件数。结果见[完整脱敏日志](final-evidence-2026-12-11/full-test.redacted.txt)和[按用例导出](final-evidence-2026-12-11/backend-cases.json)。
 
-原始 Edge 12 组联动、0 页面错误，结果见[browser-results.json](final-evidence-2026-12-11/browser-results.json)。本轮新增的可复现入口也已在相同业务版本实际运行，见[复现结果](final-evidence-2026-12-11/reproduction/browser-results.json)。两个运行分别保留，不合并为更大的样本数。
+原始 Edge 12 组联动、0 页面错误，结果见[browser-results.json](final-evidence-2026-12-11/browser-results.json)。12 月 11 日新增的浏览器复现入口也已在相同业务版本实际运行，见[复现结果](final-evidence-2026-12-11/reproduction/browser-results.json)。两个运行分别保留，不合并为更大的样本数。
 
 ## NFR-01
 
@@ -21,7 +21,7 @@
 
 实际通过的代表测试：[T-14](../requirements-traceability.md#t-14)、[T-20](../requirements-traceability.md#t-20)、[T-44](../requirements-traceability.md#t-44)、[T-27](../requirements-traceability.md#t-27)、[T-45](../requirements-traceability.md#t-45)、[T-46](../requirements-traceability.md#t-46)。包括直接报名 10 请求×3 轮争末席、参加审核最后一席三轮竞争、同 SQL 快照、直退与补录回滚、扩容与新报名竞争及取消故障回滚。具体断言及实际结果由矩阵链接到源测试和归档 testcase。
 
-浏览器实际串联模式往返、队列保序、扩容录入队首、直退后录入下一位、取消后停止处理，并用两条真实报名请求竞争一个名额，仅一条 201。范围内未发现超额、重复释放或插队断言失败。PRD 的 A-6「50 并发、每模式 20 轮」仍是未执行的建议预算；本报告不把较小样本替代该规模。
+浏览器实际串联模式往返、队列保序、扩容录入队首、直退后录入下一位、取消后停止处理，并用两条真实报名请求竞争一个名额，仅一条 201。范围内未发现超额、重复释放或插队断言失败。2026-12-12 另以真实 HTTP 完成 A-6「50 并发、每模式 20 轮」：容量 3、预录入 2 人后争最后 1 席，40 轮共 2,000 条竞争请求，每轮 1 成功、49 满额，0 意外响应；API 和 MySQL 名额/名单一致。另复验 19 项交错用例全部通过。详见[新增并发证据](concurrency-2026-12-12/README.md)，不与旧两请求样本合并。
 
 ## NFR-02
 
@@ -72,4 +72,4 @@ node scripts/verify-final-flows.mjs
 
 所有入库文件和 SHA-256 见[证据包说明](final-evidence-2026-12-11/README.md)及[清单](final-evidence-2026-12-11/manifest.json)。JUnit 只导出用例名/类/状态和计数，省略环境属性与系统输出；完整构建日志仅移除进程属主标签，测试结果未改。数据库、会话、CSRF、真实密码与未脱敏材料不入库。
 
-本次完成 G-04 的证据汇总和发布入口；A-6 建议规模仍未执行；G-06 最终干净检出由用户稍后安排，关键原始会话节选已按用户确认入库，见[原文索引](../evidence/README.md)，后续以[最新核对表](../assignment-checklist.md)为准。业务源码、实验 A 原始指标和批准快照未改。
+本次完成 G-04 的证据汇总和发布入口；A-6 末席规模与 19 项交错复验已于 2026-12-12 完成；G-06 最终干净检出由用户稍后安排，关键原始会话节选已按用户确认入库，见[原文索引](../evidence/README.md)，后续以[最新核对表](../assignment-checklist.md)为准。业务源码、实验 A 原始指标和批准快照未改。

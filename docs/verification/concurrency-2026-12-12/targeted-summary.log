@@ -1,0 +1,16 @@
+[INFO] Running io.github.rayalways.campuseventsignup.ActivityInformationIntegrationTests
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.82 s -- in io.github.rayalways.campuseventsignup.ActivityInformationIntegrationTests
+[INFO] Running io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.675 s -- in io.github.rayalways.campuseventsignup.EnrollmentIntegrationTests
+[INFO] Running io.github.rayalways.campuseventsignup.ParticipationExitIntegrationTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.252 s -- in io.github.rayalways.campuseventsignup.ParticipationExitIntegrationTests
+[INFO] Running io.github.rayalways.campuseventsignup.ParticipationReviewIntegrationTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.246 s -- in io.github.rayalways.campuseventsignup.ParticipationReviewIntegrationTests
+[INFO] Running io.github.rayalways.campuseventsignup.ParticipationWithdrawalIntegrationTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.776 s -- in io.github.rayalways.campuseventsignup.ParticipationWithdrawalIntegrationTests
+[INFO] Running io.github.rayalways.campuseventsignup.PublicActivityIntegrationTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.543 s -- in io.github.rayalways.campuseventsignup.PublicActivityIntegrationTests
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  40.814 s
+[INFO] Finished at: 2026-12-12T09:42:12+08:00
