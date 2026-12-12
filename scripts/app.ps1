@@ -67,7 +67,7 @@ function Start-App {
     [ordered]@{ processId=$process.Id; signalFile=$signal; testDatabase=[bool]$TestDatabase; port=$Port } |
         ConvertTo-Json | Set-Content -LiteralPath $stateFile -Encoding utf8
     for ($attempt=0; $attempt -lt 120; $attempt++) {
-        if ($process.HasExited) { throw '应用启动失败，请检查 K 盘 .local/run 中的应用日志。' }
+        if ($process.HasExited) { throw '应用启动失败，请检查项目 .local/run 中的应用日志。' }
         try {
             $response = Invoke-WebRequest -Uri "http://127.0.0.1:$Port/register" -TimeoutSec 2 -SkipHttpErrorCheck
             if ($response.StatusCode -eq 200) {

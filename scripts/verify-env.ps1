@@ -9,6 +9,15 @@ $pathOnce = $env:Path
 . (Join-Path $PSScriptRoot 'dev-env.ps1')
 if ($pathOnce -ne $env:Path) { throw '重复加载环境改变了 PATH。' }
 
+function Test-ProjectLocalPath {
+    param([AllowEmptyString()][string]$CandidatePath)
+    if ([string]::IsNullOrWhiteSpace($CandidatePath)) { return $false }
+    $candidate = [IO.Path]::GetFullPath($CandidatePath)
+    $localRoot = [IO.Path]::GetFullPath($env:CAMPUS_LOCAL_ROOT).TrimEnd([IO.Path]::DirectorySeparatorChar)
+    return ($candidate.Equals($localRoot, [StringComparison]::OrdinalIgnoreCase) -or
+        $candidate.StartsWith($localRoot + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase))
+}
+
 function Invoke-VerificationSql {
     param([string]$ConfigName, [string]$Sql)
     $info = [Diagnostics.ProcessStartInfo]::new()
@@ -52,7 +61,7 @@ $server = Invoke-VerificationSql admin "SELECT JSON_OBJECT('engineVersion',VERSI
 if ($server.code -ne 0) { throw '服务器属性查询失败。' }
 $serverInfo = $server.output | ConvertFrom-Json
 foreach ($name in @('datadir', 'tmpdir')) {
-    if (-not $serverInfo.$name.StartsWith('K:', [StringComparison]::OrdinalIgnoreCase)) { throw '数据库目录未在 K 盘。' }
+    if (-not (Test-ProjectLocalPath $serverInfo.$name)) { throw "数据库 $name 不在当前项目的 .local 下。" }
 }
 if ($serverInfo.port -ne 3307 -or $serverInfo.bindAddress -ne '127.0.0.1') { throw '数据库监听范围不正确。' }
 $allowed = @([Security.Principal.WindowsIdentity]::GetCurrent().User.Value, 'S-1-5-18')
@@ -65,7 +74,7 @@ foreach ($relative in @('', 'data/mysql', 'config', 'run', 'secrets')) {
     }
 }
 foreach ($name in @('TEMP', 'TMP', 'UV_CACHE_DIR', 'PYTHONPYCACHEPREFIX', 'npm_config_cache', 'MAVEN_USER_HOME')) {
-    if (-not ([Environment]::GetEnvironmentVariable($name)).StartsWith('K:', [StringComparison]::OrdinalIgnoreCase)) { throw "$name 未指向 K 盘。" }
+    if (-not (Test-ProjectLocalPath ([Environment]::GetEnvironmentVariable($name)))) { throw "$name 未指向当前项目的 .local 目录。" }
 }
 if ($Restart) {
     & (Join-Path $PSScriptRoot 'mysql.ps1') -Action Stop
@@ -80,7 +89,7 @@ $report = [ordered]@{
     restartChecked = $Restart.IsPresent; markerPreserved = if ($Restart) { $true } else { $null }
     persistenceMarker = $currentMarker.output; developmentLogin = $true; testLogin = $true
     crossDatabaseDenied = $true; loopbackOnly = $true; port = 3307; privateDirectoryRestricted = $true
-    repeatedEnvironmentLoadStable = $true; repeatedStartStop = $Restart.IsPresent; cachesOnK = $true
+    repeatedEnvironmentLoadStable = $true; repeatedStartStop = $Restart.IsPresent; cachesInProject = $true
     server = $serverInfo; fileVersion = (Get-Item (Join-Path $env:CAMPUS_MYSQL_HOME 'bin/mysqld.exe')).VersionInfo.FileVersion
 }
 $report | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $env:CAMPUS_LOCAL_ROOT 'run/environment-verification.json') -Encoding utf8

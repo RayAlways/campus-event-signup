@@ -27,7 +27,7 @@ foreach ($package in $manifest.tools) {
     $archive = Join-Path $env:CAMPUS_LOCAL_ROOT ('downloads/' + $package.name + '-' + ($package.version -replace '[^A-Za-z0-9._+-]', '_') + '.zip')
     if (-not (Test-Path -LiteralPath $archive)) {
         $partial = $archive + '.partial'
-        Write-Host "下载 $($package.name) $($package.version) 到 K 盘。"
+        Write-Host "下载 $($package.name) $($package.version) 到项目目录。"
         & curl.exe --fail --location --retry 2 --silent --show-error --output $partial $package.url
         if ($LASTEXITCODE -ne 0) { throw "下载 $($package.name) 失败，退出码 $LASTEXITCODE。" }
         $actual = (Get-FileHash -LiteralPath $partial -Algorithm $package.algorithm).Hash.ToLowerInvariant()

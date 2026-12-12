@@ -36,7 +36,7 @@
 ## 流程、运行与最近验证
 
 使用仓库实际 .agents/skills 中的 BMAD 技能。D-060 采用主代理实施、一次集中评审、必要专项和最终验证，保存真实失败与修复；已批准规则无需重复规划。D-061 沿用蓝白桌面设计，D-063 和 D-064 保持按钮对齐、成功收起和提示、失败保留输入及改期结束时间可空。人工验收和机器验证各自记录。
-标准环境按 README 和 docs/local-environment.md 的 K 盘项目根目录、PowerShell 7、固定工具及本地配置操作。首次安装按文档供应工具；每个终端执行 . ./scripts/dev-env.ps1，再用 ./scripts/mysql.ps1 -Action Start。构建前正常停止项目旧应用。./scripts/app.ps1 -Action Test 使用独立 MySQL 测试库并完成前端测试、Vue 构建及后端打包。./scripts/app.ps1 -Action Start -Port 8080 启动开发库；在 8081 使用 -TestDatabase 可独立验证。需要正常重启数据库时先停止本项目实例。
+按 README 和 docs/local-environment.md 的说明，在项目根目录使用 PowerShell 7、固定工具及本地配置操作。首次安装按文档供应工具；每个终端执行 . ./scripts/dev-env.ps1，再用 ./scripts/mysql.ps1 -Action Start。构建前正常停止项目旧应用。./scripts/app.ps1 -Action Test 使用独立 MySQL 测试库并完成前端测试、Vue 构建及后端打包。./scripts/app.ps1 -Action Start -Port 8080 启动开发库；在 8081 使用 -TestDatabase 可独立验证。需要正常重启数据库时先停止本项目实例。
 累计代码此次回归前端为 18 个文件 197 项，真实 MySQL 后端为 202 项，Vue 构建和 Boot JAR 打包通过。真实 Edge 跨故事流程及应用和 MySQL 正常重启通过，核对了取消后的历史、名单、通知和已读状态。证据见 docs/epic-3-final-handoff.md。测试只在独立 MySQL 库执行，不能用前端假响应、H2 或 Mock 替代一致性证据。密码、Cookie、CSRF、真实个人资料、开发库、BMAD 生成缓存和未经脱敏的原始会话不进入交付。证据截图中的合成账号只用于独立测试库，不附可登录口令。
 
 ## 后续边界

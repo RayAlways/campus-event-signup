@@ -24,7 +24,7 @@ scope: 两位成员与各自 Codex 的课程项目实施
 | Node 与包管理 | Node.js 22.22.2、npm 10.9.7，提交 package-lock.json。 |
 | 后端构建 | Maven 3.10.1、Maven Wrapper 3.3.4。 |
 | 测试 | 后端使用 Boot 测试依赖及真实 MySQL；前端使用 Vitest 4.1.11、@vue/test-utils 2.5.0、jsdom 30.0.1；浏览器联动使用 playwright-core 1.65.2。 |
-| 本地环境 | Windows x64、PowerShell 7+，项目与工具、缓存、数据库位于 K 盘。 |
+| 本地环境 | Windows x64、PowerShell 7+；项目目录自选，工具、缓存和数据库位于该项目的 `.local/`。 |
 
 精确依赖和工具来源以[后端构建清单](backend/pom.xml)、[前端构建清单](frontend/package.json)、[前端锁文件](frontend/package-lock.json)、[Maven Wrapper 配置](backend/.mvn/wrapper/maven-wrapper.properties)及[工具锁定清单](scripts/tools-lock.json)为准。
 

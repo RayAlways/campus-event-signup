@@ -35,19 +35,20 @@
 
 ## 项目启动步骤
 
-环境为 **Windows x64、K 盘项目目录、PowerShell 7+、Git、Node.js 22.22.2 / npm 10.9.7**。Git 和 Node/npm 需预先安装并可在终端使用；项目脚本安装固定版本的 JDK、Maven 和 MySQL，详见[环境说明](docs/local-environment.md)与[工具锁定清单](scripts/tools-lock.json)。
+环境为 **Windows x64、PowerShell 7+、Git、Node.js 22.22.2 / npm 10.9.7**。Git 和 Node/npm 需预先安装并可在终端使用；项目脚本安装固定版本的 JDK、Maven 和 MySQL，详见[环境说明](docs/local-environment.md)与[工具锁定清单](scripts/tools-lock.json)。
 
 **1. 获取项目**（已有本地仓库可跳过）：
 
+在你选择的本地目录中打开 PowerShell 7，执行：
+
 ```powershell
-git clone https://github.com/RayAlways/campus-event-signup.git K:/campus-event-signup
-Set-Location K:/campus-event-signup
+git clone https://github.com/RayAlways/campus-event-signup.git
+Set-Location ./campus-event-signup
 ```
 
-**2. 安装工具、初始化数据库并启动**，在 PowerShell 7 中执行：
+**2. 安装工具、初始化数据库并启动**，在 PowerShell 7 中进入项目根目录后执行：
 
 ```powershell
-Set-Location K:/campus-event-signup
 ./scripts/install-tools.ps1 -Tool all
 . ./scripts/dev-env.ps1
 ./scripts/mysql.ps1 -Action Start
@@ -57,7 +58,7 @@ Set-Location K:/campus-event-signup
 ./scripts/app.ps1 -Action Start -Port 8080
 ```
 
-首次运行会下载工具和依赖，MySQL 脚本初始化项目数据库并生成本机随机凭据。工具、缓存、数据库与凭据保存在 K 盘 `.local/`，不进入 Git。`Build` 构建 Vue 并打包 Spring Boot，前后端由同一服务提供，无需另开前端服务。
+首次运行会下载工具和依赖，MySQL 脚本初始化项目数据库并生成本机随机凭据。工具、缓存、数据库与凭据保存在当前项目的 `.local/`，不进入 Git。`Build` 构建 Vue 并打包 Spring Boot，前后端由同一服务提供，无需另开前端服务。
 
 **3. 使用系统**：打开[活动广场](http://127.0.0.1:8080/activities)，点击注册创建账号，再登录。登录后可创建和发布活动、报名，以及查看[我的报名](http://127.0.0.1:8080/my/participations)和[站内通知](http://127.0.0.1:8080/my/notifications)。
 

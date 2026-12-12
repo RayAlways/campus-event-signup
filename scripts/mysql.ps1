@@ -139,7 +139,7 @@ default-time-zone='+00:00'
         $configurationEncoding = [Text.Encoding]::GetEncoding($ansiCodePage,
             [Text.EncoderFallback]::ExceptionFallback, [Text.DecoderFallback]::ExceptionFallback)
         try { [IO.File]::WriteAllText($configPath, $serverConfiguration, $configurationEncoding) }
-        catch { throw 'MySQL Windows 配置目录含当前系统 ANSI 代码页无法表示的字符；请使用可表示的 K 盘目录，不更改系统代码页。' }
+        catch { throw 'MySQL Windows 配置目录含当前系统 ANSI 代码页无法表示的字符；请使用当前系统代码页可表示的目录，不更改系统代码页。' }
         if (-not (Test-Path -LiteralPath (Join-Path $dataPath 'auto.cnf'))) {
             if ((Test-Path -LiteralPath $dataPath) -and @(Get-ChildItem -LiteralPath $dataPath -Force).Count -gt 0) {
                 throw '发现非空且未经确认的数据目录，不初始化或覆盖。'
@@ -156,7 +156,7 @@ default-time-zone='+00:00'
         Set-Content -LiteralPath $pidPath -Value $started.Id -Encoding ascii
         $ready = $false
         for ($tryIndex = 0; $tryIndex -lt 120; $tryIndex++) {
-            if ($started.HasExited) { throw "MySQL 启动退出，请检查 K 盘 $serverLog。" }
+            if ($started.HasExited) { throw "MySQL 启动退出，请检查 $serverLog。" }
             $socket = New-Object Net.Sockets.TcpClient
             try { $socket.Connect('127.0.0.1', $databasePort); $ready = $true }
             catch { Start-Sleep -Milliseconds 500 }
@@ -195,7 +195,7 @@ INSERT IGNORE INTO campus_env_check.persistence_probe (id, marker) VALUES (1, '$
             Set-Content -LiteralPath $initialLog -Value $redacted -Encoding utf8
         }
     }
-    Write-Host "MySQL 已在 127.0.0.1:$databasePort 启动，数据和私密配置均在 K 盘。"
+    Write-Host "MySQL 已在 127.0.0.1:$databasePort 启动。"
     } catch {
         $setupFailure = $_
         if ($started -and -not $started.HasExited) {

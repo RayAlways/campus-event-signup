@@ -5,7 +5,7 @@ updated: 2026-12-12
 
 # 本地环境使用说明
 
-需要 Windows x64、PowerShell 7+ 和 Git。Node.js/npm 需预先安装并可在终端使用；JDK、Maven 和 MySQL 由项目脚本安装。
+需要 Windows x64、PowerShell 7+ 和 Git。项目目录可以自选，脚本根据仓库位置自动确定本地配置、工具和数据路径。Node.js/npm 需预先安装并可在终端使用；JDK、Maven 和 MySQL 由项目脚本安装。
 
 ## 固定工具
 

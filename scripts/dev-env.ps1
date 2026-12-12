@@ -4,9 +4,6 @@ param()
 
 $ErrorActionPreference = 'Stop'
 $env:CAMPUS_PROJECT_ROOT = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
-if ([IO.Path]::GetPathRoot($env:CAMPUS_PROJECT_ROOT) -ne 'K:\') {
-    throw '当前环境约定要求项目位于 K 盘，请在 K 盘检出后运行。'
-}
 $env:CAMPUS_LOCAL_ROOT = Join-Path $env:CAMPUS_PROJECT_ROOT '.local'
 New-Item -ItemType Directory -Force -Path $env:CAMPUS_LOCAL_ROOT | Out-Null
 $localDirectory = [IO.DirectoryInfo]$env:CAMPUS_LOCAL_ROOT
