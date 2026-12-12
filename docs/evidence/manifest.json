@@ -1,0 +1,174 @@
+{
+  "preparedOn": "2026-12-11",
+  "publication": "selected-visible-excerpts-approved-for-main",
+  "recordCount": 27,
+  "visibleSelectionOnly": true,
+  "sources": [
+    {
+      "label": "project-main",
+      "threadId": "01a21102-4b6f-7373-bb2b-bff7d73d0e05",
+      "originalLogBasename": "rollout-2026-11-25T12-41-32-01a21102-4b6f-7373-bb2b-bff7d73d0e05.jsonl",
+      "snapshotBytes": 119468237,
+      "snapshotSha256": "005f82e8b1456e10c140c35ce8a381099b90bd3fcd04827f04b4e7789d519e77",
+      "sourceLogPublished": false
+    },
+    {
+      "label": "experiment-y",
+      "threadId": "01a24937-af3f-7560-a944-b336d6740068",
+      "originalLogBasename": "rollout-2026-12-06T10-38-35-01a24937-af3f-7560-a944-b336d6740068.jsonl",
+      "snapshotBytes": 2034043,
+      "snapshotSha256": "14dc12c53214627fb49734557ad8c4da4bb10557902f9f4e6b767c3cde8ad5ca",
+      "sourceLogPublished": false
+    },
+    {
+      "label": "experiment-x",
+      "threadId": "01a249c7-52b6-7422-bba1-6ee4894b098d",
+      "originalLogBasename": "rollout-2026-12-06T13-15-29-01a249c7-52b6-7422-bba1-6ee4894b098d.jsonl",
+      "snapshotBytes": 2060609,
+      "snapshotSha256": "afc7ea35bf79d978ab778d90bbc03e5f5cda29e8d1ec225e9fa3e0bf1c66100d",
+      "sourceLogPublished": false
+    }
+  ],
+  "redaction": {
+    "replacementCount": 0,
+    "rules": [
+      "local Windows user directory prefix",
+      "GitHub token values"
+    ],
+    "transcriptPolished": false
+  },
+  "selection": [
+    {
+      "file": "01-requirements-decisions.md",
+      "sections": [
+        {
+          "id": "d-003",
+          "records": [
+            "project-main-0016",
+            "project-main-0041",
+            "project-main-0043",
+            "project-main-0044",
+            "project-main-0047"
+          ]
+        },
+        {
+          "id": "d-007-d-010",
+          "records": [
+            "project-main-0060",
+            "project-main-0061",
+            "project-main-0063",
+            "project-main-0064",
+            "project-main-0066",
+            "project-main-0067",
+            "project-main-0068",
+            "project-main-0069",
+            "project-main-0070",
+            "project-main-0074"
+          ]
+        },
+        {
+          "id": "d-011",
+          "records": [
+            "project-main-0077",
+            "project-main-0080"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "02-experiment-y.md",
+      "sections": [
+        {
+          "id": "experiment-y",
+          "records": [
+            "experiment-y-0001",
+            "experiment-y-0012",
+            "experiment-y-0013",
+            "experiment-y-0017"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "03-experiment-x.md",
+      "sections": [
+        {
+          "id": "experiment-x",
+          "records": [
+            "experiment-x-0001",
+            "experiment-x-0013"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "04-experiment-confirmations.md",
+      "sections": [
+        {
+          "id": "confirmations",
+          "records": [
+            "project-main-0444",
+            "project-main-0455",
+            "project-main-0462",
+            "project-main-0471"
+          ]
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    "system/developer instructions",
+    "reasoning records",
+    "environment context",
+    "tool execution output",
+    "other project or subagent sessions",
+    "unselected messages",
+    "images and binary attachments"
+  ],
+  "files": [
+    {
+      "file": "01-requirements-decisions.md",
+      "bytes": 11405,
+      "sha256": "a6e8ea3e2499b661f957525cc287a0536213ed88ba971d57884fa24e2222cd1b",
+      "sourceSha256": "8b8d8d745a002ea3b684f17b4e33379c7948061f59d0b24663d5f127c545a47e",
+      "transformation": "Publication status outside quoted content updated; quoted original messages unchanged"
+    },
+    {
+      "file": "02-experiment-y.md",
+      "bytes": 7354,
+      "sha256": "63b0607a9ad9b6e484b698eb7ea1cf4999829c8fa974401fa2fc844504a2dcec",
+      "sourceSha256": "23937ebd91368905c5f8944feacfadfc77dd72fe9688e94a699cb41a5a20491c",
+      "transformation": "Publication status outside quoted content updated; quoted original messages unchanged"
+    },
+    {
+      "file": "03-experiment-x.md",
+      "bytes": 3502,
+      "sha256": "fec0dd52056c00b5c1ece9ca46bd51bd258990e54a772444d78f324be5799d1d",
+      "sourceSha256": "f2d82d2e7e3f1948f048e07525a9d7c3accabb855f3e6b258f67a91be06dac3f",
+      "transformation": "Publication status outside quoted content updated; quoted original messages unchanged"
+    },
+    {
+      "file": "04-experiment-confirmations.md",
+      "bytes": 1756,
+      "sha256": "0341bb11679c23026d6765ba5c344824dd1fd96f2d6b21a75b4005bf75fa4a54",
+      "sourceSha256": "559c86e23cc83f4a8b34388166d60d4f78ec836ea9556455e159d2f34aaa3724",
+      "transformation": "Publication status outside quoted content updated; quoted original messages unchanged"
+    },
+    {
+      "file": "README.md",
+      "bytes": 3376,
+      "sha256": "106ee6f96e4afc71f9beb2b8a82444da232c24e82361f924ecd3c54a2c21e596",
+      "sourceSha256": "42abbb8163a86f681cbf14bda269df7ca271c31314a47c6f8bb93435b244def2",
+      "transformation": "Publication status outside quoted content updated; quoted original messages unchanged"
+    },
+    {
+      "file": "selected-records.jsonl",
+      "bytes": 35550,
+      "sha256": "dbe1e5655615d9a365df6c82da77d7d4e4f81cf8aaa34087285a151e927a9e6f",
+      "sourceSha256": "dbe1e5655615d9a365df6c82da77d7d4e4f81cf8aaa34087285a151e927a9e6f",
+      "transformation": "byte-for-byte original selected-record export"
+    }
+  ],
+  "publishedOn": "2026-12-12",
+  "sourcePackageManifestSha256": "c26fcdd8ec15025cf30894a9a9f72d7c6d9c24443666e6623aba071a051ddb21"
+}

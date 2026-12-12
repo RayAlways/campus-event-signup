@@ -19,3 +19,12 @@ docs/verification/story-2-8/** -text -whitespace
 docs/verification/story-2-9/** -text -whitespace
 # Preserve final verification evidence, including recorded line endings.
 docs/verification/final-evidence-2026-12-11/** -text -whitespace
+
+# Preserve selected original conversation evidence and its checksums.
+docs/evidence/README.md -text -whitespace
+docs/evidence/01-requirements-decisions.md -text -whitespace
+docs/evidence/02-experiment-y.md -text -whitespace
+docs/evidence/03-experiment-x.md -text -whitespace
+docs/evidence/04-experiment-confirmations.md -text -whitespace
+docs/evidence/selected-records.jsonl -text -whitespace
+docs/evidence/manifest.json -text -whitespace
