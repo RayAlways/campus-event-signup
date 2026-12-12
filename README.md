@@ -29,7 +29,7 @@
 | 4. [epics.md](_bmad-output/planning-artifacts/epics.md) + stories | 3 个 Epic、21 条故事、164 个唯一 AC 编号；实施卡保留实现、评审和验收记录。 | [规划产物](_bmad-output/planning-artifacts/) · [故事实施卡](_bmad-output/implementation-artifacts/) |
 | 5. [project-context.md](project-context.md) | 技术栈与版本、17 条共同实现规则，统一两位成员及 Codex 的开发约束。 | [仓库根目录](./) |
 | 6. [sprint-status.yaml](_bmad-output/implementation-artifacts/sprint-status.yaml) | 跟踪 Epic 与故事的真实状态，保留版本变化；21 条故事均为 `done`。 | [实施产物](_bmad-output/implementation-artifacts/) |
-| 7. 源码 + 测试 | 前端、后端及运行脚本；实际验证结果见 [NFR 报告](docs/verification/nfr-validation.md)和[需求追溯矩阵](docs/requirements-traceability.md)。 | [后端](backend/) · [前端](frontend/) · [运行脚本](scripts/) · [验证证据](docs/verification/) |
+| 7. 源码 + 测试 | 前端、后端及运行脚本；实际验证结果见[并发测试报告](docs/verification/concurrency-2026-12-12/README.md)、[NFR 报告](docs/verification/nfr-validation.md)和[需求追溯矩阵](docs/requirements-traceability.md)。 | [后端](backend/) · [前端](frontend/) · [运行脚本](scripts/) · [验证证据](docs/verification/) |
 | 8. [decision-log.md](decision-log.md) | 70 条决策记录，含五项明确业务修改的前后方案、人的判断及事后验证索引。 | [仓库根目录](./) |
 | 9. [retrospective.md](retrospective.md) | 项目度量、两次迭代总结、实验 A 结论、规划投入与收益、实际问题及改进。 | [仓库根目录](./) · [实验 A](docs/experiments/a/) |
 
