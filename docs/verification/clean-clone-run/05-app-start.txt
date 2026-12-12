@@ -1,0 +1,42 @@
+**********************
+PowerShell transcript start
+Start time: 20261212104040
+Username: LAPTOP-RGG787PJ\Ray
+RunAs User: LAPTOP-RGG787PJ\Ray
+Configuration Name: 
+Machine: LAPTOP-RGG787PJ (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1210-742-0_26.1210.742.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+$ErrorActionPreference = 'Stop'
+$verificationRoot = 'K:\demo\campus-event-signup\docs\verification\clean-clone-run'
+. ./scripts/dev-env.ps1
+Start-Transcript -LiteralPath "$verificationRoot\05-app-start.txt"
+try {
+./scripts/app.ps1 -Action Start -Port 8080
+Copy-Item -LiteralPath '.local\run\app-8080.stdout.log' -Destination "$verificationRoot\application-first-start.txt"
+Copy-Item -LiteralPath '.local\run\app-8080.stderr.log' -Destination "$verificationRoot\application-first-start-stderr.txt"
+Copy-Item -LiteralPath '.local\run\story-1-2-jar.json' -Destination "$verificationRoot\jar-check.json"
+} finally { Stop-Transcript }
+Copy-Item -LiteralPath 'C:\Users\l1482\Documents\Codex\2026-12-12\la-q\work\verify-clean-clone.mjs' -Destination "$verificationRoot\verify-clean-clone.mjs"
+& node "$verificationRoot\verify-clean-clone.mjs" 2>&1 | Tee-Object -FilePath "$verificationRoot\08-browser-run.txt"
+if ($LASTEXITCODE -ne 0) { throw '真实浏览器全新拉取验证失败。' }
+Process ID: 35248
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26200
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is K:\demo\campus-event-signup\docs\verification\clean-clone-run\05-app-start.txt
+当前终端已载入项目数据库环境变量，未输出密码。
+PS>TerminatingError(Invoke-WebRequest): "The request was canceled due to the configured HttpClient.Timeout of 2 seconds elapsing."
+PS>TerminatingError(Invoke-WebRequest): "The request was canceled due to the configured HttpClient.Timeout of 2 seconds elapsing."
+PS>TerminatingError(Invoke-WebRequest): "The request was canceled due to the configured HttpClient.Timeout of 2 seconds elapsing."
+应用已启动（数据库：campus_event_dev（开发库））：http://127.0.0.1:8080/register
+**********************
+PowerShell transcript end
+End time: 20261212104050
+**********************

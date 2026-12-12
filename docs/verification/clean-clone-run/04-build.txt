@@ -1,0 +1,65 @@
+
+added 162 packages in 4s
+
+> campus-event-signup-frontend@0.0.0 build
+> vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 54 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.37 kB │ gzip:  0.30 kB
+dist/assets/index-DWySQ-Gq.css   22.82 kB │ gzip:  5.81 kB
+dist/assets/index-D8Jyi6u0.js   207.89 kB │ gzip: 68.89 kB
+
+✓ built in 306ms
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir="K:\demo\campus-event-signup\.local\tmp" -Duser.home="K:\demo\campus-event-signup\.local\user" -Djansi.tmpdir="K:\demo\campus-event-signup\.local\tmp"
+[INFO] Scanning for projects...
+[INFO] Loaded 24858 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --------------< io.github.rayalways:campus-event-signup >---------------
+[INFO] Building campus-event-signup 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 24858 auto-discovered prefixes for remote repository maven-central (prefixes-maven-central.txt)
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to flyway-community-db-support (https://maven.pkg.github.com/flyway/flyway-community-db-support): HTTP Status: 401
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to MavenFeed (https://red-gate.pkgs.visualstudio.com/MavenFeed/_packaging/MavenFeed/maven/v1/): HTTP Status: 401
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ campus-event-signup ---
+[INFO] Deleting K:\demo\campus-event-signup\backend\target
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ campus-event-signup ---
+[INFO] Copying 14 resources from src\main\resources to target\classes
+[INFO] Copying 4 resources from ..\frontend\dist to target\classes\static
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ campus-event-signup ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 44 source files with javac [debug parameters release 21] to target\classes
+[INFO] /K:/demo/campus-event-signup/backend/src/main/java/io/github/rayalways/campuseventsignup/notification/Notifications.java: K:\demo\campus-event-signup\backend\src\main\java\io\github\rayalways\campuseventsignup\notification\Notifications.javaʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /K:/demo/campus-event-signup/backend/src/main/java/io/github/rayalways/campuseventsignup/notification/Notifications.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ campus-event-signup ---
+[INFO] skip non existing resourceDirectory K:\demo\campus-event-signup\backend\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ campus-event-signup ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 16 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] /K:/demo/campus-event-signup/backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java: ĳЩ�����ļ�ʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /K:/demo/campus-event-signup/backend/src/test/java/io/github/rayalways/campuseventsignup/ActivityInformationIntegrationTests.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ campus-event-signup ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ campus-event-signup ---
+[INFO] Building jar: K:\demo\campus-event-signup\backend\target\campus-event-signup-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:4.2.0:repackage (repackage) @ campus-event-signup ---
+[INFO] Replacing main artifact K:\demo\campus-event-signup\backend\target\campus-event-signup-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to K:\demo\campus-event-signup\backend\target\campus-event-signup-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  15.842 s
+[INFO] Finished at: 2026-12-12T10:44:15+08:00
+[INFO] ------------------------------------------------------------------------

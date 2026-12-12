@@ -1,0 +1,27 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-12T10:43:17.137+08:00  INFO 47080 --- [campus-event-signup] [           main] i.g.r.c.CampusEventSignupApplication     : Starting CampusEventSignupApplication v0.0.1-SNAPSHOT using Java 21.0.13.1 with PID 47080 (K:\demo\campus-event-signup\backend\target\campus-event-signup-0.0.1-SNAPSHOT.jar started by Ray in K:\demo\campus-event-signup)
+2026-12-12T10:43:17.141+08:00  INFO 47080 --- [campus-event-signup] [           main] i.g.r.c.CampusEventSignupApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-12-12T10:43:18.524+08:00  INFO 47080 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-12-12T10:43:18.539+08:00  INFO 47080 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-12T10:43:18.540+08:00  INFO 47080 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-12T10:43:18.567+08:00  INFO 47080 --- [campus-event-signup] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1370 ms
+2026-12-12T10:43:19.220+08:00  INFO 47080 --- [campus-event-signup] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:3307/campus_event_dev?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-12T10:43:19.389+08:00  INFO 47080 --- [campus-event-signup] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.037s)
+2026-12-12T10:43:19.404+08:00  INFO 47080 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_dev`: 12
+2026-12-12T10:43:19.408+08:00  INFO 47080 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Schema `campus_event_dev` is up to date. No migration necessary.
+2026-12-12T10:43:19.781+08:00  INFO 47080 --- [campus-event-signup] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name noDefaultUser
+2026-12-12T10:43:20.045+08:00  INFO 47080 --- [campus-event-signup] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-12T10:43:20.792+08:00  INFO 47080 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-12-12T10:43:20.836+08:00  INFO 47080 --- [campus-event-signup] [           main] i.g.r.c.CampusEventSignupApplication     : Started CampusEventSignupApplication in 4.071 seconds (process running for 4.508)
+2026-12-12T10:43:20.961+08:00  INFO 47080 --- [campus-event-signup] [0.1-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-12T10:43:20.962+08:00  INFO 47080 --- [campus-event-signup] [0.1-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-12T10:43:20.963+08:00  INFO 47080 --- [campus-event-signup] [0.1-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms

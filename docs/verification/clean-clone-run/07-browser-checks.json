@@ -1,0 +1,126 @@
+{
+  "startedAt": "2026-12-12T02:43:09.864Z",
+  "base": "http://127.0.0.1:8080",
+  "database": "campus_event_dev",
+  "executor": "Codex, user-authorized automation",
+  "browser": "Microsoft Edge",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "checks": [
+    {
+      "name": "First verification activity retained before retry",
+      "passed": true,
+      "checkedAt": "2026-12-12T02:43:10.434Z",
+      "activityCount": 2
+    },
+    {
+      "name": "UI register: 全新验证发起者",
+      "passed": true,
+      "checkedAt": "2026-12-12T02:43:11.043Z",
+      "status": 201,
+      "userId": "5",
+      "username": "clean_owner_1797043390548",
+      "evidence": "screenshots/01-registration-success.png"
+    },
+    {
+      "name": "UI login: owner",
+      "passed": true,
+      "checkedAt": "2026-12-12T02:43:11.303Z",
+      "status": 200,
+      "evidence": "screenshots/02-login-success.png"
+    },
+    {
+      "name": "UI register: 全新验证参与者",
+      "passed": true,
+      "checkedAt": "2026-12-12T02:43:11.545Z",
+      "status": 201,
+      "userId": "6",
+      "username": "clean_member_1797043390661"
+    },
+    {
+      "name": "UI login: member",
+      "passed": true,
+      "checkedAt": "2026-12-12T02:43:11.710Z",
+      "status": 200
+    },
+    {
+      "name": "UI create complete draft",
+      "passed": true,
+      "checkedAt": "2026-12-12T02:43:12.085Z",
+      "status": 201,
+      "activityId": "3",
+      "evidence": "screenshots/03-draft-created.png"
+    },
+    {
+      "name": "Draft is unavailable to anonymous visitor",
+      "passed": true,
+      "checkedAt": "2026-12-12T02:43:12.091Z",
+      "status": 404
+    },
+    {
+      "name": "UI publish saved activity",
+      "passed": true,
+      "checkedAt": "2026-12-12T02:43:12.171Z",
+      "status": 200,
+      "activityStatus": "PUBLISHED",
+      "evidence": "screenshots/04-activity-published.png"
+    },
+    {
+      "name": "Anonymous public list and detail show published activity",
+      "passed": true,
+      "checkedAt": "2026-12-12T02:43:12.309Z",
+      "evidence": "screenshots/05-public-activity.png"
+    },
+    {
+      "name": "UI enrollment is confirmed by server",
+      "passed": true,
+      "checkedAt": "2026-12-12T02:43:12.506Z",
+      "status": 201,
+      "attemptId": "2",
+      "state": "CONFIRMED",
+      "confirmedCount": 1,
+      "evidence": "screenshots/06-enrollment-success.png"
+    },
+    {
+      "name": "Enrollment persists after page reload",
+      "passed": true,
+      "checkedAt": "2026-12-12T02:43:12.559Z"
+    },
+    {
+      "name": "My participations displays enrolled activity",
+      "passed": true,
+      "checkedAt": "2026-12-12T02:43:12.653Z",
+      "evidence": "screenshots/07-my-participations.png"
+    },
+    {
+      "name": "Owner sees confirmed member in roster",
+      "passed": true,
+      "checkedAt": "2026-12-12T02:43:12.835Z",
+      "confirmedCount": 1,
+      "evidence": "screenshots/08-owner-roster.png"
+    },
+    {
+      "name": "Normal app restart: old session rejected; original account and confirmed enrollment persist",
+      "passed": true,
+      "checkedAt": "2026-12-12T02:43:21.555Z",
+      "oldSessionStatus": 401,
+      "reloginStatus": 200,
+      "state": "CONFIRMED",
+      "evidence": "screenshots/09-after-restart.png"
+    },
+    {
+      "name": "No browser page errors or HTTP 5xx during verified UI flows",
+      "passed": true,
+      "checkedAt": "2026-12-12T02:43:21.556Z"
+    }
+  ],
+  "pageErrors": [],
+  "httpFailures": [],
+  "browserVersion": "158.0.4370.61",
+  "activityId": "3",
+  "activityTitle": "全新拉取验证 · 校园读书交流 1797043391793",
+  "success": true,
+  "finishedAt": "2026-12-12T02:43:21.556Z"
+}

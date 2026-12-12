@@ -1,0 +1,54 @@
+PASS: Fresh database public activity list is empty
+PASS: UI register: 全新验证发起者
+PASS: UI login: owner
+PASS: UI register: 全新验证参与者
+PASS: UI login: member
+PASS: UI create complete draft
+PASS: Draft is unavailable to anonymous visitor
+PASS: UI publish saved activity
+PASS: Anonymous public list and detail show published activity
+PASS: UI enrollment is confirmed by server
+PASS: Enrollment persists after page reload
+PASS: My participations displays enrolled activity
+PASS: Owner sees confirmed member in roster
+node:internal/child_process:1120
+    result.error = new ErrnoException(result.error, 'spawnSync ' + options.file);
+                   ^
+
+<ref *1> Error: spawnSync pwsh ETIMEDOUT
+    at Object.spawnSync (node:internal/child_process:1120:20)
+    at spawnSync (node:child_process:902:24)
+    at execFileSync (node:child_process:945:15)
+    at file:///K:/demo/campus-event-signup/docs/verification/clean-clone-run/verify-clean-clone.mjs:162:25 {
+  errno: -4039,
+  code: 'ETIMEDOUT',
+  syscall: 'spawnSync pwsh',
+  path: 'pwsh',
+  spawnargs: [
+    '-NoProfile',
+    '-NonInteractive',
+    '-File',
+    'K:\\demo\\campus-event-signup\\scripts\\app.ps1',
+    '-Action',
+    'Restart',
+    '-Port',
+    '8080'
+  ],
+  error: [Circular *1],
+  status: 0,
+  signal: null,
+  output: [
+    null,
+    'Ӧ��������ֹͣ�����ݿ����ݱ�����\r\n' +
+      '��ǰ�ն���������Ŀ���ݿ⻷��������δ������롣\r\n' +
+      'Ӧ�������������ݿ⣺campus_event_dev�������⣩����http://127.0.0.1:8080/register\r\n',
+    ''
+  ],
+  pid: 44872,
+  stdout: 'Ӧ��������ֹͣ�����ݿ����ݱ�����\r\n' +
+    '��ǰ�ն���������Ŀ���ݿ⻷��������δ������롣\r\n' +
+    'Ӧ�������������ݿ⣺campus_event_dev�������⣩����http://127.0.0.1:8080/register\r\n',
+  stderr: ''
+}
+
+Node.js v22.22.2

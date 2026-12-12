@@ -1,0 +1,27 @@
+{
+  "computer": [
+    {
+      "Manufacturer": "LENOVO",
+      "Model": "83LT",
+      "TotalPhysicalMemory": 34142187520
+    }
+  ],
+  "cpu": [
+    {
+      "Name": "AMD Ryzen 9 8940HX with Radeon Graphics        ",
+      "NumberOfCores": 16,
+      "NumberOfLogicalProcessors": 32
+    }
+  ],
+  "os": {
+    "ProductName": "Windows 10 Home China",
+    "DisplayVersion": "25H2",
+    "CurrentBuild": "26200",
+    "UBR": 9457
+  },
+  "cpuRegistry": {
+    "ProcessorNameString": "AMD Ryzen 9 8940HX with Radeon Graphics        "
+  },
+  "chrome": "158.0.8127.108",
+  "edge": "158.0.4370.61"
+}

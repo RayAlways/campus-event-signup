@@ -1,0 +1,26 @@
+PASS: First verification activity retained before retry
+PASS: UI register: 全新验证发起者
+PASS: UI login: owner
+PASS: UI register: 全新验证参与者
+PASS: UI login: member
+PASS: UI create complete draft
+PASS: Draft is unavailable to anonymous visitor
+PASS: UI publish saved activity
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Error: strict mode violation: getByRole('link', { name: '查看活动：全新拉取验证 · 校园读书交流', exact: true }) resolved to 2 elements:
+    1) <a href="/activities/2" class="panel activity-card" aria-label="查看活动：全新拉取验证 · 校园读书交流">…</a> aka getByRole('link', { name: '查看活动：全新拉取验证 · 校园读书交流' }).first()
+    2) <a href="/activities/1" class="panel activity-card" aria-label="查看活动：全新拉取验证 · 校园读书交流">…</a> aka getByRole('link', { name: '查看活动：全新拉取验证 · 校园读书交流' }).nth(1)
+
+Call log:
+  - waiting for getByRole('link', { name: '查看活动：全新拉取验证 · 校园读书交流', exact: true }) to be visible
+
+    at K:\demo\campus-event-signup\docs\verification\clean-clone-run\verify-clean-clone.mjs:131:78 {
+  log: [
+    "  - waiting for getByRole('link', { name: '查看活动：全新拉取验证 · 校园读书交流', exact: true }) to be visible"
+  ]
+}
+
+Node.js v22.22.2

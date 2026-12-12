@@ -1,0 +1,15 @@
+PASS: First verification activity retained before retry
+PASS: UI register: 全新验证发起者
+PASS: UI login: owner
+PASS: UI register: 全新验证参与者
+PASS: UI login: member
+PASS: UI create complete draft
+PASS: Draft is unavailable to anonymous visitor
+PASS: UI publish saved activity
+PASS: Anonymous public list and detail show published activity
+PASS: UI enrollment is confirmed by server
+PASS: Enrollment persists after page reload
+PASS: My participations displays enrolled activity
+PASS: Owner sees confirmed member in roster
+PASS: Normal app restart: old session rejected; original account and confirmed enrollment persist
+PASS: No browser page errors or HTTP 5xx during verified UI flows

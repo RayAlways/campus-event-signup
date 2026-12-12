@@ -1,0 +1,19 @@
+{
+  "recordedAt": "2026-12-12T10:36:05.7504490+08:00",
+  "repository": "https://github.com/RayAlways/campus-event-signup.git",
+  "cloneDirectory": "K:\\demo\\campus-event-signup",
+  "commit": "ddeab1f3e2d386cefad88286fa69d74da753688d",
+  "branch": "main",
+  "gitStatus": [],
+  "localExists": false,
+  "nodeModulesExists": false,
+  "frontendDistExists": false,
+  "backendTargetExists": false,
+  "gitVersion": "git version 2.54.0.windows.1",
+  "nodeVersion": "v22.22.2",
+  "npmVersion": "10.9.7",
+  "powershellVersion": "7.7.0",
+  "os": "Microsoft Windows 10.0.26200",
+  "architecture": "X64",
+  "executor": "Codex（用户授权的自动化执行，非组员人工操作）"
+}

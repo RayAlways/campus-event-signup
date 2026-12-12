@@ -1,0 +1,46 @@
+**********************
+PowerShell transcript start
+Start time: 20261212103823
+Username: LAPTOP-RGG787PJ\Ray
+RunAs User: LAPTOP-RGG787PJ\Ray
+Configuration Name: 
+Machine: LAPTOP-RGG787PJ (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1210-742-0_26.1210.742.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+$ErrorActionPreference = 'Stop'
+$verificationRoot = 'K:\demo\campus-event-signup\docs\verification\clean-clone-run'
+Start-Transcript -LiteralPath "$verificationRoot\03-database-init.txt"
+try {
+. ./scripts/dev-env.ps1
+./scripts/mysql.ps1 -Action Start
+./scripts/app.ps1 -Action Stop -Port 8080
+./scripts/app.ps1 -Action Stop -Port 8081
+Copy-Item -LiteralPath '.local\run\mysql-check.json' -Destination "$verificationRoot\mysql-environment.json"
+java -version
+mvn -version
+} finally { Stop-Transcript }
+Start-Transcript -LiteralPath "$verificationRoot\04-build.txt"
+try { ./scripts/app.ps1 -Action Build } finally { Stop-Transcript }
+Process ID: 41592
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26200
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is K:\demo\campus-event-signup\docs\verification\clean-clone-run\03-database-init.txt
+
+PS>TerminatingError(): "数据库账户初始化失败（退出码 1，ERROR 1045；未输出敏感 SQL）。"
+MySQL 已在 127.0.0.1:3307 启动。
+开发库 campus_event_dev / 测试库 campus_event_test 连接正常；持久性标记 e79e5ccc-9b4e-4506-a659-52af5490b7fd。
+应用未运行。
+应用未运行。
+
+
+**********************
+PowerShell transcript end
+End time: 20261212103833
+**********************

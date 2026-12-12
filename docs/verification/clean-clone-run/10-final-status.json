@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-12-12T10:44:22.6749510+08:00",
+  "sourceCommit": "ddeab1f3e2d386cefad88286fa69d74da753688d",
+  "activityUrl": "http://127.0.0.1:8080/activities/3",
+  "activityId": "3",
+  "status": "PUBLISHED",
+  "confirmedCount": 1,
+  "activitiesPageHttpStatus": 200,
+  "jarSha256": "5be6128f88d8508abe553a3c84552682b1d4a6bd194ef1a5fd033dab40577e8f",
+  "browserChecksPassed": true,
+  "applicationLeftRunning": true
+}

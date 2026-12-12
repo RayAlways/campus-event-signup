@@ -1,0 +1,1 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir="K:\demo\campus-event-signup\.local\tmp" -Duser.home="K:\demo\campus-event-signup\.local\user" -Djansi.tmpdir="K:\demo\campus-event-signup\.local\tmp"

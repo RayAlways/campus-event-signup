@@ -1,0 +1,8 @@
+{
+  "checkedAt": "2026-12-12T02:38:30.3032073Z",
+  "developmentDatabase": "campus_event_dev",
+  "testDatabase": "campus_event_test",
+  "persistenceMarker": "e79e5ccc-9b4e-4506-a659-52af5490b7fd",
+  "server": "8.4.13\tK:\\demo\\campus-event-signup\\.local\\data\\mysql\\\tK:/demo/campus-event-signup/.local/tmp\t3307",
+  "localRoot": "K:\\demo\\campus-event-signup\\.local"
+}

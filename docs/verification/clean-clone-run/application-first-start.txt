@@ -1,0 +1,41 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-12T10:40:44.175+08:00  INFO 13224 --- [campus-event-signup] [           main] i.g.r.c.CampusEventSignupApplication     : Starting CampusEventSignupApplication v0.0.1-SNAPSHOT using Java 21.0.13.1 with PID 13224 (K:\demo\campus-event-signup\backend\target\campus-event-signup-0.0.1-SNAPSHOT.jar started by Ray in K:\demo\campus-event-signup)
+2026-12-12T10:40:44.179+08:00  INFO 13224 --- [campus-event-signup] [           main] i.g.r.c.CampusEventSignupApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-12-12T10:40:45.811+08:00  INFO 13224 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-12-12T10:40:45.825+08:00  INFO 13224 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-12T10:40:45.826+08:00  INFO 13224 --- [campus-event-signup] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-12T10:40:45.859+08:00  INFO 13224 --- [campus-event-signup] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1622 ms
+2026-12-12T10:40:46.681+08:00  INFO 13224 --- [campus-event-signup] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:3307/campus_event_dev?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true (MySQL 8.4)
+2026-12-12T10:40:46.851+08:00  INFO 13224 --- [campus-event-signup] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `campus_event_dev`.`flyway_schema_history` does not exist yet
+2026-12-12T10:40:46.856+08:00  INFO 13224 --- [campus-event-signup] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 12 migrations (execution time 00:00.029s)
+2026-12-12T10:40:46.881+08:00  INFO 13224 --- [campus-event-signup] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `campus_event_dev`.`flyway_schema_history` ...
+2026-12-12T10:40:46.985+08:00  INFO 13224 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `campus_event_dev`: << Empty Schema >>
+2026-12-12T10:40:46.997+08:00  INFO 13224 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `campus_event_dev` to version "1 - create users"
+2026-12-12T10:40:47.076+08:00  INFO 13224 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `campus_event_dev` to version "2 - activity drafts"
+2026-12-12T10:40:47.181+08:00  INFO 13224 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `campus_event_dev` to version "3 - activity publication"
+2026-12-12T10:40:47.274+08:00  INFO 13224 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `campus_event_dev` to version "4 - public activity read model"
+2026-12-12T10:40:47.542+08:00  INFO 13224 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `campus_event_dev` to version "5 - participation reviews"
+2026-12-12T10:40:47.654+08:00  INFO 13224 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `campus_event_dev` to version "6 - participation withdrawal"
+2026-12-12T10:40:47.751+08:00  INFO 13224 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `campus_event_dev` to version "7 - participation exits"
+2026-12-12T10:40:47.853+08:00  INFO 13224 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `campus_event_dev` to version "8 - exit requests"
+2026-12-12T10:40:48.133+08:00  INFO 13224 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `campus_event_dev` to version "9 - exit request reviews"
+2026-12-12T10:40:48.256+08:00  INFO 13224 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `campus_event_dev` to version "10 - activity changes and notifications"
+2026-12-12T10:40:48.347+08:00  INFO 13224 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `campus_event_dev` to version "11 - activity announcements"
+2026-12-12T10:40:48.446+08:00  INFO 13224 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `campus_event_dev` to version "12 - activity cancellation"
+2026-12-12T10:40:48.553+08:00  INFO 13224 --- [campus-event-signup] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 12 migrations to schema `campus_event_dev`, now at version v12 (execution time 00:01.335s)
+2026-12-12T10:40:48.866+08:00  INFO 13224 --- [campus-event-signup] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name noDefaultUser
+2026-12-12T10:40:49.056+08:00  INFO 13224 --- [campus-event-signup] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-12T10:40:49.763+08:00  INFO 13224 --- [campus-event-signup] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-12-12T10:40:49.842+08:00  INFO 13224 --- [campus-event-signup] [           main] i.g.r.c.CampusEventSignupApplication     : Started CampusEventSignupApplication in 6.028 seconds (process running for 6.523)
+2026-12-12T10:40:50.151+08:00  INFO 13224 --- [campus-event-signup] [0.1-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-12T10:40:50.151+08:00  INFO 13224 --- [campus-event-signup] [0.1-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-12T10:40:50.152+08:00  INFO 13224 --- [campus-event-signup] [0.1-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms

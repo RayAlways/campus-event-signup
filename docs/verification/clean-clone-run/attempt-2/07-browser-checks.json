@@ -1,0 +1,82 @@
+{
+  "startedAt": "2026-12-12T02:42:45.766Z",
+  "base": "http://127.0.0.1:8080",
+  "database": "campus_event_dev",
+  "executor": "Codex, user-authorized automation",
+  "browser": "Microsoft Edge",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "checks": [
+    {
+      "name": "First verification activity retained before retry",
+      "passed": true,
+      "checkedAt": "2026-12-12T02:42:46.333Z",
+      "activityCount": 1
+    },
+    {
+      "name": "UI register: 全新验证发起者",
+      "passed": true,
+      "checkedAt": "2026-12-12T02:42:46.957Z",
+      "status": 201,
+      "userId": "3",
+      "username": "clean_owner_1797043366447",
+      "evidence": "screenshots/01-registration-success.png"
+    },
+    {
+      "name": "UI login: owner",
+      "passed": true,
+      "checkedAt": "2026-12-12T02:42:47.228Z",
+      "status": 200,
+      "evidence": "screenshots/02-login-success.png"
+    },
+    {
+      "name": "UI register: 全新验证参与者",
+      "passed": true,
+      "checkedAt": "2026-12-12T02:42:47.466Z",
+      "status": 201,
+      "userId": "4",
+      "username": "clean_member_1797043366549"
+    },
+    {
+      "name": "UI login: member",
+      "passed": true,
+      "checkedAt": "2026-12-12T02:42:47.628Z",
+      "status": 200
+    },
+    {
+      "name": "UI create complete draft",
+      "passed": true,
+      "checkedAt": "2026-12-12T02:42:48.016Z",
+      "status": 201,
+      "activityId": "2",
+      "evidence": "screenshots/03-draft-created.png"
+    },
+    {
+      "name": "Draft is unavailable to anonymous visitor",
+      "passed": true,
+      "checkedAt": "2026-12-12T02:42:48.026Z",
+      "status": 404
+    },
+    {
+      "name": "UI publish saved activity",
+      "passed": true,
+      "checkedAt": "2026-12-12T02:42:48.111Z",
+      "status": 200,
+      "activityStatus": "PUBLISHED",
+      "evidence": "screenshots/04-activity-published.png"
+    }
+  ],
+  "pageErrors": [],
+  "httpFailures": [],
+  "browserVersion": "158.0.4370.61",
+  "activityId": "2",
+  "activityTitle": "全新拉取验证 · 校园读书交流",
+  "success": false,
+  "failure": {
+    "name": "Error",
+    "message": "locator.waitFor: Error: strict mode violation: getByRole('link', { name: '查看活动：全新拉取验证 · 校园读书交流', exact: true }) resolved to 2 elements:\n    1) <a href=\"/activities/2\" class=\"panel activity-card\" aria-label=\"查看活动：全新拉取验证 · 校园读书交流\">…</a> aka getByRole('link', { name: '查看活动：全新拉取验证 · 校园读书交流' }).first()\n    2) <a href=\"/activities/1\" class=\"panel activity-card\" aria-label=\"查看活动：全新拉取验证 · 校园读书交流\">…</a> aka getByRole('link', { name: '查看活动：全新拉取验证 · 校园读书交流' }).nth(1)\n\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: '查看活动：全新拉取验证 · 校园读书交流', exact: true }) to be visible\u001b[22m\n"
+  },
+  "finishedAt": "2026-12-12T02:42:48.173Z"
+}

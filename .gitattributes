@@ -31,3 +31,6 @@ docs/evidence/manifest.json -text -whitespace
 
 # Preserve actual concurrency evidence and checksums.
 docs/verification/concurrency-2026-12-12/** -text -whitespace
+
+# Preserve clean-clone runtime evidence and its SHA-256 checksums.
+docs/verification/clean-clone-run/** -text -whitespace
